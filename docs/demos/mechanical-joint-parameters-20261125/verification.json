@@ -1,0 +1,49 @@
+{
+  "scope": "Actual MuJoCo 3.9.0 compiled parameter read. No simulation step, MCU or hardware claim.",
+  "sourceSha256": "dabf4d33a1a9d27a0d2d748e0385e65cd2f1b76ab083df08598696f36c65937c",
+  "modelSha256": "af7f471bc575e00d90b77630fdf6fce992e15199e93190482f381501a06830e8",
+  "requested": [
+    {
+      "name": "left_wheel",
+      "kind": "hinge",
+      "dofAdr": 6,
+      "armature": 0.00004,
+      "damping": 0.00001,
+      "frictionloss": 0.006
+    },
+    {
+      "name": "right_wheel",
+      "kind": "hinge",
+      "dofAdr": 7,
+      "armature": 0.00004,
+      "damping": 0.00001,
+      "frictionloss": 0.006
+    }
+  ],
+  "actual": [
+    {
+      "name": "left_wheel",
+      "kind": "hinge",
+      "dofAdr": 6,
+      "armature": 0.00004,
+      "damping": 0.00001,
+      "frictionloss": 0.006
+    },
+    {
+      "name": "right_wheel",
+      "kind": "hinge",
+      "dofAdr": 7,
+      "armature": 0.00004,
+      "damping": 0.00001,
+      "frictionloss": 0.006
+    }
+  ],
+  "wheelBodyPrincipalKgM2": [
+    0.0000109221875,
+    0.000018484375,
+    0.0000109221875
+  ],
+  "simulatedTimeSecondsBefore": 0,
+  "simulatedTimeSecondsAfter": 0,
+  "exactMatch": true
+}

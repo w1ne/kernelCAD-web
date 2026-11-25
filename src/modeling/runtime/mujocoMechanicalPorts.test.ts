@@ -97,6 +97,31 @@ describe('MuJoCo external mechanical ports (real WASM)', () => {
         expect(() => session.bodyVelocitiesNow()).toThrow('after dispose');
     });
 
+    it('reads actual compiled scalar mechanics after a free root without integrating or merging body inertia', async () => {
+        const xml = CART_XML.replace('name="left_wheel" type="hinge"',
+            'name="left_wheel" type="hinge" armature="0.00004" damping="0.00001" frictionloss="0.006"')
+            .replace('name="right_wheel" type="hinge"',
+                'name="right_wheel" type="hinge" armature="0.00008" damping="0.00003" frictionloss="0.007"');
+        const session = await loadMujocoSession(xml, CART_BODIES, []);
+        try {
+            const before = session.getQpos();
+            const parameters = session.scalarJointMechanicalParameters();
+            expect(parameters).toEqual([
+                { name: 'left_wheel', kind: 'hinge', dofAdr: 6, armature: 0.00004, damping: 0.00001, frictionloss: 0.006 },
+                { name: 'right_wheel', kind: 'hinge', dofAdr: 7, armature: 0.00008, damping: 0.00003, frictionloss: 0.007 },
+            ]);
+            const wheelBody = session.compiledBodies().find((body) => body.name === 'wheel_left')!;
+            expect(wheelBody.principalKgM2).toEqual([1.09221875e-5, 1.8484375e-5, 1.09221875e-5]);
+            (parameters[0] as { armature: number }).armature = 999;
+            expect(session.scalarJointMechanicalParameters()[0].armature).toBe(0.00004);
+            expect(session.getQpos()).toEqual(before);
+            expect(session.timeSeconds).toBe(0);
+        } finally {
+            session.dispose();
+        }
+        expect(() => session.scalarJointMechanicalParameters()).toThrow('after dispose');
+    });
+
     it('rejects a whole invalid effort frame and clears omitted efforts without changing state', async () => {
         const session = await loadMujocoSession(CART_XML, CART_BODIES, []);
         try {

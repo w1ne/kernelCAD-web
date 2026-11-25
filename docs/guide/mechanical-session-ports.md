@@ -37,6 +37,8 @@ Any MuJoCo warning, non-finite or engine-invalid state, or unexpected clock rese
 
 Before using a shaft owned by an external motor model, call `assertExternalJointOwnership` with every such joint. It rejects unknown or repeated joints, direct MJCF actuators on an owned joint, and indirect actuator transmissions whose ownership cannot be proven disjoint. Position actuators must not also drive externally owned coordinates. This check is distinct from validating a motor's gear ratio, losses or electrical parameters.
 
+Before enabling an externally owned wheel motor, compare its declared transferred inertia and losses with `scalarJointMechanicalParameters()`. Require `kind: 'hinge'`: its armature is kg·m², damping is N·m/(rad/s), and frictionloss is N·m. A slide uses kg, N/(m/s), and N instead. Armature is additional joint inertia; `compiledBodies()` still reports the separate rigid-body inertia. Reject mismatches rather than trusting XML text or dropping a mechanical term.
+
 The external electrical model must use the solver's shaft position and velocity without integrating another mechanical shaft. Applied torque must describe the same output shaft and sign convention. If electrical substeps resolve PWM, an interval torque impulse or average is needed; the last instantaneous sample alone does not represent the interval.
 
 ## Read state and sensors
@@ -44,6 +46,7 @@ The external electrical model must use the solver's shaft position and velocity 
 | Method | Output |
 | --- | --- |
 | `scalarJointStatesNow()` | Named hinge/slide position, velocity, applied effort, and independent `qposAdr` / `dofAdr`. |
+| `scalarJointMechanicalParameters()` | Actual compiled `armature`, `damping`, `frictionloss` by named scalar DOF; no stepping. |
 | `sensorReadingsNow()` | Copied named sensor arrays and compiled MuJoCo sensor type. |
 | `bodyPosesNow()` | World-from-body column-major transforms; translation is mm. |
 | `bodyVelocitiesNow()` | Copied world-axis linear velocity (m/s) at each regular body origin and angular velocity (rad/s), at the same completed frontier. |
@@ -87,3 +90,5 @@ npx vitest run src/modeling/runtime/mujocoMechanicalPorts.test.ts \
 [Measured trace and local demo](../demos/mechanical-session-ports-20261125/README.md).
 
 [Body-origin velocity observation demo and independent frame test](../demos/mechanical-body-velocity-20261125/README.md).
+
+[Compiled joint mechanics query and transfer check](../demos/mechanical-joint-parameters-20261125/README.md).

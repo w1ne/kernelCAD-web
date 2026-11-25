@@ -1,0 +1,11 @@
+{
+  "invocation": "npx tsx docs/demos/mechanical-joint-parameters-20261125/capture-demo.ts",
+  "fps": 20,
+  "durationSeconds": 3,
+  "width": 1280,
+  "height": 720,
+  "videoSha256": "ddf1a27612fc4658bb3ac3d5bedaa507096566dab7125f8eb91c22a083cf8d35",
+  "decode": "passed",
+  "visualInspection": "Decoded final MP4 frame inspected at 1280x720. Both joint rows, units, separate wheel inertia, no-step result and scope label are readable without overlap.",
+  "validation": "19 focused real-WASM/core/smoke tests, CLI typecheck and scoped lint passed."
+}

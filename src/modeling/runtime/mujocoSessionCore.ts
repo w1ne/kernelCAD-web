@@ -117,6 +117,20 @@ export interface MujocoScalarJointState {
     readonly appliedEffort: number;
 }
 
+/**
+ * Compiled scalar-DOF mechanics, separate from rigid-body inertia.
+ * Hinge: armature kg·m², damping N·m/(rad/s), frictionloss N·m.
+ * Slide: armature kg, damping N/(m/s), frictionloss N.
+ */
+export interface MujocoScalarJointMechanicalParameters {
+    readonly name: string;
+    readonly kind: 'hinge' | 'slide';
+    readonly dofAdr: number;
+    readonly armature: number;
+    readonly damping: number;
+    readonly frictionloss: number;
+}
+
 /** Named compiled sensor output. Units and local frame follow its MJCF declaration. */
 export interface MujocoSensorReading {
     readonly name: string;
@@ -517,6 +531,28 @@ export class MujocoSession {
                 throw new Error(`External joint "${joint}" is also driven by MJCF actuator "${actuator}".`);
             }
         }
+    }
+
+    /**
+     * Read compiled mechanics for each named scalar coordinate without stepping.
+     * Hosts can verify transferred motor inertia/losses against the actual solver
+     * model. A wheel-output motor binding must require kind=hinge before comparing
+     * its rotational SI parameters; slide coordinates use different units.
+     */
+    scalarJointMechanicalParameters(): MujocoScalarJointMechanicalParameters[] {
+        return this.scalarJointStatesNow().map(({ name, kind, dofAdr }) => {
+            const values = {
+                armature: Number(this.model.dof_armature[dofAdr]),
+                damping: Number(this.model.dof_damping[dofAdr]),
+                frictionloss: Number(this.model.dof_frictionloss[dofAdr]),
+            };
+            for (const [field, value] of Object.entries(values)) {
+                if (!Number.isFinite(value) || value < 0) {
+                    throw new Error(`Invalid compiled ${field} for scalar joint "${name}".`);
+                }
+            }
+            return { name, kind, dofAdr, ...values };
+        });
     }
 
     /**
