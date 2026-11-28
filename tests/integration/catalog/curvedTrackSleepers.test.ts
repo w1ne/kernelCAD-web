@@ -49,7 +49,7 @@ describe('railway/curved-track sleepers and rails', () => {
     const railFoot = Math.min(...vertices('inner-rail').map((v) => v.z));
 
     // Sleepers: each one lies across both rails. Its long side runs along the radius
-    // (455 to 795 mm, 80 mm or more past each rail foot) and it is narrow along the rails.
+    // (455 to 795 mm, more than 60 mm past the inner and outer track-foot edges).
     const sleeperNames = meshNodes.map((node) => node.getName()).filter((name) => /^sleeper-\d+$/.test(name));
     expect(sleeperNames.length).toBe(36);
     const shoulder = range(vertices('ballast-shoulder').map(radius));

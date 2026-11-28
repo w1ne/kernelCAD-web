@@ -56,7 +56,7 @@ def make_sample_sheet() -> Path:
 
 
 def make_before_after() -> Path:
-    image, draw = slide("Before and after", "Default catalog preview: 36 radial sleepers across two flat-bottom rails at a 180 mm gauge")
+    image, draw = slide("Before and after", "Default preview before / after: 12 tangential sleepers become 36 radial sleepers at a 180 mm gauge")
     before = contain(ROOT / "before" / f"{TARGET}.png", (470, 470))
     after = contain(ROOT / "after" / f"{TARGET}.png", (470, 470))
     for label, rendered, x in [("BEFORE", before, 80), ("AFTER", after, 730)]:
@@ -95,7 +95,7 @@ def make_part_map() -> Path:
     ]
     after = [
         "36 sleepers, each pointing at the loop centre",
-        "every sleeper crosses both rails, 80+ mm past each foot",
+        "both rails crossed; 60+ mm track-foot overhang",
         "rails: foot, web and head at a 180 mm gauge",
         "gauge matches turnout-track",
         "48-facet rails, two-step ballast ring",

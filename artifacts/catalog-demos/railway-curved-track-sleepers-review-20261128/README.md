@@ -13,8 +13,8 @@ rails were 50 mm wide flat rings at a 120 mm gauge.
 After:
 
 - 36 concrete sleepers, 10 degrees apart. Each one points at the loop centre, so it is square to
-  both rails. It runs from radius 455 to 795 mm, 80 mm or more past each rail foot, and is 44 mm
-  wide along the rails.
+  both rails. It runs from radius 455 to 795 mm, more than 60 mm past the inner edge of the inner
+  rail foot and the outer edge of the outer rail foot, and is 44 mm wide along the rails.
 - Two flat-bottom rails (foot, web, head) on centre-line radii 535 and 715 mm: a 180 mm gauge, the
   same as `turnout-track`. The rail foot sits on the sleeper tops.
 - A two-step ballast ring under the sleepers, wider than the sleepers are long.
@@ -30,8 +30,9 @@ The three colour controls (`ballast`, `railSteel`, `concrete`), the two presets 
 
 - `tests/integration/catalog/curvedTrackSleepers.test.ts` passes. It reads the exported GLB and
   checks: controls and presets; both rails on radii 535 and 715 mm (foot 30 mm, head 22 mm wide);
-  36 sleepers, each reaching more than 60 mm past both rail feet, inside the ballast shoulder, 44 mm
-  wide along the rails, between the shoulder top and the rail foot, and spaced 10 degrees apart.
+  36 sleepers, each extending more than 60 mm beyond the track's inner and outer rail-foot edges,
+  inside the ballast shoulder, 44 mm wide along the rails, between the shoulder top and the rail
+  foot, and spaced 10 degrees apart.
   On the original source it fails (`verification/test-before.txt`): first on the rail radii
   (`expected [ 539.99…, 590 ] to deeply equal [ NumberCloseTo 520, … ]` for `inner-rail`), then, with the control, rail and count
   assertions removed and the shoulder read from `ballast-ring`, on

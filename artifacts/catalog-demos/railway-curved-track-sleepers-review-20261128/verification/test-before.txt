@@ -20,7 +20,7 @@ AssertionError: expected [ 539.9999991317393, 590 ] to deeply equal [ NumberClos
   ]
 
  ❯ tests/integration/catalog/tmpCurvedBefore.test.ts:44:55
-     42| 
+     42|
      43|     // Rails: flat-bottom rings on centre-line radii 535 and 715 (180 …
      44|     expect(range(vertices('inner-rail').map(radius))).toEqual([expect.…
        |                                                       ^
@@ -60,4 +60,3 @@ AssertionError: sleeper-1 inner end: expected 628.4305848699601 to be less than 
       Tests  1 failed (1)
    Start at  15:14:05
    Duration  5.68s (transform 3.94s, setup 77ms, import 4.90s, tests 601ms, environment 0ms)
-
