@@ -20,13 +20,26 @@ export interface StepEvidence {
   snapshots: { status: 'captured' | 'unavailable'; frame?: StepFrame; before?: string; after?: string; out_dir?: string; error?: string };
 }
 
-/** Copy the previous geometry before another evaluation can replace the session. */
-export function captureStepState(shape: ShapeBackend | SceneBackend | undefined): StepState | undefined {
+const NO_BROWSER = 'Step snapshots require an existing browser attachment (PW_CDP_URL).';
+/** False when the default renderer cannot run; the BREP copy then has no reader. */
+export function stepSnapshotsAvailable(): boolean { return Boolean(process.env.PW_CDP_URL); }
+
+/**
+ * Copy the previous geometry before another evaluation can replace the session.
+ * `brep: false` keeps bounds and volume and skips the BREP text, which costs
+ * WASM heap in proportion to the face count and is read only by the renderer.
+ */
+export function captureStepState(
+  shape: ShapeBackend | SceneBackend | undefined,
+  options: { brep?: boolean } = {},
+): StepState | undefined {
   if (!shape) return undefined;
+  const withBrep = options.brep !== false;
   try {
-    if (isSceneBackend(shape)) return captureSceneState(shape);
+    if (isSceneBackend(shape)) return captureSceneState(shape, withBrep);
     const bounds = shape.boundingBox();
     const state: StepState = { bounds: { min: [...bounds.min], max: [...bounds.max] }, volume: shape.volume() };
+    if (!withBrep) return state;
     try { state.brep = shape.exportBREP?.().slice(); }
     catch (error) { state.error = String(error); }
     return state;
@@ -36,7 +49,7 @@ export function captureStepState(shape: ShapeBackend | SceneBackend | undefined)
 }
 
 /** Capture all bodies without fusing them or consuming the active scene. */
-function captureSceneState(scene: SceneBackend): StepState {
+function captureSceneState(scene: SceneBackend, withBrep: boolean): StepState {
   const parts = sceneToWorldFrameParts(scene);
   try {
     const boxes = parts.map(part => part.shape.boundingBox());
@@ -47,6 +60,7 @@ function captureSceneState(scene: SceneBackend): StepState {
       },
       volume: parts.reduce((sum, part) => sum + part.shape.volume(), 0),
     };
+    if (!withBrep) return state;
     let compound: OcctBackend | undefined;
     try {
       // makeCompound consumes its inputs; keep our world-frame copies alive
@@ -63,7 +77,7 @@ export type StepRenderer = (scriptPath: string, frame: StepFrame) => Promise<Buf
 async function renderStep(scriptPath: string, frame: StepFrame): Promise<Buffer> {
   // Use the caller's attached browser, never provision a second browser for
   // automatic step evidence. Ordinary render_preview remains available.
-  if (!process.env.PW_CDP_URL) throw new Error('Step snapshots require an existing browser attachment (PW_CDP_URL).');
+  if (!stepSnapshotsAvailable()) throw new Error(NO_BROWSER);
   const base = await resolveRenderBaseUrl();
   try {
     const result = await headlessRender({ scriptPath, viewportWidth: frame.width, viewportHeight: frame.height,
@@ -154,6 +168,11 @@ export async function createStepEvidence(
   render: StepRenderer = renderStep,
 ): Promise<StepEvidence> {
   const validity = stepValidity(after, ok, health);
+  if (render === renderStep && !stepSnapshotsAvailable() && hasFiniteGeometry(after) &&
+    (before === undefined || hasFiniteBounds(before))) {
+    // Same report as a failed render, without the BREP files and temp directory.
+    return { validity, snapshots: { status: 'unavailable', frame: sharedStepFrame(before, after), error: NO_BROWSER } };
+  }
   if (!after || !canCapturePair(before, after)) {
     return { validity, snapshots: { status: 'unavailable', error: after?.error ?? 'No exportable finite geometry for the step pair.' } };
   }

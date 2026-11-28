@@ -34,7 +34,7 @@ import {
   type MechanismVerdictSummary,
 } from '../../../modeling/runtime/mechanismVerdict';
 
-import { captureStepState, createStepEvidence, type StepEvidence } from './stepEvidence';
+import { captureStepState, createStepEvidence, stepSnapshotsAvailable, type StepEvidence } from './stepEvidence';
 
 export interface EvaluateScriptInput {
   file?: string;
@@ -323,12 +323,12 @@ type BuildOutcome = Awaited<ReturnType<typeof evaluateAndBuildScript>>;
 function capturePreviousStep(): ReturnType<typeof captureStepState> {
   const active = getActiveMcpSession();
   if (!active || active.stepEvidenceSupported === false) return undefined;
-  return captureStepState(active.rootShape ?? active.tailShape);
+  return captureStepState(active.rootShape ?? active.tailShape, { brep: stepSnapshotsAvailable() });
 }
 
 function captureEvaluatedStep(model: BuildOutcome['model'], buildSucceeded: boolean): ReturnType<typeof captureStepState> {
   if (!buildSucceeded || !model || Array.isArray(model.returnValue)) return undefined;
-  return captureStepState(model.rootShape ?? model.tailShape);
+  return captureStepState(model.rootShape ?? model.tailShape, { brep: stepSnapshotsAvailable() });
 }
 
 

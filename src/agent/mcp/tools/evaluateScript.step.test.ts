@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
-import { beforeAll, beforeEach, expect, it } from 'vitest';
-import { initOcct } from '../../../kernel/backends/occt/occtBackend';
+import { beforeAll, beforeEach, expect, it, vi } from 'vitest';
+import { initOcct, OcctBackend } from '../../../kernel/backends/occt/occtBackend';
 import { clearActiveMcpSession } from '../activeSession';
 import { evaluateScriptTool } from './evaluateScript';
 import { addFeatureTool } from './addFeature';
@@ -73,4 +73,27 @@ it('certifies the whole Scene created from a multi-Shape array return', async ()
   expect(out.step?.validity.volume).toBeCloseTo(1125);
   expect(out.step?.snapshots.status).toBeDefined();
   expect(out.sceneSummary.size).toEqual([35, 10, 10]);
+});
+
+it('serializes no BREP and leaves no step directory when no browser can render the snapshots', async () => {
+  vi.stubEnv('PW_CDP_URL', '');
+  const exportBREP = vi.spyOn(OcctBackend.prototype, 'exportBREP');
+  try {
+    const code = `
+      const a = assembly('step evidence');
+      a.part('body', box(10, 10, 10));
+      a.part('cover', box(5, 5, 5).translate(30, 0, 0));
+      return a.model();
+    `;
+    await evaluateScriptTool({ code, skipMechanismCheck: true });
+    // The second call also captures the previous session state.
+    const out = await evaluateScriptTool({ code, skipMechanismCheck: true });
+    expect(out.step?.validity).toMatchObject({ status: 'valid' });
+    expect(out.step?.validity.volume).toBeCloseTo(1125);
+    expect(out.step?.snapshots.status).toBe('unavailable');
+    expect(out.step?.snapshots.error).toBe('Step snapshots require an existing browser attachment (PW_CDP_URL).');
+    expect(out.step?.snapshots.frame?.bounds.max[0]).toBeCloseTo(35);
+    expect(out.step?.snapshots.out_dir).toBeUndefined();
+    expect(exportBREP).not.toHaveBeenCalled();
+  } finally { exportBREP.mockRestore(); vi.unstubAllEnvs(); }
 });

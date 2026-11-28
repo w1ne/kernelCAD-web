@@ -5,7 +5,7 @@ import { isKernelError } from '../../../shared/intent/kernelError';
 import type { SoftWarning } from '../../../shared/runtime/softWarning';
 import { getActiveMcpSession, setActiveMcpSession } from '../activeSession';
 
-import { captureStepState, createStepEvidence, type StepEvidence } from './stepEvidence';
+import { captureStepState, createStepEvidence, stepSnapshotsAvailable, type StepEvidence } from './stepEvidence';
 
 export interface ParamsUpdateInput {
   edits: Array<{ name: string; value: number | boolean }>;
@@ -46,7 +46,7 @@ export async function paramsUpdateTool(input: ParamsUpdateInput): Promise<Params
     };
   }
 
-  const before = active.stepEvidenceSupported === false ? undefined : captureStepState(active.rootShape ?? active.tailShape);
+  const before = active.stepEvidenceSupported === false ? undefined : captureStepState(active.rootShape ?? active.tailShape, { brep: stepSnapshotsAvailable() });
   try {
     const result = await active.session.params.update(input.edits);
     const tailId = active.session.getRecords().at(-1)?.id ?? active.tailId ?? '<unknown>';
@@ -64,7 +64,7 @@ export async function paramsUpdateTool(input: ParamsUpdateInput): Promise<Params
     });
     return {
       ok: true,
-      step: await createStepEvidence(before, active.stepEvidenceSupported === false ? undefined : captureStepState(getActiveMcpSession()?.rootShape ?? result.shape), true, []),
+      step: await createStepEvidence(before, active.stepEvidenceSupported === false ? undefined : captureStepState(getActiveMcpSession()?.rootShape ?? result.shape, { brep: stepSnapshotsAvailable() }), true, []),
       shape: serializeShapePreview(result.shape, tailId),
       relowered: result.relowered,
       skipped: result.skipped,
