@@ -228161,7 +228161,7 @@
       "id": "curved-track",
       "kit": "railway",
       "title": "Curved railway track loop",
-      "description": "Closed circular railway track loop with twin concentric rails, radial sleepers and a low ballast ring. Editable material controls: track ballast, rail and running gear steel, concrete. Includes weathered and fresh service presets.",
+      "description": "Closed circular railway track loop: two flat-bottom rails concentric at a 180 mm gauge on 36 radial concrete sleepers that lie across the rails, over a two-step ballast ring. Editable material controls: track ballast, rail and running gear steel, concrete. Includes weathered and fresh service presets.",
       "category": "prop",
       "origin": "base",
       "tags": [
@@ -228182,8 +228182,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/railway/curved-track.kcad.ts",
       "preview": "/assets/railway-curved-track.png",
-      "sourceSha256": "29b3fc5caa18285b00b2320ae004cf1973862635c690531e09c697c2905d2052",
-      "triangleBudget": 1800,
+      "sourceSha256": "f3cbb6bb88b7092908c0f73de842745deba9cac16d0d5e272bc08e1e3ee5b82b",
+      "triangleBudget": 3600,
       "params": [
         {
           "name": "scale",
@@ -228226,11 +228226,11 @@
         }
       },
       "stats": {
-        "triangles": 432,
+        "triangles": 3312,
         "sizeM": [
-          1.48,
-          0.102,
-          1.48
+          1.7,
+          0.098,
+          1.7
         ],
         "minUpM": 0,
         "materials": 1
@@ -228240,18 +228240,10 @@
           "name": "ballast",
           "color": "#706b62",
           "parts": [
-            "ballast-ring"
+            "ballast-ring",
+            "ballast-shoulder"
           ],
           "param": "ballast"
-        },
-        {
-          "name": "railSteel",
-          "color": "#626b70",
-          "parts": [
-            "outer-rail",
-            "inner-rail"
-          ],
-          "param": "railSteel"
         },
         {
           "name": "concrete",
@@ -228268,9 +228260,42 @@
             "sleeper-9",
             "sleeper-10",
             "sleeper-11",
-            "sleeper-12"
+            "sleeper-12",
+            "sleeper-13",
+            "sleeper-14",
+            "sleeper-15",
+            "sleeper-16",
+            "sleeper-17",
+            "sleeper-18",
+            "sleeper-19",
+            "sleeper-20",
+            "sleeper-21",
+            "sleeper-22",
+            "sleeper-23",
+            "sleeper-24",
+            "sleeper-25",
+            "sleeper-26",
+            "sleeper-27",
+            "sleeper-28",
+            "sleeper-29",
+            "sleeper-30",
+            "sleeper-31",
+            "sleeper-32",
+            "sleeper-33",
+            "sleeper-34",
+            "sleeper-35",
+            "sleeper-36"
           ],
           "param": "concrete"
+        },
+        {
+          "name": "railSteel",
+          "color": "#626b70",
+          "parts": [
+            "outer-rail",
+            "inner-rail"
+          ],
+          "param": "railSteel"
         }
       ]
     },
