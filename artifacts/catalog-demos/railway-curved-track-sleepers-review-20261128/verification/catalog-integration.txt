@@ -1,0 +1,7 @@
+Full integration run (current source):
+npx vitest run tests/integration/catalog/ --testTimeout=180000
+ Test Files  233 passed (233)
+      Tests  390 passed (390)
+    Duration  761.20s (transform 109.66s, setup 11.21s, import 845.18s, tests 1736.27s, environment 53ms)
+
+The default-timeout run had 231 files / 388 tests pass; two unrelated 4:3 catalog-preview renders exceeded 60 seconds while the all-assets catalogIndex test took 736.59 seconds. Both preview test files then passed individually (5/5 each), and both passed again in the full run above.

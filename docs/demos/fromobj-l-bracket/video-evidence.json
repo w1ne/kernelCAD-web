@@ -1,0 +1,39 @@
+{
+  "invocation": "node --import tsx docs/demos/fromobj-l-bracket/make-video.mts",
+  "source": "make-video.mts",
+  "settings": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "secondsPerScene": 4,
+    "scenes": 2,
+    "codec": "H.264 libx264",
+    "crf": 26,
+    "pixelFormat": "yuv420p",
+    "audio": false
+  },
+  "media": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1"
+      }
+    ],
+    "format": {
+      "duration": "8.000000",
+      "size": "105248"
+    }
+  },
+  "poster": "poster.png",
+  "posterSha256": "f002edb11a936fff6e36928b844688395ed5b13b10cab437f3b197c441a345ab",
+  "videoSha256": "c776f8a6ac4da852dc41de05cf002553c29cd606e119e65f528869c63e389407",
+  "inspection": "The first-scene source frame and final-scene poster extracted from the MP4 were visually reviewed after generation.",
+  "scope": "Local .kcad.ts API capture and OCCT B-rep recompute; no solver simulation, deployed behavior, slicer acceptance, or hardware acceptance.",
+  "simulationRun": false,
+  "deployed": false,
+  "hardwareAccepted": false
+}

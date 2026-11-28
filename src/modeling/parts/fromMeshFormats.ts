@@ -22,6 +22,7 @@ import { BrepParseError } from '../../kernel/backends/occt/importBrep';
 import { importBrepCached } from './brepParseCache';
 import { importStlBytes, StlParseError } from '../../kernel/backends/occt/importStl';
 import { import3mfBytes, ThreeMfImportError, type Import3mfOptions } from '../../kernel/backends/occt/import3mf';
+import { importObjBytes, ObjImportError, type ImportObjOptions } from '../../kernel/backends/occt/importObj';
 import { Shape } from '../capture/proxy';
 import { MeshBackend, decodeStlMesh } from '../../kernel/backends/meshBackend';
 import { decodeGlbMesh, type DecodeGlbMeshOptions } from '../../kernel/backends/glbMesh';
@@ -35,7 +36,7 @@ const DISPLAY_STL_MAX_BYTES = DISPLAY_STL_MAX_MIB * 1024 * 1024;
 /** Shared context shape with `lib.fromSTEP`. */
 export type FromFileContext = FromSTEPContext;
 
-function requirePath(path: string, fn: 'fromBREP' | 'fromSTL' | 'from3MF' | 'meshFromSTL' | 'meshFromGLB', ext: string): void {
+function requirePath(path: string, fn: 'fromBREP' | 'fromSTL' | 'from3MF' | 'fromOBJ' | 'meshFromSTL' | 'meshFromGLB', ext: string): void {
   if (typeof path !== 'string' || path.length === 0) {
     throw new KernelError(
       'feature.invalid-args',
@@ -49,7 +50,7 @@ function requirePath(path: string, fn: 'fromBREP' | 'fromSTL' | 'from3MF' | 'mes
 async function readOrThrow(
   absPath: string,
   path: string,
-  fn: 'fromBREP' | 'fromSTL' | 'from3MF' | 'meshFromSTL' | 'meshFromGLB',
+  fn: 'fromBREP' | 'fromSTL' | 'from3MF' | 'fromOBJ' | 'meshFromSTL' | 'meshFromGLB',
 ): Promise<Buffer> {
   try {
     return await readFile(absPath);
@@ -141,12 +142,15 @@ export type From3MFOptions = Import3mfOptions;
  * transforms and build-item transforms are applied, and each mesh instance is
  * preserved as a separate solid. Declared units are converted to mm. The
  * resulting faces are planar triangles; analytic CAD surfaces and feature
- * history are not present.
+ * history are not present. Production-extension (`p:path`) components that
+ * live in other model parts of the package are resolved.
  *
- * Required extensions, non-mesh object resources, multi-shell objects, and
- * open or non-manifold meshes are refused so geometry is never silently
- * omitted or reinterpreted. Every imported mesh instance must become a
- * BRepCheck-valid solid.
+ * Other required extensions, non-mesh object resources, and open or
+ * non-manifold meshes are refused so geometry is never silently omitted or
+ * reinterpreted. A mesh object may contain multiple outward-facing shells
+ * only when their axis-aligned bounds are pairwise disjoint; touching,
+ * overlapping, nested, inward-facing, or zero-volume shells are refused.
+ * Every imported mesh instance must become a BRepCheck-valid solid.
  */
 export async function from3MF(
   ctx: FromFileContext,
@@ -165,7 +169,7 @@ export async function from3MF(
     const detail = e instanceof Error ? e.message : String(e);
     const hint = e instanceof ThreeMfImportError && /import budget/.test(e.message)
       ? 'kernel-failed.lib.from3MF.too-many-triangles — decimate the mesh or pass { maxTriangles } to permit a slower import.'
-      : 'kernel-failed.lib.from3MF — provide a valid core 3MF file with closed, consistently oriented single-shell mesh objects; required extensions, non-mesh resources, multi-shell objects, open meshes and non-manifold meshes are not supported.';
+      : 'kernel-failed.lib.from3MF — provide a valid core 3MF file with closed, consistently oriented mesh objects; required extensions, non-mesh resources, open meshes and non-manifold meshes are not supported. Multi-shell objects require outward-facing shells with pairwise disjoint bounds.';
     throw new KernelError(
       'feature.kernel-failed',
       `lib.from3MF: could not import ${absPath}: ${detail}`,
@@ -185,6 +189,62 @@ export async function from3MF(
       triangleCount: result.triangleCount,
       isSolid: result.isSolid,
       unit: result.unit,
+    },
+  });
+  ctx.session.importedGeometry.set(shape.id, result.backend);
+  return shape;
+}
+
+/** Options for `lib.fromOBJ`. */
+export type FromOBJOptions = ImportObjOptions;
+
+/**
+ * `lib.fromOBJ(path, opts?)` — import a Wavefront OBJ polygon mesh as
+ * validated faceted B-rep solids. OBJ declares no unit, so coordinates are
+ * read as mm. Each polygon face is split into triangles in its own plane
+ * (ear clipping), so a non-convex n-gon cap keeps its shape; a non-planar or
+ * self-intersecting polygon is refused because its triangulation would be a
+ * guess. Texture coordinates, normals, groups and materials are ignored.
+ * Point, line and free-form curve or surface statements are refused so
+ * geometry is never silently dropped. Open, non-manifold and inward-facing
+ * meshes are refused. Separate shells and sealed voids follow the 3MF rules.
+ */
+export async function fromOBJ(
+  ctx: FromFileContext,
+  path: string,
+  opts: FromOBJOptions = {},
+): Promise<Shape> {
+  requirePath(path, 'fromOBJ', '.obj');
+  const absPath = resolveScriptRelativePath(ctx.scriptDir, path);
+  const buf = await readOrThrow(absPath, path, 'fromOBJ');
+  await initOcct();
+
+  let result: ReturnType<typeof importObjBytes>;
+  try {
+    result = importObjBytes(buf, opts);
+  } catch (e) {
+    const detail = typeof e === 'number' ? `OCCT exception ${e}` : e instanceof Error ? e.message : String(e);
+    const reason = e instanceof ObjImportError ? e.reason : 'kernel';
+    const hint = {
+      'too-many-triangles': 'kernel-failed.lib.fromOBJ.too-many-triangles — decimate the mesh or pass { maxTriangles } to permit a slower import.',
+      parse: 'kernel-failed.lib.fromOBJ.parse — provide a text OBJ whose faces are planar simple polygons; triangulate non-planar faces and remove point, line and free-form statements in the source tool.',
+      'not-solid': 'kernel-failed.lib.fromOBJ.not-solid — export a closed, consistently oriented mesh with outward-facing normals; raise { tolerance } if shared vertices are not bit-identical.',
+      kernel: 'kernel-failed.lib.fromOBJ.kernel — BRep construction failed inside the geometry kernel; reduce the triangle count in the source tool.',
+    }[reason];
+    throw new KernelError('feature.kernel-failed', `lib.fromOBJ: could not import ${absPath}: ${detail}`, undefined, hint);
+  }
+
+  const shape = ctx.session.createShape({
+    kind: 'importedStl',
+    params: {},
+    inputs: {},
+    metadata: {
+      sourcePath: absPath,
+      sourceFormat: 'obj',
+      geometryKind: 'mesh',
+      triangleCount: result.triangleCount,
+      faceCount: result.faceCount,
+      isSolid: result.isSolid,
     },
   });
   ctx.session.importedGeometry.set(shape.id, result.backend);
@@ -285,6 +345,9 @@ export async function meshFromGLB(
  *
  * A mesh that does not close into a valid solid is refused by default rather
  * than returned as an open shell; see `opts.allowOpen`.
+ *
+ * A hollow part's sealed void (an inward-facing shell inside an outward-facing
+ * one) is imported as an inner shell of the solid around it.
  */
 export async function fromSTL(
   ctx: FromFileContext,

@@ -232,6 +232,9 @@ lib.fromBREP(path: string): Promise<Shape>;
 // fromSTEP/fromBREP whenever the source is available.
 // A non-watertight mesh is REFUSED by default rather than silently returned as
 // an open shell whose volume and booleans would be meaningless.
+// Separate closed bodies import as a compound of solids. A sealed void (an
+// inward-facing shell inside an outward-facing one) stays a void of that solid,
+// so a cut through a hollow part removes wall material only.
 lib.fromSTL(path: string, opts?: {
   tolerance?: number;     // vertex-merge distance, mm (default 1e-6); raise for
                           // third-party meshes with non-bit-identical vertices
@@ -242,12 +245,32 @@ lib.fromSTL(path: string, opts?: {
 // Core 3MF triangle mesh objects, including nested component instances made
 // from mesh leaves — imported as separate validated faceted B-rep solids.
 // Applies standard component/build-item transforms and converts the declared
-// model unit to mm. Faces remain planar facets; analytic surfaces and feature
-// history are not present. Required extensions, non-mesh resources,
-// multi-shell objects, open meshes and non-manifold meshes are refused.
+// model unit to mm. Production-extension (p:path) components in other model
+// parts, as Bambu Studio and OrcaSlicer projects write them, are resolved.
+// Faces remain planar facets; analytic surfaces and feature history are not
+// present. Other required extensions, non-mesh resources, open meshes and
+// non-manifold meshes are refused. Inward-facing shells may be retained as
+// sealed voids when strict bounds nesting and a point-in-shell test identify
+// an outward host and the resulting B-rep passes OCCT validity checks.
+// Shell-to-shell triangle intersections are not separately tested. Touching
+// or overlapping outer bounds and nested void bounds are refused.
 lib.from3MF(path: string, opts?: {
   tolerance?: number;     // vertex-merge distance, mm (default 1e-6)
   maxTriangles?: number;  // import cost cap (default 200000)
+}): Promise<Shape>;
+
+// Wavefront OBJ polygon mesh -> validated faceted B-rep solids. OBJ has no
+// unit: coordinates are read as mm (scale the result for other units).
+// Polygon faces are ear-clipped in their own plane, so a non-convex n-gon
+// cap keeps its shape; non-planar and self-intersecting polygons are refused.
+// vt / vn / o / g / s / usemtl / mtllib are ignored. Point, line and
+// free-form curve or surface statements are refused. Open, non-manifold and
+// inward-facing meshes are refused; separate shells and sealed voids follow
+// the from3MF rules. metadata.triangleCount counts triangles after
+// triangulation; metadata.faceCount counts the file's polygon faces.
+lib.fromOBJ(path: string, opts?: {
+  tolerance?: number;     // vertex-merge distance, mm (default 1e-6)
+  maxTriangles?: number;  // triangles after triangulation (default 200000)
 }): Promise<Shape>;
 
 // ASCII DXF 2D profiles — returns Sketch[] ordered by descending enclosed

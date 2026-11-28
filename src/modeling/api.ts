@@ -35,7 +35,7 @@ import type { SketchModule } from './sketch/index';
 import type { FontPath } from '../shared/fonts/fontPath';
 import type { FromStepOptions } from './parts/fromSTEP';
 import type { FromNativeCADOptions } from './parts/fromNativeCAD';
-import type { From3MFOptions, FromSTLOptions, MeshFromGLBOptions } from './parts/fromMeshFormats';
+import type { From3MFOptions, FromOBJOptions, FromSTLOptions, MeshFromGLBOptions } from './parts/fromMeshFormats';
 import type { FetchPartOpts } from './parts/fetchPart';
 import type { FindPartOpts, FindPartResult } from './parts/findPart';
 import type { StandardParts } from './parts/standardParts';
@@ -126,17 +126,34 @@ export interface PartsLib {
    * refs, hole detection) will not behave as they do on STEP/BREP input.
    * Prefer `fromSTEP`/`fromBREP` when the source is available.
    *
-   * A non-watertight mesh is refused unless `opts.allowOpen` is set.
+   * A non-watertight mesh is refused unless `opts.allowOpen` is set. A sealed
+   * void (an inward-facing shell inside an outward-facing one) stays a void of
+   * the solid around it.
    */
   fromSTL(path: string, opts?: FromSTLOptions): Promise<Shape>;
   /**
    * Import core 3MF mesh objects, including nested component instances made
    * from mesh leaves. Applies component/build transforms and converts declared
    * units to mm, preserving each mesh instance as a separate validated
-   * faceted B-rep solid. Required extensions, non-mesh resources, multi-shell
-   * objects, and open or non-manifold meshes are refused.
+   * faceted B-rep solid. Production-extension (`p:path`) components in other
+   * model parts are resolved. Other required extensions, non-mesh resources,
+   * open or non-manifold meshes are refused. A mesh object may contain
+   * separate outward-facing solids and inward-facing shells recognized as
+   * sealed voids by strict bounds nesting and a point-in-shell test. The
+   * resulting B-rep must pass OCCT validity checks. Shell-to-shell triangle
+   * intersections are not separately tested. Touching/overlapping outer
+   * bounds, nested void bounds, and zero-volume shells are refused.
    */
   from3MF(path: string, opts?: From3MFOptions): Promise<Shape>;
+  /**
+   * Import a Wavefront OBJ polygon mesh as validated faceted B-rep solids.
+   * OBJ has no unit, so coordinates are read as mm. Polygon faces are split
+   * into triangles in their own plane, so non-convex n-gons keep their shape;
+   * non-planar or self-intersecting polygons are refused. Open, non-manifold
+   * and inward-facing meshes are refused, as are point, line and free-form
+   * statements. Separate shells and sealed voids follow the 3MF rules.
+   */
+  fromOBJ(path: string, opts?: FromOBJOptions): Promise<Shape>;
   /** Import full-detail STL triangles as a display-only body, without BRep sewing. */
   meshFromSTL(path: string): Promise<Shape>;
   /**
