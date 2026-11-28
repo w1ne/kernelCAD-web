@@ -27,10 +27,12 @@ import type {
   RequirementMeasured,
   RequirementOperand,
   RequirementPredicateSpec,
+  ResolvedRequirementPredicateSpec,
   RequirementSource,
 } from '../../shared/intent/requirementRecord';
 import { ledgerFromEntries, type RequirementsLedger } from '../../shared/intent/requirementRecord';
 import { RequirementPredicate } from './predicates';
+import { resolveParams } from '../../shared/runtime/resolveParams';
 
 type Face = ReturnType<typeof resolveFaceQuery>[number];
 type Edge = ReturnType<typeof resolveEdgeQuery>[number];
@@ -412,7 +414,7 @@ function measureVolumeMetric(a: readonly ResolvedUnit[]): MetricResult {
   return v === undefined ? { reason: 'volume needs a solid body selection' } : { measured: v };
 }
 
-function measureMassMetric(a: readonly ResolvedUnit[], spec: RequirementPredicateSpec): MetricResult {
+function measureMassMetric(a: readonly ResolvedUnit[], spec: ResolvedRequirementPredicateSpec): MetricResult {
   const m = massOf(a, spec.density ?? 1000);
   return m === undefined ? { reason: 'mass needs a solid body selection' } : { measured: m };
 }
@@ -424,7 +426,7 @@ function measureBboxMetric(a: readonly ResolvedUnit[]): MetricResult {
     : { measured: size, axes: { x: size[0], y: size[1], z: size[2] } };
 }
 
-function measureCenterMetric(a: readonly ResolvedUnit[], spec: RequirementPredicateSpec): MetricResult {
+function measureCenterMetric(a: readonly ResolvedUnit[], spec: ResolvedRequirementPredicateSpec): MetricResult {
   const c = centerOfMassOf(a, spec.density ?? 1000);
   return c === undefined
     ? { reason: 'centre of mass needs a non-empty selection' }
@@ -475,7 +477,7 @@ function measureCoplanarMetric(a: readonly ResolvedUnit[], b: readonly ResolvedU
 /** A comparable scalar for a metric, or bands for bbox/centre. */
 function measureScalarMetric(
   metric: RequirementPredicateSpec['metric'],
-  spec: RequirementPredicateSpec,
+  spec: ResolvedRequirementPredicateSpec,
   a: readonly ResolvedUnit[],
   b: readonly ResolvedUnit[],
 ): MetricResult {
@@ -515,12 +517,12 @@ function compareWithBand(measured: number, limit: RequirementLimit): Comparison 
   return { status: measured >= lo - EPS && measured <= hi + EPS ? 'pass' : 'fail', margin };
 }
 
-function compareWithTolerance(measured: number, spec: RequirementPredicateSpec): Comparison {
+function compareWithTolerance(measured: number, spec: ResolvedRequirementPredicateSpec): Comparison {
   const tol = spec.tolerance ?? (spec.metric === 'angle' ? DEFAULT_ANGLE_TOL_DEG : DEFAULT_CONCENTRIC_TOL_MM);
   return { status: measured <= tol + EPS ? 'pass' : 'fail', margin: tol - measured };
 }
 
-export function scalarComparison(measured: number, spec: RequirementPredicateSpec): Comparison {
+export function scalarComparison(measured: number, spec: ResolvedRequirementPredicateSpec): Comparison {
   if (typeof spec.limit === 'number') {
     return compareWithNumber(measured, spec.op ?? 'within', spec.limit) ?? compareWithTolerance(measured, spec);
   }
@@ -541,7 +543,7 @@ export function bandsComparison(axes: Record<string, number>, limit: Requirement
   return Number.isFinite(margin) ? { status: margin >= -EPS ? 'pass' : 'fail', margin } : undefined;
 }
 
-function compareCenterOriginBand(axes: Record<string, number>, spec: RequirementPredicateSpec): Comparison {
+function compareCenterOriginBand(axes: Record<string, number>, spec: ResolvedRequirementPredicateSpec): Comparison {
   const d = Math.hypot(axes.x ?? 0, axes.y ?? 0, axes.z ?? 0);
   return scalarComparison(d, spec);
 }
@@ -554,7 +556,7 @@ function compareAxisBand(axes: Record<string, number>, limit: readonly [number, 
   return { status: allIn ? 'pass' : 'fail', margin };
 }
 
-export function comparisonFor(measurement: Measurement, spec: RequirementPredicateSpec): Comparison {
+export function comparisonFor(measurement: Measurement, spec: ResolvedRequirementPredicateSpec): Comparison {
   if (measurement.axes !== undefined && spec.op === 'within') {
     const bands = bandsComparison(measurement.axes, spec.limit ?? null);
     if (bands !== undefined) return bands;
@@ -567,7 +569,7 @@ export function comparisonFor(measurement: Measurement, spec: RequirementPredica
   return { status: 'fail', margin: 0 };
 }
 
-function limitForReport(spec: RequirementPredicateSpec): RequirementLimit {
+function limitForReport(spec: ResolvedRequirementPredicateSpec): RequirementLimit {
   if (spec.metric === 'concentric' || spec.metric === 'coplanar' || spec.metric === 'angle') {
     return spec.limit ?? (spec.metric === 'angle' ? DEFAULT_ANGLE_TOL_DEG : DEFAULT_CONCENTRIC_TOL_MM);
   }
@@ -595,7 +597,7 @@ function requirementSelections(
 
 function notEvaluatedEntry(
   name: string,
-  spec: RequirementPredicateSpec,
+  spec: ResolvedRequirementPredicateSpec,
   source: RequirementSource,
   selections: SelectionRecord[],
   reason: string,
@@ -618,7 +620,7 @@ function notEvaluatedEntry(
 function failureMessage(
   name: string,
   measurement: Measurement,
-  spec: RequirementPredicateSpec,
+  spec: ResolvedRequirementPredicateSpec,
   margin: number,
 ): string {
   const involved = [spec.a?.ref, spec.b?.ref].filter((r): r is string => r !== undefined);
@@ -647,12 +649,18 @@ export function evaluateRequirement(
   source: RequirementSource,
   featureId?: string,
 ): { entry: RequirementLedgerEntry; selections: SelectionRecord[] } {
+  // Script predicates are captured before their ParamRefs can be resolved by
+  // the geometry lowerer. Resolve the whole spec against the live table here
+  // so parameter edits update both the verdict and its reported limit.
+  const resolvedSpec = source === 'script'
+    ? resolveParams(spec, model.session.paramTable) as ResolvedRequirementPredicateSpec
+    : spec as ResolvedRequirementPredicateSpec;
   const requirementId = featureId ?? `requirement:${name}`;
-  const a = spec.a !== undefined ? resolveOperand(model, spec.a) : undefined;
-  const b = spec.b !== undefined ? resolveOperand(model, spec.b) : undefined;
+  const a = resolvedSpec.a !== undefined ? resolveOperand(model, resolvedSpec.a) : undefined;
+  const b = resolvedSpec.b !== undefined ? resolveOperand(model, resolvedSpec.b) : undefined;
   const selections = requirementSelections(a, b, requirementId);
   const notEvaluated = (reason: string) => ({
-    entry: notEvaluatedEntry(name, spec, source, selections, reason, featureId),
+    entry: notEvaluatedEntry(name, resolvedSpec, source, selections, reason, featureId),
     selections,
   });
 
@@ -664,7 +672,7 @@ export function evaluateRequirement(
 
   let measurement: MetricResult;
   try {
-    measurement = measureScalarMetric(spec.metric, spec, unitsA, unitsB);
+    measurement = measureScalarMetric(resolvedSpec.metric, resolvedSpec, unitsA, unitsB);
   } catch (e) {
     // A kernel measurement can fail on a stale/re-lowered shape (for example a
     // solved assembly whose part handles no longer belong to the active OCCT
@@ -672,20 +680,20 @@ export function evaluateRequirement(
     return notEvaluated(`the kernel failed to measure it (${e instanceof Error ? e.message : String(e)})`);
   }
   if ('reason' in measurement) return notEvaluated(measurement.reason);
-  const comparison = comparisonFor(measurement, spec);
-  const message = comparison.status === 'fail' ? failureMessage(name, measurement, spec, comparison.margin) : undefined;
+  const comparison = comparisonFor(measurement, resolvedSpec);
+  const message = comparison.status === 'fail' ? failureMessage(name, measurement, resolvedSpec, comparison.margin) : undefined;
   return {
     entry: {
       name,
       source,
       status: comparison.status,
       measured: measurement.measured,
-      limit: limitForReport(spec),
+      limit: limitForReport(resolvedSpec),
       margin: comparison.margin,
       selections,
       ...(message !== undefined ? { message } : {}),
       ...(featureId !== undefined ? { featureId } : {}),
-      predicate: spec,
+      predicate: resolvedSpec,
     },
     selections,
   };

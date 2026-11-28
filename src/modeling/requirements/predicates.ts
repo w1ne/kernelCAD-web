@@ -20,6 +20,7 @@ import type {
   RequirementPredicateSpec,
 } from '../../shared/intent/requirementRecord';
 import type { Vec3 } from '../../shared/intent/types';
+import type { ParamRef } from '../../shared/runtime/paramRef';
 import { invalidArgs } from '../../shared/intent/invalidArgs';
 import { parseTopoRef } from '../../kernel/naming/topoRef';
 
@@ -40,17 +41,17 @@ export class RequirementPredicate {
   }
 
   /** measured >= limit */
-  gte(limit: number): RequirementPredicate {
+  gte(limit: number | ParamRef<number>): RequirementPredicate {
     return new RequirementPredicate({ ...this.spec, op: 'gte', limit });
   }
 
   /** measured <= limit */
-  lte(limit: number): RequirementPredicate {
+  lte(limit: number | ParamRef<number>): RequirementPredicate {
     return new RequirementPredicate({ ...this.spec, op: 'lte', limit });
   }
 
   /** measured == limit (counts and other discrete metrics). */
-  eq(limit: number): RequirementPredicate {
+  eq(limit: number | ParamRef<number>): RequirementPredicate {
     return new RequirementPredicate({ ...this.spec, op: 'eq', limit });
   }
 

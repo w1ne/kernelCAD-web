@@ -2,6 +2,8 @@
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
 import { describe, expect, it } from 'vitest';
 import { evaluateAndBuildScript } from '../../../src/composition/scriptEvaluation';
+import { buildModel } from '../../../src/modeling/buildModel';
+import { evaluateRequirementsOnModel } from '../../../src/modeling/requirements/evaluate';
 import { verifyTool } from '../../../src/agent/mcp/tools/verify';
 import { designLoopTool } from '../../../src/agent/mcp/tools/designLoop';
 
@@ -67,6 +69,30 @@ return bracket;
     expect(failing.message).toMatch(/measured 0\.500, limit 1/);
     expect(built.evaluation.requirements!.ok).toBe(false);
   });
+
+  it('resolves a parameterized clearance limit on the lowered BREP and reports its current value', async () => {
+    const code = `
+const minimumGap = param('minimumGap', 0.5, { min: 0, max: 20 });
+const enclosure = box(20, 20, 5);
+const board = box(10, 10, 2).translate(0, 0, 20);
+require('board-clearance', clearance(board, enclosure).gte(minimumGap));
+return board;
+`;
+    const passing = await buildModel({ code, fileName: 'parameterized-clearance.kcad.ts' });
+    const passLedger = evaluateRequirementsOnModel(passing);
+    expect(passLedger.entries[0]).toMatchObject({
+      status: 'pass', measured: expect.closeTo(15), limit: 0.5,
+      predicate: { op: 'gte', limit: 0.5 },
+    });
+
+    passing.session.paramTable.set('minimumGap', 16);
+    const failLedger = evaluateRequirementsOnModel(passing);
+    expect(failLedger.entries[0]).toMatchObject({
+      status: 'fail', measured: expect.closeTo(15), limit: 16,
+      predicate: { op: 'gte', limit: 16 },
+      message: expect.stringContaining('measured 15, limit 16'),
+    });
+  }, 120_000);
 
   it('grades a build from call-time requirements alone (no require() and no expert geometry)', async () => {
     const code = 'const body = box(20, 20, 5); return body;';
