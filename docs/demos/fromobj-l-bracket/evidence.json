@@ -1,0 +1,91 @@
+{
+  "scope": "Local .kcad.ts API capture and OCCT B-rep recompute; no solver simulation, deployed behavior, slicer acceptance, or hardware acceptance.",
+  "invocation": "node --import tsx docs/demos/fromobj-l-bracket/capture-demo.mts",
+  "script": "import-l-bracket.kcad.ts",
+  "sourceSha256": "315b8e078b9988575eb8214028dda953699ac0e0055522ea1e2e63d20e690364",
+  "implementation": {
+    "src/modeling/api.ts": "eb973faf3b852603ef6ea8d1098090b3f01f5cbee64cd556297363590d0b4ab7",
+    "src/modeling/parts/fromMeshFormats.ts": "bf859e24de8d2396630b4f22713a65ed780eac1ec7bf15daa63751f37e578db3",
+    "src/kernel/backends/occt/importObj.ts": "4a11df9dc8a0ad74e813b367de4e8c965c3baaaa2536c94cc7d433b5b8db64f5",
+    "src/kernel/backends/occt/import3mfShells.ts": "bea56975da588aa2f74f64934ab989193665e5b020ce56f47739a294d8357f86",
+    "src/kernel/backends/occt/stlCavities.ts": "31103c5ef8d0d96f71d730f6014a071dddbfea7748b0a5acc74e8602d49276d7",
+    "src/kernel/backends/occt/stlTopology.ts": "816ab360d88bdd38589db40a35084474d34f345a2c18d581bcc0ef508d65b5b6"
+  },
+  "fixture": "l-bracket.obj",
+  "fixtureSha256": "f460a841531da5516a36733ca2db29dc22aa4abfa2e892d6873681e07cbbd874",
+  "fixtureSource": "examples/interoperability/obj-l-bracket/l-bracket.obj (hand-written)",
+  "environment": {
+    "node": "v22.23.4",
+    "meshing": {
+      "toleranceMm": 0.05,
+      "angularToleranceRadians": 0.3
+    }
+  },
+  "input": {
+    "format": "obj",
+    "unit": "none (read as millimetre)",
+    "polygonFaces": 8,
+    "nonConvexHexagonCaps": 2,
+    "quadSides": 6,
+    "importedTriangles": 20,
+    "importedFaces": 8,
+    "isSolid": true
+  },
+  "expected": {
+    "volumeMm3": 3000,
+    "surfaceAreaMm2": 1900,
+    "throughHoleRemovedVolumeMm3": 62.83185307179586
+  },
+  "imported": {
+    "volumeMm3": 2999.9999999999995,
+    "surfaceAreaMm2": 1900,
+    "boundsMm": {
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        40,
+        30,
+        5
+      ]
+    },
+    "solidCount": 1,
+    "shellCount": 1,
+    "brepCheckValid": true
+  },
+  "drilled": {
+    "volumeMm3": 2937.1681469282044,
+    "surfaceAreaMm2": 1937.6991118430774,
+    "boundsMm": {
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        40,
+        30,
+        5
+      ]
+    },
+    "solidCount": 1,
+    "shellCount": 1,
+    "brepCheckValid": true,
+    "removedVolumeMm3": 62.831853071795194
+  },
+  "checks": {
+    "oneSolid": true,
+    "capsKeepLShape": true,
+    "importedBrepValid": true,
+    "drilledBrepValid": true,
+    "noErrorDiagnostics": true,
+    "volumeMatches": true
+  },
+  "diagnostics": [],
+  "geometryFile": "geometry.json",
+  "deployed": false,
+  "simulationRun": false,
+  "hardwareAccepted": false
+}
