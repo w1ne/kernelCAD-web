@@ -25,10 +25,13 @@ geometry comes from the actual OCCT results saved by the capture.
 
 Before the implementation, `npx vitest run src/modeling/backends/occt/from3MF.test.ts -t 'imports separated positive mesh shells'` failed because the importer rejected the fixture with `contains multiple mesh shells`. The focused test now passes with the measurements above. The [3MF Consortium documents](https://3mf.io/resources/faq/) its Positive fill rule for overlapping or self-intersecting model meshes; see its [current specification listing](https://3mf.io/spec/). The volume, bounds, solid count, and validity here are measured from the local kernelCAD and OCCT capture.
 
-Multi-shell import accepts outward-facing shells only when their axis-aligned
-bounds are pairwise disjoint. Touching, overlapping, nested, inward-facing, or
-zero-volume shells are refused to preserve the 3MF Positive fill behavior.
-This is local API and OCCT recompute replay; it does not show solver simulation,
-deployed behavior, slicer acceptance, or hardware acceptance. The imported
-faces remain planar triangles without analytic source surfaces or feature
-history.
+Multi-shell import accepts outward-facing shells when their axis-aligned
+bounds are pairwise disjoint. An inward-facing shell can also be retained as a
+sealed void when strict bounds nesting and a point-in-shell test identify its
+outward host, and the result passes OCCT validity checks. Touching or
+overlapping outer bounds, nested void bounds, zero-volume shells, and unhosted
+inward shells remain refused. Shell-to-shell triangle intersections are not
+separately tested. This is local API and OCCT recompute replay; it does not show
+solver simulation, deployed behavior, slicer acceptance, or hardware
+acceptance. The imported faces remain planar triangles without analytic source
+surfaces or feature history. See the [sealed-cavity demo](../from3mf-sealed-cavity/README.md).
