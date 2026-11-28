@@ -49,6 +49,22 @@ function solidCount(backend: OcctBackend): number {
   }
 }
 
+function shellCount(backend: OcctBackend): number {
+  const oc = getOC() as any;
+  const explorer = new oc.TopExp_Explorer_2(
+    backend.getReplicadShape().wrapped,
+    oc.TopAbs_ShapeEnum.TopAbs_SHELL,
+    oc.TopAbs_ShapeEnum.TopAbs_SHAPE,
+  );
+  let count = 0;
+  try {
+    for (; explorer.More(); explorer.Next()) count++;
+    return count;
+  } finally {
+    explorer.delete?.();
+  }
+}
+
 describe('lib.from3MF', () => {
   it('gives triangle-budget guidance when the bounded import limit is exceeded', async () => {
     const api = createModelingApi({ session: new CaptureSession(), scriptDir: dirname(fixture) });
@@ -175,6 +191,7 @@ describe('lib.from3MF', () => {
     expect(sourceBackend.volume()).toBeCloseTo(936, 6);
     expect(sourceBackend.boundingBox()).toEqual({ min: [0, 0, 0], max: [10, 10, 10] });
     expect(solidCount(sourceBackend)).toBe(1);
+    expect(shellCount(sourceBackend)).toBe(2);
     expect(validBrep(sourceBackend)).toBe(true);
     expect(drilledBackend.volume()).toBeCloseTo(936 - 6 * Math.PI, 5);
     expect(solidCount(drilledBackend)).toBe(1);

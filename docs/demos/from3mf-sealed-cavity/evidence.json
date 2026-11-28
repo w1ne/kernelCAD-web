@@ -1,0 +1,122 @@
+{
+  "scope": "Local .kcad.ts API capture and OCCT B-rep recompute; no solver simulation, deployed behavior, slicer acceptance, or hardware acceptance.",
+  "invocation": "node --import tsx docs/demos/from3mf-sealed-cavity/capture-demo.mts",
+  "script": "import-sealed-cube.kcad.ts",
+  "sourceSha256": "966edbcda1c89c02dac33a6cf2cb6a48aede0a0f1cd7168e91aec4179d85208b",
+  "implementation": {
+    "src/modeling/api.ts": "3ac13f14b69afa33db7a298ff5198f06dfac0b5cea30f0fbc975ef9c7f69a69b",
+    "src/kernel/backends/occt/import3mf.ts": "8544ec54d4970d3c1046b4f46ff7b7021ad18543b1b9892f5f1f4b8666ac3ca7",
+    "src/kernel/backends/occt/import3mfShells.ts": "bea56975da588aa2f74f64934ab989193665e5b020ce56f47739a294d8357f86",
+    "src/kernel/backends/occt/stlCavities.ts": "31103c5ef8d0d96f71d730f6014a071dddbfea7748b0a5acc74e8602d49276d7",
+    "src/kernel/backends/occt/stlTopology.ts": "816ab360d88bdd38589db40a35084474d34f345a2c18d581bcc0ef508d65b5b6"
+  },
+  "fixture": "sealed-cube.3mf",
+  "fixtureSha256": "b0ea3c1f2bbd1e6ce37c7b5da5044197992a852babff097db66955c1a9d7d209",
+  "fixtureSource": "examples/interoperability/3mf-sealed-cavity/make-fixture.mjs",
+  "environment": {
+    "node": "v22.23.4",
+    "meshing": {
+      "toleranceMm": 0.05,
+      "angularToleranceRadians": 0.3
+    }
+  },
+  "input": {
+    "format": "3mf",
+    "unit": "millimeter",
+    "triangleCount": 24,
+    "meshObjects": 1,
+    "meshShells": 2,
+    "inwardFacingShells": 1
+  },
+  "expected": {
+    "volumeMm3": 936,
+    "axialBoreRemovedVolumeMm3": 18.84955592153876
+  },
+  "imported": {
+    "volumeMm3": 935.9999999999995,
+    "boundsMm": {
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        10,
+        10,
+        10
+      ]
+    },
+    "solidCount": 1,
+    "shellCount": 2,
+    "brepCheckValid": true
+  },
+  "drilled": {
+    "volumeMm3": 917.150444078461,
+    "boundsMm": {
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        10,
+        10,
+        10
+      ]
+    },
+    "solidCount": 1,
+    "shellCount": 1,
+    "brepCheckValid": true,
+    "removedVolumeMm3": 18.84955592153858
+  },
+  "section": {
+    "volumeMm3": 468.00000000000017,
+    "boundsMm": {
+      "min": [
+        0,
+        4.999999999999999,
+        0
+      ],
+      "max": [
+        10.000000000000002,
+        10,
+        10.000000000000002
+      ]
+    },
+    "solidCount": 1,
+    "shellCount": 1,
+    "brepCheckValid": true
+  },
+  "drilledSection": {
+    "volumeMm3": 458.57522203923065,
+    "boundsMm": {
+      "min": [
+        0,
+        4.999999999999999,
+        0
+      ],
+      "max": [
+        10.000000000000002,
+        10,
+        10.000000000000002
+      ]
+    },
+    "solidCount": 1,
+    "shellCount": 1,
+    "brepCheckValid": true,
+    "removedVolumeMm3": 9.424777960769518
+  },
+  "checks": {
+    "oneMeshObject": true,
+    "cavityIsInnerShell": true,
+    "importedBrepValid": true,
+    "drilledBrepValid": true,
+    "noErrorDiagnostics": true,
+    "volumeMatches": true
+  },
+  "diagnostics": [],
+  "geometryFile": "geometry.json",
+  "deployed": false,
+  "simulationRun": false,
+  "hardwareAccepted": false
+}

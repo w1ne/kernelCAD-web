@@ -249,10 +249,11 @@ lib.fromSTL(path: string, opts?: {
 // parts, as Bambu Studio and OrcaSlicer projects write them, are resolved.
 // Faces remain planar facets; analytic surfaces and feature history are not
 // present. Other required extensions, non-mesh resources, open meshes and
-// non-manifold meshes are refused. A mesh object may contain separate outer
-// solids and inward-facing shells strictly enclosed as sealed voids. Touching
-// or overlapping outer shells and nested void shells are refused to preserve
-// the 3MF Positive fill rule.
+// non-manifold meshes are refused. Inward-facing shells may be retained as
+// sealed voids when strict bounds nesting and a point-in-shell test identify
+// an outward host and the resulting B-rep passes OCCT validity checks.
+// Shell-to-shell triangle intersections are not separately tested. Touching
+// or overlapping outer bounds and nested void bounds are refused.
 lib.from3MF(path: string, opts?: {
   tolerance?: number;     // vertex-merge distance, mm (default 1e-6)
   maxTriangles?: number;  // import cost cap (default 200000)
