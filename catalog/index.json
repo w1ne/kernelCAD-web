@@ -230901,7 +230901,7 @@
       "id": "platform-canopy",
       "kit": "railway",
       "title": "Station platform canopy",
-      "description": "Railway platform canopy with two posts, a pitched roof, cross-braces and a sheltered bench bay. Editable material controls: galvanized steel, painted steel. Includes weathered and fresh service presets.",
+      "description": "Centre-column railway platform canopy: two posts carry a ridge beam along the platform, the roof falls both ways to a gutter on each eave on cantilever rafters and knee braces, and a slatted timber bench sits sheltered between the posts. Editable material controls: galvanized steel, painted steel, timber. Includes weathered and fresh service presets.",
       "category": "prop",
       "origin": "base",
       "tags": [
@@ -230922,7 +230922,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/railway/platform-canopy.kcad.ts",
       "preview": "/assets/railway-platform-canopy.png",
-      "sourceSha256": "47f2dd6d4ffc170a17851cfdfd19fd68d269a6bac595cdb93ab8f3744881370e",
+      "sourceSha256": "f6c720ddf89d883394a3622e7da26a9a1bede7856dfe9430a55c0c79215b6913",
       "triangleBudget": 1800,
       "params": [
         {
@@ -230945,24 +230945,32 @@
           "type": "color",
           "default": "#53646c",
           "label": "Painted steel"
+        },
+        {
+          "name": "timber",
+          "type": "color",
+          "default": "#8b6643",
+          "label": "Bench timber"
         }
       ],
       "presets": {
         "weathered": {
           "galvanizedSteel": "#898e8d",
-          "paintedSteel": "#5b6567"
+          "paintedSteel": "#5b6567",
+          "timber": "#846649"
         },
         "freshService": {
           "galvanizedSteel": "#aab4b4",
-          "paintedSteel": "#b74734"
+          "paintedSteel": "#b74734",
+          "timber": "#9b7146"
         }
       },
       "stats": {
-        "triangles": 96,
+        "triangles": 388,
         "sizeM": [
-          1.4,
-          0.733,
-          0.294
+          1.42,
+          0.78729,
+          0.724
         ],
         "minUpM": 0,
         "materials": 1
@@ -230972,8 +230980,13 @@
           "name": "galvanizedSteel",
           "color": "#929da0",
           "parts": [
-            "post-left",
-            "post-right"
+            "base-plate-left",
+            "base-plate-right",
+            "roof-front",
+            "roof-back",
+            "ridge-cap",
+            "gutter-front",
+            "gutter-back"
           ],
           "param": "galvanizedSteel"
         },
@@ -230981,14 +230994,33 @@
           "name": "paintedSteel",
           "color": "#53646c",
           "parts": [
-            "roof-left",
-            "roof-right",
+            "post-left",
+            "post-right",
             "ridge",
-            "brace-left",
-            "brace-right",
-            "gutter"
+            "rafter-left-front",
+            "brace-left-front",
+            "rafter-left-back",
+            "brace-left-back",
+            "rafter-right-front",
+            "brace-right-front",
+            "rafter-right-back",
+            "brace-right-back",
+            "bench-frame-left",
+            "bench-frame-right"
           ],
           "param": "paintedSteel"
+        },
+        {
+          "name": "timber",
+          "color": "#8b6643",
+          "parts": [
+            "bench-seat-slat-1",
+            "bench-seat-slat-2",
+            "bench-seat-slat-3",
+            "bench-back-slat-1",
+            "bench-back-slat-2"
+          ],
+          "param": "timber"
         }
       ]
     },

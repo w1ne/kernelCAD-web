@@ -1,0 +1,15 @@
+node dist/cli/index.js interference <file> (2026-11-28)
+before (artifacts/catalog-demos/railway-platform-canopy-structure-review-20261128/before/platform-canopy.kcad.ts):
+Detected 10 interferences in 8-part assembly:
+  post-left  ↔  roof-left    50887.882 mm³
+  post-left  ↔  brace-left    1342.337 mm³
+  post-right  ↔  roof-right    50887.882 mm³
+  post-right  ↔  brace-right    1342.337 mm³
+  roof-left  ↔  ridge    71996.329 mm³
+  roof-left  ↔  brace-left    9.711 mm³
+  roof-left  ↔  gutter    26640.315 mm³
+  roof-right  ↔  ridge    71996.329 mm³
+  roof-right  ↔  brace-right    9.711 mm³
+  roof-right  ↔  gutter    26640.315 mm³
+after (catalog/kits/railway/platform-canopy.kcad.ts):
+No interferences detected (25 parts, 39 comparisons, ε=0.01mm³).

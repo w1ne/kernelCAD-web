@@ -1,0 +1,64 @@
+
+ RUN  v4.0.18 /data/worktrees/legacy-migrated/kernelcad-catalog-2000
+
+ ❯ tests/integration/catalog/tmpCanopyBefore.test.ts (1 test | 1 failed) 434ms
+     × carries a ridge beam along the platform on the posts, a roof pitched both ways, two gutters and a sheltered bench 172ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/catalog/tmpCanopyBefore.test.ts > railway/platform-canopy structure > carries a ridge beam along the platform on the posts, a roof pitched both ways, two gutters and a sheltered bench
+AssertionError: expected [ 'scale', 'galvanizedSteel', …(1) ] to deeply equal [ 'scale', 'galvanizedSteel', …(2) ]
+
+- Expected
++ Received
+
+  [
+    "scale",
+    "galvanizedSteel",
+    "paintedSteel",
+-   "timber",
+  ]
+
+ ❯ tests/integration/catalog/tmpCanopyBefore.test.ts:22:53
+     20| 
+     21|     expect(Object.keys(asset.presets)).toEqual(['weathered', 'freshSer…
+     22|     expect(asset.params.map((param) => param.name)).toEqual(['scale', …
+       |                                                     ^
+     23|     expect(asset.stats.minUpM).toBeCloseTo(0, 6);
+     24| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  18:32:27
+   Duration  7.18s (transform 5.31s, setup 108ms, import 6.49s, tests 434ms, environment 0ms)
+
+--- second run: controls assertion removed ---
+
+ RUN  v4.0.18 /data/worktrees/legacy-migrated/kernelcad-catalog-2000
+
+ ❯ tests/integration/catalog/tmpCanopyBefore.test.ts (1 test | 1 failed) 542ms
+     × carries a ridge beam along the platform on the posts, a roof pitched both ways, two gutters and a sheltered bench 195ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/catalog/tmpCanopyBefore.test.ts > railway/platform-canopy structure > carries a ridge beam along the platform on the posts, a roof pitched both ways, two gutters and a sheltered bench
+AssertionError: post-left top at the ridge beam underside: expected 620 to be close to 687, received difference is 67, but expected 0.0005
+ ❯ tests/integration/catalog/tmpCanopyBefore.test.ts:55:73
+     53|     for (const side of ['left', 'right']) {
+     54|       const post = bounds(vertices(`post-${side}`));
+     55|       expect(post.z[1], `post-${side} top at the ridge beam underside`…
+       |                                                                         ^
+     56|       expect(post.x[0] >= ridge.x[0] && post.x[1] <= ridge.x[1], `post…
+     57|       expect(post.z[0], `post-${side} on its base plate`).toBeCloseTo(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  18:32:54
+   Duration  8.61s (transform 6.39s, setup 170ms, import 7.76s, tests 542ms, environment 0ms)
+

@@ -1,0 +1,1 @@
+railway/platform-canopy: 388 tris (preview label; npx tsx scripts/renderCatalogPreviews.ts platform-canopy; console line printed 96 from the index row before rebuild)
