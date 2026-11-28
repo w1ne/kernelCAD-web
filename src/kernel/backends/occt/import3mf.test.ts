@@ -141,8 +141,8 @@ describe('core 3MF triangle mesh import', () => {
 
   it('refuses inward or touching multi-shell bounds to preserve the Positive fill rule', () => {
     const inward = TETRAHEDRON_TRIANGLES.map(([a, b, c]) => [a, c, b] as const);
-    expect(() => parse3mfMesh(cubeWithTetrahedron(20, inward))).toThrow(/inward-facing or zero-volume shell/);
-    expect(() => parse3mfMesh(cubeWithTetrahedron(20, TETRAHEDRON_TRIANGLES, true))).toThrow(/inward-facing or zero-volume shell/);
+    expect(() => parse3mfMesh(cubeWithTetrahedron(20, inward))).toThrow(/inward-facing or unhosted shell/);
+    expect(() => parse3mfMesh(cubeWithTetrahedron(20, TETRAHEDRON_TRIANGLES, true))).toThrow(/zero-volume shell/);
     expect(() => parse3mfMesh(cubeWithTetrahedron(10))).toThrow(/touching, overlapping, or nested shell bounds/);
     expect(() => parse3mfMesh(cubeWithTetrahedron(4))).toThrow(/touching, overlapping, or nested shell bounds/);
   });

@@ -138,9 +138,9 @@ export interface PartsLib {
    * faceted B-rep solid. Production-extension (`p:path`) components in other
    * model parts are resolved. Other required extensions, non-mesh resources,
    * open or non-manifold meshes are refused. A mesh object may contain
-   * multiple outward-facing shells when their axis-aligned bounds are
-   * pairwise disjoint; touching, overlapping, nested, inward-facing, or
-   * zero-volume shells are refused.
+   * separate outward-facing solids and inward-facing shells strictly enclosed
+   * as sealed voids in an outward shell. Touching or overlapping outer shells,
+   * nested void shells, and zero-volume shells are refused.
    */
   from3MF(path: string, opts?: From3MFOptions): Promise<Shape>;
   /** Import full-detail STL triangles as a display-only body, without BRep sewing. */
