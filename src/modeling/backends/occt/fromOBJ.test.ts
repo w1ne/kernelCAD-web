@@ -12,6 +12,9 @@ import type { OcctBackend } from '../../../kernel/backends/occt/occtBackend';
 // 40 x 30 mm L profile, 10 mm legs, 5 mm thick; both caps are non-convex hexagons.
 const fixture = resolve(process.cwd(), 'examples/interoperability/obj-l-bracket/l-bracket.obj');
 const L_BRACKET_VOLUME = (40 * 10 + 10 * 20) * 5;
+// Two 600 mm^2 caps plus a 140 mm perimeter at 5 mm. A cap triangulated as a
+// fan folds over itself: volume stays right, unsigned area does not.
+const L_BRACKET_AREA = 2 * 600 + 140 * 5;
 
 function validBrep(backend: OcctBackend): boolean {
   const oc = getOC() as any;
@@ -46,6 +49,7 @@ describe('lib.fromOBJ', () => {
       isSolid: true,
     });
     expect(sourceBackend.volume()).toBeCloseTo(L_BRACKET_VOLUME, 6);
+    expect(sourceBackend.surfaceArea()).toBeCloseTo(L_BRACKET_AREA, 6);
     expect(sourceBackend.boundingBox()).toEqual({ min: [0, 0, 0], max: [40, 30, 5] });
     expect(validBrep(sourceBackend)).toBe(true);
     expect(drilledBackend.volume()).toBeCloseTo(L_BRACKET_VOLUME - 4 * Math.PI * 5, 2);

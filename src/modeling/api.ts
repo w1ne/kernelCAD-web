@@ -35,7 +35,7 @@ import type { SketchModule } from './sketch/index';
 import type { FontPath } from '../shared/fonts/fontPath';
 import type { FromStepOptions } from './parts/fromSTEP';
 import type { FromNativeCADOptions } from './parts/fromNativeCAD';
-import type { From3MFOptions, FromSTLOptions, MeshFromGLBOptions } from './parts/fromMeshFormats';
+import type { From3MFOptions, FromOBJOptions, FromSTLOptions, MeshFromGLBOptions } from './parts/fromMeshFormats';
 import type { FetchPartOpts } from './parts/fetchPart';
 import type { FindPartOpts, FindPartResult } from './parts/findPart';
 import type { StandardParts } from './parts/standardParts';
@@ -145,6 +145,15 @@ export interface PartsLib {
    * bounds, nested void bounds, and zero-volume shells are refused.
    */
   from3MF(path: string, opts?: From3MFOptions): Promise<Shape>;
+  /**
+   * Import a Wavefront OBJ polygon mesh as validated faceted B-rep solids.
+   * OBJ has no unit, so coordinates are read as mm. Polygon faces are split
+   * into triangles in their own plane, so non-convex n-gons keep their shape;
+   * non-planar or self-intersecting polygons are refused. Open, non-manifold
+   * and inward-facing meshes are refused, as are point, line and free-form
+   * statements. Separate shells and sealed voids follow the 3MF rules.
+   */
+  fromOBJ(path: string, opts?: FromOBJOptions): Promise<Shape>;
   /** Import full-detail STL triangles as a display-only body, without BRep sewing. */
   meshFromSTL(path: string): Promise<Shape>;
   /**

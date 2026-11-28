@@ -259,6 +259,20 @@ lib.from3MF(path: string, opts?: {
   maxTriangles?: number;  // import cost cap (default 200000)
 }): Promise<Shape>;
 
+// Wavefront OBJ polygon mesh -> validated faceted B-rep solids. OBJ has no
+// unit: coordinates are read as mm (scale the result for other units).
+// Polygon faces are ear-clipped in their own plane, so a non-convex n-gon
+// cap keeps its shape; non-planar and self-intersecting polygons are refused.
+// vt / vn / o / g / s / usemtl / mtllib are ignored. Point, line and
+// free-form curve or surface statements are refused. Open, non-manifold and
+// inward-facing meshes are refused; separate shells and sealed voids follow
+// the from3MF rules. metadata.triangleCount counts triangles after
+// triangulation; metadata.faceCount counts the file's polygon faces.
+lib.fromOBJ(path: string, opts?: {
+  tolerance?: number;     // vertex-merge distance, mm (default 1e-6)
+  maxTriangles?: number;  // triangles after triangulation (default 200000)
+}): Promise<Shape>;
+
 // ASCII DXF 2D profiles — returns Sketch[] ordered by descending enclosed
 // area so the caller can choose which regions are outlines, holes or parts.
 // LINE / ARC / CIRCLE / planar ELLIPSE / LWPOLYLINE / POLYLINE and closed,
