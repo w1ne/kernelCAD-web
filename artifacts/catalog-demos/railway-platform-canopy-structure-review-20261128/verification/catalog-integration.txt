@@ -1,0 +1,5 @@
+Full integration run (current source):
+npx vitest run tests/integration/catalog/ --testTimeout=180000
+ Test Files  234 passed (234)
+      Tests  391 passed (391)
+   Duration  773.88s
