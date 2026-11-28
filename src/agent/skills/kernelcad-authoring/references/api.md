@@ -475,6 +475,14 @@ Predicates: `clearance`, `distance`, `mass`, `volume`, `bbox`,
 Comparisons: `.gte`, `.lte`, `.eq`, `.between(lo, hi)`, `.in([lo, hi])`,
 `.within(bands | tolerance)`. A selection is a `Shape`, `faces(shape, query?)`,
 `edges(shape, query?)`, or a resolved entity list with `@kc[...]` refs.
+Numeric `.gte`, `.lte` and `.eq` bounds may use a numeric `ParamRef`; the
+current value is resolved for every evaluation and reported in the ledger:
+
+```typescript
+const minGap = param('minGap', 0.5, { min: 0, max: 3 });
+require('pcb-clearance', clearance(pcb, enclosure).gte(minGap));
+```
+
 Call-time external specs use `verify({ requirements: [...] })` and are tagged
 `source: 'external'`; they are never persisted.
 

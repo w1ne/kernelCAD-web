@@ -9,6 +9,7 @@
 import type { FaceQuery, EdgeQuery } from './queryTypes';
 import type { SelectionRecord } from './selectionRecord';
 import type { Vec3 } from './types';
+import type { ParamRef } from '../runtime/paramRef';
 
 export type RequirementStatus = 'pass' | 'fail' | 'not-evaluated';
 
@@ -73,12 +74,20 @@ export interface RequirementPredicateSpec {
   a?: RequirementOperand;
   b?: RequirementOperand;
   op?: RequirementOperator;
-  limit?: RequirementLimit;
+  /** Script-authored requirements may keep a symbolic numeric limit until
+   *  evaluation, where it is resolved against the model's current ParamTable. */
+  limit?: RequirementLimit | ParamRef<number>;
   /** Millimetres (coplanar, concentric) or degrees (angle). */
   tolerance?: number;
   /** kg/m^3 for `mass`; defaults to water, like inspect({ of: 'mass' }). */
   density?: number;
 }
+
+/** Requirement specs as they appear in the evaluated ledger. Script capture
+ *  may store a ParamRef, but evaluation always resolves it before reporting. */
+export type ResolvedRequirementPredicateSpec = Omit<RequirementPredicateSpec, 'limit'> & {
+  limit?: RequirementLimit;
+};
 
 /** The value measured by a requirement. Scalars are numbers; vector metrics
  *  report arrays or per-axis objects; `null` means it could not be measured. */
@@ -123,7 +132,7 @@ export interface RequirementLedgerEntry {
   /** The declaring feature (`require` record) for script requirements. */
   featureId?: string;
   /** The predicate as evaluated, for reconstruction and diffs. */
-  predicate?: RequirementPredicateSpec;
+  predicate?: ResolvedRequirementPredicateSpec;
 }
 
 export interface RequirementsLedgerSummary {
