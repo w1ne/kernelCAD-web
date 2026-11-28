@@ -16,6 +16,10 @@ const disconnectedShellFixture = resolve(
   process.cwd(),
   'examples/interoperability/3mf-disconnected-shells/two-disconnected-solids.3mf',
 );
+const sealedCavityFixture = resolve(
+  process.cwd(),
+  'examples/interoperability/3mf-sealed-cavity/sealed-cube.3mf',
+);
 // make-fixture.py: 60 x 40 x 3 plate + two 8 mm hex standoffs whose stored apothem is 3.464101 mm.
 const PRODUCTION_VOLUME = 60 * 40 * 3 + 2 * 8 * 12 * 3.464101;
 
@@ -153,6 +157,28 @@ describe('lib.from3MF', () => {
     expect(cutBackend.volume()).toBeCloseTo(1000 + 125 / 6 - 40 * Math.PI, 5);
     expect(solidCount(cutBackend as OcctBackend)).toBe(2);
     expect(validBrep(cutBackend as OcctBackend)).toBe(true);
+    expect(result.diagnostics.filter(diagnostic => diagnostic.severity === 'error')).toHaveLength(0);
+  });
+
+  it('imports a sealed cavity as an inner shell and cuts only the two walls', async () => {
+    const session = new CaptureSession();
+    const api = createModelingApi({ session, scriptDir: dirname(sealedCavityFixture) });
+    const imported = await api.lib.from3MF(basename(sealedCavityFixture));
+    const drilled = imported.subtract(api.cylinder(30, 1).translate(5, 5, -10));
+    const result = await new RecomputeEngine(createOcctLowerer(session)).run(
+      session.getRecords(),
+      { paramTable: session.paramTable },
+    );
+    const sourceBackend = result.shapes.get(imported.id)! as OcctBackend;
+    const drilledBackend = result.shapes.get(drilled.id)! as OcctBackend;
+
+    expect(sourceBackend.volume()).toBeCloseTo(936, 6);
+    expect(sourceBackend.boundingBox()).toEqual({ min: [0, 0, 0], max: [10, 10, 10] });
+    expect(solidCount(sourceBackend)).toBe(1);
+    expect(validBrep(sourceBackend)).toBe(true);
+    expect(drilledBackend.volume()).toBeCloseTo(936 - 6 * Math.PI, 5);
+    expect(solidCount(drilledBackend)).toBe(1);
+    expect(validBrep(drilledBackend)).toBe(true);
     expect(result.diagnostics.filter(diagnostic => diagnostic.severity === 'error')).toHaveLength(0);
   });
 });

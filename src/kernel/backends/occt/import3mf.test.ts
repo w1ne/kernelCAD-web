@@ -10,6 +10,7 @@ const fixture = resolve(process.cwd(), 'docs/demos/3mf-resource-ids/generic-cube
 const componentFixture = resolve(process.cwd(), 'docs/demos/from3mf-component-assembly/two-block-assembly.3mf');
 // lib3mf 2.5.0 output (make-fixture.py): root components object, meshes in /3D/Objects via p:path.
 const productionFixture = resolve(process.cwd(), 'examples/interoperability/3mf-production/standoff-plate.3mf');
+const sealedCavityFixture = resolve(process.cwd(), 'examples/interoperability/3mf-sealed-cavity/sealed-cube.3mf');
 const ROOT_MODEL = '3D/3dmodel.model';
 const OBJECTS_MODEL = '3D/Objects/standoff_plate.model';
 
@@ -120,6 +121,16 @@ describe('core 3MF triangle mesh import', () => {
     expect(mesh.triangleCount).toBe(16);
     expect(mesh.bodies).toHaveLength(1);
     expect(axisRange(mesh.bodies[0]!, 0)).toEqual([0, 21]);
+  });
+
+  it('accepts a nested inward shell as a sealed cavity in the 3MF positive-fill mesh', () => {
+    const mesh = parse3mfMesh(new Uint8Array(readFileSync(sealedCavityFixture)));
+
+    expect(mesh.triangleCount).toBe(24);
+    expect(mesh.bodies).toHaveLength(1);
+    expect(axisRange(mesh.bodies[0]!, 0)).toEqual([0, 10]);
+    expect(axisRange(mesh.bodies[0]!, 1)).toEqual([0, 10]);
+    expect(axisRange(mesh.bodies[0]!, 2)).toEqual([0, 10]);
   });
 
   it('measures translated shells relative to each shell origin', () => {
