@@ -1,0 +1,11 @@
+{
+  "created": "2026-11-28",
+  "output": "review-demo.mp4",
+  "resolution": "1280x720",
+  "frameRate": 24,
+  "plannedSlideDurationSeconds": 4,
+  "sourceImages": ["samples/*.png", "before/curved-track.png", "after/curved-track.png", "inspect/{before,after}/{top,front}.png"],
+  "generationCommand": "PYTHONDONTWRITEBYTECODE=1 python3 artifacts/catalog-demos/railway-curved-track-sleepers-review-20261128/make_demo.py",
+  "inspectionCommand": "PYTHONDONTWRITEBYTECODE=1 python3 artifacts/catalog-demos/railway-curved-track-sleepers-review-20261128/inspect_video.py",
+  "claimScope": "Local source, software-rendered catalog preview and inspection views, and exported-GLB geometry regression only; no deployment, track-geometry standard check, or hardware acceptance."
+}

@@ -1,0 +1,3 @@
+npx vitest run tests/integration/catalog/ --maxWorkers=2
+ Test Files  233 passed (233)
+      Tests  390 passed (390)
