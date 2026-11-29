@@ -140,6 +140,25 @@ describe('refineWalk (#1680)', () => {
     expect(s.startResolution).toBe(10);
   });
 
+  it('reports an unreachable loop refinement pose as unknown', async () => {
+    const state = (v: number) => stateAt(v, 12, 60);
+    const calls: number[] = [];
+    const measure: MeasureAt<number> = async (value, seed) => {
+      calls.push(value);
+      if (value === 15) return undefined;
+      return { state: state(value), seed };
+    };
+    const report = await refineWalk('slide', 10, walk([0, 10, 20, 30], state), measure, 5);
+
+    expect(calls).toEqual([15]);
+    expect(report.unknown).toEqual([
+      { pose: { slide: 15 }, reason: 'joint closure could not reach the refinement pose' },
+    ]);
+    const [stretch] = report.overlaps[0].stretches;
+    expect(stretch.start).toBe(20);
+    expect(stretch.startResolution).toBe(10);
+  });
+
   it('states that pairs not listed stayed below the overlap-volume cutoff', async () => {
     const state = (): PairState => ({ hits: new Map(), unknownPairs: new Map() });
     const { measure } = measureFor(state);
