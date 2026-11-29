@@ -1,0 +1,4 @@
+Command: npx vitest run tests/integration/catalog/horizontalPressureVesselMaterials.test.ts
+Result: PASS — 1/1 test.
+The generated GLB retains all requested material assignments, and the gauge
+case projects beyond the shell while its steel stem crosses the shell surface.

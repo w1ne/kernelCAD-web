@@ -6,6 +6,13 @@ The [industrial plant wave demo bundle](../../../artifacts/catalog-demos/industr
 
 The [2026-11-17 bridge crane material review](../../../artifacts/catalog-demos/industrial-plant-bridge-crane-hoist-motor-material-review-20261117/README.md) records the hoist-motor control correction, its before/after preview and regression evidence.
 
+The Nov 29 horizontal-pressure-vessel review corrects the buried service gauge
+into an externally mounted dial with separate steel case, light dial, glass
+rim, pointer and stem. Its [review bundle](../../../artifacts/catalog-demos/industrial-plant-horizontal-pressure-vessel-gauge-material-review-20261129/README.md)
+includes the five-preview ledger, before/after preview, regression, fresh index
+and inspected MP4. This is a visual catalog correction, not pressure or
+manufacturing validation.
+
 The Nov 9 machine-detail follow-up refines the existing diesel generator,
 belt conveyor, and distribution transformer after preview review. Their
 material controls distinguish enclosure paint, radiator metal, rubber
@@ -107,7 +114,7 @@ fresh catalog index and inspected MP4. The branch is not deployed.
 | id | asset | description | knobs |
 | --- | --- | --- | --- |
 | `vertical-storage-tank` | Vertical storage tank | Vertical liquid storage tank with a domed-looking roof, service ladder and foundation legs. | scale · steel · safety paint |
-| `horizontal-pressure-vessel` | Horizontal pressure vessel | Horizontal pressure vessel on saddle supports with end flanges, top nozzles and a service gauge. | scale · steel · safety paint · gauge glass |
+| `horizontal-pressure-vessel` | Horizontal pressure vessel | Horizontal pressure vessel on saddle supports with end flanges, top nozzles and an externally mounted dial gauge with a steel case, light dial and glass rim. | scale · steel · safety paint · gauge case · gauge glass |
 | `process-reactor-vessel` | Process reactor vessel | Tall process reactor with a bolted top head, access platforms, side ports and braced supports. | scale · steel · safety paint |
 | `distillation-column` | Distillation column | Trayed column at about real size: clad shell with elliptical heads on a skirt, manways and process nozzles, three part-circle platforms with handrails, full-height caged ladder, overhead vapour line and top davit. | scale · cladding · structure · piping · skirt |
 | `packed-scrubber-column` | Packed scrubber column | Packed scrubber tower with a wide sump, narrow stack, spray headers and ladder cage. | scale · steel · safety paint |

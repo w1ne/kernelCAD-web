@@ -144530,7 +144530,7 @@
       "id": "horizontal-pressure-vessel",
       "kit": "industrial-plant",
       "title": "Horizontal pressure vessel",
-      "description": "Horizontal pressure vessel on saddle supports with end flanges, top nozzles and a service gauge. Controls: overall scale, steel, safety paint, gauge glass.",
+      "description": "Horizontal pressure vessel on saddle supports with end flanges, top nozzles and an externally mounted dial gauge with a steel case, light dial and glass rim. Controls: overall scale, vessel steel, safety paint, gauge case and gauge glass.",
       "category": "prop",
       "origin": "base",
       "tags": [
@@ -144549,7 +144549,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/horizontal-pressure-vessel.kcad.ts",
       "preview": "/assets/industrial-plant-horizontal-pressure-vessel.png",
-      "sourceSha256": "8768e86ed5abd8c79f9d3e37f1ac588bf59c55c206358c41e61ad58b91ea0fe1",
+      "sourceSha256": "de62c8a0ff2c6db057008b98739ed0273f06e022ebf62c66628afef10a244cf8",
       "triangleBudget": 1400,
       "params": [
         {
@@ -144574,24 +144574,32 @@
           "label": "Safety paint"
         },
         {
+          "name": "gaugeCase",
+          "type": "color",
+          "default": "#68747a",
+          "label": "Gauge case steel"
+        },
+        {
           "name": "gaugeGlass",
           "type": "color",
           "default": "#91c6c8",
-          "label": "Gauge glass"
+          "label": "Gauge glass rim"
         }
       ],
       "presets": {
         "weathered": {
           "steel": "#575851",
           "safetyPaint": "#9e722f",
+          "gaugeCase": "#555b5e",
           "gaugeGlass": "#78989b"
         },
         "highVisibility": {
-          "safetyPaint": "#f5c640"
+          "safetyPaint": "#f5c640",
+          "gaugeCase": "#c0c6c7"
         }
       },
       "stats": {
-        "triangles": 468,
+        "triangles": 742,
         "sizeM": [
           1.094,
           0.6435,
@@ -144613,7 +144621,8 @@
             "top-port-0",
             "port-flange-0",
             "top-port-1",
-            "port-flange-1"
+            "port-flange-1",
+            "gauge-stem"
           ],
           "param": "steel"
         },
@@ -144630,12 +144639,35 @@
           "param": "safetyPaint"
         },
         {
+          "name": "gaugeCase",
+          "color": "#68747a",
+          "parts": [
+            "pressure-gauge-case",
+            "pressure-gauge-hub"
+          ],
+          "param": "gaugeCase"
+        },
+        {
+          "name": "pressure-gauge-dial",
+          "color": "#f2f1ea",
+          "parts": [
+            "pressure-gauge-dial"
+          ]
+        },
+        {
           "name": "gaugeGlass",
           "color": "#91c6c8",
           "parts": [
-            "pressure-gauge"
+            "pressure-gauge-glass-rim"
           ],
           "param": "gaugeGlass"
+        },
+        {
+          "name": "pressure-gauge-needle",
+          "color": "#bd4738",
+          "parts": [
+            "pressure-gauge-needle"
+          ]
         }
       ]
     },

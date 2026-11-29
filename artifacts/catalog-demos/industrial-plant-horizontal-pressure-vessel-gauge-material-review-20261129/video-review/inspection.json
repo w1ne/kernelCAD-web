@@ -1,0 +1,21 @@
+{
+  "invocation": "python3 artifacts/catalog-demos/industrial-plant-horizontal-pressure-vessel-gauge-material-review-20261129/inspect_video.py",
+  "video": "industrial-plant-horizontal-pressure-vessel-gauge-material-review.mp4",
+  "codec": "h264",
+  "dimensions": [
+    1280,
+    720
+  ],
+  "pixelFormat": "yuv420p",
+  "durationSeconds": 15.0,
+  "decodedFrames": 5,
+  "sampleSeconds": [
+    0.8,
+    3.8,
+    6.8,
+    9.8,
+    12.8
+  ],
+  "contactSheet": "video-review/contact-sheet.png",
+  "manualReview": "Reviewed the five decoded frames and full-size verification frame. Text is readable without clipping; before/after previews, partial integration status, not-deployed page status, and local-render limitations are represented accurately."
+}

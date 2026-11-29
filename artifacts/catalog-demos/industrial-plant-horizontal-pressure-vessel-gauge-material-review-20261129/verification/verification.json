@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-29",
+  "targetChecksPass": true,
+  "checks": {
+    "focusedTest": "PASS (1/1): horizontalPressureVesselMaterials.test.ts",
+    "integration": "PARTIAL (latest full rerun: 389/391 tests, 232/234 files passed; 725.38s); two unrelated standard-components preview tests timed out during Playwright connectOverCDP to the existing Chrome session. Serial retry: 8/10 tests passed, same two preview checks timed out. Catalog-wide source/index check passed.",
+    "eslint": "PASS: catalog/kits/industrial-plant/ and the changed regression test",
+    "catalogQuality": "PASS for the edited asset (2 named material controls, 2 presets); global is 2396/2402 (99.75%), with six unchanged failing assets",
+    "catalogIndex": "PASS: regenerated; sourceSha256 matches source; preview present; 742 triangles under 1400 budget; 2402 asset count unchanged",
+    "publicPage": "NOT DEPLOYED: live page checked on 2026-11-29 still serves the old 468-triangle listing and old preview"
+  },
+  "evidence": {
+    "integrationSummary": "verification/catalog-integration-latest.txt",
+    "initialIntegrationSummary": "verification/catalog-integration.txt",
+    "targetTest": "verification/focused-test.txt",
+    "eslint": "verification/eslint.txt",
+    "catalogQuality": "verification/catalog-quality.txt",
+    "sourceSha256": "de62c8a0ff2c6db057008b98739ed0273f06e022ebf62c66628afef10a244cf8",
+    "preview": "after/horizontal-pressure-vessel.png",
+    "indexRow": "after/index-row.json"
+  },
+  "claimBoundary": "Local source and software-rendered preview only. No pressure simulation, manufacturing qualification, deployment, or hardware acceptance is claimed."
+}

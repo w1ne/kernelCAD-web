@@ -1,0 +1,12 @@
+Command: PW_CDP_URL=http://127.0.0.1:9222 npx vitest run tests/integration/catalog/
+Result: PARTIAL — 389/391 tests passed; 232/234 test files passed; duration 713.80s.
+
+Two unrelated source-backed manufacturing-preview checks failed:
+- standard-components/din-rail-end-stop
+- standard-components/hose-barb-adapter
+
+Both preview checks timed out in Playwright connectOverCDP to the existing
+Chrome session on port 9222. The websocket opened, but Playwright did not
+complete its CDP attachment within 30 seconds. No new browser was launched or
+installed. The catalog-wide source/index freshness test passed for all assets;
+the remaining 389 integration tests passed.

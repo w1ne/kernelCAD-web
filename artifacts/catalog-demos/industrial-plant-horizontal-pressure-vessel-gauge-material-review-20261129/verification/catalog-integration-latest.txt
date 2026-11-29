@@ -1,0 +1,23 @@
+# Catalog integration rerun — 2026-11-29
+
+Command: `PW_CDP_URL=http://127.0.0.1:9222 npx vitest run tests/integration/catalog/`
+
+Result: PARTIAL — 389/391 tests passed across 232/234 files; duration 725.38s.
+The `catalogIndex.test.ts` source/index freshness check passed across all 2,402
+assets. The only failures were unrelated source-backed preview checks for
+`standard-components/din-rail-end-stop` and `standard-components/hose-barb-adapter`.
+
+Both timed out after Playwright opened the websocket to the existing Chrome
+session on port 9222 but did not complete `connectOverCDP` within 30 seconds.
+No new browser was launched.
+
+Serial retry:
+
+```sh
+PW_CDP_URL=http://127.0.0.1:9222 npx vitest run \
+  tests/integration/catalog/dinRailEndStopFidelity.test.ts \
+  tests/integration/catalog/hoseBarbFidelity.test.ts --maxWorkers=1
+```
+
+Result: PARTIAL — 8/10 tests passed; the same two unrelated preview checks
+timed out on CDP attachment. Their other geometry and scale assertions passed.
