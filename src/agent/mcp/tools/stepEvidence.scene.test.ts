@@ -30,5 +30,10 @@ it('captures transformed separated bodies repeatedly without consuming the scene
     expect(summarizeScene(scene as unknown as ShapeBackend).volume).toBeCloseTo(1048);
     expect(body.exportBREP().length).toBeGreaterThan(100);
     expect(cover.volume()).toBeCloseTo(48);
+    const light = captureStepState(scene, { brep: false })!;
+    expect(light.brep).toBeUndefined();
+    expect(light.error).toBeUndefined();
+    expect(light.volume).toBeCloseTo(after.volume);
+    expect(light.bounds).toEqual(after.bounds);
   } finally { body.dispose(); cover.dispose(); }
 });
