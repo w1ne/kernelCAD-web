@@ -22,7 +22,7 @@ The demo shows checked-in source and a local software render. It does not show p
 | Catalog integration suite | Partial: 389/391 pass. Two unrelated source-backed preview tests could not attach Playwright to either existing Chrome/CDP session and timed out. No browser was launched or installed. |
 | Public page | Not deployed; the checked live page still has the prior 468-triangle description and preview |
 
-The failed global quality entries are listed by `python3 scripts/checkCatalogQuality.py --fix-list`; none is the edited pressure vessel. Full test and lint output is in `verification/`.
+The failed global quality entries are listed by `python3 scripts/checkCatalogQuality.py --fix-list`; none is the edited pressure vessel. Concise run summaries and the focused test output are in `verification/`.
 
 ## Reproduction
 
@@ -30,8 +30,9 @@ The failed global quality entries are listed by `python3 scripts/checkCatalogQua
 npx vitest run tests/integration/catalog/horizontalPressureVesselMaterials.test.ts
 npx eslint catalog/kits/industrial-plant/ tests/integration/catalog/horizontalPressureVesselMaterials.test.ts
 python3 scripts/checkCatalogQuality.py
+npx vitest run tests/integration/catalog/
 npx tsx scripts/renderCatalogPreviews.ts horizontal-pressure-vessel
 npx tsx scripts/buildAssetCatalog.ts
 ```
 
-`catalog/index.json` is generated and was rebuilt after rendering. The full integration run and both attempted CDP reruns are retained in `verification/`.
+`catalog/index.json` is generated and was rebuilt after rendering. The integration run was partial because two unrelated tests could not attach to the existing browser session; the concise result is in `verification/catalog-integration.txt`.

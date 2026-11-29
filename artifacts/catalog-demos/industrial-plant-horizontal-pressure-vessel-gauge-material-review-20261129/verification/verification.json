@@ -10,11 +10,7 @@
     "publicPage": "NOT DEPLOYED: live page checked on 2026-11-29 still serves the old 468-triangle listing and old preview"
   },
   "evidence": {
-    "integrationRun": "verification/catalog-integration.txt",
-    "cdpAttempts": [
-      "verification/cdp-preview-rerun.txt",
-      "verification/cdp-preview-rerun-9223.txt"
-    ],
+    "integrationSummary": "verification/catalog-integration.txt",
     "targetTest": "verification/focused-test.txt",
     "eslint": "verification/eslint.txt",
     "catalogQuality": "verification/catalog-quality.txt",
