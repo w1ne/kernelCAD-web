@@ -12,6 +12,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { CaptureSession } from '../../../src/modeling/capture/captureSession';
 import { createModelingApi } from '../../../src/modeling/api';
 import { detectInterferencesForPoses } from '../../../src/modeling/mates/poseEnvelope';
+import { LoopContinuation } from '../../../src/kinematic/loopContinuation';
+import { DIAGNOSTIC_REGISTRY } from '../../../src/shared/diagnostics/registry';
 import * as interference from '../../../src/modeling/runtime/detectInterferences';
 import { checkSweptCollision } from '../../../src/kinematic/checkSweptCollision';
 
@@ -112,6 +114,37 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
       expect(walk.overlaps[0].stretches[0].endResolution).toBe(15);
     } finally {
       mocked.mockImplementation(actual);
+    }
+  }, 60_000);
+
+  it('reports a loop-closure stop at a coarse pose as unknown', async () => {
+    const originalStep = LoopContinuation.prototype.step;
+    const lockupSpec = DIAGNOSTIC_REGISTRY['kinematic.loop.lockup'];
+    const lockup = {
+      code: 'kinematic.loop.lockup' as const,
+      severity: 'error' as const,
+      message: 'test loop cannot close at swing 15',
+      hint: lockupSpec.hintTemplate,
+      nextAction: lockupSpec.nextAction,
+      source: 'local' as const,
+      poseContext: { swing: 15 },
+    };
+    const step = vi.spyOn(LoopContinuation.prototype, 'step').mockImplementation(async function (this: LoopContinuation, poses) {
+      if (poses.swing === 15) return { result: {} as never, stop: lockup };
+      return originalStep.call(this, poses);
+    });
+    try {
+      const swept = await checkSweptCollision(swingingBar(), { joint: 'swing', range: [0, 30, 15] });
+
+      expect(swept.ok).toBe(false);
+      expect(swept.walks![0].unknown).toEqual([
+        { pose: { swing: 15 }, reason: 'joint closure could not reach the sampled pose' },
+      ]);
+      expect(swept.diagnostics.some((d) =>
+        d.code === 'kinematic.collision.swept.unmeasured' && d.poseContext?.swing === 15,
+      )).toBe(true);
+    } finally {
+      step.mockRestore();
     }
   }, 60_000);
 

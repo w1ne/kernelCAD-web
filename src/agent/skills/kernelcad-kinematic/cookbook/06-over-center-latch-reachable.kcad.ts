@@ -92,6 +92,13 @@ const overCenter = deg(Math.asin(e / (r + l)));
 const flipAt = flip.poseContext.handle;
 if (!(flipAt > overCenter && flipAt - STEP <= overCenter)) throw new Error(`over-center at handle=${flipAt}°, closed form ${overCenter.toFixed(2)}°`);
 if (open.collidingPoses.length !== 0) throw new Error('the latch should not collide before it goes over center');
+const walk = open.walks?.find((item) => item.joint === 'handle');
+if (!walk?.unknown.some((item) =>
+  item.pose.handle === flipAt && item.reason === 'joint closure could not reach the sampled pose',
+)) {
+  throw new Error(`expected handle=${flipAt}° to be listed as an unknown swept pose`);
+}
 console.log(`[latch] over-center between handle=${flipAt - STEP}° and ${flipAt}° (closed form ${overCenter.toFixed(2)}°): ${flip.message}`);
+console.log(`[latch] unmeasured handle=${flipAt}° is explicitly reported unknown`);
 
 return arm.solvedModel({ handle: handle0 });
