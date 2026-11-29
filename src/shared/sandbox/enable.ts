@@ -167,7 +167,7 @@ function scriptAssetCheck(requested: string, absPath: string): void {
   const verdict = checkSandboxPath(absPath, 'read', cfg);
   if (verdict.allowed) return;
   throw sandboxPathArgError({
-    api: 'script asset (lib.fromSTEP / fromSTL / from3MF / fromOBJ / fromDXF / referenceImage / font)',
+    api: 'script asset (lib.fromSTEP / fromSTL / from3MF / fromOBJ / fromPLY / fromDXF / referenceImage / font)',
     arg: 'path',
     got: requested,
     detail: shortRefusal(verdict),

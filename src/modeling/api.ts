@@ -35,7 +35,7 @@ import type { SketchModule } from './sketch/index';
 import type { FontPath } from '../shared/fonts/fontPath';
 import type { FromStepOptions } from './parts/fromSTEP';
 import type { FromNativeCADOptions } from './parts/fromNativeCAD';
-import type { From3MFOptions, FromOBJOptions, FromSTLOptions, MeshFromGLBOptions } from './parts/fromMeshFormats';
+import type { From3MFOptions, FromOBJOptions, FromPLYOptions, FromSTLOptions, MeshFromGLBOptions } from './parts/fromMeshFormats';
 import type { FetchPartOpts } from './parts/fetchPart';
 import type { FindPartOpts, FindPartResult } from './parts/findPart';
 import type { StandardParts } from './parts/standardParts';
@@ -154,6 +154,8 @@ export interface PartsLib {
    * statements. Separate shells and sealed voids follow the 3MF rules.
    */
   fromOBJ(path: string, opts?: FromOBJOptions): Promise<Shape>;
+  /** Import a closed ASCII or binary little-endian PLY polygon mesh as validated faceted B-rep solids. */
+  fromPLY(path: string, opts?: FromPLYOptions): Promise<Shape>;
   /** Import full-detail STL triangles as a display-only body, without BRep sewing. */
   meshFromSTL(path: string): Promise<Shape>;
   /**

@@ -23,6 +23,7 @@ import { importBrepCached } from './brepParseCache';
 import { importStlBytes, StlParseError } from '../../kernel/backends/occt/importStl';
 import { import3mfBytes, ThreeMfImportError, type Import3mfOptions } from '../../kernel/backends/occt/import3mf';
 import { importObjBytes, ObjImportError, type ImportObjOptions } from '../../kernel/backends/occt/importObj';
+import { importPlyBytes, PlyImportError, type ImportPlyOptions } from '../../kernel/backends/occt/importPly';
 import { Shape } from '../capture/proxy';
 import { MeshBackend, decodeStlMesh } from '../../kernel/backends/meshBackend';
 import { decodeGlbMesh, type DecodeGlbMeshOptions } from '../../kernel/backends/glbMesh';
@@ -36,7 +37,7 @@ const DISPLAY_STL_MAX_BYTES = DISPLAY_STL_MAX_MIB * 1024 * 1024;
 /** Shared context shape with `lib.fromSTEP`. */
 export type FromFileContext = FromSTEPContext;
 
-function requirePath(path: string, fn: 'fromBREP' | 'fromSTL' | 'from3MF' | 'fromOBJ' | 'meshFromSTL' | 'meshFromGLB', ext: string): void {
+function requirePath(path: string, fn: 'fromBREP' | 'fromSTL' | 'from3MF' | 'fromOBJ' | 'fromPLY' | 'meshFromSTL' | 'meshFromGLB', ext: string): void {
   if (typeof path !== 'string' || path.length === 0) {
     throw new KernelError(
       'feature.invalid-args',
@@ -50,7 +51,7 @@ function requirePath(path: string, fn: 'fromBREP' | 'fromSTL' | 'from3MF' | 'fro
 async function readOrThrow(
   absPath: string,
   path: string,
-  fn: 'fromBREP' | 'fromSTL' | 'from3MF' | 'fromOBJ' | 'meshFromSTL' | 'meshFromGLB',
+  fn: 'fromBREP' | 'fromSTL' | 'from3MF' | 'fromOBJ' | 'fromPLY' | 'meshFromSTL' | 'meshFromGLB',
 ): Promise<Buffer> {
   try {
     return await readFile(absPath);
@@ -197,6 +198,8 @@ export async function from3MF(
 
 /** Options for `lib.fromOBJ`. */
 export type FromOBJOptions = ImportObjOptions;
+/** Options for `lib.fromPLY`. */
+export type FromPLYOptions = ImportPlyOptions;
 
 /**
  * `lib.fromOBJ(path, opts?)` — import a Wavefront OBJ polygon mesh as
@@ -241,6 +244,60 @@ export async function fromOBJ(
     metadata: {
       sourcePath: absPath,
       sourceFormat: 'obj',
+      geometryKind: 'mesh',
+      triangleCount: result.triangleCount,
+      faceCount: result.faceCount,
+      isSolid: result.isSolid,
+    },
+  });
+  ctx.session.importedGeometry.set(shape.id, result.backend);
+  return shape;
+}
+
+/**
+ * `lib.fromPLY(path, opts?)` — import an ASCII or binary little-endian PLY
+ * polygon mesh as validated faceted B-rep solids. PLY has no standard length
+ * unit here, so coordinates are read as millimetres. Vertex x/y/z must be
+ * scalar properties, and face indices must be a `vertex_indices` or
+ * `vertex_index` list.
+ * Additional scalar vertex/face properties such as normals and colours are
+ * ignored. Planar simple polygons are ear-clipped; non-planar or
+ * self-intersecting faces, open or non-manifold meshes, inward-facing shells,
+ * other element types and big-endian files are refused. Separate solids and
+ * sealed cavities follow the same validated rules as OBJ imports.
+ */
+export async function fromPLY(
+  ctx: FromFileContext,
+  path: string,
+  opts: FromPLYOptions = {},
+): Promise<Shape> {
+  requirePath(path, 'fromPLY', '.ply');
+  const absPath = resolveScriptRelativePath(ctx.scriptDir, path);
+  const buf = await readOrThrow(absPath, path, 'fromPLY');
+  await initOcct();
+
+  let result: ReturnType<typeof importPlyBytes>;
+  try {
+    result = importPlyBytes(buf, opts);
+  } catch (error) {
+    const detail = typeof error === 'number' ? `OCCT exception ${error}` : error instanceof Error ? error.message : String(error);
+    const reason = error instanceof PlyImportError ? error.reason : 'kernel';
+    const hint = {
+      'too-many-triangles': 'kernel-failed.lib.fromPLY.too-many-triangles — decimate the mesh or pass { maxTriangles } to permit a slower import.',
+      parse: 'kernel-failed.lib.fromPLY.parse — provide ASCII or binary_little_endian PLY 1.0 with vertex x/y/z and face vertex_indices; triangulate non-planar faces and remove unsupported elements in the source tool.',
+      'not-solid': 'kernel-failed.lib.fromPLY.not-solid — export a closed, consistently oriented mesh with outward-facing normals; raise { tolerance } if shared vertices are not bit-identical.',
+      kernel: 'kernel-failed.lib.fromPLY.kernel — BRep construction failed inside the geometry kernel; reduce the triangle count in the source tool.',
+    }[reason];
+    throw new KernelError('feature.kernel-failed', `lib.fromPLY: could not import ${absPath}: ${detail}`, undefined, hint);
+  }
+
+  const shape = ctx.session.createShape({
+    kind: 'importedStl',
+    params: {},
+    inputs: {},
+    metadata: {
+      sourcePath: absPath,
+      sourceFormat: 'ply',
       geometryKind: 'mesh',
       triangleCount: result.triangleCount,
       faceCount: result.faceCount,

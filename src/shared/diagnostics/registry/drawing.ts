@@ -98,7 +98,7 @@ export const DRAWING_CODES = {
   },
   'drawing.auto.mesh-facets-skipped': {
     hintTemplate:
-      'autoAnnotate left the triangle facets of a mesh-derived part (lib.fromSTL / fromOBJ / from3MF) out of hole, radius, chamfer and planar-face recognition: facets are not designed features. Use lib.fromSTEP for a part that needs automatic callouts, or dimension it with options.annotations entries.',
+      'autoAnnotate left the triangle facets of a mesh-derived part (lib.fromSTL / fromOBJ / fromPLY / from3MF) out of hole, radius, chamfer and planar-face recognition: facets are not designed features. Use lib.fromSTEP for a part that needs automatic callouts, or dimension it with options.annotations entries.',
     nextAction: { kind: 'rewrite-feature', guidance: 'import the part with lib.fromSTEP, or add options.annotations entries for its dimensions' },
     defaultSeverity: 'info',
     group: 'drawing',
