@@ -6,7 +6,7 @@ import { OcctBackend } from './occtBackend';
 import { buildManifoldShells, manifoldTopology, weldTriangles, type TriangleSoup } from './stlTopology';
 import { multiShellGeometryIssue } from './import3mfShells';
 import { getOC } from 'replicad';
-import { promoteClosedShell } from './surfaceSewLowerer';
+import { promoteShellsWithCavities } from './stlCavities';
 import { STL_DEFAULT_MAX_TRIANGLES } from '../../../shared/mesh/stlInfo';
 import {
   assertRequiredExtensions,
@@ -379,32 +379,22 @@ export interface Import3mfResult {
   unit: string;
 }
 
-function promoteShells(shells: unknown[]): replicad.Shape3D[] {
-  const solids = shells.map((shell) => promoteClosedShell(shell));
-  if (solids.some((solid) => solid === null)) {
-    for (const shell of shells) (shell as { delete?: () => void }).delete?.();
-    for (const solid of solids) (solid as { delete?: () => void } | null)?.delete?.();
-    throw new ThreeMfImportError('3MF mesh did not form BRepCheck-valid closed solids.');
-  }
-  return solids as replicad.Shape3D[];
-}
-
-function assembleSolids(solids: replicad.Shape3D[], shells: unknown[]): unknown {
+function assembleSolids(solids: unknown[], shells: unknown[]): unknown {
+  let result: unknown;
   if (solids.length === 1) {
-    (shells[0] as { delete?: () => void }).delete?.();
-    return solids[0];
+    result = solids[0];
+  } else {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const oc = getOC() as any;
+    const compound = new oc.TopoDS_Compound();
+    const builder = new oc.TopoDS_Builder();
+    builder.MakeCompound(compound);
+    solids.forEach((solid) => builder.Add(compound, solid));
+    builder.delete?.();
+    result = compound;
   }
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const oc = getOC() as any;
-  const compound = new oc.TopoDS_Compound();
-  const builder = new oc.TopoDS_Builder();
-  builder.MakeCompound(compound);
-  solids.forEach((solid, index) => {
-    builder.Add(compound, solid);
-    (shells[index] as { delete?: () => void }).delete?.();
-  });
-  builder.delete?.();
-  return compound;
+  for (const shell of shells) (shell as { delete?: () => void }).delete?.();
+  return result;
 }
 
 /** Build validated faceted B-rep solids from a core 3MF mesh. */
@@ -413,7 +403,7 @@ export function import3mfBytes(bytes: Uint8Array, options: Import3mfOptions = {}
   const mesh = parse3mfMesh(bytes, maxTriangles);
   const tolerance = options.tolerance ?? 1e-6;
   const shells: unknown[] = [];
-  const solids: replicad.Shape3D[] = [];
+  const solids: unknown[] = [];
   let shape: unknown;
   try {
     for (const body of mesh.bodies) {
@@ -428,8 +418,9 @@ export function import3mfBytes(bytes: Uint8Array, options: Import3mfOptions = {}
       }
       const built = buildManifoldShells(welded, topology);
       if (!built) throw new ThreeMfImportError('OCCT could not construct all planar triangle faces from a 3MF mesh instance.');
-      const bodySolids = promoteShells(built.shells);
       shells.push(...built.shells);
+      const bodySolids = promoteShellsWithCavities(welded, topology, built.shells);
+      if (bodySolids === null) throw new ThreeMfImportError('3MF mesh did not form BRepCheck-valid closed solids.');
       solids.push(...bodySolids);
     }
     shape = assembleSolids(solids, shells);

@@ -725,7 +725,7 @@ export class OcctBackend implements ShapeBackend {
    * Throws if the resulting shell isn't closed (sewing tolerance 1 µm).
    *
    * Reuse path: `sdf.materialize` (W2.3) is the first caller; future
-   * `lib.fromSTL` / `lib.fromOBJ` / `lib.fromGLB` callers + the orphaned
+   * `lib.fromSTL` / `lib.fromOBJ` / `lib.fromPLY` / `lib.fromGLB` callers + the orphaned
    * `importedMesh` FeatureKind consume the same helper.
    *
    * @param vertices Float32Array, length = 3 * nVertices (xyzxyzxyz…)

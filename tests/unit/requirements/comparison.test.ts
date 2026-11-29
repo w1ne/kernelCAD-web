@@ -2,9 +2,9 @@
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
 import { describe, expect, it } from 'vitest';
 import { comparisonFor, scalarComparison } from '../../../src/modeling/requirements/evaluate';
-import type { RequirementPredicateSpec } from '../../../src/shared/intent/requirementRecord';
+import type { ResolvedRequirementPredicateSpec } from '../../../src/shared/intent/requirementRecord';
 
-const spec = (over: Partial<RequirementPredicateSpec>): RequirementPredicateSpec => ({
+const spec = (over: Partial<ResolvedRequirementPredicateSpec>): ResolvedRequirementPredicateSpec => ({
   metric: 'distance',
   op: 'gte',
   limit: 1,

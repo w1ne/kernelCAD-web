@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
 
+import { cavityHosts } from './stlCavities';
+import { manifoldTopology } from './stlTopology';
+
 interface MeshShellGeometry {
   min: [number, number, number];
   max: [number, number, number];
@@ -168,18 +171,51 @@ function hasOverlappingShellBounds(shells: MeshShellGeometry[]): boolean {
   return anyOverlap(root);
 }
 
-/** Only a set of outward-facing shells with separated bounds can safely become
- * a compound of independent solids under 3MF's Positive fill rule. */
+/** Check the supported shell arrangements for one core 3MF mesh object. */
 export function multiShellGeometryIssue(
   vertices: readonly number[],
   triangles: readonly [number, number, number][],
 ): string | undefined {
   const shells = meshShellGeometry(vertices, triangles);
   if (shells.length < 2) return undefined;
-  if (shells.some((shell) => !(shell.signedVolume > 0) || !Number.isFinite(shell.signedVolume))) {
-    return 'contains an inward-facing or zero-volume shell; multi-shell import requires every shell to enclose positive volume.';
+
+  if (shells.some((shell) => !Number.isFinite(shell.signedVolume) || shell.signedVolume === 0)) {
+    return 'contains a zero-volume shell; every shell must enclose non-zero volume.';
   }
-  if (hasOverlappingShellBounds(shells)) {
+
+  const outward = shells.filter((shell) => shell.signedVolume > 0);
+  const inward = shells.filter((shell) => shell.signedVolume < 0);
+  if (inward.length === 0) {
+    if (hasOverlappingShellBounds(shells)) {
+      return 'contains touching, overlapping, or nested shell bounds; use separate component objects or a single mesh with the intended positive fill.';
+    }
+    return undefined;
+  }
+
+  // A negative shell contributes a void only when the Positive fill rule
+  // places it inside an outward shell. Use the same topology-aware host test
+  // as STL import; an unhosted negative shell must not become an inverted solid.
+  const indices = new Uint32Array(triangles.length * 3);
+  triangles.forEach(([a, b, c], index) => {
+    indices[index * 3] = a;
+    indices[index * 3 + 1] = b;
+    indices[index * 3 + 2] = c;
+  });
+  const mesh = { points: Float64Array.from(vertices), triangles: indices };
+  const topology = manifoldTopology(mesh);
+  if (topology === null || topology.componentCount !== shells.length) {
+    return 'contains an inward-facing shell in a mesh that is not a closed, consistently oriented 2-manifold.';
+  }
+  const hosts = cavityHosts(mesh, topology);
+  if (hosts === null || shells.some((shell, index) => shell.signedVolume < 0 && hosts[index] < 0)) {
+    return 'contains an inward-facing or unhosted shell; sealed void shells must lie inside an outward-facing shell.';
+  }
+
+  // This importer supports separate outer solids with disjoint bounds and
+  // disjoint sealed voids. Positive-positive nesting would overlap solids;
+  // negative-negative nesting has a different fill arrangement, so both stay
+  // an explicit refusal instead of becoming an invalid compound.
+  if (hasOverlappingShellBounds(outward) || hasOverlappingShellBounds(inward)) {
     return 'contains touching, overlapping, or nested shell bounds; use separate component objects or a single mesh with the intended positive fill.';
   }
   return undefined;

@@ -5,7 +5,11 @@ import { __setHostFsForTest, type HostFs } from '../../shared/runtime/hostFs';
 import { importIdentity } from './importIdentity';
 
 describe('warm import identity', () => {
-  it('includes bytes read by lib.from3MF', async () => {
+  it.each([
+    ['lib.from3MF', "return await lib.from3MF('mesh.3mf');"],
+    ['lib.fromOBJ', "return await lib.fromOBJ('mesh.obj');"],
+    ['lib.fromPLY', "return await lib.fromPLY('mesh.ply');"],
+  ])('includes bytes read by %s', async (_name, code) => {
     let content = 1;
     const hostFs: HostFs = {
       fileExists: () => true,
@@ -15,7 +19,6 @@ describe('warm import identity', () => {
     };
     const previous = __setHostFsForTest(hostFs);
     try {
-      const code = "return await lib.from3MF('mesh.3mf');";
       const before = await importIdentity(code, '/workspace');
       content = 2;
       const after = await importIdentity(code, '/workspace');

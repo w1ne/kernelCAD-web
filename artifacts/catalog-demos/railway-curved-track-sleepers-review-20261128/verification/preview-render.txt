@@ -1,0 +1,1 @@
+railway/curved-track: 3312 tris (preview label; npx tsx scripts/renderCatalogPreviews.ts curved-track; console line printed 432 from the index row before rebuild)

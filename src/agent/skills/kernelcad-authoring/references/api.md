@@ -249,12 +249,42 @@ lib.fromSTL(path: string, opts?: {
 // parts, as Bambu Studio and OrcaSlicer projects write them, are resolved.
 // Faces remain planar facets; analytic surfaces and feature history are not
 // present. Other required extensions, non-mesh resources, open meshes and
-// non-manifold meshes are refused. Multi-shell objects require outward-facing
-// shells with pairwise disjoint bounds; touching or overlapping bounds are
-// refused to preserve the 3MF Positive fill rule.
+// non-manifold meshes are refused. Inward-facing shells may be retained as
+// sealed voids when strict bounds nesting and a point-in-shell test identify
+// an outward host and the resulting B-rep passes OCCT validity checks.
+// Shell-to-shell triangle intersections are not separately tested. Touching
+// or overlapping outer bounds and nested void bounds are refused.
 lib.from3MF(path: string, opts?: {
   tolerance?: number;     // vertex-merge distance, mm (default 1e-6)
   maxTriangles?: number;  // import cost cap (default 200000)
+}): Promise<Shape>;
+
+// Wavefront OBJ polygon mesh -> validated faceted B-rep solids. OBJ has no
+// unit: coordinates are read as mm (scale the result for other units).
+// Polygon faces are ear-clipped in their own plane, so a non-convex n-gon
+// cap keeps its shape; non-planar and self-intersecting polygons are refused.
+// vt / vn / o / g / s / usemtl / mtllib are ignored. Point, line and
+// free-form curve or surface statements are refused. Open, non-manifold and
+// inward-facing meshes are refused; separate shells and sealed voids follow
+// the from3MF rules. metadata.triangleCount counts triangles after
+// triangulation; metadata.faceCount counts the file's polygon faces.
+lib.fromOBJ(path: string, opts?: {
+  tolerance?: number;     // vertex-merge distance, mm (default 1e-6)
+  maxTriangles?: number;  // triangles after triangulation (default 200000)
+}): Promise<Shape>;
+
+// ASCII or binary little-endian PLY polygon mesh -> validated faceted B-rep
+// solids. PLY has no standard length unit here; coordinates are read as mm.
+// Planar simple polygons are ear-clipped, including non-convex caps. Scalar
+// vertex/face attributes (colours, normals, material ids) are ignored. Only
+// vertex and face elements are supported; faces use a vertex_indices or
+// vertex_index list. Non-planar/self-intersecting polygons, open, non-manifold
+// or inward-facing meshes, unsupported elements and big-endian encoding fail.
+// metadata.triangleCount counts triangles after triangulation;
+// metadata.faceCount counts the source polygon faces.
+lib.fromPLY(path: string, opts?: {
+  tolerance?: number;     // vertex-merge tolerance, mm (default 1e-6)
+  maxTriangles?: number;  // triangles after triangulation (default 200000)
 }): Promise<Shape>;
 
 // ASCII DXF 2D profiles — returns Sketch[] ordered by descending enclosed
@@ -459,6 +489,14 @@ Predicates: `clearance`, `distance`, `mass`, `volume`, `bbox`,
 Comparisons: `.gte`, `.lte`, `.eq`, `.between(lo, hi)`, `.in([lo, hi])`,
 `.within(bands | tolerance)`. A selection is a `Shape`, `faces(shape, query?)`,
 `edges(shape, query?)`, or a resolved entity list with `@kc[...]` refs.
+Numeric `.gte`, `.lte` and `.eq` bounds may use a numeric `ParamRef`; the
+current value is resolved for every evaluation and reported in the ledger:
+
+```typescript
+const minGap = param('minGap', 0.5, { min: 0, max: 3 });
+require('pcb-clearance', clearance(pcb, enclosure).gte(minGap));
+```
+
 Call-time external specs use `verify({ requirements: [...] })` and are tagged
 `source: 'external'`; they are never persisted.
 

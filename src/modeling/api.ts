@@ -35,7 +35,7 @@ import type { SketchModule } from './sketch/index';
 import type { FontPath } from '../shared/fonts/fontPath';
 import type { FromStepOptions } from './parts/fromSTEP';
 import type { FromNativeCADOptions } from './parts/fromNativeCAD';
-import type { From3MFOptions, FromSTLOptions, MeshFromGLBOptions } from './parts/fromMeshFormats';
+import type { From3MFOptions, FromOBJOptions, FromPLYOptions, FromSTLOptions, MeshFromGLBOptions } from './parts/fromMeshFormats';
 import type { FetchPartOpts } from './parts/fetchPart';
 import type { FindPartOpts, FindPartResult } from './parts/findPart';
 import type { StandardParts } from './parts/standardParts';
@@ -138,11 +138,24 @@ export interface PartsLib {
    * faceted B-rep solid. Production-extension (`p:path`) components in other
    * model parts are resolved. Other required extensions, non-mesh resources,
    * open or non-manifold meshes are refused. A mesh object may contain
-   * multiple outward-facing shells when their axis-aligned bounds are
-   * pairwise disjoint; touching, overlapping, nested, inward-facing, or
-   * zero-volume shells are refused.
+   * separate outward-facing solids and inward-facing shells recognized as
+   * sealed voids by strict bounds nesting and a point-in-shell test. The
+   * resulting B-rep must pass OCCT validity checks. Shell-to-shell triangle
+   * intersections are not separately tested. Touching/overlapping outer
+   * bounds, nested void bounds, and zero-volume shells are refused.
    */
   from3MF(path: string, opts?: From3MFOptions): Promise<Shape>;
+  /**
+   * Import a Wavefront OBJ polygon mesh as validated faceted B-rep solids.
+   * OBJ has no unit, so coordinates are read as mm. Polygon faces are split
+   * into triangles in their own plane, so non-convex n-gons keep their shape;
+   * non-planar or self-intersecting polygons are refused. Open, non-manifold
+   * and inward-facing meshes are refused, as are point, line and free-form
+   * statements. Separate shells and sealed voids follow the 3MF rules.
+   */
+  fromOBJ(path: string, opts?: FromOBJOptions): Promise<Shape>;
+  /** Import a closed ASCII or binary little-endian PLY polygon mesh as validated faceted B-rep solids. */
+  fromPLY(path: string, opts?: FromPLYOptions): Promise<Shape>;
   /** Import full-detail STL triangles as a display-only body, without BRep sewing. */
   meshFromSTL(path: string): Promise<Shape>;
   /**
