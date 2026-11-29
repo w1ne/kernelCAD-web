@@ -6,6 +6,13 @@ The [industrial plant wave demo bundle](../../../artifacts/catalog-demos/industr
 
 The [2026-11-17 bridge crane material review](../../../artifacts/catalog-demos/industrial-plant-bridge-crane-hoist-motor-material-review-20261117/README.md) records the hoist-motor control correction, its before/after preview and regression evidence.
 
+The Nov 29 horizontal-pressure-vessel review corrects the buried service gauge
+into an externally mounted dial with separate steel case, light dial, glass
+rim, pointer and stem. Its [review bundle](../../../artifacts/catalog-demos/industrial-plant-horizontal-pressure-vessel-gauge-material-review-20261129/README.md)
+includes the five-preview ledger, before/after preview, regression, fresh index
+and inspected MP4. This is a visual catalog correction, not pressure or
+manufacturing validation.
+
 The Nov 9 machine-detail follow-up refines the existing diesel generator,
 belt conveyor, and distribution transformer after preview review. Their
 material controls distinguish enclosure paint, radiator metal, rubber
