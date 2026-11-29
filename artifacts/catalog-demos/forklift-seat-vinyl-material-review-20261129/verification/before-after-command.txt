@@ -1,0 +1,2 @@
+Generated with PIL from before/forklift-truck.png and after/forklift-truck.png; each source preview is 512x512. Final after image was rendered by:
+npx tsx scripts/renderCatalogPreviews.ts forklift-truck

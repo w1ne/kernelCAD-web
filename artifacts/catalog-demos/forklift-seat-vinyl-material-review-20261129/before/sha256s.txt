@@ -1,0 +1,10 @@
+2b3513bf26b526d5f017469e6d1cf6013e9f063a60e8b866df502277bc22ebfe  artifacts/catalog-demos/forklift-seat-vinyl-material-review-20261129/before/forklift-truck.kcad.ts
+a9bec1aa7dfd806d7a521537e3cc4d44f56464408defa02e80cf02eec141dd90  artifacts/catalog-demos/forklift-seat-vinyl-material-review-20261129/before/forklift-truck.png
+008adc56ea8985e20f6dbd777abc9d34c8fd2520f7842ec8e17697f05aaf4a69  artifacts/catalog-demos/forklift-seat-vinyl-material-review-20261129/before/public-detail.html
+a9bec1aa7dfd806d7a521537e3cc4d44f56464408defa02e80cf02eec141dd90  artifacts/catalog-demos/forklift-seat-vinyl-material-review-20261129/before/public-preview.png
+8354c91d9032bbe31e6cc3b42f7da45d3b7668f97d897f83caa5d0a4a6fb9074  artifacts/catalog-demos/forklift-seat-vinyl-material-review-20261129/samples/belt-conveyor.png
+da9557684325eefa26e584d7226f7d3285e92af44d39353550ce7af88dd8b9be  artifacts/catalog-demos/forklift-seat-vinyl-material-review-20261129/samples/centrifugal-pump.png
+0110d3e71efcb5984a44446043cb1a22d7beea1906444014f80c935b7ac55d0a  artifacts/catalog-demos/forklift-seat-vinyl-material-review-20261129/samples/diesel-generator-set.png
+a9bec1aa7dfd806d7a521537e3cc4d44f56464408defa02e80cf02eec141dd90  artifacts/catalog-demos/forklift-seat-vinyl-material-review-20261129/samples/forklift-truck.png
+df4a685004c355d6d08514564cc7c5b9d15e281fdc617e42e14dfaad6d0459bd  artifacts/catalog-demos/forklift-seat-vinyl-material-review-20261129/samples/industrial-transformer.png
+ffb5edfd5c74c03ca0968fcd208d80e34a92d12c128d2e2c4dacac9350938bdd  artifacts/catalog-demos/forklift-seat-vinyl-material-review-20261129/before/index-row.json

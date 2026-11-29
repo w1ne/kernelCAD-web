@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-11-29",
+  "repository": "w1ne/kernelCAD-web",
+  "selection": [
+    "industrial-plant/belt-conveyor",
+    "industrial-plant/centrifugal-pump",
+    "industrial-plant/diesel-generator-set",
+    "industrial-plant/forklift-truck",
+    "industrial-plant/industrial-transformer"
+  ],
+  "openIssueQuery": "gh issue list --state open --limit 100 --json number,title,url",
+  "openPullRequestQuery": "gh pr list --state open --limit 100 --json number,title,headRefName,url",
+  "openTargetFound": false,
+  "openPullRequests": [],
+  "note": "The current catalog PR #1258 is merged. No open issue or PR targeted these five assets."
+}

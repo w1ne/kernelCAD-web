@@ -13,6 +13,13 @@ includes the five-preview ledger, before/after preview, regression, fresh index
 and inspected MP4. This is a visual catalog correction, not pressure or
 manufacturing validation.
 
+The Nov 29 forklift review gives the seat cushion and back their own vinyl
+control instead of grouping the upholstery with the tyres and floor mat. The
+four material controls remain body paint, frame steel, rubber and seat vinyl;
+the silver rims and LPG bottle retain their metal finish. Its
+[review bundle](../../../artifacts/catalog-demos/forklift-seat-vinyl-material-review-20261129/README.md)
+contains the five-preview ledger, before/after renders and material regression.
+
 The Nov 9 machine-detail follow-up refines the existing diesel generator,
 belt conveyor, and distribution transformer after preview review. Their
 material controls distinguish enclosure paint, radiator metal, rubber
@@ -157,7 +164,7 @@ fresh catalog index and inspected MP4. The branch is not deployed.
 | `gantry-crane` | Gantry crane | Mobile gantry crane with paired portal frames, caster trucks, crossbeam and chain hoist. | scale · steel · safety paint · rubber |
 | `jib-crane` | Jib crane | Floor-mounted jib crane with a base plate, mast, cantilevered boom, brace and chain block. | scale · steel · safety paint |
 | `electric-chain-hoist` | Electric chain hoist | Compact electric chain hoist with a trolley, chain fall, hook block and suspension eye. | scale · steel · safety paint |
-| `forklift-truck` | Forklift truck | Counterbalance LPG forklift at about real size: rounded counterweight, drive and steer tyres, two-stage mast with lift and tilt cylinders, carriage with load backrest and L-shaped tines, overhead guard, seat, steering and LPG bottle. | scale · body · frame · rubber · fittings |
+| `forklift-truck` | Forklift truck | Counterbalance LPG forklift at about real size: rounded counterweight, drive and steer tyres, two-stage mast with lift and tilt cylinders, carriage with load backrest and L-shaped tines, overhead guard, vinyl seat, steering and silver LPG bottle. | scale · body · frame steel · rubber · seat vinyl |
 | `electric-pallet-jack` | Electric pallet jack | Walk-behind electric pallet jack with twin forks, steer tiller, battery case and load rollers. | scale · steel · safety paint · rubber |
 | `scissor-lift-table` | Scissor lift table | Mobile scissor lift table with crossed lifting arms, platform deck, casters and control box. | scale · steel · safety paint · rubber |
 | `pallet-rack-bay` | Pallet rack bay | Warehouse pallet-rack bay with braced uprights, three beam levels and safety foot plates. | scale · steel · safety paint |
