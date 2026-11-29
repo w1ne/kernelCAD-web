@@ -1,6 +1,6 @@
 {
-  "date": "2026-11-19",
-  "scenario": "Fillet and chamfer refusals name the failing edge on the drafting-review mounting plate",
+  "date": "2026-11-29",
+  "scenario": "Fillet and chamfer refusals report known limiting edges and bounded-scan uncertainty",
   "testCommand": "npx vitest run tests/integration/examples/filletRefusalNamesEdge1588.test.ts src/modeling/backends/occt/lowerers/limitingEdges.test.ts --reporter=dot",
   "captureCommand": "python3 docs/demos/fillet-refusal-names-edge-20261119/capture_demo.py",
   "inspectionCommand": "python3 docs/demos/fillet-refusal-names-edge-20261119/inspect_demo.py",
@@ -10,9 +10,9 @@
     "codec": "h264",
     "pixelFormat": "yuv420p",
     "frameRate": 24,
-    "durationSeconds": 15,
+    "durationSeconds": 20,
     "slideDurationSeconds": 5,
-    "sampleSeconds": [2, 7, 12]
+    "sampleSeconds": [2, 7, 12, 17]
   },
-  "scope": "Local OCCT evaluation and regression tests; no deployed runtime."
+  "scope": "First three slides are local OCCT plate evaluations; fourth is a controlled bounded-probe diagnostic fixture using production helpers. No deployed runtime or hardware result is claimed."
 }

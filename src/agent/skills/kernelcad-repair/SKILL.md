@@ -84,9 +84,11 @@ Every candidate carries a real patch plus the geometry it was derived from:
 }
 ```
 
-Read `evidence` before applying. `maxFeasibleValueMm`, when present, is a
-radius the same-edge kernel probe built, so you can tell that limit from a
-geometric ceiling such as half the shortest edge.
+Read `evidence` before applying. `maxFeasibleValueMm`, when present, is the
+largest radius the kernel probe built for the selected edge set. For a
+single-edge selection, that is the same-edge limit; for multiple edges, do
+not treat it as each edge's individual limit or as a geometric ceiling such as
+half the shortest edge.
 
 A refused constant fillet or chamfer also names the edge that stops a larger
 size. `refuse.location.edge` and `details.failingEdgeRef` hold its
@@ -95,6 +97,11 @@ kind, length and midpoint. Each named edge failed alone at
 `details.failingEdgeProbeValue`. `details.failingEdgeStatus: 'interaction'`
 means every edge builds alone and the selected edges limit each other: split
 the selection, do not hunt for one edge.
+
+`details.failingEdgeStatus: 'incomplete'` means the bounded probe left some
+selected edges unchecked. Any edge selectors in that refusal are confirmed
+solo failures, but the list may be incomplete; narrow the selection before
+assuming the remaining edges build alone.
 
 ## Diagnostic kinds with automatic candidates
 

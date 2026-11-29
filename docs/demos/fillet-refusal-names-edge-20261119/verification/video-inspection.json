@@ -1,8 +1,8 @@
 {
   "video": "demo.mp4",
-  "sha256": "fe142f62505d40c1198534dc669f26255c03b1edcdaa5f8f13e031ed73383917",
-  "bytes": 140423,
-  "durationSeconds": 15.0,
+  "sha256": "d81837c925ecfc761d176f61aa66e122e5f18d2d56dee3e2e6570f4cd2071f10",
+  "bytes": 193459,
+  "durationSeconds": 20.0,
   "codec": "h264",
   "width": 1280,
   "height": 720,
@@ -10,7 +10,8 @@
   "sampleSeconds": [
     2,
     7,
-    12
+    12,
+    17
   ],
   "contactSheet": "video-contact-sheet.png"
 }

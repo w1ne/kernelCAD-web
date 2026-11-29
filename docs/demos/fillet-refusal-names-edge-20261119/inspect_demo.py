@@ -22,7 +22,7 @@ def main() -> None:
         "ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", str(VIDEO),
     ], text=True))
     stream = next(item for item in probe["streams"] if item.get("codec_type") == "video")
-    samples = [2, 7, 12]
+    samples = [2, 7, 12, 17]
     with tempfile.TemporaryDirectory(prefix="fillet-refusal-names-edge-") as tmp:
         thumbs: list[Image.Image] = []
         for second in samples:
@@ -32,16 +32,16 @@ def main() -> None:
                 "-i", str(VIDEO), "-frames:v", "1", "-update", "1", str(path),
             ], check=True)
             frame = Image.open(path).convert("RGB")
-            frame.thumbnail((400, 225))
+            frame.thumbnail((280, 158))
             thumbs.append(frame.copy())
 
-    sheet = Image.new("RGB", (1240, 280), "#101820")
+    sheet = Image.new("RGB", (1240, 220), "#101820")
     draw = ImageDraw.Draw(sheet)
     label_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 14)
     for i, (second, thumb) in enumerate(zip(samples, thumbs, strict=True)):
-        x = 20 + i * 410
+        x = 20 + i * 305
         sheet.paste(thumb, (x, 20))
-        draw.text((x, 250), f"sample at {second}s", font=label_font, fill="#edf3f6")
+        draw.text((x, 190), f"sample at {second}s", font=label_font, fill="#edf3f6")
     sheet.save(OUT / "video-contact-sheet.png")
 
     report = {

@@ -152,8 +152,8 @@
     "refusal": {
       "code": "feature.edge-feature.short-edges-skipped",
       "featureId": "fillet_1",
-      "message": "fillet skipped: all 4 target edges are shorter than 2 × radius = 80.00 mm",
-      "hint": "OCCT blend solver rejects fillet/chamfer radii larger than half the target edge length. Some edges were below 2 × radius and got skipped so the rest could chamfer. Either reduce the radius, refactor upstream booleans so target edges are longer, or scope your fillet/chamfer to a face/edge query that only matches the long edges. The largest radius that builds on these 4 edges is 34.8 mm (kernel probe). No single edge is the limit: each selected edge builds alone at radius 35 mm, so the selected edges limit each other (adjacent blends share a face). Split the selection or reduce radius on neighbouring edges.",
+      "message": "fillet refused: the kernel rejected the radius on the selection, and all 4 target edges are shorter than 2 × radius = 80.00 mm",
+      "hint": "No edge was filleted. Edge length alone does not set the limit: reduce the radius, scope the fillet to fewer edges, or change the upstream geometry. The largest radius that builds on these 4 edges is 34.8 mm (kernel probe). No single edge is the limit: each selected edge builds alone at radius 35 mm, so the selected edges limit each other (adjacent blends share a face). Split the selection or reduce radius on neighbouring edges.",
       "details": {
         "param": "radius",
         "requestedValue": 40,
@@ -170,12 +170,43 @@
     },
     "refuse": {
       "code": "feature.edge-feature.short-edges-skipped",
-      "message": "fillet skipped: all 4 target edges are shorter than 2 × radius = 80.00 mm",
+      "message": "fillet refused: the kernel rejected the radius on the selection, and all 4 target edges are shorter than 2 × radius = 80.00 mm",
       "location": {
         "featureId": "fillet_1",
         "param": "radius"
       },
-      "try": "OCCT blend solver rejects fillet/chamfer radii larger than half the target edge length. Some edges were below 2 × radius and got skipped so the rest could chamfer. Either reduce the radius, refactor upstream booleans so target edges are longer, or scope your fillet/chamfer to a face/edge query that only matches the long edges. The largest radius that builds on these 4 edges is 34.8 mm (kernel probe). No single edge is the limit: each selected edge builds alone at radius 35 mm, so the selected edges limit each other (adjacent blends share a face). Split the selection or reduce radius on neighbouring edges."
+      "try": "No edge was filleted. Edge length alone does not set the limit: reduce the radius, scope the fillet to fewer edges, or change the upstream geometry. The largest radius that builds on these 4 edges is 34.8 mm (kernel probe). No single edge is the limit: each selected edge builds alone at radius 35 mm, so the selected edges limit each other (adjacent blends share a face). Split the selection or reduce radius on neighbouring edges."
+    }
+  },
+  {
+    "label": "bounded 37-edge probe fixture",
+    "exitCode": 1,
+    "errorCodes": [
+      "feature.kernel-failed"
+    ],
+    "refusal": {
+      "code": "feature.kernel-failed",
+      "featureId": "fillet_2",
+      "message": "OCCT fillet failed",
+      "hint": "Use radius ≤ 2 mm. Limiting-edge check was incomplete: 32 of 37 selected edges were probed at radius 3 mm. Known limiting edge that failed alone: @kc[fillet_1/edge/s254a3cdbec0aae67] (LINE, 58 mm long, midpoint (100, 35, 12)). 5 edges were not probed, so additional limiting edges may be unreported. Narrow the selection and retry.",
+      "details": {
+        "maxFeasibleValue": 2,
+        "failingEdgeStatus": "incomplete",
+        "failingEdgeCount": 1,
+        "failingEdgeProbeValue": 3,
+        "failingEdgeProbeAttempts": 32,
+        "failingEdgeUnprobed": 5,
+        "failingEdgeId": "s254a3cdbec0aae67",
+        "failingEdgeLocator": "LINE, 58 mm long, midpoint (100, 35, 12)",
+        "failingEdgeRef": "@kc[fillet_1/edge/s254a3cdbec0aae67]",
+        "failingEdgeIds": "s254a3cdbec0aae67"
+      }
+    },
+    "fixture": {
+      "selected": 37,
+      "probed": 32,
+      "confirmedLimitingEdges": 1,
+      "unprobed": 5
     }
   }
 ]
