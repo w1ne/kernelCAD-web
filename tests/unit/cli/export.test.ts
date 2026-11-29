@@ -30,6 +30,13 @@ return arm.model();
 describe('export command', () => {
   beforeAll(async () => { await initOcct(); });
 
+  it('documents BREP export and its quality gate in command help', () => {
+    const command = exportCommand();
+    expect(command.description()).toContain('native BREP');
+    expect(command.options.find((option) => option.long === '--quality-gate')?.description)
+      .toContain('stl/step/brep/3mf');
+  });
+
   it('exports STL for a valid script', async () => {
     const tmp = mkdtempSync(join(tmpdir(), 'kcad-test-'));
     const file = join(tmp, 'demo.kcad.ts');

@@ -50,7 +50,7 @@ export interface ExportModelInput {
   options?: ModelExportOptions;
   /** Skip the default STL/STEP validity and watertightness gates. */
   no_verify?: boolean;
-  /** Geometry-quality gate for stl/step/3mf/obj/ply/gcode: 'warn' (default), 'block' or 'off'. */
+  /** Geometry-quality gate for stl/step/brep/3mf/obj/ply/gcode: 'warn' (default), 'block' or 'off'. */
   qualityGate?: QualityGateMode;
   /** Gate threshold override: faces below this BREP area (mm²) are tiny. Default 0.01. */
   tiny_face_area_mm2?: number;

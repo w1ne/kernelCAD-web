@@ -155,7 +155,7 @@ export const referenceExportToolEntries: ToolRegistryEntry[] = [
             type: 'string',
             enum: ['warn', 'block', 'off'],
             default: 'warn',
-            description: "Geometry-quality gate for stl/step/3mf/obj/ply/gcode (both targets): 'warn' exports and reports geometryQuality + warn diagnostics, 'block' fails the export (nothing written) when tiny faces or short edges are found, 'off' skips it.",
+            description: "Geometry-quality gate for stl/step/brep/3mf/obj/ply/gcode (both targets): 'warn' exports and reports geometryQuality + warn diagnostics, 'block' fails the export (nothing written) when tiny faces or short edges are found, 'off' skips it.",
           },
           tiny_face_area_mm2: { type: 'number', minimum: 0, description: 'Quality gate threshold: faces with BREP area below this (mm²) are tiny. Default 0.01; 0 disables.' },
           short_edge_length_mm: { type: 'number', minimum: 0, description: 'Quality gate threshold: edges shorter than this (mm) are short. Default 0.1; 0 disables.' },

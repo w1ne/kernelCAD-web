@@ -20,7 +20,7 @@ export interface QualityGateCliOpts {
 /** Register the gate flags on an export command. */
 export function addQualityGateOptions(cmd: Command): Command {
   return cmd
-    .option('--quality-gate <mode>', `geometry-quality gate for stl/step/3mf/obj/ply/gcode: ${QUALITY_GATE_MODES.join(' | ')} (default warn)`)
+    .option('--quality-gate <mode>', `geometry-quality gate for stl/step/brep/3mf/obj/ply/gcode: ${QUALITY_GATE_MODES.join(' | ')} (default warn)`)
     .option('--tiny-face-area-mm2 <n>', 'quality gate: faces below this BREP area are tiny (default 0.01)', Number)
     .option('--short-edge-length-mm <n>', 'quality gate: edges below this length are short (default 0.1)', Number);
 }
