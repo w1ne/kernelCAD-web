@@ -214,7 +214,15 @@ async function bisectBracket<S>(
     const mid = (a + b) / 2;
     const measured = await measure(mid, seed);
     samplesTaken++;
-    if (measured === undefined) break;
+    if (measured === undefined) {
+      // Closed-loop walks can stop before reaching a refinement value. Keep
+      // the coarse bracket, but do not let the unmeasured pose read as clear.
+      noteUnknown(
+        { hits: new Map(), unknownPairs: new Map(), unknownReason: 'joint closure could not reach the refinement pose' },
+        mid,
+      );
+      break;
+    }
     const { state } = measured;
     noteHits(state, mid);
     if (state.unknownReason !== undefined || state.unknownPairs.has(key)) {
