@@ -19,7 +19,7 @@ The demo shows checked-in source and a local software render. It does not show p
 | Target asset quality gate | Pass: at least two named material knobs and a preset block |
 | Whole catalog quality report | 2,396/2,402 pass (99.75%); six unchanged assets fail the gate |
 | Catalog preview and index regeneration | Pass; 2,402 assets, with 2,396/2,402 quality checks passing (99.75%); index source hash matches the edited source |
-| Catalog integration suite | Partial: 389/391 pass across 232/234 files. Two unrelated source-backed previews timed out during Playwright attachment to the existing 9222 Chrome session. No new browser was launched or installed. |
+| Catalog integration suite | Partial: latest full rerun passed 389/391 tests across 232/234 files in 725.38s. The same two unrelated source-backed preview checks timed out after connecting to the existing 9222 Chrome websocket; a serial retry also timed out on those two checks. No new browser was launched. |
 | Public page | Not deployed; the checked live page still has the prior 468-triangle description and preview |
 
 The failed global quality entries are listed by `python3 scripts/checkCatalogQuality.py --fix-list`; none is the edited pressure vessel. Concise run summaries and the focused test output are in `verification/`.
@@ -35,4 +35,4 @@ npx eslint catalog/kits/industrial-plant/ tests/integration/catalog/horizontalPr
 PW_CDP_URL=http://127.0.0.1:9222 npx vitest run tests/integration/catalog/
 ```
 
-`catalog/index.json` is generated and was rebuilt after rendering. The catalog-wide source/index check passed. The integration run was partial because two unrelated preview tests timed out during attachment to the existing browser session; the concise result is in `verification/catalog-integration.txt`.
+`catalog/index.json` is generated and was rebuilt after rendering. The catalog-wide source/index check passed. The latest broad run and serial retry are summarized in `verification/catalog-integration-latest.txt`; the earlier full transcript remains in `verification/catalog-integration.txt`.

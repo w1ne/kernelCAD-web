@@ -92,21 +92,29 @@ describe('industrial-plant/horizontal-pressure-vessel materials', () => {
       expect(colors.every(matches(expected)), `${part} material`).toBe(true);
     }
 
-    const gaugeCaseNode = nodes.find((node) => node.getName() === 'pressure-gauge-case');
-    expect(gaugeCaseNode).toBeDefined();
-    const world = gaugeCaseNode!.getWorldMatrix();
-    const gaugeCasePoints = gaugeCaseNode!.getMesh()!.listPrimitives().flatMap((primitive) => {
-      const position = primitive.getAttribute('POSITION');
-      if (position === null) return [];
-      return Array.from({ length: position.getCount() }, (_, index) => {
-        const point = position.getElement(index, []);
-        return [
-          world[0]! * point[0]! + world[4]! * point[1]! + world[8]! * point[2]! + world[12]!,
-          world[1]! * point[0]! + world[5]! * point[1]! + world[9]! * point[2]! + world[13]!,
-          world[2]! * point[0]! + world[6]! * point[1]! + world[10]! * point[2]! + world[14]!,
-        ];
+    const worldPoints = (part: string) => {
+      const node = nodes.find((candidate) => candidate.getName() === part);
+      expect(node, part).toBeDefined();
+      const world = node!.getWorldMatrix();
+      return node!.getMesh()!.listPrimitives().flatMap((primitive) => {
+        const position = primitive.getAttribute('POSITION');
+        if (position === null) return [];
+        return Array.from({ length: position.getCount() }, (_, index) => {
+          const point = position.getElement(index, []);
+          return [
+            world[0]! * point[0]! + world[4]! * point[1]! + world[8]! * point[2]! + world[12]!,
+            world[1]! * point[0]! + world[5]! * point[1]! + world[9]! * point[2]! + world[13]!,
+            world[2]! * point[0]! + world[6]! * point[1]! + world[10]! * point[2]! + world[14]!,
+          ];
+        });
       });
-    });
-    expect(Math.max(...gaugeCasePoints.map((point) => point[2]!))).toBeGreaterThan(0.24);
+    };
+    const gaugeCaseOutward = worldPoints('pressure-gauge-case').map((point) => point[2]!);
+    expect(Math.min(...gaugeCaseOutward)).toBeCloseTo(0.22, 2);
+    expect(Math.max(...gaugeCaseOutward)).toBeGreaterThan(0.24);
+
+    const gaugeStemOutward = worldPoints('gauge-stem').map((point) => point[2]!);
+    expect(Math.min(...gaugeStemOutward)).toBeLessThan(0.22);
+    expect(Math.max(...gaugeStemOutward)).toBeGreaterThan(0.22);
   }, 120_000);
 });
