@@ -5,7 +5,7 @@ import { geometryBox, optimalBoundsOf } from './backendBounds';
 import { curvedFaceBounds, withSplineFaceBounds } from './splineFaceBounds';
 import { getOC } from 'replicad';
 import type { ShapeBackend, BackendTarget } from '../backend';
-import type { Vec3, PlaneSpec, CardinalPlane } from '../../../shared/intent/types';
+import type { Vec3, MirrorPlaneSpec, CardinalPlane } from '../../../shared/intent/types';
 import type { RuntimeMesh } from '../runtimeMesh';
 import type { SketchCommand } from '../../../shared/capture/sketchCommand';
 import { isSameEdge } from './edgeQueries';
@@ -872,7 +872,7 @@ export class OcctBackend implements ShapeBackend {
    *   the source touches the mirror plane, producing zero-thickness
    *   intersections).
    */
-  mirror(plane: PlaneSpec): OcctBackend {
+  mirror(plane: MirrorPlaneSpec): OcctBackend {
     const originalClone = this.shape.clone();
     const originalForUnion = new OcctBackend(originalClone);
     // Reflection consumes its input handle; keep the cached source alive.
@@ -897,11 +897,10 @@ export class OcctBackend implements ShapeBackend {
    * back. This is equivalent to reflecting across the plane x = offset,
    * which maps x' = 2*offset - x.
    *
-   * @param plane Cardinal plane ('xy' | 'xz' | 'yz') or
-   *              { plane: '<cardinal>', offset: number } for a parallel
-   *              plane at the given offset along the plane's normal axis.
+   * @param plane Cardinal plane ('xy' | 'xz' | 'yz'), an offset parallel
+   *              cardinal plane, or an arbitrary { origin, normal } plane.
    */
-  reflect(plane: PlaneSpec): OcctBackend {
+  reflect(plane: MirrorPlaneSpec): OcctBackend {
     // Map kernelCAD cardinal names to Replicad's PlaneName (uppercase).
     const cardinalToReplicad: Record<CardinalPlane, 'XY' | 'XZ' | 'YZ'> = {
       xy: 'XY',
@@ -912,6 +911,15 @@ export class OcctBackend implements ShapeBackend {
     if (typeof plane === 'string') {
       const replicadPlane = cardinalToReplicad[plane];
       return new OcctBackend(this.shape.mirror(replicadPlane) as ReplicadShape3D);
+    }
+
+    if ('origin' in plane && 'normal' in plane) {
+      const replicadPlane = new replicad.Plane(plane.origin, null, plane.normal);
+      try {
+        return new OcctBackend(this.shape.mirror(replicadPlane) as ReplicadShape3D);
+      } finally {
+        replicadPlane.delete();
+      }
     }
 
     // Offset form: reflect across a cardinal plane translated by `offset` along

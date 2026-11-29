@@ -214,7 +214,7 @@ Move a body into position, mirror it, or repeat it.
 | `Shape.reflect(plane: 'xy' \| 'xz' \| 'yz' \| { plane: 'xy' \| 'xz' \| 'yz'; offset: number }) => Shape` | Reflect (pure rigid-body transformation) across a cardinal plane or an offset parallel plane. |
 | `Sketch.reflect(axis: 'x' \| 'y' \| { axis: 'x' \| 'y'; offset: Editable<number> }) => Sketch` | Reflect this sketch's path across an axis, returning a new Sketch. |
 | `Sketch.reflect(axis: 'x' \| 'y' \| { axis: 'x' \| 'y'; offset: number }) => Sketch` | Reflect this sketch's path across an axis, returning a new Sketch. |
-| `Shape.mirror(plane: 'xy' \| 'xz' \| 'yz' \| { plane: 'xy' \| 'xz' \| 'yz'; offset: number }) => Shape` | Boolean union of the source and its reflection across a cardinal plane. |
+| `Shape.mirror(plane: 'xy' \| 'xz' \| 'yz' \| { plane: 'xy' \| 'xz' \| 'yz'; offset: number } \| { origin: Vec3; normal: Vec3 }) => Shape` | Boolean union of the source and its reflection across a cardinal plane, an offset cardinal plane, or a plane through origin with the given non-zero normal. |
 | `Shape.patternLinear({ count, direction, spacing }) => Shape` | Repeat this shape in a linear array. |
 | `Shape.patternGrid({ x: { count, direction, spacing }, y: { count, direction, spacing } }) => Shape` | Repeat this shape in a two-axis grid. |
 | `Shape.patternCircular({ count, axis: [x, y, z] \| 'X' \| 'Y' \| 'Z' \| '-X' \| '-Y' \| '-Z', angleDeg?, pivot? }) => Shape` | Repeat this shape around an axis line (a bolt circle on an XY plate is `axis: 'Z'`). |

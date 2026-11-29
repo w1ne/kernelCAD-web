@@ -715,9 +715,10 @@ shape, not a copy.
 // Symmetry operations:
 // Pure reflection across a cardinal plane (no union — volume unchanged, handedness flipped):
 .reflect(plane: 'xy' | 'xz' | 'yz' | { plane: 'xy' | 'xz' | 'yz'; offset: number }): Shape
-// Boolean union of the source and its reflection — produces a symmetric part:
-.mirror(plane: 'xy' | 'xz' | 'yz' | { plane: 'xy' | 'xz' | 'yz'; offset: number }): Shape
-// mirror and reflect reject any plane-object key other than plane and offset.
+// Boolean union of the source and its reflection — produces a symmetric part.
+// The vector form uses a point on the plane and a finite, non-zero normal:
+.mirror(plane: 'xy' | 'xz' | 'yz' | { plane: 'xy' | 'xz' | 'yz'; offset: number } | { origin: [number, number, number]; normal: [number, number, number] }): Shape
+// mirror rejects unknown keys in either plane-object form; reflect stays cardinal-only.
 
 // Mechanical patterns:
 .patternLinear({ count, direction, spacing }: { count: number; direction: [number, number, number]; spacing: number }): Shape

@@ -113,6 +113,10 @@ export type { SurfaceId } from './surfaceRecord';
 
 export type CardinalPlane = 'xy' | 'xz' | 'yz';
 export type PlaneSpec = CardinalPlane | { plane: CardinalPlane; offset?: number };
+/** Plane accepted by the solid mirror feature. `origin` is any point on the
+ * plane and `normal` sets its orientation. The older cardinal forms remain
+ * valid and keep their existing meaning. */
+export type MirrorPlaneSpec = PlaneSpec | { origin: Vec3; normal: Vec3 };
 
 export type SketchAxis = 'x' | 'y';
 export type AxisSpec =
@@ -392,4 +396,25 @@ export function isValidPlaneSpec(value: unknown): value is PlaneSpec {
     return true;
   }
   return false;
+}
+
+export function isValidMirrorPlaneSpec(value: unknown): value is MirrorPlaneSpec {
+  if (isValidPlaneSpec(value)) return true;
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return false;
+
+  const plane = value as Record<string, unknown>;
+  if (Object.keys(plane).length !== 2 || !Object.hasOwn(plane, 'origin') || !Object.hasOwn(plane, 'normal')) {
+    return false;
+  }
+  const origin = finitePlaneVector(plane.origin);
+  const normal = finitePlaneVector(plane.normal);
+  if (!origin || !normal) return false;
+  const normalLength = Math.hypot(normal[0], normal[1], normal[2]);
+  return Number.isFinite(normalLength) && normalLength > 1e-12;
+}
+
+function finitePlaneVector(value: unknown): Vec3 | undefined {
+  if (!Array.isArray(value) || value.length !== 3) return undefined;
+  if (!value.every((component) => typeof component === 'number' && Number.isFinite(component))) return undefined;
+  return value as Vec3;
 }

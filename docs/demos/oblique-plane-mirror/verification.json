@@ -1,0 +1,55 @@
+{
+  "capturedAtUtc": "2026-11-29T23:29:49.391Z",
+  "source": "examples/cookbook-parity/oblique-plane-mirror.kcad.ts",
+  "sourceSha256": "9b3e83817eed9b4ce9a2374f0e227e4f8a19c5ea8804f1fb065c28914b1ddcdf",
+  "kernel": "local OCCT replay",
+  "browserOrGpuUsed": false,
+  "diagnostics": [],
+  "half": {
+    "volumeMm3": 2368,
+    "topologicallyValid": true
+  },
+  "result": {
+    "volumeMm3": 4736.000000000002,
+    "expectedVolumeMm3": 4736,
+    "solidCount": 1,
+    "topologicallyValid": true,
+    "faceCount": 9,
+    "exactBoundsMm": {
+      "min": [
+        -7.000000000000007,
+        -20.000000000000007,
+        0
+      ],
+      "max": [
+        21,
+        8,
+        8
+      ]
+    },
+    "meshBoundsMm": {
+      "min": [
+        -7,
+        -20,
+        0
+      ],
+      "max": [
+        21,
+        8,
+        8
+      ]
+    }
+  },
+  "meshedFeatureCount": 2,
+  "failedFeatureIds": [],
+  "renderer": "software z-buffered triangle rasterizer using sharp; triangles from local OCCT feature meshing",
+  "settings": {
+    "width": 1280,
+    "height": 720,
+    "fps": 12,
+    "durationSeconds": 8,
+    "codec": "H.264",
+    "pixelFormat": "yuv420p"
+  },
+  "videoClaims": "Local replay and geometry validation only. Not simulation, deployed behavior, or hardware acceptance."
+}
