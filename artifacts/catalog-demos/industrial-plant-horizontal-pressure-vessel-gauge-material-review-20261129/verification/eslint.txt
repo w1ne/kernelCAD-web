@@ -1,3 +1,2 @@
 Command: npx eslint catalog/kits/industrial-plant/ tests/integration/catalog/horizontalPressureVesselMaterials.test.ts
-Exit status: 0
-Output: none
+Result: PASS

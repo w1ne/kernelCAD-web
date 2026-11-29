@@ -1,1 +1,5 @@
-catalog/kits/industrial-plant/roller-conveyor-line.kcad.ts
+Check: isolated copy of catalog/kits/industrial-plant/horizontal-pressure-vessel.kcad.ts
+Command: python3 scripts/checkCatalogQuality.py --root <temporary-root>
+Result:
+
+  1/1 assets pass (100.00%; 1 rich kits, 0 thin kits)

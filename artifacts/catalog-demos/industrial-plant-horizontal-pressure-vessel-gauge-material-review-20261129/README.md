@@ -18,8 +18,8 @@ The demo shows checked-in source and a local software render. It does not show p
 | ESLint for the industrial-plant kit and changed test | Pass |
 | Target asset quality gate | Pass: at least two named material knobs and a preset block |
 | Whole catalog quality report | 2,396/2,402 pass (99.75%); six unchanged assets fail the gate |
-| Catalog preview and index regeneration | Pass; catalog remains at 2,402 assets and index source hash matches the edited source |
-| Catalog integration suite | Partial: 389/391 pass. Two unrelated source-backed preview tests could not attach Playwright to either existing Chrome/CDP session and timed out. No browser was launched or installed. |
+| Catalog preview and index regeneration | Pass; 2,402 assets, with 2,396/2,402 quality checks passing (99.75%); index source hash matches the edited source |
+| Catalog integration suite | Partial: 389/391 pass across 232/234 files. Two unrelated source-backed previews timed out during Playwright attachment to the existing 9222 Chrome session. No new browser was launched or installed. |
 | Public page | Not deployed; the checked live page still has the prior 468-triangle description and preview |
 
 The failed global quality entries are listed by `python3 scripts/checkCatalogQuality.py --fix-list`; none is the edited pressure vessel. Concise run summaries and the focused test output are in `verification/`.
@@ -27,12 +27,12 @@ The failed global quality entries are listed by `python3 scripts/checkCatalogQua
 ## Reproduction
 
 ```bash
-npx vitest run tests/integration/catalog/horizontalPressureVesselMaterials.test.ts
-npx eslint catalog/kits/industrial-plant/ tests/integration/catalog/horizontalPressureVesselMaterials.test.ts
-python3 scripts/checkCatalogQuality.py
-npx vitest run tests/integration/catalog/
 npx tsx scripts/renderCatalogPreviews.ts horizontal-pressure-vessel
 npx tsx scripts/buildAssetCatalog.ts
+python3 scripts/checkCatalogQuality.py
+npx vitest run tests/integration/catalog/horizontalPressureVesselMaterials.test.ts
+npx eslint catalog/kits/industrial-plant/ tests/integration/catalog/horizontalPressureVesselMaterials.test.ts
+PW_CDP_URL=http://127.0.0.1:9222 npx vitest run tests/integration/catalog/
 ```
 
-`catalog/index.json` is generated and was rebuilt after rendering. The integration run was partial because two unrelated tests could not attach to the existing browser session; the concise result is in `verification/catalog-integration.txt`.
+`catalog/index.json` is generated and was rebuilt after rendering. The catalog-wide source/index check passed. The integration run was partial because two unrelated preview tests timed out during attachment to the existing browser session; the concise result is in `verification/catalog-integration.txt`.

@@ -3,7 +3,7 @@
   "targetChecksPass": true,
   "checks": {
     "focusedTest": "PASS (1/1): horizontalPressureVesselMaterials.test.ts",
-    "integration": "PARTIAL (389/391 tests, 232/234 files passed); two unrelated preview tests could not attach Playwright to either existing Chrome/CDP endpoint and timed out",
+    "integration": "PARTIAL (389/391 tests, 232/234 files passed; 713.80s); two unrelated standard-components preview tests timed out during Playwright connectOverCDP to existing Chrome port 9222; the catalog-wide source/index check passed",
     "eslint": "PASS: catalog/kits/industrial-plant/ and the changed regression test",
     "catalogQuality": "PASS for the edited asset (2 named material controls, 2 presets); global is 2396/2402 (99.75%), with six unchanged failing assets",
     "catalogIndex": "PASS: regenerated; sourceSha256 matches source; preview present; 742 triangles under 1400 budget; 2402 asset count unchanged",

@@ -1,11 +1,10 @@
 
-Command: npx vitest run tests/integration/catalog/horizontalPressureVesselMaterials.test.ts
-Exit status: 0
+ RUN  v4.0.18 /data/worktrees/legacy-migrated/kernelcad-catalog-2000
 
- ✓ tests/integration/catalog/horizontalPressureVesselMaterials.test.ts (1 test) 614ms
-     ✓ uses steel for the heads and carbon-steel nozzle necks  325ms
+ ✓ tests/integration/catalog/horizontalPressureVesselMaterials.test.ts (1 test) 649ms
+     ✓ uses steel for the heads and carbon-steel nozzle necks  341ms
 
  Test Files  1 passed (1)
       Tests  1 passed (1)
-   Start at  13:24:17
-   Duration  6.15s (transform 4.28s, setup 100ms, import 5.30s, tests 614ms, environment 0ms)
+   Start at  15:10:56
+   Duration  12.05s (transform 5.80s, setup 574ms, import 6.51s, tests 649ms, environment 0ms)

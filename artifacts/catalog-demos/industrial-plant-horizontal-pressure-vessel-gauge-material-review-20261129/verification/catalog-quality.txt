@@ -1,3 +1,6 @@
+Command: python3 scripts/checkCatalogQuality.py
+Result: MIXED — exit 1 because six unchanged assets remain below the gate.
+
   MIXED  grid-substation              79/80   material-controls/asset=3.10
   MIXED  industrial-plant             59/60   material-controls/asset=2.83
   MIXED  standard-components          46/50   material-controls/asset=2.44
