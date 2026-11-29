@@ -30,9 +30,10 @@ export interface LimitingEdge {
 }
 
 export interface LimitingEdgeReport {
-  /** `named`: these edges fail alone. `interaction`: every probed edge builds
-   *  alone, so the selected edges limit each other. */
-  status: 'named' | 'interaction';
+  /** `named`: these edges fail alone. `interaction`: every selected edge was
+   *  probed and builds alone, so the selected edges limit each other.
+   *  `incomplete`: the probe bound left selected edges unchecked. */
+  status: 'named' | 'interaction' | 'incomplete';
   edges: LimitingEdge[];
   /** Value (mm) each edge was tried at. */
   probeValue: number;
@@ -85,11 +86,12 @@ export function findLimitingEdges<E>(
   if (edges.length === 1) return { status: 'named', limiting: [edges[0]!], attempts: 0, unprobed: 0 };
   const shortestFirst = [...edges].sort((a, b) => lengthOf(a) - lengthOf(b)).slice(0, MAX_SOLO_EDGE_PROBES);
   const limiting = shortestFirst.filter((edge) => !buildsAlone(edge, probeValue));
+  const unprobed = edges.length - shortestFirst.length;
   return {
-    status: limiting.length > 0 ? 'named' : 'interaction',
+    status: limiting.length > 0 ? 'named' : unprobed > 0 ? 'incomplete' : 'interaction',
     limiting,
     attempts: shortestFirst.length,
-    unprobed: edges.length - shortestFirst.length,
+    unprobed,
   };
 }
 
@@ -112,9 +114,12 @@ export function limitingEdgeReport(
 }
 
 function limitingEdgeText(report: LimitingEdgeReport, param: string, selected: number): string {
+  if (report.status === 'incomplete') {
+    const noun = report.unprobed === 1 ? 'edge was' : 'edges were';
+    return `Limiting-edge check was incomplete: the ${report.attempts} shortest of ${selected} selected edges build alone at ${param} ${fmt(report.probeValue)} mm, but ${report.unprobed} ${noun} not probed, so the limiting edge could not be identified. Narrow the selection and retry.`;
+  }
   if (report.status === 'interaction') {
-    const scope = report.unprobed > 0 ? `each of the ${report.attempts} shortest selected edges` : 'each selected edge';
-    return `No single edge is the limit: ${scope} builds alone at ${param} ${fmt(report.probeValue)} mm, so the selected edges limit each other (adjacent blends share a face). Split the selection or reduce ${param} on neighbouring edges.`;
+    return `No single edge is the limit: each selected edge builds alone at ${param} ${fmt(report.probeValue)} mm, so the selected edges limit each other (adjacent blends share a face). Split the selection or reduce ${param} on neighbouring edges.`;
   }
   const named = report.edges.slice(0, MAX_NAMED_EDGES).map((e) => `${e.ref ?? e.id} (${e.locator})`).join('; ');
   const more = report.edges.length > MAX_NAMED_EDGES ? `; and ${report.edges.length - MAX_NAMED_EDGES} more` : '';
