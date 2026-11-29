@@ -134,7 +134,7 @@ export interface DrawingFeatureModel {
 }
 
 // A body with more than MESH_FACET_MIN triangular faces came from a mesh
-// (lib.fromSTL / fromOBJ / from3MF): those faces are facets, not designed
+// (lib.fromSTL / fromOBJ / fromPLY / from3MF): those faces are facets, not designed
 // features, so they are not recognised. The SO-100 arm's 65k STL facets took
 // 50 s and ~760 MB of JS heap to classify into nothing usable.
 export { MESH_FACET_MIN };

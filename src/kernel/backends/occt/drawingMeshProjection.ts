@@ -3,7 +3,7 @@
 // src/kernel/backends/occt/drawingMeshProjection.ts
 //
 // Hidden-line projection on triangles, for drawing sources built from meshes
-// (lib.fromSTL / fromOBJ / from3MF bodies, where every face is a triangle
+// (lib.fromSTL / fromOBJ / fromPLY / from3MF bodies, where every face is a triangle
 // facet) or too large for exact HLR.
 //
 // OCCT's B-rep HLR treats each facet as a surface. The SO-100 arm's 65k

@@ -273,6 +273,20 @@ lib.fromOBJ(path: string, opts?: {
   maxTriangles?: number;  // triangles after triangulation (default 200000)
 }): Promise<Shape>;
 
+// ASCII or binary little-endian PLY polygon mesh -> validated faceted B-rep
+// solids. PLY has no standard length unit here; coordinates are read as mm.
+// Planar simple polygons are ear-clipped, including non-convex caps. Scalar
+// vertex/face attributes (colours, normals, material ids) are ignored. Only
+// vertex and face elements are supported; faces use a vertex_indices or
+// vertex_index list. Non-planar/self-intersecting polygons, open, non-manifold
+// or inward-facing meshes, unsupported elements and big-endian encoding fail.
+// metadata.triangleCount counts triangles after triangulation;
+// metadata.faceCount counts the source polygon faces.
+lib.fromPLY(path: string, opts?: {
+  tolerance?: number;     // vertex-merge tolerance, mm (default 1e-6)
+  maxTriangles?: number;  // triangles after triangulation (default 200000)
+}): Promise<Shape>;
+
 // ASCII DXF 2D profiles — returns Sketch[] ordered by descending enclosed
 // area so the caller can choose which regions are outlines, holes or parts.
 // LINE / ARC / CIRCLE / planar ELLIPSE / LWPOLYLINE / POLYLINE and closed,
