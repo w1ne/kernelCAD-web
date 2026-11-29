@@ -1,0 +1,59 @@
+
+ RUN  v4.0.18 /data/worktrees/legacy-migrated/kernelcad-catalog-2000
+
+ ❯ tests/integration/catalog/dinRailEndStopFidelity.test.ts (5 tests | 1 failed) 32060ms
+     × committed source-backed 4:3 preview matches the native CAD publishing preset 30718ms
+     ✓ has under-lip geometry, actual open channel, transverse stop and separate slotted screw 257ms
+     ✓ rejects a solid foot presented as a clip 216ms
+     ✓ rejects missing opposite retaining hooks 191ms
+     ✓ preserves rail envelope features across both scale presets  424ms
+ ❯ tests/integration/catalog/hoseBarbFidelity.test.ts (5 tests | 1 failed) 31314ms
+     × committed source-backed 4:3 preview matches the native CAD publishing preset 30619ms
+     ✓ standard: three tapered retention lips, one through-bored connected body and hex wrench 108ms
+     ✓ compact: three tapered retention lips, one through-bored connected body and hex wrench 111ms
+     ✓ large: three tapered retention lips, one through-bored connected body and hex wrench 109ms
+     ✓ original source has three separate cylindrical collars, not tapered connected barbs 84ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/catalog/dinRailEndStopFidelity.test.ts > illustrative TH35 DIN rail end stop geometry > committed source-backed 4:3 preview matches the native CAD publishing preset
+Error: Manufacturing preview failed for /data/worktrees/legacy-migrated/kernelcad-catalog-2000/catalog/kits/standard-components/din-rail-end-stop.kcad.ts: render_preview: browserType.connectOverCDP: Timeout 30000ms exceeded.
+Call log:
+[2m  - <ws preparing> retrieving websocket url from http://127.0.0.1:9223[22m
+[2m  - <ws connecting> ws://127.0.0.1:9223/devtools/browser/fabfdfbb-2903-4e7c-922c-e1be5a53ec6d[22m
+[2m  - <ws connected> ws://127.0.0.1:9223/devtools/browser/fabfdfbb-2903-4e7c-922c-e1be5a53ec6d[22m
+
+ ❯ renderManufacturingCatalogPreview scripts/lib/manufacturingCatalogPreview.ts:35:13
+     33|     const hero = result.images.find(image => image.name === 'hero');
+     34|     if (!result.ok || result.mechanism === 'broken' || !hero) {
+     35|       throw new Error(`Manufacturing preview failed for ${source}: ${r…
+       |             ^
+     36|     }
+     37|     const png = readFileSync(hero.path);
+ ❯ tests/integration/catalog/dinRailEndStopFidelity.test.ts:65:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/integration/catalog/hoseBarbFidelity.test.ts > illustrative hose barb adapter real tapered lips and bore > committed source-backed 4:3 preview matches the native CAD publishing preset
+Error: Manufacturing preview failed for /data/worktrees/legacy-migrated/kernelcad-catalog-2000/catalog/kits/standard-components/hose-barb-adapter.kcad.ts: render_preview: browserType.connectOverCDP: Timeout 30000ms exceeded.
+Call log:
+[2m  - <ws preparing> retrieving websocket url from http://127.0.0.1:9223[22m
+[2m  - <ws connecting> ws://127.0.0.1:9223/devtools/browser/fabfdfbb-2903-4e7c-922c-e1be5a53ec6d[22m
+[2m  - <ws connected> ws://127.0.0.1:9223/devtools/browser/fabfdfbb-2903-4e7c-922c-e1be5a53ec6d[22m
+
+ ❯ renderManufacturingCatalogPreview scripts/lib/manufacturingCatalogPreview.ts:35:13
+     33|     const hero = result.images.find(image => image.name === 'hero');
+     34|     if (!result.ok || result.mechanism === 'broken' || !hero) {
+     35|       throw new Error(`Manufacturing preview failed for ${source}: ${r…
+       |             ^
+     36|     }
+     37|     const png = readFileSync(hero.path);
+ ❯ tests/integration/catalog/hoseBarbFidelity.test.ts:93:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 8 passed (10)
+   Start at  11:41:23
+   Duration  71.30s (transform 5.35s, setup 103ms, import 7.57s, tests 63.37s, environment 0ms)

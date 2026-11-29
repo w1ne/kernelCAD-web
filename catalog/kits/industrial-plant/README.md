@@ -107,7 +107,7 @@ fresh catalog index and inspected MP4. The branch is not deployed.
 | id | asset | description | knobs |
 | --- | --- | --- | --- |
 | `vertical-storage-tank` | Vertical storage tank | Vertical liquid storage tank with a domed-looking roof, service ladder and foundation legs. | scale · steel · safety paint |
-| `horizontal-pressure-vessel` | Horizontal pressure vessel | Horizontal pressure vessel on saddle supports with end flanges, top nozzles and a service gauge. | scale · steel · safety paint · gauge glass |
+| `horizontal-pressure-vessel` | Horizontal pressure vessel | Horizontal pressure vessel on saddle supports with end flanges, top nozzles and an externally mounted dial gauge with a steel case, light dial and glass rim. | scale · steel · safety paint · gauge case · gauge glass |
 | `process-reactor-vessel` | Process reactor vessel | Tall process reactor with a bolted top head, access platforms, side ports and braced supports. | scale · steel · safety paint |
 | `distillation-column` | Distillation column | Trayed column at about real size: clad shell with elliptical heads on a skirt, manways and process nozzles, three part-circle platforms with handrails, full-height caged ladder, overhead vapour line and top davit. | scale · cladding · structure · piping · skirt |
 | `packed-scrubber-column` | Packed scrubber column | Packed scrubber tower with a wide sump, narrow stack, spray headers and ladder cage. | scale · steel · safety paint |

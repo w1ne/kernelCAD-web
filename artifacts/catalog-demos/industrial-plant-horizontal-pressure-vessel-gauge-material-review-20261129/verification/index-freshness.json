@@ -1,0 +1,11 @@
+{
+  "assetCount": 2402,
+  "id": "horizontal-pressure-vessel",
+  "sourceSha256": "de62c8a0ff2c6db057008b98739ed0273f06e022ebf62c66628afef10a244cf8",
+  "indexSourceSha256": "de62c8a0ff2c6db057008b98739ed0273f06e022ebf62c66628afef10a244cf8",
+  "preview": "/assets/industrial-plant-horizontal-pressure-vessel.png",
+  "previewBytes": 38556,
+  "triangles": 742,
+  "triangleBudget": 1400,
+  "sourceHashMatches": true
+}

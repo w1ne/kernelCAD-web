@@ -1,0 +1,1 @@
+catalog/kits/industrial-plant/roller-conveyor-line.kcad.ts
