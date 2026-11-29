@@ -72,6 +72,17 @@ const INTEGER_LIMITS: Partial<Record<ScalarType, readonly [number, number]>> = {
   uint: [0, 4294967295], uint32: [0, 4294967295],
 };
 
+const BINARY_READERS: Record<ScalarType, (view: DataView, offset: number) => number> = {
+  char: (view, offset) => view.getInt8(offset), int8: (view, offset) => view.getInt8(offset),
+  uchar: (view, offset) => view.getUint8(offset), uint8: (view, offset) => view.getUint8(offset),
+  short: (view, offset) => view.getInt16(offset, true), int16: (view, offset) => view.getInt16(offset, true),
+  ushort: (view, offset) => view.getUint16(offset, true), uint16: (view, offset) => view.getUint16(offset, true),
+  int: (view, offset) => view.getInt32(offset, true), int32: (view, offset) => view.getInt32(offset, true),
+  uint: (view, offset) => view.getUint32(offset, true), uint32: (view, offset) => view.getUint32(offset, true),
+  float: (view, offset) => view.getFloat32(offset, true), float32: (view, offset) => view.getFloat32(offset, true),
+  double: (view, offset) => view.getFloat64(offset, true), float64: (view, offset) => view.getFloat64(offset, true),
+};
+
 function isScalarType(type: string): type is ScalarType {
   return Object.hasOwn(SCALAR_WIDTH, type);
 }
@@ -90,7 +101,7 @@ function findHeaderEnd(bytes: Uint8Array): number {
   return newline < 0 ? -1 : newline + 1;
 }
 
-function parseHeader(bytes: Uint8Array): PlyHeader {
+function headerLines(bytes: Uint8Array): { headerBytes: number; lines: string[] } {
   const headerBytes = findHeaderEnd(bytes);
   if (headerBytes < 0) throw new PlyImportError('parse', 'PLY header is missing an end_header line or exceeds 1 MiB.');
   const lines = new TextDecoder('latin1').decode(bytes.subarray(0, headerBytes))
@@ -98,80 +109,110 @@ function parseHeader(bytes: Uint8Array): PlyHeader {
     .map(line => line.trim())
     .filter(Boolean);
   if (lines[0]?.replace(/^\uFEFF/, '') !== 'ply') throw new PlyImportError('parse', 'PLY must start with ply.');
+  return { headerBytes, lines };
+}
 
-  let format: PlyHeader['format'] | undefined;
-  const elements: PlyElement[] = [];
-  for (const line of lines.slice(1)) {
-    if (line === 'end_header' || line.startsWith('comment ') || line.startsWith('obj_info ')) continue;
-    const parts = line.split(/\s+/);
-    if (parts[0] === 'format') {
-      if (format !== undefined) throw new PlyImportError('parse', 'PLY header has more than one format line.');
-      if (parts[2] !== '1.0') throw new PlyImportError('parse', `PLY format version "${parts[2] ?? ''}" is unsupported; expected 1.0.`);
-      if (parts[1] !== 'ascii' && parts[1] !== 'binary_little_endian') {
-        throw new PlyImportError('parse', `PLY format "${parts[1] ?? ''}" is unsupported; use ascii or binary_little_endian.`);
-      }
-      format = parts[1];
-      continue;
-    }
-    if (parts[0] === 'element') {
-      if (parts.length !== 3) throw new PlyImportError('parse', `PLY element declaration is malformed: ${line}`);
-      const name = parts[1]!;
-      if (elements.some(element => element.name === name)) throw new PlyImportError('parse', `PLY contains more than one ${name} element.`);
-      elements.push({ name, count: parseElementCount(parts[2], name), properties: [] });
-      continue;
-    }
-    if (parts[0] === 'property') {
-      const element = elements.at(-1);
-      if (!element) throw new PlyImportError('parse', `PLY property appears before an element: ${line}`);
-      let property: PlyProperty;
-      if (parts[1] === 'list') {
-        if (parts.length !== 5 || !isScalarType(parts[2]!) || !isScalarType(parts[3]!) || !INTEGER_TYPES.has(parts[2]!)) {
-          throw new PlyImportError('parse', `PLY list property declaration is unsupported: ${line}`);
-        }
-        property = { kind: 'list', countType: parts[2] as IntegerType, itemType: parts[3] as ScalarType, name: parts[4]! };
-      } else {
-        if (parts.length !== 3 || !isScalarType(parts[1]!)) throw new PlyImportError('parse', `PLY scalar property declaration is unsupported: ${line}`);
-        property = { kind: 'scalar', type: parts[1], name: parts[2]! };
-      }
-      if (element.properties.some(candidate => candidate.name === property.name)) {
-        throw new PlyImportError('parse', `PLY ${element.name} element repeats property ${property.name}.`);
-      }
-      element.properties.push(property);
-      continue;
-    }
-    throw new PlyImportError('parse', `PLY header contains an unsupported declaration: ${line}`);
+function parseFormat(parts: string[], current: PlyHeader['format'] | undefined): PlyHeader['format'] {
+  if (current !== undefined) throw new PlyImportError('parse', 'PLY header has more than one format line.');
+  if (parts.length !== 3 || parts[2] !== '1.0') {
+    throw new PlyImportError('parse', `PLY format version "${parts[2] ?? ''}" is unsupported; expected 1.0.`);
   }
+  if (parts[1] === 'ascii' || parts[1] === 'binary_little_endian') return parts[1];
+  throw new PlyImportError('parse', `PLY format "${parts[1] ?? ''}" is unsupported; use ascii or binary_little_endian.`);
+}
 
-  if (!format) throw new PlyImportError('parse', 'PLY header has no format line.');
+function parseElement(parts: string[], line: string, elements: PlyElement[]): void {
+  if (parts.length !== 3) throw new PlyImportError('parse', `PLY element declaration is malformed: ${line}`);
+  const name = parts[1]!;
+  if (elements.some(element => element.name === name)) throw new PlyImportError('parse', `PLY contains more than one ${name} element.`);
+  elements.push({ name, count: parseElementCount(parts[2], name), properties: [] });
+}
+
+function parseProperty(parts: string[], line: string): PlyProperty {
+  if (parts[1] === 'list') {
+    if (parts.length !== 5 || !isScalarType(parts[2]!) || !isScalarType(parts[3]!) || !INTEGER_TYPES.has(parts[2]!)) {
+      throw new PlyImportError('parse', `PLY list property declaration is unsupported: ${line}`);
+    }
+    return { kind: 'list', countType: parts[2] as IntegerType, itemType: parts[3] as ScalarType, name: parts[4]! };
+  }
+  if (parts.length !== 3 || !isScalarType(parts[1]!)) {
+    throw new PlyImportError('parse', `PLY scalar property declaration is unsupported: ${line}`);
+  }
+  return { kind: 'scalar', type: parts[1], name: parts[2]! };
+}
+
+function appendProperty(parts: string[], line: string, elements: PlyElement[]): void {
+  const element = elements.at(-1);
+  if (!element) throw new PlyImportError('parse', `PLY property appears before an element: ${line}`);
+  const property = parseProperty(parts, line);
+  if (element.properties.some(candidate => candidate.name === property.name)) {
+    throw new PlyImportError('parse', `PLY ${element.name} element repeats property ${property.name}.`);
+  }
+  element.properties.push(property);
+}
+
+function requiredElements(elements: PlyElement[]): [PlyElement, PlyElement] {
   if (elements.length !== 2 || elements[0]?.name !== 'vertex' || elements[1]?.name !== 'face') {
     throw new PlyImportError('parse', 'PLY solid import requires vertex followed by face elements; other elements are unsupported.');
   }
-  const [vertex, face] = elements as [PlyElement, PlyElement];
+  const vertex = elements[0]!;
+  const face = elements[1]!;
   if (vertex.count === 0) throw new PlyImportError('parse', 'PLY contains no vertices.');
   if (face.count === 0) throw new PlyImportError('parse', 'PLY contains no polygon faces.');
+  return [vertex, face];
+}
 
-  const axis = (name: string): number => vertex.properties.findIndex(property => property.name === name);
-  const vertexAxes = [axis('x'), axis('y'), axis('z')] as [number, number, number];
-  if (vertexAxes.some(index => index < 0 || vertex.properties[index]?.kind !== 'scalar')) {
+function vertexAxes(vertex: PlyElement): [number, number, number] {
+  const axis = (name: string) => vertex.properties.findIndex(property => property.name === name);
+  const axes = [axis('x'), axis('y'), axis('z')] as [number, number, number];
+  if (axes.some(index => index < 0 || vertex.properties[index]?.kind !== 'scalar')) {
     throw new PlyImportError('parse', 'PLY vertices must provide scalar x, y, and z properties.');
   }
   if (vertex.properties.some(property => property.kind === 'list')) {
     throw new PlyImportError('parse', 'PLY list properties on vertices are unsupported.');
   }
+  return axes;
+}
 
-  const indexProperties = face.properties
+function faceIndicesProperty(face: PlyElement): number {
+  const indices = face.properties
     .map((property, index) => ({ property, index }))
     .filter(({ property }) => property.kind === 'list' && (property.name === 'vertex_indices' || property.name === 'vertex_index'));
-  if (indexProperties.length !== 1) throw new PlyImportError('parse', 'PLY face element must have one vertex_indices list property.');
-  if (face.properties.some(property => property.kind === 'list' && property.name !== 'vertex_indices' && property.name !== 'vertex_index')) {
-    throw new PlyImportError('parse', 'PLY face elements may contain only the vertex index list and scalar properties.');
-  }
-  const faceIndicesProperty = indexProperties[0]!.index;
-  const indexProperty = face.properties[faceIndicesProperty]!;
-  if (indexProperty.kind !== 'list' || !INTEGER_TYPES.has(indexProperty.itemType)) {
+  if (indices.length !== 1) throw new PlyImportError('parse', 'PLY face element must have one vertex_indices list property.');
+  const unsupportedList = face.properties.some(property =>
+    property.kind === 'list' && property.name !== 'vertex_indices' && property.name !== 'vertex_index');
+  if (unsupportedList) throw new PlyImportError('parse', 'PLY face elements may contain only the vertex index list and scalar properties.');
+  const index = indices[0]!.index;
+  const property = face.properties[index]!;
+  if (property.kind !== 'list' || !INTEGER_TYPES.has(property.itemType)) {
     throw new PlyImportError('parse', 'PLY face vertex indices must use an integer list type.');
   }
-  return { format, headerBytes, vertex, face, vertexAxes, faceIndicesProperty };
+  return index;
+}
+
+function validateHeader(format: PlyHeader['format'] | undefined, elements: PlyElement[], headerBytes: number): PlyHeader {
+  if (!format) throw new PlyImportError('parse', 'PLY header has no format line.');
+  const [vertex, face] = requiredElements(elements);
+  return { format, headerBytes, vertex, face, vertexAxes: vertexAxes(vertex), faceIndicesProperty: faceIndicesProperty(face) };
+}
+
+function isHeaderComment(line: string): boolean {
+  return line === 'end_header' || line === 'comment' || line.startsWith('comment ') || line === 'obj_info' || line.startsWith('obj_info ');
+}
+
+function parseHeader(bytes: Uint8Array): PlyHeader {
+  const { headerBytes, lines } = headerLines(bytes);
+  let format: PlyHeader['format'] | undefined;
+  const elements: PlyElement[] = [];
+  for (const line of lines.slice(1)) {
+    if (isHeaderComment(line)) continue;
+    const parts = line.split(/\s+/);
+    if (parts[0] === 'format') format = parseFormat(parts, format);
+    else if (parts[0] === 'element') parseElement(parts, line, elements);
+    else if (parts[0] === 'property') appendProperty(parts, line, elements);
+    else throw new PlyImportError('parse', `PLY header contains an unsupported declaration: ${line}`);
+  }
+  return validateHeader(format, elements, headerBytes);
 }
 
 function readAsciiToken(text: string, cursor: { offset: number }, context: string): string {
@@ -201,110 +242,153 @@ function readBinaryScalar(view: DataView, cursor: { offset: number }, type: Scal
   if (cursor.offset + width > view.byteLength) throw new PlyImportError('parse', `Binary PLY ended while reading ${context}.`);
   const offset = cursor.offset;
   cursor.offset += width;
-  const value = (() => {
-    switch (type) {
-      case 'char': case 'int8': return view.getInt8(offset);
-      case 'uchar': case 'uint8': return view.getUint8(offset);
-      case 'short': case 'int16': return view.getInt16(offset, true);
-      case 'ushort': case 'uint16': return view.getUint16(offset, true);
-      case 'int': case 'int32': return view.getInt32(offset, true);
-      case 'uint': case 'uint32': return view.getUint32(offset, true);
-      case 'float': case 'float32': return view.getFloat32(offset, true);
-      case 'double': case 'float64': return view.getFloat64(offset, true);
-    }
-  })();
+  const value = BINARY_READERS[type](view, offset);
   return validateScalar(value, type, context);
 }
 
-function parseRecords(
+interface PlyRecordReader {
+  read(type: ScalarType, context: string): number;
+  assertConsumed(): void;
+}
+
+interface PlyFaceRecord {
+  corners: number[];
+  triangleCount: number;
+}
+
+function createRecordReader(bytes: Uint8Array, header: PlyHeader): PlyRecordReader {
+  const cursor = { offset: header.headerBytes };
+  const ascii = header.format === 'ascii' ? new TextDecoder('utf8').decode(bytes.subarray(header.headerBytes)) : undefined;
+  const binaryView = ascii === undefined ? new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength) : undefined;
+  const textCursor = { offset: 0 };
+  return {
+    read: (type, context) => ascii !== undefined
+      ? asciiScalar(ascii, textCursor, type, context)
+      : readBinaryScalar(binaryView!, cursor, type, context),
+    assertConsumed: () => assertRecordReaderConsumed(bytes, ascii, cursor, textCursor),
+  };
+}
+
+function assertRecordReaderConsumed(
   bytes: Uint8Array,
-  header: PlyHeader,
+  ascii: string | undefined,
+  cursor: { offset: number },
+  textCursor: { offset: number },
+): void {
+  if (ascii !== undefined) {
+    if (ascii.slice(textCursor.offset).trim().length > 0) {
+      throw new PlyImportError('parse', 'ASCII PLY has data after the declared vertices and faces.');
+    }
+    return;
+  }
+  if (cursor.offset !== bytes.byteLength) throw new PlyImportError('parse', 'Binary PLY has data after the declared vertices and faces.');
+}
+
+function readVertices(element: PlyElement, axes: [number, number, number], reader: PlyRecordReader): Float64Array {
+  const vertices = new Float64Array(element.count * 3);
+  for (let index = 0; index < element.count; index += 1) {
+    for (let propertyIndex = 0; propertyIndex < element.properties.length; propertyIndex += 1) {
+      const property = element.properties[propertyIndex]!;
+      if (property.kind !== 'scalar') throw new PlyImportError('parse', 'PLY list properties on vertices are unsupported.');
+      const value = reader.read(property.type, `vertex ${index} property ${property.name}`);
+      const axis = axes.indexOf(propertyIndex);
+      if (axis >= 0) vertices[index * 3 + axis] = value;
+    }
+  }
+  return vertices;
+}
+
+function readFaceCorners(
+  property: Extract<PlyProperty, { kind: 'list' }>,
+  faceIndex: number,
+  vertexCount: number,
   maxTriangles: number,
-  tolerance: number,
-): PolygonTriangleMesh {
+  reader: PlyRecordReader,
+): PlyFaceRecord {
+  const count = reader.read(property.countType, `face ${faceIndex} ${property.name} count`);
+  if (!Number.isSafeInteger(count) || count < 3) {
+    throw new PlyImportError('parse', `PLY face ${faceIndex} must contain at least three vertex indices.`);
+  }
+  const triangleCount = count - 2;
+  if (triangleCount > maxTriangles) {
+    throw new PlyImportError('too-many-triangles', `PLY has more than ${maxTriangles} triangles after polygon triangulation, past the import budget.`);
+  }
+  const corners = new Array<number>(count);
+  for (let corner = 0; corner < count; corner += 1) {
+    const vertex = reader.read(property.itemType, `face ${faceIndex} vertex index ${corner}`);
+    if (!Number.isSafeInteger(vertex) || vertex < 0 || vertex >= vertexCount) {
+      throw new PlyImportError('parse', `PLY face ${faceIndex} vertex index ${vertex} is outside the declared vertex range.`);
+    }
+    corners[corner] = vertex;
+  }
+  return { corners, triangleCount };
+}
+
+function readFace(
+  element: PlyElement,
+  faceIndicesProperty: number,
+  faceIndex: number,
+  vertexCount: number,
+  maxTriangles: number,
+  reader: PlyRecordReader,
+): PlyFaceRecord {
+  let face: PlyFaceRecord | undefined;
+  for (let propertyIndex = 0; propertyIndex < element.properties.length; propertyIndex += 1) {
+    const property = element.properties[propertyIndex]!;
+    if (property.kind === 'scalar') {
+      reader.read(property.type, `face ${faceIndex} property ${property.name}`);
+    } else {
+      const record = readFaceCorners(property, faceIndex, vertexCount, maxTriangles, reader);
+      if (propertyIndex === faceIndicesProperty) face = record;
+    }
+  }
+  if (!face) throw new PlyImportError('parse', `PLY face ${faceIndex} has no vertex_indices list.`);
+  return face;
+}
+
+function triangulatePlyFace(face: number[], faceIndex: number, vertices: Float64Array, tolerance: number): number[] {
+  const points = face.map((vertex): Vec3 => [vertices[vertex * 3]!, vertices[vertex * 3 + 1]!, vertices[vertex * 3 + 2]!]);
+  try {
+    return triangulatePolygon(points, `PLY face ${faceIndex}`, tolerance).flatMap(index => points[index]!);
+  } catch (error) {
+    if (error instanceof PolygonTriangulationError) throw new PlyImportError('parse', error.message);
+    throw error;
+  }
+}
+
+function triangulateFaces(faces: number[][], vertices: Float64Array, tolerance: number, triangleCount: number): Float64Array {
+  const positions = new Float64Array(triangleCount * 9);
+  let offset = 0;
+  for (let faceIndex = 0; faceIndex < faces.length; faceIndex += 1) {
+    const triangles = triangulatePlyFace(faces[faceIndex]!, faceIndex, vertices, tolerance);
+    positions.set(triangles, offset);
+    offset += triangles.length;
+  }
+  return positions;
+}
+
+function validateRecordBudget(header: PlyHeader, maxTriangles: number): void {
   if (header.vertex.count > Math.max(3, maxTriangles * 3)) {
     throw new PlyImportError('too-many-triangles', `PLY has ${header.vertex.count} vertices, above the mesh import budget.`);
   }
   if (header.face.count > maxTriangles) {
     throw new PlyImportError('too-many-triangles', `PLY has more than ${maxTriangles} polygon faces, past the triangle import budget.`);
   }
-  const vertices = new Float64Array(header.vertex.count * 3);
+}
+
+function parseRecords(bytes: Uint8Array, header: PlyHeader, maxTriangles: number, tolerance: number): PolygonTriangleMesh {
+  validateRecordBudget(header, maxTriangles);
+  const reader = createRecordReader(bytes, header);
+  const vertices = readVertices(header.vertex, header.vertexAxes, reader);
   const faces: number[][] = [];
   let triangleCount = 0;
-  const cursor = { offset: header.headerBytes };
-  const ascii = header.format === 'ascii' ? new TextDecoder('utf8').decode(bytes.subarray(header.headerBytes)) : undefined;
-  const binaryView = ascii === undefined ? new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength) : undefined;
-  const textCursor = { offset: 0 };
-
-  const scalar = (type: ScalarType, context: string): number => ascii !== undefined
-    ? asciiScalar(ascii, textCursor, type, context)
-    : readBinaryScalar(binaryView!, cursor, type, context);
-
-  for (let index = 0; index < header.vertex.count; index += 1) {
-    for (let propertyIndex = 0; propertyIndex < header.vertex.properties.length; propertyIndex += 1) {
-      const property = header.vertex.properties[propertyIndex]!;
-      if (property.kind !== 'scalar') throw new PlyImportError('parse', 'PLY list properties on vertices are unsupported.');
-      const value = scalar(property.type, `vertex ${index} property ${property.name}`);
-      const axis = header.vertexAxes.indexOf(propertyIndex);
-      if (axis >= 0) vertices[index * 3 + axis] = value;
-    }
-  }
-
   for (let faceIndex = 0; faceIndex < header.face.count; faceIndex += 1) {
-    let corners: number[] | undefined;
-    for (let propertyIndex = 0; propertyIndex < header.face.properties.length; propertyIndex += 1) {
-      const property = header.face.properties[propertyIndex]!;
-      if (property.kind === 'scalar') {
-        scalar(property.type, `face ${faceIndex} property ${property.name}`);
-        continue;
-      }
-      const count = scalar(property.countType, `face ${faceIndex} ${property.name} count`);
-      if (!Number.isSafeInteger(count) || count < 3) {
-        throw new PlyImportError('parse', `PLY face ${faceIndex} must contain at least three vertex indices.`);
-      }
-      triangleCount += count - 2;
-      if (triangleCount > maxTriangles) {
-        throw new PlyImportError('too-many-triangles', `PLY has more than ${maxTriangles} triangles after polygon triangulation, past the import budget.`);
-      }
-      const values = new Array<number>(count);
-      for (let corner = 0; corner < count; corner += 1) {
-        const vertex = scalar(property.itemType, `face ${faceIndex} vertex index ${corner}`);
-        if (!Number.isSafeInteger(vertex) || vertex < 0 || vertex >= header.vertex.count) {
-          throw new PlyImportError('parse', `PLY face ${faceIndex} vertex index ${vertex} is outside the declared vertex range.`);
-        }
-        values[corner] = vertex;
-      }
-      if (propertyIndex === header.faceIndicesProperty) corners = values;
-    }
-    if (!corners) throw new PlyImportError('parse', `PLY face ${faceIndex} has no vertex_indices list.`);
-    faces.push(corners);
+    const face = readFace(header.face, header.faceIndicesProperty, faceIndex, header.vertex.count, maxTriangles - triangleCount, reader);
+    faces.push(face.corners);
+    triangleCount += face.triangleCount;
   }
-
-  if (ascii !== undefined) {
-    if (ascii.slice(textCursor.offset).trim().length > 0) {
-      throw new PlyImportError('parse', 'ASCII PLY has data after the declared vertices and faces.');
-    }
-  } else if (cursor.offset !== bytes.byteLength) {
-    throw new PlyImportError('parse', 'Binary PLY has data after the declared vertices and faces.');
-  }
-
-  const positions = new Float64Array(triangleCount * 9);
-  let offset = 0;
-  for (let faceIndex = 0; faceIndex < faces.length; faceIndex += 1) {
-    const face = faces[faceIndex]!;
-    const points = face.map((vertex): Vec3 => [vertices[vertex * 3]!, vertices[vertex * 3 + 1]!, vertices[vertex * 3 + 2]!]);
-    let triangulated: number[];
-    try {
-      triangulated = triangulatePolygon(points, `PLY face ${faceIndex}`, tolerance);
-    } catch (error) {
-      if (error instanceof PolygonTriangulationError) throw new PlyImportError('parse', error.message);
-      throw error;
-    }
-    for (const corner of triangulated) {
-      positions.set(points[corner]!, offset);
-      offset += 3;
-    }
-  }
+  reader.assertConsumed();
+  const positions = triangulateFaces(faces, vertices, tolerance, triangleCount);
   return { positions, triangleCount, faceCount: faces.length };
 }
 

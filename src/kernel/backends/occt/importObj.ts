@@ -115,6 +115,15 @@ function faceIndex(token: string, vertexCount: number, line: number): number {
   return index;
 }
 
+function triangulateObjFace(points: Vec3[], line: number, tolerance: number): number[] {
+  try {
+    return triangulatePolygon(points, line, tolerance);
+  } catch (error) {
+    if (error instanceof PolygonTriangulationError) throw new ObjImportError('parse', error.message);
+    throw error;
+  }
+}
+
 /** Parse OBJ polygon faces into a triangle soup in mm. */
 export function parseObjMesh(
   text: string,
@@ -154,13 +163,7 @@ export function parseObjMesh(
   let offset = 0;
   for (const { line, corners } of faces) {
     const points = corners.map((index) => vertices[index]!);
-    let cornersToTriangles: number[];
-    try {
-      cornersToTriangles = triangulatePolygon(points, line, tolerance);
-    } catch (error) {
-      if (error instanceof PolygonTriangulationError) throw new ObjImportError('parse', error.message);
-      throw error;
-    }
+    const cornersToTriangles = triangulateObjFace(points, line, tolerance);
     for (const corner of cornersToTriangles) {
       positions.set(points[corner]!, offset);
       offset += 3;

@@ -8,7 +8,7 @@
     "src/modeling/parts/fromMeshFormats.ts": "4e5c458500fc45fa5602dfa52f685aadd900239ef3ee4670431de413ba3f096a",
     "src/modeling/apiPartsLib.ts": "1bce8df46dceb4f87ac7fdce3d94dec89179a0f51586f891c5e5fe4d100d3c88",
     "src/modeling/parts/hostParts.ts": "7448c686991b1829cb55bde74cac00286150313ff9c42798f601426cebf12c53",
-    "src/kernel/backends/occt/importPly.ts": "cabb8ac24901eb8fc65f98d5ea406c22e0589074811e1ac13652025dc80aafd1",
+    "src/kernel/backends/occt/importPly.ts": "a1483e140032d5ac6339c56459301b5532091c37cc2126c531f4c6e16e3f6036",
     "src/kernel/backends/occt/importPolygonMesh.ts": "e6899c5294198e09a143ab1c4b931843d99ca22a09548ff7f644e7dc081fcc41",
     "src/kernel/backends/occt/import3mfShells.ts": "bea56975da588aa2f74f64934ab989193665e5b020ce56f47739a294d8357f86",
     "src/kernel/backends/occt/stlCavities.ts": "31103c5ef8d0d96f71d730f6014a071dddbfea7748b0a5acc74e8602d49276d7",
