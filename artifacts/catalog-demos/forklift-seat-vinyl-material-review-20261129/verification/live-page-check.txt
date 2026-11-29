@@ -1,0 +1,6 @@
+Checked before the change:
+GET https://kernelcad.com/catalog/industrial-plant/forklift-truck/ -> HTTP 200
+GET https://kernelcad.com/catalog/industrial-plant/forklift-truck/preview.png -> HTTP 200
+Live preview SHA-256: a9bec1aa7dfd806d7a521537e3cc4d44f56464408defa02e80cf02eec141dd90
+Checked-in baseline preview SHA-256: a9bec1aa7dfd806d7a521537e3cc4d44f56464408defa02e80cf02eec141dd90
+The branch is not deployed; the live page remains the baseline.

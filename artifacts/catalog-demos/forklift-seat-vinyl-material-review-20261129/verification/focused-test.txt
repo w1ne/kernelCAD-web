@@ -1,0 +1,13 @@
+Command: npx vitest run tests/integration/catalog/forkliftSeatVinylMaterial.test.ts
+Exit code: 0
+
+
+ RUN  v4.0.18 /data/worktrees/legacy-migrated/kernelcad-catalog-2000
+
+ ✓ tests/integration/catalog/forkliftSeatVinylMaterial.test.ts (1 test) 960ms
+     ✓ separates vinyl upholstery from rubber and retains silver metal fittings  731ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  21:13:53
+   Duration  6.03s (transform 3.79s, setup 86ms, import 4.71s, tests 960ms, environment 0ms)

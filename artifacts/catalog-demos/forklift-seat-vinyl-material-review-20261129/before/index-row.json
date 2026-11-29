@@ -1,0 +1,242 @@
+{
+  "id": "forklift-truck",
+  "kit": "industrial-plant",
+  "title": "Forklift truck",
+  "description": "Counterbalance LPG forklift at about real size: rounded cast counterweight over steer wheels, drive tyres, two-stage mast with lift and tilt cylinders, fork carriage with load backrest and L-shaped tines, overhead guard with slatted roof and beacon, seat, steering column, step pods and a strapped LPG bottle. Material controls: body paint, mast and guard steel, tyres and seat, bottle and fittings; weathered, highVisibility and electric-blue presets.",
+  "category": "vehicle",
+  "origin": "base",
+  "tags": [
+    "industrial plant",
+    "factory",
+    "warehouse",
+    "forklift",
+    "lift truck",
+    "counterbalance",
+    "material handling",
+    "vehicle",
+    "CC0"
+  ],
+  "compat": [
+    "industrial-plant",
+    "factory",
+    "manufacturing",
+    "industrial-scene",
+    "warehouse"
+  ],
+  "license": "CC0-1.0",
+  "source": "catalog/kits/industrial-plant/forklift-truck.kcad.ts",
+  "preview": "/assets/industrial-plant-forklift-truck.png",
+  "sourceSha256": "2b3513bf26b526d5f017469e6d1cf6013e9f063a60e8b866df502277bc22ebfe",
+  "triangleBudget": 5000,
+  "params": [
+    {
+      "name": "scale",
+      "type": "number",
+      "default": 1,
+      "label": "Overall scale",
+      "min": 0.65,
+      "max": 1.35,
+      "step": 0.05
+    },
+    {
+      "name": "body",
+      "type": "color",
+      "default": "#e3a51c",
+      "label": "Body and counterweight paint"
+    },
+    {
+      "name": "frame",
+      "type": "color",
+      "default": "#2c3135",
+      "label": "Mast, guard and forks steel"
+    },
+    {
+      "name": "rubber",
+      "type": "color",
+      "default": "#1c1e20",
+      "label": "Tyres, seat and floor mat"
+    },
+    {
+      "name": "fittings",
+      "type": "color",
+      "default": "#c9ccc8",
+      "label": "LPG bottle, hubs and chains"
+    }
+  ],
+  "presets": {
+    "weathered": {
+      "body": "#a87b2c",
+      "frame": "#3b3a36",
+      "rubber": "#2a2a28",
+      "fittings": "#9a9688"
+    },
+    "highVisibility": {
+      "body": "#f5c640",
+      "frame": "#1f2326"
+    },
+    "electric-blue": {
+      "body": "#2a5f9e",
+      "frame": "#2b2f33",
+      "fittings": "#e8e8e2"
+    }
+  },
+  "stats": {
+    "triangles": 3388,
+    "sizeM": [
+      3.11,
+      2.35,
+      1.14
+    ],
+    "minUpM": 0,
+    "materials": 1
+  },
+  "palette": [
+    {
+      "name": "rubber",
+      "color": "#1c1e20",
+      "parts": [
+        "drive--1-tyre",
+        "steer--1-tyre",
+        "drive-1-tyre",
+        "steer-1-tyre",
+        "floor-plate",
+        "seat-cushion",
+        "seat-back",
+        "steering-wheel",
+        "steering-knob",
+        "lever-knob-0",
+        "lever-knob-1",
+        "lever-knob-2"
+      ],
+      "param": "rubber"
+    },
+    {
+      "name": "fittings",
+      "color": "#c9ccc8",
+      "parts": [
+        "drive--1-rim",
+        "steer--1-rim",
+        "drive-1-rim",
+        "steer-1-rim",
+        "lpg-bottle",
+        "lpg-valve-guard",
+        "mast-roller--1",
+        "tilt-rod--1",
+        "lift-chain--1",
+        "mast-roller-1",
+        "tilt-rod-1",
+        "lift-chain-1",
+        "lift-ram"
+      ],
+      "param": "fittings"
+    },
+    {
+      "name": "frame",
+      "color": "#2c3135",
+      "parts": [
+        "drive--1-hub",
+        "steer--1-hub",
+        "drive-1-hub",
+        "steer-1-hub",
+        "chassis-tub",
+        "step-tread--1",
+        "step-tread-1",
+        "tow-pin-housing",
+        "dash-top",
+        "steering-column",
+        "hydraulic-lever-0",
+        "hydraulic-lever-1",
+        "hydraulic-lever-2",
+        "guard-post-front--1",
+        "guard-post-rear--1",
+        "guard-side-rail--1",
+        "guard-post-front-1",
+        "guard-post-rear-1",
+        "guard-side-rail-1",
+        "guard-end-rail--830",
+        "guard-end-rail-160",
+        "guard-slat-0",
+        "guard-slat-1",
+        "guard-slat-2",
+        "guard-slat-3",
+        "guard-slat-4",
+        "guard-slat-5",
+        "guard-slat-6",
+        "beacon-base",
+        "lpg-valve",
+        "lpg-cradle",
+        "lpg-strap--260",
+        "lpg-strap-260",
+        "mast-outer--1",
+        "mast-inner--1",
+        "tilt-cylinder--1",
+        "mast-outer-1",
+        "mast-inner-1",
+        "tilt-cylinder-1",
+        "mast-crosshead-180",
+        "mast-crosshead-1200",
+        "mast-crosshead-2160",
+        "lift-cylinder",
+        "chain-sheave",
+        "sheave-beam",
+        "carriage-bar-240",
+        "carriage-bar-600",
+        "carriage-side--1",
+        "carriage-side-1",
+        "backrest-top",
+        "backrest-bar-0",
+        "backrest-bar-1",
+        "backrest-bar-2",
+        "backrest-bar-3",
+        "backrest-bar-4",
+        "backrest-bar-5",
+        "backrest-bar-6",
+        "fork--1",
+        "fork-hook--1",
+        "fork-1",
+        "fork-hook-1"
+      ],
+      "param": "frame"
+    },
+    {
+      "name": "body",
+      "color": "#e3a51c",
+      "parts": [
+        "step-pod--1",
+        "front-wing--1",
+        "step-pod-1",
+        "front-wing-1",
+        "counterweight-lower",
+        "counterweight-upper",
+        "engine-hood",
+        "cowl"
+      ],
+      "param": "body"
+    },
+    {
+      "name": "tail-lamp--1",
+      "color": "#b3261e",
+      "parts": [
+        "tail-lamp--1",
+        "tail-lamp-1"
+      ]
+    },
+    {
+      "name": "beacon",
+      "color": "#f08c00",
+      "parts": [
+        "beacon"
+      ]
+    },
+    {
+      "name": "work-light--1",
+      "color": "#f1efe2",
+      "parts": [
+        "work-light--1",
+        "work-light-1",
+        "headlight--1",
+        "headlight-1"
+      ]
+    }
+  ]
+}

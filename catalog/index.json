@@ -144068,7 +144068,7 @@
       "id": "forklift-truck",
       "kit": "industrial-plant",
       "title": "Forklift truck",
-      "description": "Counterbalance LPG forklift at about real size: rounded cast counterweight over steer wheels, drive tyres, two-stage mast with lift and tilt cylinders, fork carriage with load backrest and L-shaped tines, overhead guard with slatted roof and beacon, seat, steering column, step pods and a strapped LPG bottle. Material controls: body paint, mast and guard steel, tyres and seat, bottle and fittings; weathered, highVisibility and electric-blue presets.",
+      "description": "Counterbalance LPG forklift at about real size: rounded cast counterweight over steer wheels, drive tyres, two-stage mast with lift and tilt cylinders, fork carriage with load backrest and L-shaped tines, overhead guard with slatted roof and beacon, vinyl seat, steering column, step pods and a strapped silver LPG bottle. Material controls: body paint, frame steel, rubber tyres and floor mat, vinyl seat upholstery; weathered, highVisibility and electric-blue presets.",
       "category": "vehicle",
       "origin": "base",
       "tags": [
@@ -144092,7 +144092,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/forklift-truck.kcad.ts",
       "preview": "/assets/industrial-plant-forklift-truck.png",
-      "sourceSha256": "2b3513bf26b526d5f017469e6d1cf6013e9f063a60e8b866df502277bc22ebfe",
+      "sourceSha256": "59578a235e3d20263a9166c172959f4d1a07bf1e4537b898e54b428c3e85e130",
       "triangleBudget": 5000,
       "params": [
         {
@@ -144111,39 +144111,42 @@
           "label": "Body and counterweight paint"
         },
         {
-          "name": "frame",
+          "name": "frameSteel",
           "type": "color",
           "default": "#2c3135",
-          "label": "Mast, guard and forks steel"
+          "label": "Mast, guard, forks and frame steel"
         },
         {
           "name": "rubber",
           "type": "color",
           "default": "#1c1e20",
-          "label": "Tyres, seat and floor mat"
+          "label": "Tyres, floor mat and control grips"
         },
         {
-          "name": "fittings",
+          "name": "seatVinyl",
           "type": "color",
-          "default": "#c9ccc8",
-          "label": "LPG bottle, hubs and chains"
+          "default": "#3e4144",
+          "label": "Vinyl seat upholstery"
         }
       ],
       "presets": {
         "weathered": {
           "body": "#a87b2c",
-          "frame": "#3b3a36",
+          "frameSteel": "#3b3a36",
           "rubber": "#2a2a28",
-          "fittings": "#9a9688"
+          "seatVinyl": "#51473d"
         },
         "highVisibility": {
           "body": "#f5c640",
-          "frame": "#1f2326"
+          "frameSteel": "#1f2326",
+          "rubber": "#202426",
+          "seatVinyl": "#353a3e"
         },
         "electric-blue": {
           "body": "#2a5f9e",
-          "frame": "#2b2f33",
-          "fittings": "#e8e8e2"
+          "frameSteel": "#2b2f33",
+          "rubber": "#202426",
+          "seatVinyl": "#344050"
         }
       },
       "stats": {
@@ -144166,8 +144169,6 @@
             "drive-1-tyre",
             "steer-1-tyre",
             "floor-plate",
-            "seat-cushion",
-            "seat-back",
             "steering-wheel",
             "steering-knob",
             "lever-knob-0",
@@ -144177,7 +144178,7 @@
           "param": "rubber"
         },
         {
-          "name": "fittings",
+          "name": "drive--1-rim",
           "color": "#c9ccc8",
           "parts": [
             "drive--1-rim",
@@ -144193,11 +144194,10 @@
             "tilt-rod-1",
             "lift-chain-1",
             "lift-ram"
-          ],
-          "param": "fittings"
+          ]
         },
         {
-          "name": "frame",
+          "name": "frameSteel",
           "color": "#2c3135",
           "parts": [
             "drive--1-hub",
@@ -144262,7 +144262,7 @@
             "fork-1",
             "fork-hook-1"
           ],
-          "param": "frame"
+          "param": "frameSteel"
         },
         {
           "name": "body",
@@ -144286,6 +144286,15 @@
             "tail-lamp--1",
             "tail-lamp-1"
           ]
+        },
+        {
+          "name": "seatVinyl",
+          "color": "#3e4144",
+          "parts": [
+            "seat-cushion",
+            "seat-back"
+          ],
+          "param": "seatVinyl"
         },
         {
           "name": "beacon",
