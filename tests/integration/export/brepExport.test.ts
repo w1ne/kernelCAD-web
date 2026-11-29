@@ -27,7 +27,6 @@ function faceCount(shape: OcctBackend): number {
 }
 
 function solidCount(shape: OcctBackend): number {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const oc = replicad.getOC() as any;
   const wrapped = shape.getReplicadShape().wrapped;
   const explorer = new oc.TopExp_Explorer_2(
