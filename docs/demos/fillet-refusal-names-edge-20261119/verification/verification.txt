@@ -1,25 +1,14 @@
-Date: 2026-11-19. Scope: local OCCT evaluation. No deployed runtime is claimed.
+Date: 2026-11-29. Base: origin/develop 66628323bbaf6298b2ddbcf7687886f6a61ff2b3.
 
-Part: examples/drafting-review/mounting-plate.kcad.ts (100 x 70 x 12 mm).
-Measured values are in refusals.json, written by capture_demo.py.
+Local verification:
+- npx vitest run src/modeling/backends/occt/lowerers/limitingEdges.test.ts tests/integration/examples/filletRefusalNamesEdge1588.test.ts --reporter=dot — 13 passed.
+- The integration suite evaluates the drafting-review mounting plate locally with OCCT. It retains clean-baseline, named fillet/chamfer, retry, stale-ID, and interaction coverage.
+- The new bounded-probe unit regression uses 37 deterministic edge records: 32 are probed; one known edge fails alone; five remain unprobed. It asserts an incomplete status, keeps the confirmed selector in the hint/details, and warns that additional failures may remain.
+- The fourth video slide calls the production probe and diagnostic helpers with that controlled unit fixture. It is not a real 37-edge CAD model.
 
-1. Clean plate: exitCode 0, no error, no failingEdge facts.
-2. .chamfer(20, '@kc[fillet_1/edge/s254a3cdbec0aae67]'): refused on chamfer_1.
-   The refusal names that selector, locator "LINE, 58 mm long, midpoint
-   (100, 35, 12)" and 5.93 mm. Retry at 5.93 mm on the selector: exitCode 0.
-3. .fillet(20, '@kc[fillet_1/edge/sf01fece2b729022e]'): refused on fillet_2.
-   The refusal names that selector, locator "LINE, 88 mm long, midpoint
-   (50, 70, 12)" and 11.9 mm. Retry at 11.9 mm on the selector: exitCode 0.
-4. .chamfer(20, four top-perimeter edges): 4 of 4 edges named; each fails
-   alone at 6.016 mm; the set limit is 5.93 mm.
-5. .fillet(40, four vertical corner edges): failingEdgeStatus 'interaction'.
-   Each edge builds alone at 35 mm, so no edge is named; set limit 34.8 mm.
-6. A stale stable edge ID is refused with feature.invalid-args (regression
-   test); no neighbouring edge is blended.
+Demo inspection: demo.mp4 is H.264, 1280x720, 24 fps, 20 seconds; sampled frames at 2, 7, 12 and 17 seconds are in video-contact-sheet.png. The contact sheet and full fourth slide were visually inspected. SHA-256: d81837c925ecfc761d176f61aa66e122e5f18d2d56dee3e2e6570f4cd2071f10.
 
-Tests: 10 passed in the two focused files (test-output.txt).
-Video: demo.mp4 inspected at 2 s, 7 s and 12 s (video-contact-sheet.png).
-
-Limits: the solo probe tries at most 32 edges, shortest first; untried edges
-are counted in details.failingEdgeUnprobed. Variable-radius fillets and the G2
-continuity refusal are unchanged. The v6 arm was not checked.
+Scope: local OCCT evaluation, helper-level regression fixture, and test evidence only. No deployed-runtime, public-page, manufacturing, or hardware acceptance is claimed. Public-page verification remains pending deployment to develop.
+- npm run typecheck — passed (exit 0).
+- npx eslint src/modeling/backends/occt/lowerers/limitingEdges.ts src/modeling/backends/occt/lowerers/limitingEdges.test.ts — passed (exit 0).
+- git diff --check — passed on the final worktree.

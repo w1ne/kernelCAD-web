@@ -30,9 +30,10 @@ export interface LimitingEdge {
 }
 
 export interface LimitingEdgeReport {
-  /** `named`: these edges fail alone. `interaction`: every selected edge was
-   *  probed and builds alone, so the selected edges limit each other.
-   *  `incomplete`: the probe bound left selected edges unchecked. */
+  /** `named`: the complete selection was probed and these edges fail alone.
+   *  `interaction`: every selected edge was probed and builds alone, so the
+   *  selected edges limit each other. `incomplete`: the probe bound left
+   *  edges unchecked; `edges` still contains any known solo failures. */
   status: 'named' | 'interaction' | 'incomplete';
   edges: LimitingEdge[];
   /** Value (mm) each edge was tried at. */
@@ -88,7 +89,7 @@ export function findLimitingEdges<E>(
   const limiting = shortestFirst.filter((edge) => !buildsAlone(edge, probeValue));
   const unprobed = edges.length - shortestFirst.length;
   return {
-    status: limiting.length > 0 ? 'named' : unprobed > 0 ? 'incomplete' : 'interaction',
+    status: unprobed > 0 ? 'incomplete' : limiting.length > 0 ? 'named' : 'interaction',
     limiting,
     attempts: shortestFirst.length,
     unprobed,
@@ -115,7 +116,13 @@ export function limitingEdgeReport(
 
 function limitingEdgeText(report: LimitingEdgeReport, param: string, selected: number): string {
   if (report.status === 'incomplete') {
+    const named = report.edges.slice(0, MAX_NAMED_EDGES).map((e) => `${e.ref ?? e.id} (${e.locator})`).join('; ');
+    const more = report.edges.length > MAX_NAMED_EDGES ? `; and ${report.edges.length - MAX_NAMED_EDGES} more` : '';
     const noun = report.unprobed === 1 ? 'edge was' : 'edges were';
+    if (report.edges.length > 0) {
+      const knownNoun = report.edges.length === 1 ? 'edge' : 'edges';
+      return `Limiting-edge check was incomplete: ${report.attempts} of ${selected} selected edges were probed at ${param} ${fmt(report.probeValue)} mm. Known limiting ${knownNoun} that failed alone: ${named}${more}. ${report.unprobed} ${noun} not probed, so additional limiting edges may be unreported. Narrow the selection and retry.`;
+    }
     return `Limiting-edge check was incomplete: the ${report.attempts} shortest of ${selected} selected edges build alone at ${param} ${fmt(report.probeValue)} mm, but ${report.unprobed} ${noun} not probed, so the limiting edge could not be identified. Narrow the selection and retry.`;
   }
   if (report.status === 'interaction') {

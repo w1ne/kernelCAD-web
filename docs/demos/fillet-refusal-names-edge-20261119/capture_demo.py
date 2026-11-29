@@ -25,6 +25,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { it } from 'vitest';
 import { evaluateAndBuildScript } from '../../../src/composition/scriptEvaluation';
 import { refuseFromDiagnostics } from '../../../src/shared/diagnostics/refuse';
+import type { CompilerDiagnostic } from '../../../src/shared/diagnostics/diagnostic';
+import { findLimitingEdges, MAX_SOLO_EDGE_PROBES, withLimitingEdges, type LimitingEdge, type LimitingEdgeReport } from '../../../src/modeling/backends/occt/lowerers/limitingEdges';
 
 const PLATE = 'examples/drafting-review/mounting-plate.kcad.ts';
 const CHAMFER = ".chamfer(0.5, q.edge(q.createdBy(stock.id)).and(q.withLabel('top-perimeter')))";
@@ -55,6 +57,39 @@ it('captures refusals', async () => {
     out.push(refused, await run(`retry ${op} ${max} mm on ${ref}`, source.replace(CHAMFER, `.${op}(${max}, '${ref}')`)));
   }
   out.push(await run('corner fillet 40 mm on the four vertical edges', source.replace('.fillet(6,', '.fillet(40,')));
+
+  // Deterministic input for the bounded reporter path: the shortest probed
+  // edge fails alone, while an unprobed edge could fail too. The edge ID and
+  // locator come from the real plate refusal above; this is not a 37-edge CAD
+  // model or a deployed-runtime capture.
+  const fixture = Array.from({ length: MAX_SOLO_EDGE_PROBES + 5 }, (_, i) => ({
+    name: `e${i}`, length: 100 - i, limit: i === 36 || i === 0 ? 1 : 10,
+  }));
+  const found = findLimitingEdges(fixture, 3, (edge, value) => value <= edge.limit, edge => edge.length);
+  const details = all.refusal?.details;
+  if (!details?.failingEdgeId || !details.failingEdgeLocator) throw new Error('plate refusal did not provide edge evidence');
+  const knownEdge: LimitingEdge = {
+    id: String(details.failingEdgeId),
+    ...(typeof details.failingEdgeRef === 'string' ? { ref: details.failingEdgeRef } : {}),
+    locator: String(details.failingEdgeLocator),
+  };
+  const baseDiagnostic: CompilerDiagnostic = {
+    target: 'export-occt', code: 'feature.kernel-failed', featureId: 'fillet_2', severity: 'error',
+    message: 'OCCT fillet failed', hint: 'Use radius ≤ 2 mm.', details: { maxFeasibleValue: 2 },
+  };
+  const report: LimitingEdgeReport = {
+    status: found.status,
+    edges: found.limiting.length > 0 ? [knownEdge] : [],
+    probeValue: 3,
+    attempts: found.attempts,
+    unprobed: found.unprobed,
+  };
+  const partial = withLimitingEdges(baseDiagnostic, report, 'radius', fixture.length);
+  out.push({
+    label: 'bounded 37-edge probe fixture', exitCode: 1, errorCodes: ['feature.kernel-failed'],
+    refusal: { code: partial.code, featureId: partial.featureId, message: partial.message, hint: partial.hint, details: partial.details },
+    fixture: { selected: fixture.length, probed: found.attempts, confirmedLimitingEdges: found.limiting.length, unprobed: found.unprobed },
+  });
   writeFileSync(process.env.KC_REFUSALS_OUT!, JSON.stringify(out, null, 2) + '\n');
 }, 120_000);
 """
@@ -108,7 +143,7 @@ def render() -> None:
     tests = run(["npx", "vitest", "run", TEST, "src/modeling/backends/occt/lowerers/limitingEdges.test.ts", "--reporter=dot"])
     (VERIFICATION / "test-output.txt").write_text(tests.rstrip() + "\n")
 
-    clean, all_edges, chamfer, chamfer_retry, fillet, fillet_retry, corners = json.loads(REFUSALS.read_text())
+    clean, all_edges, chamfer, chamfer_retry, fillet, fillet_retry, corners, partial = json.loads(REFUSALS.read_text())
     assert clean["exitCode"] == 0 and clean["errorCodes"] == []
     c, f = chamfer["refusal"]["details"], fillet["refusal"]["details"]
     assert c["failingEdgeStatus"] == f["failingEdgeStatus"] == "named"
@@ -116,6 +151,12 @@ def render() -> None:
     assert chamfer_retry["exitCode"] == 0 and chamfer_retry["errorCodes"] == []
     assert fillet_retry["exitCode"] == 0 and fillet_retry["errorCodes"] == []
     assert corners["refusal"]["details"]["failingEdgeStatus"] == "interaction"
+    p, fixture = partial["refusal"]["details"], partial["fixture"]
+    assert p["failingEdgeStatus"] == "incomplete"
+    assert fixture == {"selected": 37, "probed": 32, "confirmedLimitingEdges": 1, "unprobed": 5}
+    assert p["failingEdgeUnprobed"] == 5
+    assert partial["refusal"]["hint"].find(known_ref := p["failingEdgeRef"]) >= 0
+    assert "additional limiting edges may be unreported" in partial["refusal"]["hint"]
     passed = next(line for line in tests.splitlines() if "Tests" in line and "passed" in line).split("Tests")[1].strip()
 
     frames = HERE / "frames"
@@ -157,10 +198,23 @@ def render() -> None:
     ])
     third.save(frames / "slide-03.png")
 
+    known = p.get("failingEdgeRef", p["failingEdgeId"])
+    fourth, draw = slide("A bounded scan keeps its known edge and marks the gap",
+                         "Controlled 37-entry reporter fixture using a stable plate-edge locator; local validation.")
+    rows(draw, [
+        ("Selected edges", str(fixture["selected"]), INK),
+        ("Probed shortest edges", str(fixture["probed"]), INK),
+        ("Confirmed solo failure", known, GREEN),
+        ("Unprobed", f"{fixture['unprobed']} edges; other failures may be unreported", AMBER),
+        ("Refusal status", p["failingEdgeStatus"], AMBER),
+        ("Scope", "controlled diagnostic fixture; not a real 37-edge model or deployed runtime", MUTED),
+    ])
+    fourth.save(frames / "slide-04.png")
+
     subprocess.run([
         "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
         "-framerate", "1/5", "-i", str(frames / "slide-%02d.png"),
-        "-vf", "fps=24,format=yuv420p", "-t", "15", "-an", "-movflags", "+faststart", str(OUTPUT),
+        "-vf", "fps=24,format=yuv420p", "-t", "20", "-an", "-movflags", "+faststart", str(OUTPUT),
     ], check=True)
     print(passed)
     print(f"video_sha256={hashlib.sha256(OUTPUT.read_bytes()).hexdigest()}")

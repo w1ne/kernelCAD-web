@@ -1,0 +1,16 @@
+Command on origin/develop at 66628323bbaf6298b2ddbcf7687886f6a61ff2b3:
+  npx vitest run src/modeling/backends/occt/lowerers/limitingEdges.test.ts --reporter=dot
+
+Result before implementation:
+  Test Files 1 failed (1)
+  Tests 2 failed | 9 passed (11)
+
+1) marks a bounded scan incomplete even when a probed edge fails alone
+   Expected status 'incomplete'; received 'named'. The input includes a known
+   failure among the 32 probed edges and another possible failure among five
+   unprobed edges.
+
+2) keeps identified failing edges visible when the bounded scan is incomplete
+   The hint did not contain the known stable edge selector. It instead said
+   the limiting edge could not be identified, while details reported five
+   unprobed edges.

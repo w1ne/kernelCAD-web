@@ -82,6 +82,17 @@ describe('findLimitingEdges', () => {
     expect(found.status).toBe('incomplete');
     expect(found.unprobed).toBe(5);
   });
+
+  it('marks a bounded scan incomplete even when a probed edge fails alone', () => {
+    const edges: FakeEdge[] = Array.from({ length: MAX_SOLO_EDGE_PROBES + 5 }, (_, i) => ({
+      name: `e${i}`, length: 100 - i, limit: i === 36 || i === 0 ? 1 : 10,
+    }));
+    const found = findLimitingEdges(edges, 3, builds, lengthOf);
+    expect(found.status).toBe('incomplete');
+    expect(found.limiting.map((edge) => edge.name)).toEqual(['e36']);
+    expect(found.attempts).toBe(MAX_SOLO_EDGE_PROBES);
+    expect(found.unprobed).toBe(5);
+  });
 });
 
 describe('withLimitingEdges', () => {
@@ -137,5 +148,26 @@ describe('withLimitingEdges', () => {
     expect(diag.hint).toContain('5 edges were not probed');
     expect(diag.hint).not.toContain('limit each other');
     expect(diag.details).toMatchObject({ failingEdgeStatus: 'incomplete', failingEdgeUnprobed: 5 });
+  });
+
+  it('keeps identified failing edges visible when the bounded scan is incomplete', () => {
+    const knownEdge = named.edges[0]!;
+    const diag = withLimitingEdges(
+      refusal,
+      { ...named, status: 'incomplete', edges: [knownEdge], attempts: MAX_SOLO_EDGE_PROBES, unprobed: 5 },
+      'radius',
+      MAX_SOLO_EDGE_PROBES + 5,
+    );
+    expect(diag.hint).toContain('Limiting-edge check was incomplete');
+    expect(diag.hint).toContain('5 edges were not probed');
+    expect(diag.hint).toContain(`@kc[box_1/edge/${knownEdge.id}]`);
+    expect(diag.hint).toContain('additional limiting edges may be unreported');
+    expect(diag.hint).not.toContain('the limiting edge could not be identified');
+    expect(diag.details).toMatchObject({
+      failingEdgeStatus: 'incomplete',
+      failingEdgeUnprobed: 5,
+      failingEdgeRef: `@kc[box_1/edge/${knownEdge.id}]`,
+    });
+    expect(refuseFromDiagnostics([diag])?.location?.edge).toBe(knownEdge.ref);
   });
 });
