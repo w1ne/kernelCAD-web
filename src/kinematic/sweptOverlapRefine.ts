@@ -225,8 +225,12 @@ async function bisectBracket<S>(
     }
     const { state } = measured;
     noteHits(state, mid);
-    if (state.unknownReason !== undefined || state.unknownPairs.has(key)) {
+    // Refining this pair can still measure its state when another pair's
+    // exact check failed at the same pose. Preserve that partial uncertainty.
+    if (state.unknownReason !== undefined || state.unknownPairs.size > 0) {
       noteUnknown(state, mid);
+    }
+    if (state.unknownReason !== undefined || state.unknownPairs.has(key)) {
       break;
     }
     if (state.hits.has(key) === hitLo) {

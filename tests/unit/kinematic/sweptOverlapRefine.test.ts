@@ -16,6 +16,7 @@ import {
 } from '../../../src/kinematic/sweptOverlapRefine';
 
 const KEY = pairKey('pin', 'block');
+const OTHER_KEY = pairKey('bearing', 'frame');
 
 /** Overlap of `pin` and `block` for joint value v: inside [lo, hi], with
  *  the largest volume at the centre. */
@@ -138,6 +139,26 @@ describe('refineWalk (#1680)', () => {
     const [s] = report.overlaps[0].stretches;
     expect(s.start).toBe(20);
     expect(s.startResolution).toBe(10);
+  });
+
+  it("reports another pair's failed exact check while refining the target pair", async () => {
+    const state = (v: number) => stateAt(v, 12, 60);
+    const measure: MeasureAt<number> = async (value, seed) => {
+      const measured = state(value);
+      return {
+        state: value === 15
+          ? { ...measured, unknownPairs: new Map([[OTHER_KEY, { a: 'bearing', b: 'frame' }]]) }
+          : measured,
+        seed,
+      };
+    };
+    const report = await refineWalk('slide', 10, walk([0, 10, 20, 30], state), measure, 5);
+
+    expect(report.unknown).toEqual([
+      { pose: { slide: 15 }, reason: 'exact interference check failed', pairs: [{ partA: 'bearing', partB: 'frame' }] },
+    ]);
+    expect(report.refinementSamples).toBe(5);
+    expect(report.overlaps[0].stretches[0].startResolution).toBe(10 / 32);
   });
 
   it('reports an unreachable loop refinement pose as unknown', async () => {
