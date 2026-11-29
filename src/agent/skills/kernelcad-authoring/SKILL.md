@@ -35,7 +35,7 @@ The rules that prevent most failed evaluations (from the diagnostics catalogue a
 9. **Await async helpers.** `selectEdges`, `lib.fromSTEP`, `lib.fromNativeCAD`, `lib.from3MF`, `lib.fromOBJ`, `lib.fromPLY`, `lib.fetchPart`, `.boundingBox()`, `.recenter()` and `.seatOnFloor()` return promises (`feature.async-result.missing-await`).
 10. **Read the diagnostic, then repair one cause.** Every diagnostic carries a `hint`; follow it. `recompute.input.missing` means an upstream feature failed — call `why_did_this_fail`. Never export or hand over a script whose last evaluate failed.
 11. **Do not declare something impossible** without calling `lookup_api` and `lookup_cookbook` first. `lookup_api({ query: 'arcTo' })` maps other tools' names (`references/idioms.md`). kernelCAD does NURBS lofts, sweeps, boundary patches and G2 blends; it is not a polygon sculptor or a photoreal renderer.
-12. **Helical geometry**: rail from `helix(...)`, sweep with `spine: 'helix'` (threads, worms) or `spine: 'smooth'` (wire springs). Internal threads are `hole({ thread })`, never a sweep. `.mirror(plane)` = source + reflection; use `{ origin: [x, y, z], normal: [nx, ny, nz] }` for any plane, or the cardinal forms for XY/XZ/YZ. `.reflect(plane)` = reflection only and keeps the cardinal-plane forms.
+12. **Helical geometry**: rail from `helix(...)`, then sweep with `spine: 'helix'` (threads, worms) or `'smooth'` (wire springs). Internal threads use `hole({ thread })`. `.mirror(plane)` unions a reflection and accepts cardinal forms or `{ origin, normal }`; `.reflect(plane)` remains cardinal-only.
 
 ## Manufacturing intent → API
 
