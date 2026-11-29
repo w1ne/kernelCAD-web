@@ -18,8 +18,9 @@
 // Closed loops: each walk (one per swept joint) runs closed-loop
 // continuation (`loopContinuation`), seeding every pose from the previous
 // solved pose and lowering exactly that configuration. A branch flip,
-// lockup or over-driven loop ends the walk at the pose it names; the
-// finding is in `diagnostics` and later poses are not sampled.
+// lockup or over-driven loop ends the walk at the pose it names; the finding
+// is in `diagnostics`, that requested pose is `unknown`, and later poses are
+// not sampled.
 //
 // Diagnostic emission:
 //   - K1 kinematic.collision.swept              — one error per colliding pose
@@ -27,7 +28,7 @@
 //   - K2 kinematic.collision.swept.sample-density-warning — one warn per
 //     joint whose (range, step) fell below the D3 safe floor.
 //   - kinematic.collision.swept.unmeasured       — one error when a sampled
-//     pose could not be lowered or a pair's exact check failed.
+//     pose could not be lowered, loop closure stopped, or an exact pair check failed.
 //
 // Refinement (#1680): each single-joint walk bisects the step where a pair
 // changes between overlap and clear (`sweptOverlapRefine`), and
@@ -253,7 +254,23 @@ async function walkSamples(
   let posesSampled = 0;
   for (const pose of walk) {
     const { state, stop } = await sampleSweepPose(ctx, pose, continuation);
-    if (state === undefined) return { posesSampled, collidingPoses, unknownPoses, samples, stop };
+    if (state === undefined) {
+      // A loop stop means this requested pose was never measured. Keep it in
+      // the per-walk report (when the walk has one joint) and in the general
+      // unmeasured diagnostic; the loop finding alone does not identify it
+      // as an unknown collision position.
+      unknownPoses.push({ ...pose });
+      if (joint !== undefined) {
+        samples.push({
+          value: Number(pose[joint]),
+          seed: continuation.fork(),
+          hits: new Map(),
+          unknownPairs: new Map(),
+          unknownReason: 'joint closure could not reach the sampled pose',
+        });
+      }
+      return { posesSampled, collidingPoses, unknownPoses, samples, stop };
+    }
     posesSampled++;
     if (state.unknownReason !== undefined || state.unknownPairs.size > 0) unknownPoses.push({ ...pose });
     if (state.hits.size > 0) collidingPoses.push({ pose: { ...pose }, contacts: contactsOf(state) });

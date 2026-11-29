@@ -149,7 +149,7 @@ call to confirm.
 |------|------|----|
 | K1 `kinematic.collision.swept` | `rewrite-feature` | Inspect `result.collidingPoses[]`; narrow joint limits OR reshape the colliding part OR insert clearance |
 | K2 `kinematic.collision.swept.sample-density-warning` | `fix-arg` (`opts.range`) | Halve the step size OR widen the range |
-| `kinematic.collision.swept.unmeasured` | `rewrite-feature` | A sampled pose was not lowered or its exact boolean failed; see `result.walks[].unknown`, simplify the named parts or change the step, and re-run |
+| `kinematic.collision.swept.unmeasured` | `rewrite-feature` | A sampled pose was not lowered, loop closure stopped before it, or its exact boolean failed; see `result.walks[].unknown`, simplify the named parts or change the step, and re-run |
 | K3 `kinematic.unreachable` | conditional by `axis` | `axis: 'position' \| 'both'` → restructure (lengthen link, add DOF, move target). `axis: 'orientation'` → relax orientation tolerance or drop the orientation constraint |
 | K4 `kinematic.reachability.iteration-cap-hit` | `fix-arg` (`opts.maxIterations`) | Bump iterations OR relax tolerances; inspect `closestApproach` to choose |
 | K5 `kinematic.solver.unsupported-config` | `rewrite-feature` | Switch `preferSolver: 'numeric'`: the closed-form solver takes serial spherical-wrist chains only (closed loops go through the numeric path) |

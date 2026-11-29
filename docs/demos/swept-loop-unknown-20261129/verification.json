@@ -1,0 +1,85 @@
+{
+  "evidenceKind": "local_in_process_engine_replay",
+  "createdAt": "2026-11-29T10:12:44.395Z",
+  "repoHead": "357ff454b4fb35bb1914ed920717aa3ec7199ad5",
+  "source": {
+    "path": "src/agent/skills/kernelcad-kinematic/cookbook/06-over-center-latch-reachable.kcad.ts",
+    "sha256": "d362ccc083e2923a8f99ed18225d075be2d891e5fff82083dfe3462df02d241c"
+  },
+  "request": {
+    "kind": "local_source_wrapper",
+    "entrypoint": "checkSweptCollisionTool",
+    "joint": "handle",
+    "range": [
+      -20,
+      120,
+      2
+    ]
+  },
+  "result": {
+    "ok": false,
+    "source": "local",
+    "posesSampled": 13,
+    "collidingPoses": [],
+    "walks": [
+      {
+        "joint": "handle",
+        "from": -20,
+        "to": 6,
+        "step": 2,
+        "collisionToleranceMm3": 0.01,
+        "samples": 14,
+        "refineRounds": 6,
+        "refinementSamples": 0,
+        "movingPairs": 6,
+        "fixedPairs": 0,
+        "overlaps": [],
+        "unknown": [
+          {
+            "pose": {
+              "handle": 6
+            },
+            "reason": "joint closure could not reach the sampled pose"
+          }
+        ],
+        "clearNote": "Overlap state uses volume > 0.01 mm³; reported resolution is the final bisection bracket at that threshold, not a bound on sub-threshold geometric slivers. Pairs not listed in overlaps did not exceed the cutoff at any position checked (step 2). An overlap shorter than one step with no state change at a sample can be missed; positions in unknown were not measured."
+      }
+    ],
+    "diagnostics": [
+      {
+        "code": "kinematic.loop.branch-flip",
+        "severity": "warn",
+        "message": "Loop 'latch' cannot keep the pinned elbow sign '+' at joint 'link' at handle=6.00: the mechanism goes over center there. Stopped at the last pose that meets the pin.",
+        "hint": "A closed loop could only continue by crossing onto its other assembly branch (or a loopMode pin could not be met), so the sweep stopped at the last pose on the original branch. If going over center is intended, this is the over-center point; otherwise narrow the driven range, or pin the branch with assembly.loopMode(loop, { joint, sign }).",
+        "nextAction": {
+          "kind": "rewrite-feature",
+          "guidance": "narrow the driven range before the reported pose, or pin the intended branch with assembly.loopMode"
+        },
+        "source": "local",
+        "element": "link",
+        "poseContext": {
+          "handle": 6
+        }
+      },
+      {
+        "code": "kinematic.collision.swept.unmeasured",
+        "severity": "error",
+        "message": "Swept-collision could not measure 1 sampled pose(s) (first: handle=6). These poses are not shown clear; inspect result.walks[].unknown.",
+        "hint": "Swept-collision could not measure one or more sampled poses: the pose could not be lowered, loop closure stopped before it could be reached, or the exact interference boolean failed for a pair. These poses are not shown clear. Inspect result.walks[].unknown, then simplify the named parts near that pose or re-run with a different step.",
+        "nextAction": {
+          "kind": "rewrite-feature",
+          "guidance": "simplify the parts named in result.walks[].unknown or change the sweep step, then re-run checkSweptCollision"
+        },
+        "source": "local",
+        "poseContext": {
+          "handle": 6
+        },
+        "element": "handle"
+      }
+    ]
+  },
+  "scope": {
+    "deployedBehaviorVerified": false,
+    "hardwareAcceptance": false
+  }
+}
