@@ -1,0 +1,3 @@
+`render inspect` was attempted with `PW_CDP_URL=http://127.0.0.1:9222`, reusing the running Chrome profile. The command hit its 240-second timeout (exit 124) before writing a manifest or RGB tiles. The command process tree contained no spawned Chromium process, and a post-run CDP query found no `demo-player?headless=1` page. The user's Chrome process was left running.
+
+The requested before/after visual review uses the catalog software-rendered PNGs instead; both were opened and compared, and the five-preview contact sheet was opened.

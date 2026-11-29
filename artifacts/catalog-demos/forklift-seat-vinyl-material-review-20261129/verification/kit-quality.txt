@@ -1,0 +1,3 @@
+Command: python3 scripts/checkCatalogQuality.py --kit industrial-plant --top 60
+Exit code: 1 because roller-conveyor-line is the one remaining thin kit asset. Forklift-truck is listed at 7c 1p 16g and passes.
+See kit-quality-full.txt for all rows.

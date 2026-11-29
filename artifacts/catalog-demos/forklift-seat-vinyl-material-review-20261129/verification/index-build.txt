@@ -1,0 +1,5 @@
+Command: npx tsx scripts/buildAssetCatalog.ts
+Exit code: 0
+Generated catalog/index.json from current catalog sources and previews.
+Forklift sourceSha256: 59578a235e3d20263a9166c172959f4d1a07bf1e4537b898e54b428c3e85e130 (matches source)
+Forklift preview: /assets/industrial-plant-forklift-truck.png

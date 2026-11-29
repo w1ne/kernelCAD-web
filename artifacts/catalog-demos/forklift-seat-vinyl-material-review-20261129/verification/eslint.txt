@@ -1,0 +1,2 @@
+Command: npx eslint catalog/kits/industrial-plant/ tests/integration/catalog/forkliftSeatVinylMaterial.test.ts
+Exit code: 0 (no diagnostics)

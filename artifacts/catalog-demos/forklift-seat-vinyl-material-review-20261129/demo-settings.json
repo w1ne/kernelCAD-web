@@ -1,0 +1,20 @@
+{
+  "title": "Forklift seat vinyl material review",
+  "createdAt": "2026-11-29",
+  "source": "catalog/kits/industrial-plant/forklift-truck.kcad.ts",
+  "beforeRender": "before/forklift-truck.png",
+  "afterRender": "after/forklift-truck.png",
+  "renderInvocation": "npx tsx scripts/renderCatalogPreviews.ts forklift-truck",
+  "inspectionInvocation": "PW_CDP_URL=http://127.0.0.1:9222 timeout 240s npx tsx src/agent/cli/index.ts render inspect catalog/kits/industrial-plant/forklift-truck.kcad.ts artifacts/catalog-demos/forklift-seat-vinyl-material-review-20261129/after/inspection --channels rgb --views front,right,top,iso",
+  "verificationInvocation": "npx vitest run tests/integration/catalog/forkliftSeatVinylMaterial.test.ts",
+  "videoInvocation": "python3 artifacts/catalog-demos/forklift-seat-vinyl-material-review-20261129/make_demo.py",
+  "resolution": "1280x720",
+  "fps": 30,
+  "frameDurationSeconds": 3,
+  "codec": "H.264, yuv420p, CRF 22",
+  "captions": [
+    "Before: seat cushion and back share the tyre rubber control.",
+    "After: a separate dark seat vinyl control colors the cushion and back while the silver LPG bottle and wheel rims retain their metal tone.",
+    "Local preview and GLB material regression only; no simulation, deployment, or hardware acceptance claimed."
+  ]
+}

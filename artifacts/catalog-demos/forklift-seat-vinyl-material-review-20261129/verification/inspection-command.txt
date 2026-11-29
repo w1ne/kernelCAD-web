@@ -1,0 +1,1 @@
+PW_CDP_URL=http://127.0.0.1:9222 timeout --signal=TERM --kill-after=10s 240s npx tsx src/agent/cli/index.ts render inspect catalog/kits/industrial-plant/forklift-truck.kcad.ts artifacts/catalog-demos/forklift-seat-vinyl-material-review-20261129/after/inspection --channels rgb

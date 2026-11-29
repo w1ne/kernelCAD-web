@@ -1,0 +1,66 @@
+  MIXED  industrial-plant             59/60   material-controls/asset=2.85
+
+  59/60 assets pass (98.33%; 0 rich kits, 0 thin kits)
+  1 thin assets = 1.67% of the catalog
+
+  worst 60:
+    1c 1p 2g  catalog/kits/industrial-plant/roller-conveyor-line.kcad.ts
+    2c 1p 0g  catalog/kits/industrial-plant/vertical-cage-ladder.kcad.ts
+    2c 1p 1g  catalog/kits/industrial-plant/bulk-loading-spout.kcad.ts
+    2c 1p 1g  catalog/kits/industrial-plant/cable-tray-bridge.kcad.ts
+    2c 1p 1g  catalog/kits/industrial-plant/cyclone-separator.kcad.ts
+    2c 1p 1g  catalog/kits/industrial-plant/grating-walkway-module.kcad.ts
+    2c 1p 1g  catalog/kits/industrial-plant/jib-crane.kcad.ts
+    2c 1p 1g  catalog/kits/industrial-plant/machine-guard-enclosure.kcad.ts
+    2c 1p 1g  catalog/kits/industrial-plant/motor-control-center.kcad.ts
+    2c 1p 1g  catalog/kits/industrial-plant/plate-heat-exchanger.kcad.ts
+    2c 1p 1g  catalog/kits/industrial-plant/steel-access-gate.kcad.ts
+    2c 1p 2g  catalog/kits/industrial-plant/cartridge-filter-housing.kcad.ts
+    2c 1p 2g  catalog/kits/industrial-plant/electric-chain-hoist.kcad.ts
+    2c 1p 2g  catalog/kits/industrial-plant/industrial-stair-tower.kcad.ts
+    2c 1p 2g  catalog/kits/industrial-plant/maintenance-platform.kcad.ts
+    2c 1p 2g  catalog/kits/industrial-plant/packed-scrubber-column.kcad.ts
+    2c 1p 2g  catalog/kits/industrial-plant/pallet-rack-bay.kcad.ts
+    2c 1p 2g  catalog/kits/industrial-plant/process-reactor-vessel.kcad.ts
+    2c 1p 2g  catalog/kits/industrial-plant/process-water-silo.kcad.ts
+    2c 1p 2g  catalog/kits/industrial-plant/vertical-storage-tank.kcad.ts
+    2c 1p 2g  catalog/kits/industrial-plant/vibratory-feeder.kcad.ts
+    2c 1p 3g  catalog/kits/industrial-plant/pressure-relief-valve.kcad.ts
+    2c 1p 4g  catalog/kits/industrial-plant/burner-management-skid.kcad.ts
+    2c 1p 4g  catalog/kits/industrial-plant/flare-stack.kcad.ts
+    2c 1p 4g  catalog/kits/industrial-plant/screw-conveyor.kcad.ts
+    2c 1p 5g  catalog/kits/industrial-plant/baghouse-dust-collector.kcad.ts
+    2c 1p 6g  catalog/kits/industrial-plant/shell-and-tube-exchanger.kcad.ts
+    2c 1p 7g  catalog/kits/industrial-plant/axial-flow-fan.kcad.ts
+    2c 1p 8g  catalog/kits/industrial-plant/pipe-rack-bay.kcad.ts
+    2c 1p 10g  catalog/kits/industrial-plant/valve-manifold-station.kcad.ts
+    3c 1p 1g  catalog/kits/industrial-plant/chemical-metering-skid.kcad.ts
+    3c 1p 1g  catalog/kits/industrial-plant/electrical-control-cabinet.kcad.ts
+    3c 1p 1g  catalog/kits/industrial-plant/variable-frequency-drive-cabinet.kcad.ts
+    3c 1p 1g  catalog/kits/industrial-plant/weigh-hopper.kcad.ts
+    3c 1p 2g  catalog/kits/industrial-plant/evaporative-cooling-tower.kcad.ts
+    3c 1p 2g  catalog/kits/industrial-plant/positive-displacement-pump.kcad.ts
+    3c 1p 3g  catalog/kits/industrial-plant/inline-flow-meter.kcad.ts
+    3c 1p 4g  catalog/kits/industrial-plant/electric-pallet-jack.kcad.ts
+    3c 1p 4g  catalog/kits/industrial-plant/mobile-tool-cart.kcad.ts
+    3c 1p 4g  catalog/kits/industrial-plant/process-blower.kcad.ts
+    3c 1p 4g  catalog/kits/industrial-plant/rooftop-air-handler.kcad.ts
+    3c 1p 5g  catalog/kits/industrial-plant/vacuum-pump-unit.kcad.ts
+    3c 1p 6g  catalog/kits/industrial-plant/compressed-air-receiver.kcad.ts
+    3c 1p 6g  catalog/kits/industrial-plant/gantry-crane.kcad.ts
+    3c 1p 6g  catalog/kits/industrial-plant/scissor-lift-table.kcad.ts
+    3c 1p 7g  catalog/kits/industrial-plant/centrifugal-pump.kcad.ts
+    3c 1p 7g  catalog/kits/industrial-plant/steam-header-manifold.kcad.ts
+    4c 1p 1g  catalog/kits/industrial-plant/diesel-generator-set.kcad.ts
+    4c 1p 1g  catalog/kits/industrial-plant/plc-control-rack.kcad.ts
+    4c 1p 2g  catalog/kits/industrial-plant/industrial-transformer.kcad.ts
+    4c 1p 3g  catalog/kits/industrial-plant/belt-conveyor.kcad.ts
+    4c 1p 3g  catalog/kits/industrial-plant/bucket-elevator.kcad.ts
+    4c 1p 4g  catalog/kits/industrial-plant/distillation-column.kcad.ts
+    4c 1p 7g  catalog/kits/industrial-plant/horizontal-pressure-vessel.kcad.ts
+    4c 1p 8g  catalog/kits/industrial-plant/palletizer-robot-cell.kcad.ts
+    4c 1p 11g  catalog/kits/industrial-plant/air-compressor.kcad.ts
+    5c 1p 2g  catalog/kits/industrial-plant/centrifugal-chiller.kcad.ts
+    6c 1p 7g  catalog/kits/industrial-plant/bridge-crane.kcad.ts
+    7c 1p 11g  catalog/kits/industrial-plant/industrial-boiler.kcad.ts
+    7c 1p 16g  catalog/kits/industrial-plant/forklift-truck.kcad.ts
