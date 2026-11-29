@@ -6,7 +6,8 @@
 // topology and analytic measures rather than only writing a non-empty file.
 
 import { beforeAll, describe, expect, it } from 'vitest';
-import { runAndExport, EXPORT_FORMATS, type ExportFormat } from '../../../src/agent/script-runtime/export';
+import { runAndExport, EXPORT_FORMATS } from '../../../src/agent/script-runtime/export';
+import * as replicad from 'replicad';
 import { isTopologicallyValid } from '../../../src/kernel/backends/occt/edgeFeatureValidity';
 import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
 import { importBrepBytes } from '../../../src/kernel/backends/occt/importBrep';
@@ -21,8 +22,25 @@ return blank.subtract(leftHole, rightHole);
 
 function faceCount(shape: OcctBackend): number {
   let count = 0;
+  for (const _face of shape.getReplicadShape().faces) count++;
+  return count;
+}
+
+function solidCount(shape: OcctBackend): number {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  for (const _face of (shape as any).shape.faces) count++;
+  const oc = replicad.getOC() as any;
+  const wrapped = shape.getReplicadShape().wrapped;
+  const explorer = new oc.TopExp_Explorer_2(
+    wrapped,
+    oc.TopAbs_ShapeEnum.TopAbs_SOLID,
+    oc.TopAbs_ShapeEnum.TopAbs_SHAPE,
+  );
+  let count = 0;
+  try {
+    for (; explorer.More(); explorer.Next()) count++;
+  } finally {
+    explorer.delete();
+  }
   return count;
 }
 
@@ -35,7 +53,7 @@ describe('native BREP export', () => {
     const result = await runAndExport({
       code: MOTOR_MOUNT_PLATE,
       fileName: 'motor-mount-plate.kcad.ts',
-      format: 'brep' as ExportFormat,
+      format: 'brep',
     });
     expect(result.diagnostics.filter((diagnostic) => diagnostic.severity === 'error')).toEqual([]);
     expect(result.bytes.length).toBeGreaterThan(0);
@@ -47,7 +65,28 @@ describe('native BREP export', () => {
     expect(imported.volume()).toBeCloseTo(50 * 40 * 8 - 2 * Math.PI * 1.7 ** 2 * 8, 6);
     expect(imported.surfaceArea()).toBeCloseTo(2 * (50 * 40) + 2 * (50 * 8) + 2 * (40 * 8) - 4 * Math.PI * 1.7 ** 2 + 4 * Math.PI * 1.7 * 8, 6);
     expect(faceCount(imported)).toBe(8);
+    imported.boundingBox().min.forEach((value, index) => expect(value).toBeCloseTo([0, 0, 0][index]!, 9));
+    imported.boundingBox().max.forEach((value, index) => expect(value).toBeCloseTo([50, 40, 8][index]!, 9));
+  }, 120_000);
+
+  it('exports a posed assembly as one native compound in world coordinates', async () => {
+    const result = await runAndExport({
+      code: `
+        const arm = assembly('two-part fixture');
+        arm.part('base', box(10, 10, 10), { at: [0, 0, 0] });
+        arm.part('spacer', box(5, 10, 10), { at: [15, 0, 0] });
+        return arm.model();
+      `,
+      fileName: 'two-part-fixture.kcad.ts',
+      format: 'brep',
+    });
+
+    expect(result.diagnostics.filter((diagnostic) => diagnostic.severity === 'error')).toEqual([]);
+    const imported = importBrepBytes(result.bytes);
+    expect(isTopologicallyValid(imported.getReplicadShape().wrapped)).toBe(true);
+    expect(solidCount(imported)).toBe(2);
+    expect(imported.volume()).toBeCloseTo(1500, 6);
     expect(imported.boundingBox().min).toEqual([0, 0, 0]);
-    expect(imported.boundingBox().max).toEqual([50, 40, 8]);
+    expect(imported.boundingBox().max).toEqual([20, 10, 10]);
   }, 120_000);
 });

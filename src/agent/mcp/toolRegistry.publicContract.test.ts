@@ -657,6 +657,7 @@ describe('toolRegistry public contract', () => {
     expect(checks.enum).not.toContain('dfm-preflight');
     const formats = getToolDefinition('export')?.inputSchema.properties?.format as { enum: string[] };
     expect(formats.enum).toContain('step');
+    expect(formats.enum).toContain('brep');
     expect(formats.enum).not.toContain('order-pack');
   });
 

@@ -48,6 +48,7 @@ import {
   type GcodeOptions,
 } from './exportDiagnostics';
 import { getOC } from 'replicad';
+import { exportSceneToBREP } from '../../kernel/backends/occt/sceneBrepExport';
 import { isValidShape } from '../../kernel/backends/occt/booleanRecovery';
 
 // STEP validity only needs a topology-preserving tessellation for the
@@ -439,6 +440,9 @@ export async function exportSceneBackend(
     }
     return result;
   }
+  if (format === 'brep') {
+    return { bytes: exportSceneToBREP(scene), featureCount, diagnostics };
+  }
   if (format === 'dxf') {
     return exportSceneDxf(scene, targetId, input.options, diagnostics, featureCount);
   }
@@ -757,6 +761,8 @@ export async function exportSingleShape(
       return exportSingleGcode(input, shape, targetId, run, diagnostics, featureCount);
     case 'step':
       return exportSingleStep(input, shape, targetId, run, diagnostics, featureCount);
+    case 'brep':
+      return { bytes: shape.exportBREP(), featureCount, diagnostics };
     case 'dxf':
       return exportShapeDxf(shape, targetId, input.options, run, diagnostics, featureCount);
     case '3mf':

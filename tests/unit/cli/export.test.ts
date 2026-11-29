@@ -51,6 +51,16 @@ describe('export command', () => {
     expect(text).toContain('ISO-10303');
   });
 
+  it('exports native BREP for a valid script', async () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'kcad-test-'));
+    const file = join(tmp, 'demo.kcad.ts');
+    const out = join(tmp, 'demo.brep');
+    writeFileSync(file, `return box(10, 20, 5);`);
+    const r = await exportScript({ file, format: 'brep', out });
+    expect(r.exitCode).toBe(0);
+    expect(readFileSync(out, 'utf8').slice(0, 32)).toContain('CASCADE Topology V');
+  });
+
   it('returns non-zero on diagnostic errors', async () => {
     const tmp = mkdtempSync(join(tmpdir(), 'kcad-test-'));
     const file = join(tmp, 'bad.kcad.ts');

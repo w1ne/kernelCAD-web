@@ -1,0 +1,4 @@
+const blank = box(50, 40, 8);
+const leftHole = cylinder(10, 1.7).translate(10, 20, -1);
+const rightHole = cylinder(10, 1.7).translate(40, 20, -1);
+return blank.subtract(leftHole, rightHole);

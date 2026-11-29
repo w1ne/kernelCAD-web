@@ -170,7 +170,7 @@ export const CHEAT_SHEET_TAXONOMY: readonly CheatSheetGroup[] = [
   },
   {
     task: 'Import & export',
-    blurb: 'Bring in vendor geometry, and write models back out.',
+    blurb: 'Bring in vendor geometry, and write models back out. Use native BREP for exact kernelCAD transfers; use STEP for other CAD systems.',
     names: ['lib', 'toCompound'],
   },
   {

@@ -84,13 +84,13 @@ export { stlNotWatertightDiagnostic, brepInvalidDiagnostic } from './exportDiagn
 export type { GcodeStats } from '../../kernel/export/gcode/gcodeHeaderParser';
 
 export type ExportFormat =
-  | 'stl' | 'step' | 'dxf' | '3mf' | 'glb' | 'asset-pack' | 'obj' | 'ply' | 'usd' | 'svg-drawing' | 'pdf-drawing'
+  | 'stl' | 'step' | 'brep' | 'dxf' | '3mf' | 'glb' | 'asset-pack' | 'obj' | 'ply' | 'usd' | 'svg-drawing' | 'pdf-drawing'
   | 'urdf' | 'srdf' | 'sdf-gazebo' | 'gcode' | 'usd-isaac'
   | 'bom-csv' | 'bom-json' | 'bend-table';
 
 /** Supported export formats, checked before evaluating untyped caller input. */
 export const EXPORT_FORMATS: readonly ExportFormat[] = [
-  'stl', 'step', 'dxf', '3mf', 'glb', 'asset-pack', 'obj', 'ply', 'usd', 'svg-drawing', 'pdf-drawing',
+  'stl', 'step', 'brep', 'dxf', '3mf', 'glb', 'asset-pack', 'obj', 'ply', 'usd', 'svg-drawing', 'pdf-drawing',
   'urdf', 'srdf', 'sdf-gazebo', 'gcode', 'usd-isaac', 'bom-csv', 'bom-json', 'bend-table',
 ];
 
@@ -98,6 +98,7 @@ export const EXPORT_FORMATS: readonly ExportFormat[] = [
 export type ExportOptions =
   | ({ format: 'stl'; verify?: boolean } & ExportMeshToleranceOptions)
   | { format: 'step'; unit?: 'mm' | 'cm' | 'in'; verify?: boolean }
+  | { format: 'brep' }
   | {
       format: 'dxf';
       layers?: DxfLayerSpec[];
@@ -505,7 +506,7 @@ function refuseMeshPartsForBrepExport(
   diagnostics: CompilerDiagnostic[],
   featureCount: number,
 ): ExportResult | undefined {
-  if (isSceneBackend(lowered) && (format === 'step' || format === 'dxf' || format === 'pdf-drawing' || format === 'svg-drawing')) {
+  if (isSceneBackend(lowered) && (format === 'step' || format === 'brep' || format === 'dxf' || format === 'pdf-drawing' || format === 'svg-drawing')) {
     const meshParts = lowered.parts.filter(part => !(part.shape instanceof OcctBackend));
     if (meshParts.length > 0) {
       const code = 'export.scene.requires-brep';

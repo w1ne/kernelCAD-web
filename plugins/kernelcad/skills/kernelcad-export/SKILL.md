@@ -6,7 +6,9 @@ description: Export a kernelCAD model to STEP, STL, 3MF, GLB, OBJ, PLY, USD, DXF
 # Export
 
 - Whole model: `export({ target: "model", code, format, output_path })` with
-  `format` one of `step`, `stl`, `3mf`, `glb`, `obj`, `ply`, `usd`, `dxf`, `gcode`.
+  `format` one of `step`, `brep`, `stl`, `3mf`, `glb`, `obj`, `ply`, `usd`, `dxf`, `gcode`.
+  `brep` writes OCCT's native exact B-rep serialization for kernelCAD shape transfer;
+  use `step` for exchange with other CAD systems.
   `obj` is a Wavefront triangle mesh. `ply` is a Stanford PLY triangle mesh
   (mm, Z-up; binary little-endian by default) with per-vertex normals and
   the part colour from `.finish()` / `.material()` / `.color()`; an assembly is
