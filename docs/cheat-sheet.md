@@ -37,7 +37,7 @@ Those selectors do not survive a later edit.
 | [Curves & surfaces](#curves--surfaces) | NURBS curves and surfaces, plus the evaluators for measuring them before they become solids. |
 | [Measure & verify](#measure--verify) | Ask the kernel what you actually built, and check it before shipping. After dfm_review, dfm_fix_recheck applies one safe shell, fillet, or draft edit and runs that review again. |
 | [Parametrize](#parametrize) | Declare editable dimensions and do arithmetic on them (JS operators throw on a ParamRef). |
-| [Import & export](#import--export) | Bring in vendor geometry, and write models back out. |
+| [Import & export](#import--export) | Bring in vendor geometry, and write models back out. Use native BREP for exact kernelCAD transfers; use STEP for other CAD systems. |
 | [Annotate & present](#annotate--present) | Present a model and declare drawing intent without changing its geometry: text, color, lighting, camera, motion, drawing GD&T, and review requirements. |
 
 ## Start a shape
@@ -329,7 +329,7 @@ Declare editable dimensions and do arithmetic on them (JS operators throw on a P
 
 ## Import & export
 
-Bring in vendor geometry, and write models back out.
+Bring in vendor geometry, and write models back out. Use native BREP for exact kernelCAD transfers; use STEP for other CAD systems.
 
 | Call | What it does |
 |---|---|

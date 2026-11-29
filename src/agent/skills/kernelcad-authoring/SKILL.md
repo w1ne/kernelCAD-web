@@ -5,7 +5,7 @@ description: kernelCAD model authoring API — primitives, transforms, booleans,
 
 # kernelCAD — authoring
 
-Write or edit `.kcad.ts` TypeScript models; run `kernelcad evaluate <file>` or `kernelcad export stl|step|dxf|3mf|glb <file> -o <out>`.
+Write or edit `.kcad.ts` TypeScript models; run `kernelcad evaluate <file>` or `kernelcad export stl|step|brep|dxf|3mf|glb <file> -o <out>`.
 
 Single-file scripts refuse top-level `import`/`require` with `feature.invalid-args`; define helpers in the same file.
 

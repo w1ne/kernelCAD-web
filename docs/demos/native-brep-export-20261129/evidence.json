@@ -1,0 +1,56 @@
+{
+  "scope": "Local kernelCAD Node API: export a machined plate to native OCCT BREP, then re-import those exact bytes and measure the returned shape.",
+  "invocation": "node --import tsx docs/demos/native-brep-export-20261129/capture-demo.mts",
+  "source": "docs/demos/native-brep-export-20261129/motor-mount-plate.source.txt",
+  "sourceSha256": "d7e82036590b6be39e6dea0f083680cf1b769af10eb3d1efee61fdaa90957c3b",
+  "implementationSha256": {
+    "src/agent/script-runtime/export.ts": "7dc884aca650eded8ad50c2a2cdc7f85bd4e546fad0c16b076b43fe9e792b6d2",
+    "src/agent/script-runtime/exportPhases.ts": "2db8a84dba49dd8e9d01eaed57131ac8b5c6277e084b7bac2c8ccdee32196722",
+    "src/agent/cli/commands/export.ts": "c6eb2ec1f068a0d9c1e31df3aedb6e7345060d63a0bc38bad09ee70f853a80d2",
+    "src/agent/mcp/registry/referenceExportTools.ts": "fe3f0a0e928eccec52ae29f87cb8c11a64ce970556637ec3b0b068b795315392",
+    "src/kernel/backends/occt/occtBackend.ts": "c1f7779741e6a8c86ccdba32208475423532e517800fb44b071c4a16faef5b52",
+    "src/kernel/backends/occt/sceneBrepExport.ts": "cb300458876e4e2385edb9d9736f357ef67f3a0db05ea85ecc8fc654b85fea6c",
+    "src/kernel/backends/occt/importBrep.ts": "0d1aebed634ea138bbb8591ab58569c3ae54f2fbc8cb20554d4b5e04e96740ef"
+  },
+  "output": {
+    "file": "motor-mount-plate.brep",
+    "bytes": 3892,
+    "sha256": "9d09596742099b09a4ac740eeed8f7a8065ccdfb5988dd0820cb03785f62802d",
+    "header": "CASCADE Topology V3, (c) Open C"
+  },
+  "measuredAfterImport": {
+    "topologicallyValid": true,
+    "volumeMm3": 15854.732756,
+    "expectedVolumeMm3": 15854.732756,
+    "surfaceAreaMm2": 5574.585829,
+    "expectedSurfaceAreaMm2": 5574.585829,
+    "faceCount": 8,
+    "boundsMm": {
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        50,
+        40,
+        8
+      ]
+    }
+  },
+  "checks": {
+    "topologyValid": true,
+    "volumeErrorMm3": 0,
+    "surfaceAreaErrorMm2": 0,
+    "faceCountIsEight": true
+  },
+  "limits": [
+    "This is a local kernelCAD export and OCCT read-back; another CAD system did not open the file.",
+    "BREP contains geometry and topology, not part names, colours, mates, or product structure.",
+    "No deployed behavior or hardware acceptance is demonstrated."
+  ],
+  "replayed": true,
+  "simulationRun": false,
+  "deployed": false,
+  "hardwareAccepted": false
+}

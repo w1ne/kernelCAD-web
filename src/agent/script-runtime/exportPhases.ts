@@ -48,6 +48,7 @@ import {
   type GcodeOptions,
 } from './exportDiagnostics';
 import { getOC } from 'replicad';
+import { exportSceneToBREP } from '../../kernel/backends/occt/sceneBrepExport';
 import { isValidShape } from '../../kernel/backends/occt/booleanRecovery';
 
 // STEP validity only needs a topology-preserving tessellation for the
@@ -410,6 +411,30 @@ function stepShapeVerifyFailure(
   return undefined;
 }
 
+/** STEP uses the same default-on watertight screen as STL. Keep that extra
+ *  assembly walk separate from format dispatch so the exporter stays below
+ *  the complexity budget. */
+function addSceneStepVerification(
+  input: ExportInput,
+  scene: SceneBackend,
+  targetId: string,
+  result: ExportResult,
+): ExportResult {
+  // Downstream consumers tessellate STEP and reject non-manifold meshes
+  // (e.g. exact coincident/tangent faces), so report the issue while keeping
+  // the file available for inspection.
+  const verify = (input.options as { verify?: boolean } | undefined)?.verify !== false;
+  if (!verify) return result;
+  const parts = sceneToWorldFrameParts(scene);
+  try {
+    const failure = firstStepVerifyFailure(parts, targetId);
+    if (failure) result.diagnostics.push(failure);
+  } finally {
+    releaseWorldFrameParts(parts);
+  }
+  return result;
+}
+
 export async function exportSceneBackend(
   input: ExportInput,
   format: ExportInput['format'],
@@ -423,21 +448,10 @@ export async function exportSceneBackend(
 ): Promise<ExportResult | undefined> {
   if (format === 'step') {
     const result = await exportSceneStep(scene, manifestRequest, manifestScene, run, diagnostics, featureCount, stepUnit(input.options));
-    // STEP exports run the same mesh verify as STL (default-on; options.verify
-    // false skips). Downstream consumers tessellate the STEP and reject
-    // non-manifold meshes (e.g. exact coincident/tangent faces), so surface the
-    // defect at export time — the file is still written for inspection.
-    const verify = (input.options as { verify?: boolean } | undefined)?.verify !== false;
-    if (verify) {
-      const parts = sceneToWorldFrameParts(scene);
-      try {
-        const failure = firstStepVerifyFailure(parts, targetId);
-        if (failure) result.diagnostics.push(failure);
-      } finally {
-        releaseWorldFrameParts(parts);
-      }
-    }
-    return result;
+    return addSceneStepVerification(input, scene, targetId, result);
+  }
+  if (format === 'brep') {
+    return { bytes: exportSceneToBREP(scene), featureCount, diagnostics };
   }
   if (format === 'dxf') {
     return exportSceneDxf(scene, targetId, input.options, diagnostics, featureCount);
@@ -757,6 +771,8 @@ export async function exportSingleShape(
       return exportSingleGcode(input, shape, targetId, run, diagnostics, featureCount);
     case 'step':
       return exportSingleStep(input, shape, targetId, run, diagnostics, featureCount);
+    case 'brep':
+      return { bytes: shape.exportBREP(), featureCount, diagnostics };
     case 'dxf':
       return exportShapeDxf(shape, targetId, input.options, run, diagnostics, featureCount);
     case '3mf':

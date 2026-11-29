@@ -6,7 +6,7 @@
 // discoverable via list_api as the single entry "export the model to a file".
 // Replaces the legacy `export_stl` shim (removed in the C2 cull).
 //
-// Format enum: stl | step | dxf | 3mf | glb | asset-pack | obj | ply | usd | svg-drawing | pdf-drawing | urdf | srdf | sdf-gazebo | usd-isaac | bom-csv | bom-json | bend-table.
+// Format enum: stl | step | brep | dxf | 3mf | glb | asset-pack | obj | ply | usd | svg-drawing | pdf-drawing | urdf | srdf | sdf-gazebo | usd-isaac | bom-csv | bom-json | bend-table.
 // URDF / SDF-Gazebo exports also write companion meshes/<part>.stl files
 // next to output_path (the emitted XML references them by relative path);
 // the written paths are reported in `mesh_files`. A multi-part DXF export
@@ -50,7 +50,7 @@ export interface ExportModelInput {
   options?: ModelExportOptions;
   /** Skip the default STL/STEP validity and watertightness gates. */
   no_verify?: boolean;
-  /** Geometry-quality gate for stl/step/3mf/obj/ply/gcode: 'warn' (default), 'block' or 'off'. */
+  /** Geometry-quality gate for stl/step/brep/3mf/obj/ply/gcode: 'warn' (default), 'block' or 'off'. */
   qualityGate?: QualityGateMode;
   /** Gate threshold override: faces below this BREP area (mm²) are tiny. Default 0.01. */
   tiny_face_area_mm2?: number;

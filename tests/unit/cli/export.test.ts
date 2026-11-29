@@ -30,6 +30,13 @@ return arm.model();
 describe('export command', () => {
   beforeAll(async () => { await initOcct(); });
 
+  it('documents BREP export and its quality gate in command help', () => {
+    const command = exportCommand();
+    expect(command.description()).toContain('native BREP');
+    expect(command.options.find((option) => option.long === '--quality-gate')?.description)
+      .toContain('stl/step/brep/3mf');
+  });
+
   it('exports STL for a valid script', async () => {
     const tmp = mkdtempSync(join(tmpdir(), 'kcad-test-'));
     const file = join(tmp, 'demo.kcad.ts');
@@ -49,6 +56,16 @@ describe('export command', () => {
     expect(r.exitCode).toBe(0);
     const text = readFileSync(out, 'utf8');
     expect(text).toContain('ISO-10303');
+  });
+
+  it('exports native BREP for a valid script', async () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'kcad-test-'));
+    const file = join(tmp, 'demo.kcad.ts');
+    const out = join(tmp, 'demo.brep');
+    writeFileSync(file, `return box(10, 20, 5);`);
+    const r = await exportScript({ file, format: 'brep', out });
+    expect(r.exitCode).toBe(0);
+    expect(readFileSync(out, 'utf8').slice(0, 32)).toContain('CASCADE Topology V');
   });
 
   it('returns non-zero on diagnostic errors', async () => {

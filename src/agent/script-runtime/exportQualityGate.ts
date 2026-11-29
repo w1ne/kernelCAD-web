@@ -5,7 +5,7 @@
 // Export-time geometry-quality gate. Runs the topology half of the
 // `verify({ check: 'geometry-quality' })` screen (tiny faces, short edges; no
 // symmetry sampling, no meshing) on every solid body of a solid/mesh
-// fabrication export (STL, STEP, 3MF, OBJ, PLY, G-code) and reports a compact
+// fabrication export (STL, STEP, BREP, 3MF, OBJ, PLY, G-code) and reports a compact
 // summary plus stable diagnostics. 'warn' (default) never blocks; 'block'
 // turns a failing check into an export error; 'off' skips the gate.
 
@@ -23,7 +23,7 @@ export const QUALITY_GATE_MODES: readonly QualityGateMode[] = ['warn', 'block', 
 
 /** Formats that ship solid or mesh geometry to fabrication. Drawings, DXF,
  *  BOMs, robot descriptions and viewer formats (GLB/USD) are not gated. */
-export const QUALITY_GATED_FORMATS: ReadonlySet<string> = new Set(['stl', 'step', '3mf', 'obj', 'ply', 'gcode']);
+export const QUALITY_GATED_FORMATS: ReadonlySet<string> = new Set(['stl', 'step', 'brep', '3mf', 'obj', 'ply', 'gcode']);
 
 /** Default face budget across all checked bodies. Measuring is a per-face BREP
  *  area integral plus a per-edge length, so cost grows with face count; above
