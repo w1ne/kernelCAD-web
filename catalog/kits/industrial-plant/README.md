@@ -27,6 +27,13 @@ contains the five-preview ledger, source snapshots, before/after renders,
 exported-GLB regression and local demo video. This remains a visualization prop,
 not lifting or manufacturing validation.
 
+The Nov 30 bulk-loading-spout review separates the flexible outlet dust skirt
+from the painted steel frame. The skirt now has its own rubber control, a
+hollow flared cuff profile and a steel clamp band, and the telescoping tube
+extends down to meet it. Its [review bundle](../../../artifacts/catalog-demos/bulk-loading-spout-dust-skirt-material-review-20261130/README.md)
+contains the five-preview ledger, source snapshots, before/after renders and
+the exported-GLB regression.
+
 The Nov 9 machine-detail follow-up refines the existing diesel generator,
 belt conveyor, and distribution transformer after preview review. Their
 material controls distinguish enclosure paint, radiator metal, rubber
@@ -165,7 +172,7 @@ fresh catalog index and inspected MP4. The branch is not deployed.
 | `bucket-elevator` | Bucket elevator | Bucket elevator with a tall casing, front inspection cutaway showing the contained bucket belt, boot housing, head pulley cover and service ladder. | scale · steel · safety paint · belt rubber · bucket polymer |
 | `vibratory-feeder` | Vibratory feeder | Vibratory feeder with a wide feed pan, coil supports, drive unit and hopper transition. | scale · steel · safety paint |
 | `weigh-hopper` | Weigh hopper | Batch weigh hopper with a broad upper bin, load-cell supports, tapered rectangular discharge chute and outlet gate. | scale · steel · safety paint · wear liner |
-| `bulk-loading-spout` | Bulk loading spout | Bulk loading spout with a telescoping-looking outlet, overhead frame and dust skirt. | scale · steel · safety paint |
+| `bulk-loading-spout` | Bulk loading spout | Bulk loading spout with a telescoping outlet meeting a flexible rubber dust skirt, overhead frame and hoist motor. | scale · steel · safety paint · dust skirt rubber |
 | `palletizer-robot-cell` | Palletizer robot cell | Guarded static palletizing cell with an articulated robot, mesh fence and gate, roller infeed, and timber pallet loaded with cartons. | scale · concrete · steel · safety paint · carton |
 | `bridge-crane` | Bridge crane | Double-girder top-running bridge crane in one runway bay at about real size: columns with corbels, runway beams and rails, end trucks, box girders, walkway, crab trolley with hoist drum, rope falls, hook block and pendant. | scale · girder · building · hoist · hook |
 | `gantry-crane` | Gantry crane | Mobile gantry crane with paired portal frames, caster trucks, crossbeam and chain hoist. | scale · steel · safety paint · rubber |

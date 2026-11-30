@@ -1,0 +1,12 @@
+{
+  "targets": [
+    "air-compressor",
+    "axial-flow-fan",
+    "belt-conveyor",
+    "cyclone-separator",
+    "bulk-loading-spout"
+  ],
+  "openPullRequests": 0,
+  "openIssues": 15,
+  "matchingTargets": []
+}

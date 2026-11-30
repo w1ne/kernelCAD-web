@@ -141891,7 +141891,7 @@
       "id": "bulk-loading-spout",
       "kit": "industrial-plant",
       "title": "Bulk loading spout",
-      "description": "Bulk loading spout with a telescoping-looking outlet, overhead frame and dust skirt. Controls: overall scale, steel, safety paint.",
+      "description": "Bulk loading spout with a telescoping-looking outlet, overhead frame and a flexible rubber dust skirt clamped around the outlet. Controls: overall scale, steel, safety paint, dust skirt rubber.",
       "category": "structure",
       "origin": "base",
       "tags": [
@@ -141910,7 +141910,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/bulk-loading-spout.kcad.ts",
       "preview": "/assets/industrial-plant-bulk-loading-spout.png",
-      "sourceSha256": "6ce898ac634e944fa38094e9d3c9397a2bdc08609ff165b4da3b4a2b5da10bb2",
+      "sourceSha256": "9c669be2186a480b52381ade7a3357f6c823c20d30afa6f72d5712ae122d1035",
       "triangleBudget": 1400,
       "params": [
         {
@@ -141933,23 +141933,31 @@
           "type": "color",
           "default": "#e0aa49",
           "label": "Safety paint"
+        },
+        {
+          "name": "dustSkirt",
+          "type": "color",
+          "default": "#2b3032",
+          "label": "Dust skirt rubber"
         }
       ],
       "presets": {
         "weathered": {
           "steel": "#575851",
-          "safetyPaint": "#9e722f"
+          "safetyPaint": "#9e722f",
+          "dustSkirt": "#34322e"
         },
         "highVisibility": {
-          "safetyPaint": "#f5c640"
+          "safetyPaint": "#f5c640",
+          "dustSkirt": "#24282a"
         }
       },
       "stats": {
-        "triangles": 224,
+        "triangles": 564,
         "sizeM": [
           0.612,
           0.8342,
-          0.2712
+          0.279
         ],
         "minUpM": 0,
         "materials": 1
@@ -141961,7 +141969,6 @@
           "parts": [
             "support-beam",
             "fixed-chute",
-            "dust-skirt",
             "cross-brace"
           ],
           "param": "safetyPaint"
@@ -141973,9 +141980,18 @@
             "frame-post-left",
             "frame-post-right",
             "telescoping-tube",
+            "dust-skirt-clamp",
             "hoist-motor"
           ],
           "param": "steel"
+        },
+        {
+          "name": "dustSkirt",
+          "color": "#2b3032",
+          "parts": [
+            "dust-skirt"
+          ],
+          "param": "dustSkirt"
         }
       ]
     },

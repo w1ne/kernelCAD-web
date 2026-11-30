@@ -1,0 +1,4 @@
+Before render: npx tsx scripts/checkCatalogAsset.ts catalog/kits/industrial-plant/bulk-loading-spout.kcad.ts --png /data/tmp/hermes-lanes/assets/opencode/bulk-loading-spout-before.png
+Before source snapshot: before/bulk-loading-spout.kcad.ts (original sha256 6ce898ac634e944fa38094e9d3c9397a2bdc08609ff165b4da3b4a2b5da10bb2)
+After render: npx tsx scripts/checkCatalogAsset.ts catalog/kits/industrial-plant/bulk-loading-spout.kcad.ts --png /data/tmp/hermes-lanes/assets/opencode/bulk-loading-spout-after2.png
+Comparison sheet: python3 artifacts/catalog-demos/bulk-loading-spout-dust-skirt-material-review-20261130/make_review_assets.py

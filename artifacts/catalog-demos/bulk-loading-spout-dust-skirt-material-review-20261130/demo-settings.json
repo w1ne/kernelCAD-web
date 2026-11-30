@@ -1,0 +1,19 @@
+{
+  "title": "Bulk loading spout dust skirt material review",
+  "createdAt": "2026-11-30",
+  "source": "catalog/kits/industrial-plant/bulk-loading-spout.kcad.ts",
+  "beforeRender": "before/bulk-loading-spout.png",
+  "afterRender": "after/bulk-loading-spout.png",
+  "renderInvocation": "npx tsx scripts/renderCatalogPreviews.ts bulk-loading-spout",
+  "verificationInvocation": "npx vitest run tests/integration/catalog/bulkLoadingSpoutDustSkirtMaterial.test.ts",
+  "videoInvocation": "python3 artifacts/catalog-demos/bulk-loading-spout-dust-skirt-material-review-20261130/make_demo.py",
+  "resolution": "1280x720",
+  "fps": 30,
+  "frameDurationSeconds": 3,
+  "codec": "H.264, yuv420p, CRF 22",
+  "captions": [
+    "Before: the dust skirt was a solid yellow cylinder on the safety-paint control, and the tube ended above it.",
+    "After: a hollow black rubber cuff on its own dustSkirt control, a steel clamp band, and the tube reaches the skirt.",
+    "Local preview and GLB material regression only; no simulation, deployment, or hardware acceptance claimed."
+  ]
+}
