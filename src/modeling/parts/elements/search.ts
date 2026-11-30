@@ -40,9 +40,13 @@ function familySpecForSearch(query: string, opts: ElementSearchOpts): ElementFam
 function searchCandidates(spec: ElementFamilySpec, query: string): ElementRequest[] {
   const { family } = spec;
   const requestedSize = sizeForQuery(spec, query);
+  if (requestedSize === 'UNSUPPORTED') return [];
   const lengthMm = lengthForQuery(family, query, requestedSize);
   if (!isLengthInRange(lengthMm, spec)) return [];
-  if (requestedSize === undefined) return listElementCatalogSeedEntries().filter((entry) => entry.family === family);
+  if (requestedSize === undefined) {
+    if (hasExplicitUnsupportedSize(spec, query)) return [];
+    return listElementCatalogSeedEntries().filter((entry) => entry.family === family);
+  }
   return [{ family, size: requestedSize, ...(lengthMm === undefined ? {} : { lengthMm }) }];
 }
 
@@ -106,17 +110,64 @@ function findFamily(query: string): string | undefined {
 
 function sizeForQuery(spec: ElementFamilySpec, query: string): string | undefined {
   if (spec.family === 'hex-standoff') return standoffSize(query);
+  if (isRoboticsCots(spec.family)) return matchCotsSize(spec.family, query);
   const text = normalize(query);
   const sizes = Object.keys(spec.sizes);
   const exact = sizes.find((size) => text.includes(normalize(size)));
   if (exact !== undefined) return exact;
-  if (isRoboticsCots(spec.family)) return matchCotsSize(sizes, text);
   return FAMILY_SIZE_PARSERS.get(spec.family)?.(query, text);
 }
 
-/** Word-order tolerant: '65x24 TT wheel' names the 'TT-65x24' row. */
-function matchCotsSize(sizes: string[], text: string): string | undefined {
-  return sizes.find((size) => size.split('-').every((token) => text.includes(normalize(token))));
+const COTS_SIZE_MATCHERS = new Map<string, (q: string) => string | undefined>([
+  ['motor-bracket', (q) =>
+    /\bnema\s*17\b/i.test(q) ? 'NEMA17'
+    : /\bmg\s*996\s*r?\b/i.test(q) ? 'MG996R'
+    : /\bsg\s*90\b/i.test(q) ? 'SG90'
+    : /\bn20\b/i.test(q) ? 'N20'
+    : /\btt\b/i.test(q) ? 'TT'
+    : undefined],
+  ['flanged-hub', (q) => {
+    if (/\btt\b/i.test(q)) return 'TT';
+    const mmMatch = q.match(/\b(3|4|5|6)\s*mm\b/i);
+    return mmMatch ? `${mmMatch[1]}mm` : undefined;
+  }],
+  ['robot-wheel', (q) =>
+    (/\bomni\b/i.test(q) || /\b60\s*mm\b/i.test(q)) ? 'omni-60mm'
+    : (/\btt\b/i.test(q) || /\b65\s*x\s*24\b/i.test(q)) ? 'TT-65x24'
+    : /\bn20\b/i.test(q) ? (/\b43\s*x\s*19\b/i.test(q) ? 'N20-43x19' : 'N20-34x7')
+    : undefined],
+  ['ball-caster', (q) =>
+    (/\b(?:3\/8|3-8)\b/i.test(q) || (/\bpololu\b/i.test(q) && /\b3\b/i.test(q))) ? 'pololu-3-8'
+    : (/\b(?:1\/2|1-2)\b/i.test(q) || (/\bpololu\b/i.test(q) && /\b1\b/i.test(q))) ? 'pololu-1-2'
+    : (/\b15\s*mm\b/i.test(q) || /\b15\b/i.test(q)) ? 'metal-15mm'
+    : (/\b20\s*mm\b/i.test(q) || /\b20\b/i.test(q)) ? 'metal-20mm'
+    : undefined],
+  ['battery-holder', (q) =>
+    /\baa\b/i.test(q) ? 'AA-4S'
+    : /\b18650\b/i.test(q) ? (/\b(?:2s|2|dual|two)\b/i.test(q) ? '18650-2S' : '18650-1S')
+    : undefined],
+]);
+
+function matchCotsSize(family: string, query: string): string | undefined {
+  return COTS_SIZE_MATCHERS.get(family)?.(query.toLowerCase());
+}
+
+function hasExplicitUnsupportedSize(spec: ElementFamilySpec, query: string): boolean {
+  const q = query.toLowerCase();
+  if (spec.family === 'flanged-hub') {
+    const mmMatch = q.match(/\b(\d+(?:\.\d+)?)\s*mm\b/i);
+    if (mmMatch && !['3', '4', '5', '6'].includes(mmMatch[1])) return true;
+  }
+  if (spec.family === 'motor-bracket') {
+    if (/\b(?:nema\s*(?:23|14|34)|mg90s?|stepper)\b/i.test(q) && !/\b(?:nema\s*17|tt|n20|sg\s*90|mg\s*996)\b/i.test(q)) {
+      return true;
+    }
+  }
+  if (spec.family === 'ball-caster') {
+    const mmMatch = q.match(/\b(\d+(?:\.\d+)?)\s*mm\b/i);
+    if (mmMatch && !['15', '20'].includes(mmMatch[1])) return true;
+  }
+  return false;
 }
 
 function couplerSize(query: string, text: string): string | undefined {
@@ -147,10 +198,18 @@ function isRoboticsCots(family: string): boolean {
 
 /** 'M3x20 standoff' -> M3-FF; 'M2.5 male-female standoff' -> M2.5-MF. */
 function standoffSize(query: string): string | undefined {
-  const thread = query.match(/\bM\s*(2\.5|2|3)(?![\d.])/i)?.[1];
-  if (thread === undefined) return undefined;
-  const male = /\b(?:m-?f|male)\b|male[\s-]*female/i.test(query);
-  return `M${thread}-${male ? 'MF' : 'FF'}`;
+  const mMatch = query.match(/\bM\s*(\d+(?:\.\d+)?)(?![\d.])/i);
+  if (mMatch === null) return undefined;
+  const thread = mMatch[1];
+  if (!['2', '2.5', '3'].includes(thread)) {
+    return 'UNSUPPORTED';
+  }
+  if (/\b(?:f-?f|female[-\s]*female)\b/i.test(query)) {
+    return `M${thread}-FF`;
+  }
+  const withoutFemale = query.replace(/\bfemale\b/gi, '');
+  const isMale = /\b(?:m-?f|male|stud)\b/i.test(withoutFemale);
+  return `M${thread}-${isMale ? 'MF' : 'FF'}`;
 }
 
 /** Family-specific '<size> <length>' patterns; group 1 is the length in mm. */
@@ -170,10 +229,12 @@ function lengthForQuery(family: string, query: string, size: string | undefined)
   return soleNumberOutsideSize(query, size);
 }
 
-/** 'M3x20' or '20mm' -> 20. */
+/** 'M3x20' or '20mm' or 'M3 standoff 20' -> 20. */
 function parseStandoffLength(query: string): number | undefined {
   const length = query.match(/\bM\s*\d+(?:\.\d+)?\s*[x×]\s*(\d+(?:\.\d+)?)/i)?.[1]
-    ?? query.match(/(\d+(?:\.\d+)?)\s*mm\b/i)?.[1];
+    ?? query.match(/(\d+(?:\.\d+)?)\s*mm\b/i)?.[1]
+    ?? query.match(/\bstandoff\s+(\d+(?:\.\d+)?)\b/i)?.[1]
+    ?? query.match(/\bM\s*\d+(?:\.\d+)?\s+(?:(?:female|male|f|m)[-\s]*(?:female|male|f|m)\s+)?(?:standoff\s+)?(\d+(?:\.\d+)?)\b/i)?.[1];
   return length === undefined ? undefined : Number(length);
 }
 

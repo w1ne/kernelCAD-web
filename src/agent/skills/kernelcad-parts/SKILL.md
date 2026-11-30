@@ -160,8 +160,12 @@ and `flanged hub 5mm`; stocked exemplars are
 available through `fetch_part` by their returned ids. Rails expose
 `base-mount`, `rail-axis`, `end-a`, and `end-b`; carriages expose `rail-mate`,
 `top-mount`, `front-end`, and `rear-end` for assembly mates. Standoffs expose
-`bottom`, `top`, `male-stud`, and `axis`; brackets expose `base-mount-left/right`,
-`motor-face`, and `motor-axis`; wheels expose `bore-entry`, `bore-exit`, and `hub-face`.
+`top-face`, `bottom-face`, `top-thread`, `bottom-thread`, and `stud-tip` (MF); brackets expose
+`motor-mount-face`, `motor-hole-1/2`, `base-mount-face`, and `base-hole-1/2`; wheels expose
+`bore-front`, `bore-rear`, `rim-front`, `rim-rear`, and `ground-contact`; ball casters expose
+`mount-flange`, `mount-hole-1/2`, and `ball-contact`; battery holders expose
+`floor-face`, `mount-hole-1/2`, and `wire-exit`; flanged hubs expose
+`shaft-bore`, `flange-face`, and `mount-hole-1..4`.
 All standard robotics components carry vendor-agnostic sourcing metadata (`vendor`,
 `buy_url`, `sku`/`mpn`, `moq`, `provenance`) ready for LabWired BOM alignment
 across suppliers including Pololu, McMaster-Carr, Amazon, AliExpress, DigiKey,

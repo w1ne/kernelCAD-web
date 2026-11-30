@@ -98,7 +98,7 @@ describe('robotics and maker COTS element families', () => {
     expect(elementRecord(resolveElement({ family: 'ball-caster', size: 'pololu-3-8' })).attributes)
       .toMatchObject({ vendor: 'Pololu', sku: '951', mpn: '951', buy_url: 'https://www.pololu.com/product/951', moq: 1 });
     expect(elementRecord(resolveElement({ family: 'battery-holder', size: 'AA-4S' })).attributes)
-      .toMatchObject({ vendor: 'DigiKey', sku: '303823', mpn: '2478', moq: 1 });
+      .toMatchObject({ vendor: 'DigiKey', sku: '36-2478-ND', mpn: '2478', moq: 1 });
     expect(elementRecord(resolveElement({ family: 'linear-bearing', size: 'LM8UU' })).attributes.vendor).toBeUndefined();
   });
 
@@ -116,9 +116,12 @@ describe('robotics and maker COTS element families', () => {
       ['65x24 TT wheel', 'robot-wheel', 'TT-65x24', undefined],
       ['metal ball caster', 'ball-caster', 'metal-15mm', undefined],
       ['M3x20 standoff', 'hex-standoff', 'M3-FF', 20],
+      ['M3 standoff 20', 'hex-standoff', 'M3-FF', 20],
+      ['M3 female-female standoff 20mm', 'hex-standoff', 'M3-FF', 20],
       ['M2.5 standoff 15mm', 'hex-standoff', 'M2.5-FF', 15],
       ['M3 male-female standoff 12mm', 'hex-standoff', 'M3-MF', 12],
       ['N20 motor bracket', 'motor-bracket', 'N20', undefined],
+      ['NEMA17 motor bracket hole pattern', 'motor-bracket', 'NEMA17', undefined],
       ['18650 battery holder', 'battery-holder', '18650-1S', undefined],
       ['5mm flanged hub', 'flanged-hub', '5mm', undefined],
     ] as const;
@@ -137,6 +140,9 @@ describe('robotics and maker COTS element families', () => {
     expect(searchElementLibrary('5 mm').map((record) => record.family)).toEqual(['shaft-collar']);
     expect(searchElementLibrary('button head TT')).toEqual([]);
     expect(searchElementLibrary('M3x200 standoff')).toEqual([]);
+    expect(searchElementLibrary('M4x20 standoff')).toEqual([]);
+    expect(searchElementLibrary('flanged hub 15mm')).toEqual([]);
+    expect(searchElementLibrary('flanged hub 13mm')).toEqual([]);
     expect(searchElementLibrary('M3x20 standoff', { category: 'fastener' })).toHaveLength(1);
     expect(searchElementLibrary('M3x20 standoff', { category: 'robotics' })).toEqual([]);
     expect(searchElementLibrary('omni wheel 60mm', { category: 'robotics' }).map((r) => r.attributes.size)).toEqual(['omni-60mm']);

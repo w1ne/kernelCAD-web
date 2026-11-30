@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-11-30T23:05:01.624231+00:00",
+  "video": "demo.mp4",
+  "videoSha256": "49cb1eccb080d76ec2e6c090c1d943b6c0c75d571195107b5cd0bdee22396a4f",
+  "durationSec": 16.0,
+  "canvas": "1920x1080",
+  "fps": 24,
+  "source": "examples/parts/robotics-cots-assembly.kcad.ts",
+  "sourceSha256": "836c367addc3cd43f1c8ee76e7c5dba8c438ffcc5e5868ccbdb46b2550088b66",
+  "verificationSha256": "a5e17023758f72d6cab07225f807ef3e8a24867ef4cea25f8c489fc31da2dcf3",
+  "inputSha256": {
+    "assembly.hero.png": "5d82a4661d15fb9a628b2524f24dab5d403d0dcafeba55bae9b1de92a9c8b98f",
+    "frames/00.png": "403cb35ad00414b1ad484d46f9253aeba512169e67d8e20b8dee0f8ab8f0471f",
+    "frames/01.png": "5cc29eff7a6b64fbaf9c4312edcc797c3f75aefeb431dd7a89b24a925663519e",
+    "frames/02.png": "708737412d9068707a65748043632907c04bc928fe235de9b0fe52d20ac161c0",
+    "frames/03.png": "1f2afd458db3744c2b6839c2dea2fcae038bc38193b10c8f90a7a1c3fbbe65b3"
+  },
+  "invocations": [
+    "npx tsx src/agent/cli/index.ts render examples/parts/robotics-cots-assembly.kcad.ts --preset studio --background dark --width 1800 --height 1200 --no-watermark -o docs/demos/robotics-cots-elements/assembly.hero.png",
+    "npx tsx src/agent/cli/index.ts render inspect examples/parts/robotics-cots-assembly.kcad.ts docs/demos/robotics-cots-elements/inspect --channels rgb --views iso,right,top --width 1200 --height 900 --no-watermark",
+    "npx tsx docs/demos/robotics-cots-elements/verify.mts",
+    "python3 docs/demos/robotics-cots-elements/capture-demo.py"
+  ],
+  "provenance": "Annotated still sequence composed from a deterministic local KernelCAD render and local evaluate_script/review_cad results. No screen recording, deployed-platform capture, hardware test, or manufacturing acceptance."
+}

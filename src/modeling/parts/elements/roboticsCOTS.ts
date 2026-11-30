@@ -135,7 +135,7 @@ export const BATTERY_HOLDERS: ElementFamilySpec = {
     '18650-2S': holder(77, 41, 16, 18.6, 65, 2, 30, 3.2,
       commodity('AliExpress', aliexpress('18650-battery-holder-2-slot'), 2)),
     'AA-4S': holder(64, 62, 15, 14.5, 50.5, 4, 30, 3.2,
-      listed('DigiKey', 'https://www.digikey.com/en/products/detail/keystone-electronics/2478/303823', '303823', 1, '2478')),
+      listed('DigiKey', 'https://www.digikey.com/en/products/detail/keystone-electronics/2478/303823', '36-2478-ND', 1, '2478')),
   },
 };
 
