@@ -1,0 +1,41 @@
+{
+  "invocation": "node --import tsx docs/demos/fromiges-cube/make-video.mts",
+  "source": "make-video.mts",
+  "settings": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "secondsPerScene": 4,
+    "scenes": 2,
+    "codec": "H.264 libx264",
+    "crf": 26,
+    "pixelFormat": "yuv420p",
+    "audio": false
+  },
+  "media": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1"
+      }
+    ],
+    "format": {
+      "duration": "8.000000",
+      "size": "87413"
+    }
+  },
+  "poster": "poster.png",
+  "posterSha256": "92ffbb46a6fc8fcfad80b1ac0e5b88f3e58d39c875523a877adb1255abe7638d",
+  "importScene": "import-scene.png",
+  "importSceneSha256": "3ddff33c3697b336ec5a6e7db2ed27248102f0fa41063915593103047f7608cc",
+  "videoSha256": "dc63a4efcfc861ae35d83ea3d5c783cb27bbce6adf2b2abd5c3e491b66173514",
+  "inspection": "The import-scene and final-scene poster extracted from the final MP4 were visually reviewed after generation.",
+  "scope": "Local .kcad.ts API capture and OCCT B-rep recompute; no solver simulation, deployed behavior, or hardware acceptance.",
+  "deployed": false,
+  "simulationRun": false,
+  "hardwareAccepted": false
+}

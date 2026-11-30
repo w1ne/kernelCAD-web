@@ -170,7 +170,7 @@ export const CHEAT_SHEET_TAXONOMY: readonly CheatSheetGroup[] = [
   },
   {
     task: 'Import & export',
-    blurb: 'Bring in vendor geometry, and write models back out. Use native BREP for exact kernelCAD transfers; use STEP for other CAD systems.',
+    blurb: 'Bring in vendor geometry, and write models back out. Use native BREP for exact kernelCAD transfers and STEP for exact exchange with other CAD systems. [IGES import](features/iges-import.md) returns a validated faceted B-rep.',
     names: ['lib', 'toCompound'],
   },
   {

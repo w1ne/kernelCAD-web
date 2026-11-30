@@ -24,6 +24,7 @@ import { importStlBytes, StlParseError } from '../../kernel/backends/occt/import
 import { import3mfBytes, ThreeMfImportError, type Import3mfOptions } from '../../kernel/backends/occt/import3mf';
 import { importObjBytes, ObjImportError, type ImportObjOptions } from '../../kernel/backends/occt/importObj';
 import { importPlyBytes, PlyImportError, type ImportPlyOptions } from '../../kernel/backends/occt/importPly';
+import { importIgesBytes, IgesImportError, type ImportIgesOptions } from '../../kernel/backends/occt/importIges';
 import { Shape } from '../capture/proxy';
 import { MeshBackend, decodeStlMesh } from '../../kernel/backends/meshBackend';
 import { decodeGlbMesh, type DecodeGlbMeshOptions } from '../../kernel/backends/glbMesh';
@@ -37,7 +38,7 @@ const DISPLAY_STL_MAX_BYTES = DISPLAY_STL_MAX_MIB * 1024 * 1024;
 /** Shared context shape with `lib.fromSTEP`. */
 export type FromFileContext = FromSTEPContext;
 
-function requirePath(path: string, fn: 'fromBREP' | 'fromSTL' | 'from3MF' | 'fromOBJ' | 'fromPLY' | 'meshFromSTL' | 'meshFromGLB', ext: string): void {
+function requirePath(path: string, fn: 'fromBREP' | 'fromSTL' | 'from3MF' | 'fromOBJ' | 'fromPLY' | 'fromIGES' | 'meshFromSTL' | 'meshFromGLB', ext: string): void {
   if (typeof path !== 'string' || path.length === 0) {
     throw new KernelError(
       'feature.invalid-args',
@@ -51,7 +52,7 @@ function requirePath(path: string, fn: 'fromBREP' | 'fromSTL' | 'from3MF' | 'fro
 async function readOrThrow(
   absPath: string,
   path: string,
-  fn: 'fromBREP' | 'fromSTL' | 'from3MF' | 'fromOBJ' | 'fromPLY' | 'meshFromSTL' | 'meshFromGLB',
+  fn: 'fromBREP' | 'fromSTL' | 'from3MF' | 'fromOBJ' | 'fromPLY' | 'fromIGES' | 'meshFromSTL' | 'meshFromGLB',
 ): Promise<Buffer> {
   try {
     return await readFile(absPath);
@@ -200,6 +201,77 @@ export async function from3MF(
 export type FromOBJOptions = ImportObjOptions;
 /** Options for `lib.fromPLY`. */
 export type FromPLYOptions = ImportPlyOptions;
+/** Options for `lib.fromIGES`. */
+export type FromIGESOptions = ImportIgesOptions;
+
+/**
+ * `lib.fromIGES(path, opts?)` — translate an IGES model to a validated
+ * faceted B-rep solid. OCCT tessellates the source, then KernelCAD sews the
+ * triangles into topology and rejects open, non-manifold and inward-facing
+ * geometry. Coordinates are converted to millimetres. Analytic source
+ * surfaces, names, feature history and assembly relations are not retained;
+ * use `fromSTEP` or `fromBREP` when those matter. `linearDeflectionMm` and
+ * `angularDeflectionRad` control tessellation; `maxTriangles` is checked
+ * after OCCT produces the mesh and bounds B-rep sewing work.
+ */
+export async function fromIGES(
+  ctx: FromFileContext,
+  path: string,
+  opts: FromIGESOptions = {},
+): Promise<Shape> {
+  requirePath(path, 'fromIGES', '.igs');
+  const absPath = resolveScriptRelativePath(ctx.scriptDir, path);
+  const buf = await readOrThrow(absPath, path, 'fromIGES');
+  await initOcct();
+
+  let result: Awaited<ReturnType<typeof importIgesBytes>>;
+  try {
+    result = await importIgesBytes(buf, opts);
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : String(error);
+    const reason = error instanceof IgesImportError ? error.reason : 'kernel';
+    if (reason === 'invalid-options') {
+      const invalidOption = error instanceof IgesImportError ? error : undefined;
+      const option = invalidOption?.option;
+      invalidArgs({
+        api: 'lib.fromIGES(path, opts?)',
+        path: option === undefined ? 'opts' : `opts.${option}`,
+        got: invalidOption?.received ?? opts,
+        showType: true,
+        requires: invalidOption?.requires ?? `valid import options (${detail})`,
+        example: option === undefined
+          ? "lib.fromIGES('parts/widget.igs', { tolerance: 0.000001 })"
+          : `lib.fromIGES('parts/widget.igs', { ${option}: 1 })`,
+        hintSlug: 'invalid-args.lib.fromIGES.options',
+      });
+    }
+    const hint = {
+      parse: 'kernel-failed.lib.fromIGES.parse — provide a valid IGES file containing supported 3D geometry; open curves and unsupported entities cannot form a solid.',
+      'too-many-triangles': 'kernel-failed.lib.fromIGES.too-many-triangles — increase maxTriangles or use a coarser linearDeflectionMm to reduce B-rep sewing work.',
+      'not-solid': 'kernel-failed.lib.fromIGES.not-solid — export a closed, consistently oriented solid; use STEP/BREP when exact analytic surfaces are needed.',
+      kernel: 'kernel-failed.lib.fromIGES.kernel — OCCT could not build a valid faceted B-rep from the translated triangles; retry with a coarser tessellation or use STEP/BREP.',
+    }[reason];
+    throw new KernelError('feature.kernel-failed', `lib.fromIGES: could not import ${absPath}: ${detail}`, undefined, hint);
+  }
+
+  const shape = ctx.session.createShape({
+    kind: 'importedStl',
+    params: {},
+    inputs: {},
+    metadata: {
+      sourcePath: absPath,
+      sourceFormat: 'iges',
+      geometryKind: 'mesh',
+      triangleCount: result.triangleCount,
+      faceCount: result.faceCount,
+      isSolid: result.isSolid,
+      linearDeflectionMm: result.linearDeflectionMm,
+      angularDeflectionRad: result.angularDeflectionRad,
+    },
+  });
+  ctx.session.importedGeometry.set(shape.id, result.backend);
+  return shape;
+}
 
 /**
  * `lib.fromOBJ(path, opts?)` — import a Wavefront OBJ polygon mesh as

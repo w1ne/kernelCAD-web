@@ -1,0 +1,65 @@
+{
+  "scope": "Local .kcad.ts API capture and OCCT B-rep recompute; no solver simulation, deployed behavior, or hardware acceptance.",
+  "invocation": "node --import tsx docs/demos/fromiges-cube/capture-demo.mts",
+  "script": "examples/interoperability/iges-cube/import-cube.kcad.ts",
+  "sourceSha256": "68eeb053b13e626def0b7da27558db26d5e4890fa9d07fad6c99aacf4e6c9378",
+  "implementation": {
+    "src/kernel/backends/occt/importIges.ts": "2bf5604589f704ea9fdbd8602aa4e2d6de35e0494176b56f56872803288e78c6",
+    "src/kernel/backends/occt/importPolygonMesh.ts": "ce3b8a34bf13ec3abbada35728ae298e57fa689c31ada008debd2e942f8a86f6",
+    "src/modeling/parts/fromMeshFormats.ts": "7c5ec9f23367e44b30d1442d31a5d3a0a7717f8081641c4824152f177219af0b",
+    "src/modeling/parts/hostParts.ts": "b56f8ebadcb79b1e502c724047d5959d61ba594a33a97ee376d34998cff5884d",
+    "src/modeling/apiPartsLib.ts": "eded4ad1dca2ba9385a3a5e1f2270dcada832cc168f3163d39eb48f28af85e6c",
+    "src/modeling/api.ts": "7f277dbdf6843f3c799b29d43fd429dc8d7e5fa8bede63a493ece4919bb2752f"
+  },
+  "fixture": "examples/interoperability/iges-cube/cube-10x10mm.igs",
+  "fixtureSha256": "5bc09d9b7a163ed8052af1fffebf953e000dc0d48cd7d700c064dacce1f2e7b3",
+  "fixtureSource": "occt-import-js 0.0.23 test/testfiles/cube-10x10mm/Cube 10x10.igs",
+  "input": {
+    "sourceFaces": 6,
+    "triangles": 12,
+    "outputUnit": "mm"
+  },
+  "expected": {
+    "volumeMm3": 1000,
+    "surfaceAreaMm2": 600,
+    "drilledVolumeMm3": 874.3362938564082
+  },
+  "imported": {
+    "volumeMm3": 1000,
+    "surfaceAreaMm2": 600,
+    "boundsMm": {
+      "min": [
+        -5,
+        0,
+        -5
+      ],
+      "max": [
+        5,
+        10,
+        5
+      ]
+    },
+    "solidCount": 1,
+    "shellCount": 1,
+    "brepCheckValid": true
+  },
+  "drilled": {
+    "volumeMm3": 874.3362938564084,
+    "removedVolumeMm3": 125.66370614359164,
+    "solidCount": 1,
+    "brepCheckValid": true
+  },
+  "checks": {
+    "metadata": true,
+    "oneSolid": true,
+    "exactCubeMeasures": true,
+    "booleanVolume": true,
+    "bothBRepsValid": true,
+    "noErrorDiagnostics": true
+  },
+  "diagnostics": [],
+  "geometryFile": "geometry.json",
+  "deployed": false,
+  "simulationRun": false,
+  "hardwareAccepted": false
+}

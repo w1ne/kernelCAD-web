@@ -3,7 +3,7 @@
 //
 // Capability-guarded façade over the node-only parts features.
 //
-// `lib.fromSTEP` / `fromBREP` / `fromSTL` / `from3MF` / `fromOBJ` / `fromPLY` read files off disk; `lib.findPart`,
+// `lib.fromSTEP` / `fromBREP` / `fromSTL` / `from3MF` / `fromOBJ` / `fromPLY` / `fromIGES` read files off disk; `lib.findPart`,
 // `lib.fetchPart` and `lib.standard.*` additionally reach the parts catalog
 // (disk cache + network). Their implementations pull `node:fs`, `node:crypto`,
 // `node:path` and `node:url`, and `src/modeling/api.ts` imported all of them
@@ -28,7 +28,7 @@ import type { CaptureSession } from '../capture/captureSession';
 import type { FromStepOptions } from './fromSTEP';
 import type { FromNativeCADOptions } from './fromNativeCAD';
 import type { FromSTLOptions, MeshFromGLBOptions } from './fromMeshFormats';
-import type { From3MFOptions, FromOBJOptions, FromPLYOptions } from './fromMeshFormats';
+import type { From3MFOptions, FromIGESOptions, FromOBJOptions, FromPLYOptions } from './fromMeshFormats';
 import type { FromDXFOptions, FromSVGOptions } from './fromVectorFormats';
 import type { FetchPartOpts } from './fetchPart';
 import type { FindPartOpts, FindPartResult } from './findPart';
@@ -105,6 +105,16 @@ export async function fromPLYViaHost(
   requireHostFs('lib.fromPLY()');
   const { fromPLY } = await import('./fromMeshFormats');
   return fromPLY(ctx, path, opts);
+}
+
+export async function fromIGESViaHost(
+  ctx: HostPartsCtx,
+  path: string,
+  opts?: FromIGESOptions,
+): Promise<Shape> {
+  requireHostFs('lib.fromIGES()');
+  const { fromIGES } = await import('./fromMeshFormats');
+  return fromIGES(ctx, path, opts);
 }
 
 export async function meshFromSTLViaHost(

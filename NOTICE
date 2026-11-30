@@ -29,6 +29,11 @@ Optional native SolidWorks CAD import may invoke the external cadmpeg command
 The upstream project is available under the Apache License, Version 2.0:
 https://github.com/cadmpeg/cadmpeg
 
+The `occt-import-js` 0.0.23 runtime dependency is licensed under LGPL-2.1.
+It is loaded as an external npm package by the CLI; its license text is at
+licenses/occt-import-js/LICENSE.md. The IGES importer uses its IGES-to-mesh
+translation, then builds a validated faceted B-rep in KernelCAD.
+
 SolidCraft reference oracle
 
 The case files under assets/reference-parts/solidcraft/cases/ are expected.json
