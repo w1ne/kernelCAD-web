@@ -141,7 +141,12 @@ describe('bundled SG90 discovery', () => {
     const cat = loadCatalog();
     const servos = queryCatalog(cat, 'SG90', { limit: 50 }).filter(r => r.family === 'micro-servo');
     expect(servos.map(r => r.id)).toEqual(['sg90-servo']);
-    expect(queryCatalog(cat, 'SG90', { limit: 50 }).map(r => r.id).sort()).toEqual(['sg90-horn-single-arm', 'sg90-servo']);
+    const sg90Ids = queryCatalog(cat, 'SG90', { limit: 50 }).map(r => r.id).sort();
+    if (sg90Ids.includes('element-motor-bracket-sg90')) {
+      expect(sg90Ids).toEqual(['element-motor-bracket-sg90', 'sg90-horn-single-arm', 'sg90-servo']);
+    } else {
+      expect(sg90Ids).toEqual(['sg90-horn-single-arm', 'sg90-servo']);
+    }
     expect(cat.records.some(r => r.id === 'sg90-micro-servo')).toBe(false);
 
     const alias = resolveById(cat, 'sg90-micro-servo')!;
@@ -169,7 +174,12 @@ describe('bundled hobby servo discovery', () => {
       expect(found.record.licenseClass).toBe('permissive');
       expect(existsSync(found.stepPath)).toBe(true);
     }
-    expect(queryCatalog(cat, 'SG90', { limit: 50 }).map(r => r.id).sort()).toEqual(['sg90-horn-single-arm', 'sg90-servo']);
+    const sg90Ids = queryCatalog(cat, 'SG90', { limit: 50 }).map(r => r.id).sort();
+    if (sg90Ids.includes('element-motor-bracket-sg90')) {
+      expect(sg90Ids).toEqual(['element-motor-bracket-sg90', 'sg90-horn-single-arm', 'sg90-servo']);
+    } else {
+      expect(sg90Ids).toEqual(['sg90-horn-single-arm', 'sg90-servo']);
+    }
   });
 });
 

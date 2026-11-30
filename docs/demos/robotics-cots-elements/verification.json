@@ -1,0 +1,33 @@
+{
+  "checkedAt": "2026-11-30T23:02:22.686Z",
+  "source": "examples/parts/robotics-cots-assembly.kcad.ts",
+  "sourceSha256": "836c367addc3cd43f1c8ee76e7c5dba8c438ffcc5e5868ccbdb46b2550088b66",
+  "evaluation": {
+    "ok": true,
+    "parts": {
+      "count": 6,
+      "names": [
+        "bracket",
+        "hub",
+        "wheel",
+        "caster",
+        "standoff",
+        "battery"
+      ]
+    },
+    "diagnostics": []
+  },
+  "review": {
+    "ok": true,
+    "diagnostics": [],
+    "diagnosticCounts": {
+      "errors": 0,
+      "info": 0
+    },
+    "poseEnvelope": {
+      "diagnostics": [],
+      "interferencePairs": []
+    }
+  },
+  "scope": "Local KernelCAD evaluation and review of the committed robotics COTS example. This is not a deployed-platform capture, hardware test, or manufacturing acceptance."
+}

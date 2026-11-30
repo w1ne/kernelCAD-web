@@ -92,6 +92,8 @@ const NON_TOOL_ALLOWLIST = new Set<string>([
   // dfm_review injection-molding option names (options, not calls).
   'pull_direction',
   'max_wall_ratio',
+  // sourcing metadata fields in SKILL.md documentation
+  'buy_url',
   // export geometry-quality gate threshold options (option names, not calls).
   'tiny_face_area_mm2',
   'short_edge_length_mm',

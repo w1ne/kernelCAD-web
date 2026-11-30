@@ -1,0 +1,53 @@
+{
+  "bundleVersion": 1,
+  "scriptPath": "/data/kanban/workspaces/t_5e57c92b/web/examples/parts/robotics-cots-assembly.kcad.ts",
+  "generatedAt": "2026-11-30T23:03:16.106Z",
+  "requestedChannels": [
+    "rgb"
+  ],
+  "emittedChannels": [
+    "rgb"
+  ],
+  "viewport": {
+    "width": 1200,
+    "height": 900
+  },
+  "views": [
+    "iso",
+    "right",
+    "top"
+  ],
+  "bounds": {
+    "min": [
+      -58.5,
+      -70.5,
+      -21.5
+    ],
+    "max": [
+      71,
+      40,
+      94
+    ]
+  },
+  "command": {
+    "name": "kernelcad render inspect",
+    "channels": [
+      "rgb"
+    ],
+    "views": [
+      "iso",
+      "right",
+      "top"
+    ]
+  },
+  "caveats": [
+    "Channels are view-dependent and reflect the same camera, visibility filter, tail-feature filtering, and reference-image visibility used for RGB."
+  ],
+  "channels": {
+    "rgb": {
+      "iso": "channels/rgb/iso.png",
+      "right": "channels/rgb/right.png",
+      "top": "channels/rgb/top.png"
+    }
+  }
+}
