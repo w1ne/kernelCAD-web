@@ -58,32 +58,19 @@ function requirePath(path: string, fn: 'fromDXF' | 'fromSVG', ext: string): void
   }
 }
 
-async function readTextOrThrow(
+async function readFileOrThrow(
   absPath: string,
   path: string,
   fn: 'fromDXF' | 'fromSVG',
-): Promise<string> {
+): Promise<Buffer> {
   try {
-    return await readFile(absPath, 'utf8');
+    return await readFile(absPath);
   } catch {
     throw new KernelError(
       'feature.invalid-args',
       `lib.${fn}: cannot read file at ${absPath}.`,
       undefined,
       `invalid-args.lib.${fn}.path — verify the path '${path}' resolves under the script's directory; absolute paths are also accepted.`,
-    );
-  }
-}
-
-async function readBytesOrThrow(absPath: string, path: string): Promise<Uint8Array> {
-  try {
-    return await readFile(absPath);
-  } catch {
-    throw new KernelError(
-      'feature.invalid-args',
-      `lib.fromDXF: cannot read file at ${absPath}.`,
-      undefined,
-      `invalid-args.lib.fromDXF.path — verify the path '${path}' resolves under the script's directory; absolute paths are also accepted.`,
     );
   }
 }
@@ -154,7 +141,7 @@ export async function fromDXF(
 ): Promise<Sketch[]> {
   requirePath(path, 'fromDXF', '.dxf');
   const absPath = resolveScriptRelativePath(ctx.scriptDir, path);
-  const bytes = await readBytesOrThrow(absPath, path);
+  const bytes = await readFileOrThrow(absPath, path, 'fromDXF');
 
   let result: ReturnType<typeof importDxfBytes>;
   try {
@@ -236,7 +223,7 @@ export async function fromSVG(
 ): Promise<Sketch[]> {
   requirePath(path, 'fromSVG', '.svg');
   const absPath = resolveScriptRelativePath(ctx.scriptDir, path);
-  const text = await readTextOrThrow(absPath, path, 'fromSVG');
+  const text = (await readFileOrThrow(absPath, path, 'fromSVG')).toString('utf8');
 
   let result: ReturnType<typeof importSvgText>;
   try {
