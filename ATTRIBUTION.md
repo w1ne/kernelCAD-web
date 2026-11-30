@@ -74,6 +74,18 @@ See [NOTICE](NOTICE) and [retained license texts](licenses/smlibwasm/).
 The kernel loads only when explicitly selected; kernelCAD does not ship native
 experimental core patches.
 
+## IGES translation dependency and fixture
+
+`occt-import-js` 0.0.23 translates IGES geometry to a tessellated mesh for
+`lib.fromIGES`. KernelCAD sews and validates that mesh as a faceted B-rep; it
+does not claim to preserve analytic IGES surfaces. The dependency is LGPL-2.1
+and remains an external runtime package in the CLI bundle. Its license text is
+retained in [`licenses/occt-import-js/LICENSE.md`](licenses/occt-import-js/LICENSE.md).
+
+The cube test fixture in `examples/interoperability/iges-cube/` is copied
+unchanged from that package's `test/testfiles/cube-10x10mm/` data and retains
+the source attribution found in its IGES global section.
+
 ## Boolean keep-parts idea
 
 `shape.split` keeps the overlap and both leftovers as separate solids. That

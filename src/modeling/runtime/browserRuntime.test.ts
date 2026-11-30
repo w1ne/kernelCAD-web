@@ -184,6 +184,12 @@ describe('browser runtime — node-only features fail LOUDLY', () => {
     ).rejects.toThrow(/lib\.fromPLY\(\).*filesystem/s);
   });
 
+  it('lib.fromIGES fails the same way', async () => {
+    await expect(
+      runScriptInBrowser({ code: `return await lib.fromIGES('part.iges');` }),
+    ).rejects.toThrow(/lib\.fromIGES\(\).*filesystem/s);
+  });
+
   it('lib.part builds an envelope without a filesystem', async () => {
     const result = await runScriptInBrowser({
       code: `return await lib.part({ family: 'hex-nut', thread: 'M5' });`,

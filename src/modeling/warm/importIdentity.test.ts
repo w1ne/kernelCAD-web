@@ -9,6 +9,7 @@ describe('warm import identity', () => {
     ['lib.from3MF', "return await lib.from3MF('mesh.3mf');"],
     ['lib.fromOBJ', "return await lib.fromOBJ('mesh.obj');"],
     ['lib.fromPLY', "return await lib.fromPLY('mesh.ply');"],
+    ['lib.fromIGES', "return await lib.fromIGES('part.iges');"],
   ])('includes bytes read by %s', async (_name, code) => {
     let content = 1;
     const hostFs: HostFs = {

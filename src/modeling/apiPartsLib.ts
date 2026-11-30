@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
 import type { ApiContext, KernelCadApi } from './api';
-// Parts features (fromSTEP/fromBREP/fromSTL/from3MF/fromOBJ/fromPLY/findPart/fetchPart/standard) are
+// Parts features (fromSTEP/fromBREP/fromSTL/from3MF/fromOBJ/fromPLY/fromIGES/findPart/fetchPart/standard) are
 // node-only: they read files and the parts catalog cache. They are reached
 // through the capability-guarded façade so this module stays importable in a
 // browser — see parts/hostParts.ts.
@@ -13,6 +13,7 @@ import {
   from3MFViaHost,
   fromOBJViaHost,
   fromPLYViaHost,
+  fromIGESViaHost,
   meshFromSTLViaHost,
   meshFromGLBViaHost,
   findPartViaHost,
@@ -41,6 +42,8 @@ export function makePartsLib(ctx: ApiContext): Pick<KernelCadApi, 'lib'> {
         fromOBJViaHost({ session, scriptDir: ctx.scriptDir }, path, opts ?? {}),
       fromPLY: (path, opts) =>
         fromPLYViaHost({ session, scriptDir: ctx.scriptDir }, path, opts ?? {}),
+      fromIGES: (path, opts) =>
+        fromIGESViaHost({ session, scriptDir: ctx.scriptDir }, path, opts),
       meshFromSTL: (path) => meshFromSTLViaHost({ session, scriptDir: ctx.scriptDir }, path),
       meshFromGLB: (path, opts) =>
         meshFromGLBViaHost({ session, scriptDir: ctx.scriptDir }, path, opts ?? {}),
