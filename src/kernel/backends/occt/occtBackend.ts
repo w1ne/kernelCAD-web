@@ -31,6 +31,7 @@ import { computeMassProperties, type MassProperties, type GyrationAxis } from '.
 import { integrateArea, integrateVolume } from './volumeIntegration';
 import { memoBox, memoMass, memoVolume } from './analysisMemo';
 import { disposeOcctHandles } from './occtDispose';
+import { measureIntersectionMetrics } from './occtIntersectionMetrics';
 import { KernelError } from '../../../shared/intent/kernelError';
 import {
   resolveExtrudeTwistAngle,
@@ -1093,87 +1094,7 @@ export class OcctBackend implements ShapeBackend {
     /** A point on the exact common B-rep, when it has a topological vertex. */
     witness?: Vec3;
   } {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const oc = getOC() as any;
-    const progress = new oc.Message_ProgressRange_1();
-    const common = new oc.BRepAlgoAPI_Common_1();
-    const args = new oc.TopTools_ListOfShape_1();
-    const tools = new oc.TopTools_ListOfShape_1();
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    args.Append_1((this.shape as any).wrapped);
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    tools.Append_1((other.shape as any).wrapped);
-    common.SetArguments(args);
-    common.SetTools(tools);
-    common.Build(progress);
-    try {
-      if (!common.IsDone() || common.HasErrors()) {
-        throw new Error('OcctBackend.intersectionVolume: the common boolean reported a failure.');
-      }
-      const shape = common.Shape();
-      try {
-        const props = new oc.GProp_GProps_1();
-        oc.BRepGProp.VolumeProperties_1(shape, props, false, false, false);
-        const volumeMm3 = Math.abs(props.Mass());
-        props.delete(); if (!includeSurfaceContact && !(volumeMm3 > 0)) return { volumeMm3, areaMm2: 0 };
-        const surface = new oc.GProp_GProps_1();
-        oc.BRepGProp.SurfaceProperties_1(shape, surface, false, false);
-        const areaMm2 = Math.abs(surface.Mass());
-        surface.delete();
-        const bounds = optimalBoundsOf(shape);
-        let witness: Vec3 | undefined;
-        try {
-          witness = this.firstVertexPoint(shape);
-        } catch {
-          // The witness is supplementary; it must not turn a measured
-          // intersection into an unconfirmed result.
-        }
-        return {
-          volumeMm3,
-          areaMm2,
-          ...(bounds !== undefined ? { bounds } : {}),
-          ...(witness !== undefined ? { witness } : {}),
-        };
-      } finally {
-        // The handle holds a reference to the common solid; without this the result of every probe stays in the WASM heap until GC.
-        shape.delete();
-      }
-    } finally {
-      common.delete(); args.delete(); tools.delete(); progress.delete();
-    }
-  }
-
-  /** Return an exact point on a common B-rep rather than the midpoint of its
-   *  bounding box, which can lie outside a non-convex intersection. */
-  private firstVertexPoint(shape: unknown): Vec3 | undefined {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const oc = getOC() as any;
-    const explorer = new oc.TopExp_Explorer_2(
-      shape,
-      oc.TopAbs_ShapeEnum.TopAbs_VERTEX,
-      oc.TopAbs_ShapeEnum.TopAbs_SHAPE,
-    );
-    try {
-      if (!explorer.More()) return undefined;
-      const current = explorer.Current();
-      try {
-        const vertex = oc.TopoDS.Vertex_1(current);
-        try {
-          const point = oc.BRep_Tool.Pnt(vertex);
-          try {
-            return [point.X(), point.Y(), point.Z()];
-          } finally {
-            point.delete();
-          }
-        } finally {
-          vertex.delete?.();
-        }
-      } finally {
-        current.delete?.();
-      }
-    } finally {
-      explorer.delete();
-    }
+    return measureIntersectionMetrics(this.shape, other.shape, includeSurfaceContact);
   }
 
   /**
