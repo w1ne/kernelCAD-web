@@ -5,7 +5,7 @@ import {
   type FeatureIdGenerator, type SurfaceIdGenerator,
 } from '../../shared/intent/featureId';
 import type { FeatureRecord, ShapeTransform } from '../../shared/intent/featureRecord';
-import type { FeatureId, FeatureKind, FeatureRef, Param, PatternSpec, PlaneSpec, Vec3, Vec3Param } from '../../shared/intent/types';
+import type { FeatureId, FeatureKind, FeatureRef, Param, PatternSpec, MirrorPlaneSpec, Vec3, Vec3Param } from '../../shared/intent/types';
 import type {
   SurfaceRecord, SurfaceId, NurbsSurfaceData, SurfaceTrimData,
 } from '../../shared/intent/surfaceRecord';
@@ -887,7 +887,7 @@ export class CaptureSession {
     });
   }
 
-  mirrorFeature(base: Shape, plane: PlaneSpec): Shape {
+  mirrorFeature(base: Shape, plane: MirrorPlaneSpec): Shape {
     if (!this.records.some(r => r.id === base.id)) {
       throw new Error(`mirror: base shape '${base.id}' is not from this CaptureSession`);
     }

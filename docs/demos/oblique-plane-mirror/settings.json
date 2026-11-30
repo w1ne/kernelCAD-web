@@ -1,0 +1,14 @@
+{
+  "width": 1280,
+  "height": 720,
+  "fps": 12,
+  "stagesSeconds": {
+    "half": 2,
+    "result": 2,
+    "turntable": 4
+  },
+  "codec": "libx264",
+  "crf": 22,
+  "pixelFormat": "yuv420p",
+  "renderer": "software z-buffered triangle rasterizer using sharp; triangles from local OCCT feature meshing"
+}

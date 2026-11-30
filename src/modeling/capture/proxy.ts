@@ -2,8 +2,8 @@
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
 import type { DrawingReviewPlan } from '../../shared/intent/drawingReview';
 import type { SheetMetalBeadOpts } from '../sheetMetalBead';
-import type { FeatureId, PatternSpec, PlaneSpec, EditableVec3, Vec3 } from '../../shared/intent/types';
-import { isValidScaleSpec, isValidPlaneSpec, isValidEditableVec3, formatScalarForError } from '../../shared/intent/types';
+import type { FeatureId, PatternSpec, PlaneSpec, MirrorPlaneSpec, EditableVec3, Vec3 } from '../../shared/intent/types';
+import { isValidScaleSpec, isValidPlaneSpec, isValidMirrorPlaneSpec, isValidEditableVec3, formatScalarForError } from '../../shared/intent/types';
 import { KernelError } from '../../shared/intent/kernelError';
 import { isMeshBackend } from '../../kernel/backends/meshBackend';
 import { trackFullLower } from './fullLowerTracker';
@@ -131,19 +131,25 @@ import { assertPlacementOptions } from './placementOptions';
 
 
 const PLANE_SPEC_KEYS = new Set(['plane', 'offset']);
+const MIRROR_VECTOR_PLANE_KEYS = new Set(['origin', 'normal']);
 
 // A misspelled offset (`ofset`, `distance`) used to be dropped, mirroring
 // across the cardinal plane through the origin with no diagnostic.
 function rejectUnknownPlaneKeys(method: 'mirror' | 'reflect', plane: unknown, featureId: FeatureId): void {
   if (typeof plane !== 'object' || plane === null || Array.isArray(plane)) return;
+  const value = plane as Record<string, unknown>;
+  const vectorPlane = method === 'mirror' && (Object.hasOwn(value, 'origin') || Object.hasOwn(value, 'normal'));
+  const allowedKeys = vectorPlane ? MIRROR_VECTOR_PLANE_KEYS : PLANE_SPEC_KEYS;
   for (const key of Object.keys(plane)) {
-    if (!PLANE_SPEC_KEYS.has(key)) {
+    if (!allowedKeys.has(key)) {
       invalidArgs({
-        api: `${method}({ plane, offset })`,
+        api: vectorPlane ? 'mirror({ origin, normal })' : `${method}({ plane, offset })`,
         path: `plane.${key}`,
         gotText: `an unknown option '${key}'`,
-        requires: 'only plane and offset',
-        example: `box(20, 20, 20).${method}({ plane: 'yz', offset: 5 })`,
+        requires: vectorPlane ? 'only origin and normal' : 'only plane and offset',
+        example: vectorPlane
+          ? 'half.mirror({ origin: [0, 0, 0], normal: [1, 1, 0] })'
+          : `box(20, 20, 20).${method}({ plane: 'yz', offset: 5 })`,
         featureId,
       });
     }
@@ -770,14 +776,14 @@ export class Shape {
     return this.session.applyVersionedOp(this.recordId, this.version, { kind: 'transform', t: { op: 'reflect', plane } });
   }
 
-  mirror(plane: PlaneSpec): Shape {
+  mirror(plane: MirrorPlaneSpec): Shape {
     rejectUnknownPlaneKeys('mirror', plane, this.id);
-    if (!isValidPlaneSpec(plane)) {
+    if (!isValidMirrorPlaneSpec(plane)) {
       throw new KernelError(
         'feature.invalid-args',
-        `Mirror plane must be 'xy' | 'xz' | 'yz' or { plane: '<cardinal>', offset?: number }; got ${formatScalarForError(plane)}.`,
+        `Mirror plane must be 'xy' | 'xz' | 'yz', { plane: '<cardinal>', offset?: number }, or { origin: Vec3, normal: non-zero Vec3 }; got ${formatScalarForError(plane)}.`,
         this.id,
-        "Pass 'xy', 'xz', 'yz', or { plane: '<cardinal>', offset?: number } to .mirror().",
+        "Pass a cardinal plane, { plane: '<cardinal>', offset?: number }, or { origin: [x, y, z], normal: [nx, ny, nz] } to .mirror(). The vector form requires a finite, non-zero normal.",
       );
     }
     return this.session.mirrorFeature(this, plane);
