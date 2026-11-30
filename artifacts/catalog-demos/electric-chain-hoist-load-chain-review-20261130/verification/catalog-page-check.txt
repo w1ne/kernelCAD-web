@@ -1,0 +1,5 @@
+Generated local detail-page check: pass.
+Controls: steel, safetyPaint and loadChain (#b7c2c8); weathered and highVisibility presets include chain finish.
+Geometry: 1,376 / 1,800 triangles; size: [0.448, 0.441, 0.25] m.
+Preview file SHA256: e5e253e829fd38772978219db8091c5e4800014c9e493f525b79c04908ca2284.
+This is a locally generated page check; the branch is not deployed.

@@ -1,0 +1,1358 @@
+
+ RUN  v4.0.18 /data/worktrees/legacy-migrated/kernelcad-catalog-2000
+
+ ✓ tests/integration/catalog/dutchBucketRow.test.ts (7 tests) 26464ms
+     ✓ seats all six buckets and siphons while keeping the cavities open  4678ms
+     ✓ keeps the named parts and crop geometry for pepper  4453ms
+     ✓ keeps the named parts and crop geometry for cucumber  4348ms
+     ✓ keeps the named parts and crop geometry for scale-min  4366ms
+     ✓ keeps the named parts and crop geometry for scale-max  4506ms
+     ✓ keeps the named parts and crop geometry for default-recovery  3812ms
+ ✓ tests/integration/catalog/catalogFreshShapes.test.ts (1 test) 22657ms
+   ✓ no catalogue model derives several copies from one shape handle  22656ms
+ ✓ tests/integration/catalog/hydroponicGrowRackLowPoly.test.ts (10 tests) 21809ms
+     ✓ keeps the published six controls and four presets, named heads, extents and positive volumes  3252ms
+     ✓ preserves 'lettuce' geometry and the triangle budget at scale 0.7  2766ms
+     ✓ preserves 'lettuce' geometry and the triangle budget at scale 1  2922ms
+     ✓ preserves 'lettuce' geometry and the triangle budget at scale 1.3  2716ms
+     ✓ preserves 'empty' geometry and the triangle budget at scale 0.7  1800ms
+     ✓ preserves 'empty' geometry and the triangle budget at scale 1  1521ms
+     ✓ preserves 'empty' geometry and the triangle budget at scale 1.3  1738ms
+     ✓ preserves 'microgreens' geometry and the triangle budget at scale 0.7  1870ms
+     ✓ preserves 'microgreens' geometry and the triangle budget at scale 1  1492ms
+     ✓ preserves 'microgreens' geometry and the triangle budget at scale 1.3  1483ms
+ ✓ tests/integration/catalog/fiveConnectionsGeometry.test.ts (33 tests) 21708ms
+     ✓ belt-magnet-separator.selfCleaning.scale-0.7  1057ms
+     ✓ belt-magnet-separator.default  883ms
+     ✓ belt-magnet-separator.selfCleaning.scale-1.3  838ms
+     ✓ belt-magnet-separator.plateMagnet.scale-0.7  802ms
+     ✓ belt-magnet-separator.plateMagnet.scale-1  647ms
+     ✓ belt-magnet-separator.plateMagnet.scale-1.3  642ms
+     ✓ belt-magnet-separator.original  883ms
+     ✓ inline-skate.base.scale-0.65  651ms
+     ✓ inline-skate.default  377ms
+     ✓ inline-skate.base.scale-1.35  346ms
+     ✓ inline-skate.original  340ms
+     ✓ strip-light-battens.base.scale-0.7  346ms
+     ✓ strip-light-battens.default  346ms
+     ✓ strip-light-battens.base.scale-1.3  314ms
+     ✓ blackout-curtain-drive.half.scale-0.7  624ms
+     ✓ blackout-curtain-drive.default  614ms
+     ✓ blackout-curtain-drive.half.scale-1.3  657ms
+     ✓ blackout-curtain-drive.open.scale-0.7  632ms
+     ✓ blackout-curtain-drive.open.scale-1  616ms
+     ✓ blackout-curtain-drive.open.scale-1.3  770ms
+     ✓ blackout-curtain-drive.closed.scale-0.7  925ms
+     ✓ blackout-curtain-drive.closed.scale-1  607ms
+     ✓ blackout-curtain-drive.closed.scale-1.3  586ms
+     ✓ blackout-curtain-drive.original  508ms
+     ✓ blackout-curtain-drive.original-closed  506ms
+     ✓ roll-cage-trolley.shelf.scale-0.7  711ms
+     ✓ roll-cage-trolley.default  758ms
+     ✓ roll-cage-trolley.shelf.scale-1.3  725ms
+     ✓ roll-cage-trolley.none.scale-0.7  636ms
+     ✓ roll-cage-trolley.none.scale-1  638ms
+     ✓ roll-cage-trolley.none.scale-1.3  999ms
+     ✓ roll-cage-trolley.original  1196ms
+ ✓ tests/integration/catalog/catalogStudioLink.test.ts (4 tests) 14332ms
+     ✓ a kit-representative sample opens with exactly the knobs its index row lists  13077ms
+     ✓ refuses refs that do not name a catalog row, and sources that no longer match the index  494ms
+ ✓ tests/integration/catalog/portableHvDividerTripod.test.ts (4 tests) 11456ms
+     ✓ has three splayed ground contacts and supports the column at scale 0.65  3074ms
+     ✓ has three splayed ground contacts and supports the column at scale 1  2759ms
+     ✓ has three splayed ground contacts and supports the column at scale 1.35  2767ms
+     ✓ rejects a two-legged negative control even if its export succeeds  2616ms
+ ✓ tests/integration/catalog/palletizerRobotCellFloorMaterial.test.ts (1 test) 7436ms
+     ✓ shows a guarded work cell with a robot, roller infeed and loaded pallet  7180ms
+stdout | tests/integration/catalog/airfieldAssetFidelity.test.ts > airfield assets retain real-scale geometry and working controls > 'aircraft-fuel-truck': default, STEP, scale limits and both palettes
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : kernelcad-assembly.step(7090 ents)  Write  Done
+
+
+stdout | tests/integration/catalog/airfieldAssetFidelity.test.ts > airfield assets retain real-scale geometry and working controls > 'aircraft-hangar': default, STEP, scale limits and both palettes
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : kernelcad-assembly.step(12603 ents)  Write  Done
+
+
+stdout | tests/integration/catalog/airfieldAssetFidelity.test.ts > airfield assets retain real-scale geometry and working controls > 'aircraft-maintenance-lift': default, STEP, scale limits and both palettes
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : kernelcad-assembly.step(9425 ents)  Write  Done
+
+
+ ✓ tests/integration/catalog/airfieldAssetFidelity.test.ts (3 tests) 6501ms
+     ✓ 'aircraft-fuel-truck': default, STEP, scale limits and both palettes  2752ms
+     ✓ 'aircraft-hangar': default, STEP, scale limits and both palettes  1660ms
+     ✓ 'aircraft-maintenance-lift': default, STEP, scale limits and both palettes  1854ms
+ ✓ tests/integration/catalog/beamCouplingFidelity.test.ts (2 tests) 4670ms
+     ✓ builds one valid 18×18×30 mm solid and preserves all three size choices  2802ms
+     ✓ has a material-removing helix and two real radial hub bores  1630ms
+ ✓ tests/integration/catalog/handheldPhMeter.test.ts (6 tests) 3874ms
+     ✓ shows 6.9 and a connected, resolved coil within the existing catalog budget  888ms
+     ✓ shows the distinct acidic digits without changing the cable  576ms
+     ✓ shows the distinct alkaline digits without changing the cable  547ms
+     ✓ preserves the reading and end connections at scale 0.7  593ms
+     ✓ preserves the reading and end connections at scale 1.3  689ms
+     ✓ detects the original identical display and collapsed-coil defects in exported geometry  308ms
+ ✓ tests/integration/catalog/uvChannelInstalledLamps.test.ts (2 tests) 3901ms
+     ✓ installs six lamps in each of the 16 in-flow modules within budget  1874ms
+     ✓ keeps the installed lamps submerged at a different overall scale  1785ms
+ ✓ tests/integration/catalog/standardComponentInterfaces.test.ts (4 tests) 3163ms
+     ✓ caster-wheel: connected supports and open interfaces at default and both size limits  680ms
+     ✓ pillow-block-housing: connected supports and open interfaces at default and both size limits  305ms
+     ✓ piano-hinge: connected supports and open interfaces at default and both size limits  1753ms
+ ✓ tests/integration/catalog/lowPolyTriangleBudget.test.ts (1 test) 2841ms
+     ✓ exports the listed kits inside their declared triangle budgets  2565ms
+ ✓ tests/integration/catalog/dinRailEndStopFidelity.test.ts (5 tests) 7003ms
+     ✓ committed source-backed 4:3 preview matches the native CAD publishing preset  5848ms
+     ✓ preserves rail envelope features across both scale presets  347ms
+ ✓ tests/integration/catalog/plateHeatExchangerPorts.test.ts (6 tests) 2455ms
+     ✓ retains four seated, open ports at scale 0.65  568ms
+     ✓ retains four seated, open ports at scale 1  329ms
+     ✓ retains four seated, open ports at scale 1.35  323ms
+     ✓ rebuilds useful plate count and height controls while preserving the four connections  593ms
+ ✓ tests/integration/catalog/hoseBarbFidelity.test.ts (5 tests) 6628ms
+     ✓ committed source-backed 4:3 preview matches the native CAD publishing preset  5945ms
+ ✓ tests/integration/catalog/dinRailFidelity.test.ts (4 tests) 1835ms
+     ✓ has one connected top-hat section, 35 x 7.5 mm cross-section, 3 actual oblong slots  570ms
+     ✓ preserves slots and open hat profile at both size variants  544ms
+ ✓ tests/integration/catalog/verticalTurbinePumpTerminalGland.test.ts (3 tests) 3187ms
+     ✓ seats the cable gland on the terminal box underside  931ms
+     ✓ rejects the original gland that floated beside the terminal cover  653ms
+     ✓ keeps the gland seated at both scale limits  1327ms
+ ✓ tests/integration/catalog/doorHingeFidelity.test.ts (3 tests) 2390ms
+     ✓ standard: open pivot and mounting bores, connected leaves, separate pin  673ms
+     ✓ compact: open pivot and mounting bores, connected leaves, separate pin  743ms
+     ✓ large: open pivot and mounting bores, connected leaves, separate pin  714ms
+ ✓ tests/integration/catalog/turnoutTrackRoutes.test.ts (1 test) 1627ms
+     ✓ gives both routes two running rails at one gauge, with blades, a frog, check rails and support  1358ms
+ ✓ tests/integration/catalog/pipeSaddleClampFidelity.test.ts (4 tests) 2450ms
+     ✓ standard: open horizontal pipe bore, separate cap/liners, four foot holes and real bolt passages  682ms
+     ✓ compact: open horizontal pipe bore, separate cap/liners, four foot holes and real bolt passages  725ms
+     ✓ large: open horizontal pipe bore, separate cap/liners, four foot holes and real bolt passages  706ms
+ ✓ tests/integration/catalog/glassBreakerFlailsMaterial.test.ts (1 test) 1643ms
+     ✓ keeps all chain flails on the editable wear-steel control  1379ms
+ ✓ tests/integration/catalog/assaySampleDividerContainerMaterial.test.ts (1 test) 1918ms
+     ✓ keeps rotary sample buckets on the stainless-steel palette  1653ms
+ ✓ tests/integration/catalog/longwallShearerPickMaterials.test.ts (1 test) 1751ms
+     ✓ assigns all cutter picks to the existing drum-and-pick steel control  1503ms
+ ✓ tests/integration/catalog/miningGrizzlySpringMaterials.test.ts (1 test) 1478ms
+     ✓ renders the coil springs as support steel and keeps the vibrator covers safety yellow  1206ms
+ ✓ tests/integration/catalog/shaftHeadframeSkipMaterial.test.ts (1 test) 2081ms
+     ✓ paints the ore skip as steel, not as winder-house cladding  1836ms
+ ✓ tests/integration/catalog/crusherDischargeConveyorIdlerMaterial.test.ts (1 test) 1795ms
+     ✓ uses frame steel for troughing and return rollers while keeping drive paint on equipment  1516ms
+ ✓ tests/integration/catalog/substationCenterBreakDisconnectorFidelity.test.ts (1 test) 1554ms
+     ✓ seats paired aluminum arms on porcelain supports and exposes a real open/closed center gap  1280ms
+ ✓ tests/integration/catalog/recyclingTransferTowerRoofMaterial.test.ts (1 test) 1603ms
+     ✓ keeps the sheet roof on cladding and the access steel on structure  1324ms
+ ✓ tests/integration/catalog/hpgrPressCylinderMaterials.test.ts (1 test) 1849ms
+     ✓ paints the press-cylinder barrels and keeps only the piston rods chrome  1555ms
+ ✓ tests/integration/catalog/pineTreeCatalogReal.test.ts (4 tests) 1842ms
+     ✓ has no interpenetration with 2 foliage tiers  406ms
+     ✓ has no interpenetration with 4 foliage tiers  376ms
+     ✓ has no interpenetration with 5 foliage tiers  474ms
+ ✓ tests/integration/catalog/assetSupportContinuity.test.ts (7 tests) 2007ms
+     ✓ seats all five bottles within the rack and connects every valve to the manifold  331ms
+     ✓ preserves support contacts at both declared scale limits  565ms
+ ✓ tests/integration/catalog/miningTailingsCrawlerTrackMaterial.test.ts (1 test) 1952ms
+     ✓ keeps steel track bodies and grousers on the crawler-steel palette  1670ms
+ ✓ tests/integration/catalog/solarCarportChargerCableMaterial.test.ts (1 test) 1003ms
+     ✓ draws the EV charging cable as a polymer jacket, not galvanized steel  727ms
+ ✓ tests/integration/catalog/storageArrayFidelity.test.ts (2 tests) 1950ms
+     ✓ is visibly distinct from the 8-bay compute chassis and includes 24 front carriers  813ms
+     ✓ keeps the drive and service-module identities at both supported scale limits  880ms
+ ✓ tests/integration/catalog/tankWagonBogieSpringMaterial.test.ts (1 test) 1100ms
+     ✓ gives the freight-bogie springs the running-gear steel, not the stainless fittings finish  829ms
+ ✓ tests/integration/catalog/coolingTowerAccessDoorMaterial.test.ts (1 test) 1200ms
+     ✓ keeps the molded FRP door with the casing finish, separate from the fan stack  920ms
+ ✓ tests/integration/catalog/curvedTrackSleepers.test.ts (1 test) 1964ms
+     ✓ lays radial sleepers across two concentric rails at a 180 mm gauge, on the ballast  1692ms
+ ✓ tests/integration/catalog/verticalCageLadderPassage.test.ts (4 tests) 1233ms
+     ✓ keeps the opening and surrounding guard geometry at both scale limits  308ms
+ ✓ tests/integration/catalog/recyclingFrictionWasherSprayHeaderMaterial.test.ts (1 test) 1505ms
+     ✓ makes the spray-water header pipe stainless like the washer tube  1220ms
+ ✓ tests/integration/catalog/eddyCurrentSeparatorShellMaterials.test.ts (1 test) 1040ms
+     ✓ assigns the nonconductive composite finish to the outer head shell  783ms
+ ✓ tests/integration/catalog/glassScreeningDeckMotorCapMaterial.test.ts (1 test) 1469ms
+     ✓ keeps motor end caps with the motor enamel, separate from polyurethane panels  1209ms
+ ✓ tests/integration/catalog/transitMixerWheelMaterial.test.ts (1 test) 1441ms
+     ✓ keeps the six steel wheel rims on the structural-steel control  1146ms
+ ✓ tests/integration/catalog/maintenanceRailcarRunningGear.test.ts (1 test) 990ms
+     ✓ runs on two axles with wheels on both rails and has a glazed cab and a railed deck  727ms
+ ✓ tests/integration/catalog/trommelSprayPipeMaterial.test.ts (1 test) 1369ms
+     ✓ makes the spray bar, nozzles and supply one galvanized pipe run fed from a valved riser  1094ms
+ ✓ tests/integration/catalog/verticalTurbinePumpMotorFinishMaterial.test.ts (1 test) 1187ms
+     ✓ keeps the motor cooling ribs on the motor finish control  902ms
+ ✓ tests/integration/catalog/jawCrusherEccentricShaftMaterial.test.ts (1 test) 1680ms
+     ✓ keeps the eccentric shaft steel and reserves manganese for the jaw liners  1436ms
+ ✓ tests/integration/catalog/linearGuideRailFidelity.test.ts (4 tests) 1121ms
+     ✓ standard: four through passages, preserved continuous rail and foot  345ms
+ ✓ tests/integration/catalog/rebarCageFidelity.test.ts (2 tests) 1309ms
+     ✓ exports unique upper/lower bars, eight closed ties and seated supports  606ms
+     ✓ preserves cage topology at both scale limits  426ms
+ ✓ tests/integration/catalog/reverseOsmosisSkidMaterials.test.ts (1 test) 1297ms
+     ✓ keeps FRP vessel shells distinct from stainless process piping  1012ms
+ ✓ tests/integration/catalog/cableClampFidelity.test.ts (4 tests) 1216ms
+     ✓ has two real mounting bores, connected frame, separate liner and clear cable bore  374ms
+ ✓ tests/integration/catalog/rollerConveyorGeometry.test.ts (2 tests) 1241ms
+     ✓ exports transverse separated rollers on connected supports  542ms
+     ✓ keeps roller orientation and support contact at both scale limits  414ms
+ ✓ tests/integration/catalog/mineSkipCappelMaterials.test.ts (1 test) 1106ms
+     ✓ assigns the steel rope termination to the structural-steel control  829ms
+ ✓ tests/integration/catalog/pelletizerAirKnifeMaterial.test.ts (1 test) 1130ms
+     ✓ gives the strand air knife bath steel, not the safety trim  865ms
+ ✓ tests/integration/catalog/retainingRingFidelity.test.ts (4 tests) 1044ms
+     ✓ standard: one continuous ring, both plier holes through, clear gap  304ms
+ ✓ tests/integration/catalog/linearGuideCarriageFidelity.test.ts (4 tests) 1200ms
+     ✓ standard: open end-to-end rail channel with connected body and retained walls  327ms
+ ✓ tests/integration/catalog/plasmaCuttingGantryHeadSemantics.test.ts (1 test) 862ms
+     ✓ exports the torch head on a short bridge segment, not a complete cutting machine  609ms
+ ✓ tests/integration/catalog/twoRamBalerMotorMaterials.test.ts (1 test) 1268ms
+     ✓ paints the power-pack motors separately from the hydraulic cylinder steel  1001ms
+ ✓ tests/integration/catalog/substationHvTerminationClampMaterial.test.ts (1 test) 883ms
+     ✓ makes the cable clamp galvanized steel hardware, not cable jacket  565ms
+ ✓ tests/integration/catalog/freightBoxcarRunningGear.test.ts (1 test) 1293ms
+     ✓ rides on wheels on both rails, couples at sill height and keeps ladders above the sills  1016ms
+ ✓ tests/integration/catalog/glassCrusherMotorMaterial.test.ts (1 test) 1396ms
+     ✓ keeps the motor on the painted-steel finish, separate from the mill enamel  1093ms
+ ✓ tests/integration/catalog/pipeRollerStandSupport.test.ts (4 tests) 1271ms
+     ✓ carries two parallel rollers on bored supports at scale 0.7  434ms
+ ✓ tests/integration/catalog/forkliftSeatVinylMaterial.test.ts (1 test) 973ms
+     ✓ separates vinyl upholstery from rubber and retains silver metal fittings  706ms
+ ✓ tests/integration/catalog/bridgeCraneHoistMotorMaterial.test.ts (1 test) 1161ms
+     ✓ uses the hoist machinery control for the hoist motor  876ms
+ ✓ tests/integration/catalog/panelClampFidelity.test.ts (4 tests) 826ms
+ ✓ tests/integration/catalog/airCompressorPumpFinMaterial.test.ts (1 test) 1074ms
+     ✓ keeps the finned pump cylinders and heads on the cast-iron palette  798ms
+ ✓ tests/integration/catalog/uBracketPinEngagement.test.ts (3 tests) 660ms
+ ✓ tests/integration/catalog/chargerStatusDisplayPostBezelMaterial.test.ts (1 test) 465ms
+ ✓ tests/integration/catalog/jawCouplingFidelity.test.ts (3 tests) 968ms
+     ✓ retains 6 metal jaws and 6 spider lobes without any material overlap  328ms
+ ✓ tests/integration/catalog/miningSeparatorWashHeaderMaterial.test.ts (1 test) 860ms
+     ✓ makes the wash-water riser the same frame steel as the spray pipe it feeds  603ms
+ ✓ tests/integration/catalog/compressedAirReceiverMaterials.test.ts (1 test) 496ms
+ ✓ tests/integration/catalog/cartonRollerConveyorFrameMaterial.test.ts (1 test) 585ms
+     ✓ runs the rollers across the frame and paints the crossbars with the frame  326ms
+ ✓ tests/integration/catalog/mobileHullAccessPlatformDescription.test.ts (1 test) 537ms
+     ✓ describes the fixed support posts without claiming a height adjustment  313ms
+ ✓ tests/integration/catalog/pipeRackBayCrossbeamMaterial.test.ts (1 test) 468ms
+ ✓ tests/integration/catalog/sanitaryLobePumpFidelity.test.ts (2 tests) 846ms
+     ✓ has four actual cap-nut bodies on the visible removable cover  364ms
+ ✓ tests/integration/catalog/pipeUnionFidelity.test.ts (2 tests) 890ms
+     ✓ has four actual separate bodies, open bore and a six-sided coupling nut  359ms
+ ✓ tests/integration/catalog/diningCarRunningGear.test.ts (1 test) 1035ms
+     ✓ rides on two bogies with wheels on both rails and has windows and doors on both sides  779ms
+ ✓ tests/integration/catalog/barcodeTunnelScannerBeltMaterial.test.ts (1 test) 664ms
+     ✓ renders the carrying belt in rubber and keeps the arch in painted steel  394ms
+ ✓ tests/integration/catalog/gussetBracketFidelity.test.ts (2 tests) 629ms
+ ✓ tests/integration/catalog/substationCableLadderFidelity.test.ts (2 tests) 807ms
+ ✓ tests/integration/catalog/evaporativeCoolingTowerFidelity.test.ts (1 test) 675ms
+     ✓ exports eight broad, separately named fan blades around the two top-deck hubs  397ms
+ ✓ tests/integration/catalog/splitShaftCollarFidelity.test.ts (2 tests) 995ms
+     ✓ has an open bore, split radial notch, two clamp lugs and a separate screw body  380ms
+     ✓ retains the bore, split and screw over all size presets  377ms
+ ✓ tests/integration/catalog/maintenancePlatformFidelity.test.ts (1 test) 685ms
+     ✓ keeps the platform guarded and connects its three-riser stair to the deck  413ms
+ ✓ tests/integration/catalog/plcControlRackStatusLedsMaterial.test.ts (1 test) 609ms
+     ✓ uses separate channel, RUN, and ERROR lens colors and steel module housings  353ms
+ ✓ tests/integration/catalog/windOilCoolerHeaderMaterial.test.ts (1 test) 904ms
+     ✓ makes the oil headers aluminium like the brazed core, not the copper pipework  633ms
+ ✓ tests/integration/catalog/pressureSandFilterVesselFidelity.test.ts (1 test) 542ms
+ ✓ tests/integration/catalog/antennaSectorFrameFinish.test.ts (1 test) 494ms
+ ✓ tests/integration/catalog/handwheelFidelity.test.ts (4 tests) 773ms
+ ✓ tests/integration/catalog/horizontalPressureVesselMaterials.test.ts (1 test) 591ms
+     ✓ uses steel for the heads and carbon-steel nozzle necks  317ms
+ ✓ tests/integration/catalog/roadReclaimerCuttingToothMaterial.test.ts (1 test) 561ms
+ ✓ tests/integration/catalog/floorGrinderFidelity.test.ts (2 tests) 969ms
+     ✓ exports a circular open-bottom shroud, floor-contact disc and two rear wheels  373ms
+     ✓ retains floor contact, cavity, handle and wheel clearance at both scale limits  354ms
+ ✓ tests/integration/catalog/inductionConveyorBeltMaterial.test.ts (1 test) 644ms
+     ✓ draws the induction belt as dark belt rubber, not painted steel  382ms
+ ✓ tests/integration/catalog/asphaltDistributorSprayBarMaterial.test.ts (1 test) 639ms
+     ✓ keeps the rear spray bar and nozzles in bare steel, separate from the enamel tank and cab  375ms
+ ✓ tests/integration/catalog/recyclingVehicleBarrierGatePhotoEyePlacement.test.ts (1 test) 717ms
+     ✓ stands the photo-eye pair either side of the lane with the beam across it  433ms
+ ✓ tests/integration/catalog/compactDcFastChargerPlugMaterial.test.ts (1 test) 572ms
+ ✓ tests/integration/catalog/batteryQuarantineDrumMaterials.test.ts (1 test) 837ms
+     ✓ keeps the vermiculite sack kraft beige and separate from the alarm paint  572ms
+ ✓ tests/integration/catalog/conduitRiserFrameMaterial.test.ts (1 test) 708ms
+     ✓ makes both strut bridges galvanized and clamps each conduit to them with stainless pipe clamps  423ms
+ ✓ tests/integration/catalog/coldAisleRoofPanelMaterial.test.ts (1 test) 467ms
+ ✓ tests/integration/catalog/vBeltPulleyFidelity.test.ts (4 tests) 603ms
+ ✓ tests/integration/catalog/labGasManifoldHeaderMaterial.test.ts (1 test) 486ms
+ ✓ tests/integration/catalog/hopperWagonRunningGear.test.ts (1 test) 966ms
+     ✓ rides on wheels on both rails and hangs two discharge pockets between the bogies  699ms
+ ✓ tests/integration/catalog/gridSubstationYardBarrierFootMaterial.test.ts (1 test) 458ms
+ ✓ tests/integration/catalog/bucketElevatorSemantic.test.ts (1 test) 761ms
+     ✓ keeps the bucket loop inside the casing and exposes distinct material controls  508ms
+ ✓ tests/integration/catalog/postalCrossbeltSorterMaterial.test.ts (1 test) 672ms
+     ✓ keeps rubber belt surfaces separate from the molded-polymer carriers  424ms
+ ✓ tests/integration/catalog/fireHoseNozzleFidelity.test.ts (5 tests) 944ms
+     ✓ committed thumbnail is rendered from current CAD source with exact canonical caption  336ms
+ ✓ tests/integration/catalog/hullBlockFabricationJigBaseRailMaterial.test.ts (1 test) 562ms
+ ✓ tests/integration/catalog/cartridgeFilterNozzleMaterials.test.ts (1 test) 526ms
+ ✓ tests/integration/catalog/rockBreakerBoomFidelity.test.ts (1 test) 979ms
+     ✓ bolts both warning posts onto the top face of the grizzly wall  742ms
+ ✓ tests/integration/catalog/pipeTeeFidelity.test.ts (2 tests) 839ms
+     ✓ has two run ports, one side port and a closed back wall in actual exported geometry  361ms
+ ✓ tests/integration/catalog/caseTaperTapeRollMaterial.test.ts (1 test) 472ms
+ ✓ tests/integration/catalog/cleanroomFanFilterMedia.test.ts (1 test) 522ms
+ ✓ tests/integration/catalog/wallCabinetDoorGlassMaterial.test.ts (1 test) 531ms
+ ✓ tests/integration/catalog/packedScrubberWettedPartsMaterial.test.ts (1 test) 600ms
+     ✓ keeps the sump and process nozzles in the vessel finish while retaining safety paint on access parts  338ms
+ ✓ tests/integration/catalog/flangeBearingHousingFidelity.test.ts (1 test) 678ms
+     ✓ has a through-shaft path, clear fastener bores and separate plain sleeve at all sizes  433ms
+ ✓ tests/integration/catalog/labCleanroomSingleDoorPushPlateMaterial.test.ts (1 test) 419ms
+ ✓ tests/integration/catalog/capDeliveryChuteMaterial.test.ts (1 test) 469ms
+ ✓ tests/integration/catalog/microwaveDishElevationNutMaterial.test.ts (1 test) 630ms
+     ✓ keeps the elevation nut with the galvanized mount, not the radio-unit powder coat  362ms
+ ✓ tests/integration/catalog/shipLiftCradleRailMaterial.test.ts (1 test) 528ms
+ ✓ tests/integration/catalog/pushbackTugMaterials.test.ts (1 test) 479ms
+ ✓ tests/integration/catalog/sludgeThickenerDriveMaterials.test.ts (1 test) 578ms
+     ✓ exposes the cast-iron center drive above the well and uses steel for the scraper arm  302ms
+ ✓ tests/integration/catalog/backdropFrameConnectivity.test.ts (4 tests) 755ms
+ ✓ tests/integration/catalog/corrugatedCaseStackMaterial.test.ts (1 test) 553ms
+ ✓ tests/integration/catalog/positiveDisplacementPumpFidelity.test.ts (1 test) 602ms
+     ✓ exports a recognizable gear-pump package with both ports, service cover and relief bypass  351ms
+ ✓ tests/integration/catalog/slidingShoeSorterRailMaterial.test.ts (1 test) 690ms
+     ✓ finishes the shoe guide rail as stainless steel, not the safety-amber marking  391ms
+ ✓ tests/integration/catalog/guyWireMastAnchorMaterial.test.ts (1 test) 501ms
+ ✓ tests/integration/catalog/valveManifoldFlangeFinish.test.ts (1 test) 516ms
+ ✓ tests/integration/catalog/cityStreetAssetGeometry.test.ts (3 tests) 966ms
+     ✓ shows the default 10:10 clockwise on both clock faces  319ms
+ ✓ tests/integration/catalog/mobileFastChargeCartTyreMaterial.test.ts (1 test) 562ms
+     ✓ rolls on four rubber-tyred wheels with painted hubs and carries the enclosure on the chassis  305ms
+ ✓ tests/integration/catalog/siteEnergyControllerAntennaMaterial.test.ts (1 test) 505ms
+ ✓ tests/integration/catalog/examinationLightConnectivity.test.ts (4 tests) 846ms
+ ✓ tests/integration/catalog/wraparoundLabelerRollMaterial.test.ts (1 test) 458ms
+ ✓ tests/integration/catalog/capElevatorSemantic.test.ts (1 test) 775ms
+     ✓ keeps its belt flights visible in the generated catalog preview  493ms
+ ✓ tests/integration/catalog/processWaterSiloNozzleMaterial.test.ts (1 test) 630ms
+     ✓ uses the steel finish on visible wetted parts and keeps safety paint on the shell band  358ms
+ ✓ tests/integration/catalog/highPowerChargeDispenserBezelMaterial.test.ts (1 test) 607ms
+     ✓ frames the status screen in a black polymer bezel, not in display glass  301ms
+ ✓ tests/integration/catalog/shaftCollarFidelity.test.ts (3 tests) 755ms
+ ✓ tests/integration/catalog/abrasiveBlastPotMaterials.test.ts (1 test) 542ms
+ ✓ tests/integration/catalog/panelboardBreakerMaterial.test.ts (1 test) 509ms
+ ✓ tests/integration/catalog/boatFenderGround.test.ts (1 test) 487ms
+ ✓ tests/integration/catalog/windFarmPadMountTransformerMaterials.test.ts (1 test) 555ms
+ ✓ tests/integration/catalog/equalizationBasinFloorMaterial.test.ts (1 test) 511ms
+ ✓ tests/integration/catalog/steamHeaderManifoldBranchMaterial.test.ts (1 test) 569ms
+ ✓ tests/integration/catalog/airRinseExhaustMaterial.test.ts (1 test) 536ms
+ ✓ tests/integration/catalog/fiberDropTerminalMaterial.test.ts (1 test) 564ms
+ ✓ tests/integration/catalog/blastDustCollectorFilterMediaMaterial.test.ts (1 test) 557ms
+ ✓ tests/integration/catalog/bottleDateCoderScreenMaterial.test.ts (1 test) 546ms
+ ✓ tests/integration/catalog/shipyardGasTrolleyValveMaterial.test.ts (1 test) 576ms
+     ✓ makes the cylinder valves brass, not the trolley frame steel  305ms
+ ✓ tests/integration/catalog/weldingCurtainVinylMaterial.test.ts (1 test) 532ms
+ ✓ tests/integration/catalog/pedestalFiberTerminalMaterial.test.ts (1 test) 612ms
+     ✓ makes the pedestal one powder-coated body and cover on a concrete pad with the door on the body front  330ms
+ ✓ tests/integration/catalog/solarPadMountTransformerRadiatorMaterial.test.ts (1 test) 698ms
+     ✓ paints the radiator fins with the tank powder coat and keeps stainless steel on the bushing hardware  394ms
+ ✓ tests/integration/catalog/caseLayerPalletizerPalletTimberMaterials.test.ts (1 test) 512ms
+ ✓ tests/integration/catalog/dataCenterEmergencyPowerOffActuatorMaterial.test.ts (1 test) 591ms
+ ✓ tests/integration/catalog/rearDoorHeatExchangerCopperMaterial.test.ts (1 test) 536ms
+ ✓ tests/integration/catalog/sleeveShrinkTunnelPassage.test.ts (1 test) 707ms
+     ✓ opens a bottle passage through the shell and carries sleeved bottles on the bed  394ms
+ ✓ tests/integration/catalog/knifeGateValveStemMaterial.test.ts (1 test) 648ms
+ ✓ tests/integration/catalog/pipeElbow45Fidelity.test.ts (1 test) 653ms
+     ✓ has a continuous hollow centerline, actual annular walls and open terminal ports  362ms
+ ✓ tests/integration/catalog/rotaryCapperHeadMaterial.test.ts (1 test) 614ms
+ ✓ tests/integration/catalog/gritClassifierFidelity.test.ts (1 test) 750ms
+     ✓ renders the inclined extraction screw between the trough and raised outlet  442ms
+ ✓ tests/integration/catalog/postageMeterPaperMaterial.test.ts (1 test) 641ms
+     ✓ draws the label tape roll as paper, not painted steel  358ms
+ ✓ tests/integration/catalog/perforatedFloorTileMaterial.test.ts (1 test) 616ms
+ ✓ tests/integration/catalog/shipyardPanelLineStrongbackRailMaterial.test.ts (1 test) 579ms
+     ✓ keeps both longitudinal rails on the shared yard finish  307ms
+ ✓ tests/integration/catalog/grainCartAugerMaterial.test.ts (1 test) 496ms
+ ✓ tests/integration/catalog/dataCenterOverheadCableLadderHangerCapMaterial.test.ts (1 test) 597ms
+     ✓ keeps both hanger caps on the shared engineering polymer  302ms
+ ✓ tests/integration/catalog/radomeCylinderMaterial.test.ts (1 test) 496ms
+ ✓ tests/integration/catalog/orchardSprayerTankMaterial.test.ts (1 test) 458ms
+ ✓ tests/integration/catalog/diverterBeltMaterial.test.ts (1 test) 672ms
+     ✓ draws the diverter belt as dark belt rubber, not painted steel  408ms
+ ✓ tests/integration/catalog/hotAisleDoorGlazingMaterial.test.ts (1 test) 565ms
+ ✓ tests/integration/catalog/dataCenterCondenserPumpSkidMaterials.test.ts (1 test) 464ms
+ ✓ tests/integration/catalog/coolantHeaderHangerMaterial.test.ts (1 test) 509ms
+ ✓ tests/integration/catalog/weldInspectionLightLensMaterial.test.ts (1 test) 537ms
+ ✓ tests/integration/catalog/substationCvtInsulationMaterials.test.ts (1 test) 450ms
+ ✓ tests/integration/catalog/processBlowerMotorMaterial.test.ts (1 test) 457ms
+ ✓ tests/integration/catalog/compressedAirReceiverGaugeMaterial.test.ts (1 test) 534ms
+ ✓ tests/integration/catalog/windConverterCabinetMaterials.test.ts (1 test) 479ms
+ ✓ tests/integration/catalog/baghouseDustCollectorFidelity.test.ts (1 test) 537ms
+ ✓ tests/integration/catalog/sanitaryFilterHousingMaterials.test.ts (1 test) 519ms
+ ✓ tests/integration/catalog/hullPanelTurnoverCradleMaterials.test.ts (1 test) 592ms
+ ✓ tests/integration/catalog/railBogieWheelMaterial.test.ts (1 test) 456ms
+ ✓ tests/integration/catalog/chlorineDosingSkidTankMaterials.test.ts (1 test) 525ms
+ ✓ tests/integration/catalog/rooftopAirHandlerCabinetFinish.test.ts (1 test) 518ms
+ ✓ tests/integration/catalog/fiberSpliceClosureShellMaterial.test.ts (1 test) 441ms
+ ✓ tests/integration/catalog/utilityInverterStationPlinthMaterial.test.ts (1 test) 556ms
+ ✓ tests/integration/catalog/raisedFloorTileMaterial.test.ts (1 test) 513ms
+ ✓ tests/integration/catalog/hullBlockSpreaderContactPadMaterial.test.ts (1 test) 555ms
+ ✓ tests/integration/catalog/caseLabelerLabelRollMaterial.test.ts (1 test) 472ms
+ ✓ tests/integration/catalog/processReactorVesselRingsMaterial.test.ts (1 test) 576ms
+     ✓ keeps the welded shell rings on the steel finish  307ms
+ ✓ tests/integration/catalog/shipyardHullProfileTemplateRackDividerMaterial.test.ts (1 test) 542ms
+ ✓ tests/integration/catalog/beverageBlendTankJacketMaterial.test.ts (1 test) 504ms
+ ✓ tests/integration/catalog/remotePowerShelfMaterial.test.ts (1 test) 736ms
+     ✓ makes the shelf one powder-coated 19-inch chassis with rack ears and aluminium rectifier faces  462ms
+ ✓ tests/integration/catalog/caseCheckweigherBeltMaterial.test.ts (1 test) 518ms
+ ✓ tests/integration/catalog/emptyBottleDividerTrayMaterial.test.ts (1 test) 525ms
+ ✓ tests/integration/catalog/plateRollerConveyorSideFrameMaterials.test.ts (1 test) 552ms
+ ✓ tests/integration/catalog/fillLevelInspectionLampDiffuserMaterial.test.ts (1 test) 427ms
+ ✓ tests/integration/catalog/windTowerBaseFlangeAnchorMaterial.test.ts (1 test) 480ms
+ ✓ tests/integration/catalog/cycloneSeparatorMaterials.test.ts (1 test) 474ms
+ ✓ tests/integration/catalog/substationTransformerRadiatorBankManifoldMaterial.test.ts (1 test) 544ms
+ ✓ tests/integration/catalog/shellAndTubeExchangerMaterials.test.ts (1 test) 422ms
+ ✓ tests/integration/catalog/hullSurveyGridFrameMaterial.test.ts (1 test) 502ms
+ ✓ tests/integration/catalog/splitCableDuctMaterial.test.ts (1 test) 508ms
+ ✓ tests/integration/catalog/wallMastBracketMaterial.test.ts (1 test) 548ms
+ ✓ tests/integration/catalog/dataCenterOverheadPowerBuswayMaterial.test.ts (1 test) 438ms
+ ✓ tests/integration/catalog/assetModule.test.ts (4 tests) 557ms
+ ✓ tests/integration/catalog/fleetDepotDcDispenserBezelMaterial.test.ts (1 test) 553ms
+ ✓ tests/integration/catalog/liquidCoolingManifoldSupportMaterial.test.ts (1 test) 486ms
+ ✓ tests/integration/catalog/surfacePrepDryingRackMaterial.test.ts (1 test) 575ms
+     ✓ gives all four floor pads the yard finish and keeps the rack steel  306ms
+ ✓ tests/integration/catalog/cipValveManifoldDrainLegMaterial.test.ts (1 test) 484ms
+ ✓ tests/integration/catalog/cartonBottomSealerTapeHeadMaterial.test.ts (1 test) 463ms
+ ✓ tests/integration/catalog/petBlowMolderEnclosureMaterial.test.ts (1 test) 516ms
+ ✓ tests/integration/catalog/pressureSensitiveLabelerRollMaterial.test.ts (1 test) 500ms
+ ✓ tests/integration/catalog/fiberDomeClosureShellMaterial.test.ts (1 test) 419ms
+ ✓ tests/integration/catalog/motorControlCenterBayMaterials.test.ts (1 test) 551ms
+ ✓ tests/integration/catalog/cableTrayBridgeMaterial.test.ts (1 test) 504ms
+ ✓ tests/integration/catalog/portableSiteWaterTankMaterials.test.ts (1 test) 520ms
+ ✓ tests/integration/catalog/parkingCableProtectionRampMaterial.test.ts (1 test) 546ms
+ ✓ tests/integration/catalog/kvmDisplayHousingMaterial.test.ts (1 test) 474ms
+ ✓ tests/integration/catalog/pressureReducingValveStemMaterial.test.ts (1 test) 581ms
+     ✓ draws a stainless adjusting stem on a body that lies on the pipe axis  318ms
+ ✓ tests/integration/catalog/substationConservatorNozzleMaterials.test.ts (1 test) 444ms
+ ✓ tests/integration/catalog/labelReelStandReelMaterial.test.ts (1 test) 469ms
+ ✓ tests/integration/catalog/evChargingRfidAccessReaderStatusLampMaterial.test.ts (1 test) 436ms
+ ✓ tests/integration/catalog/platformCanopyStructure.test.ts (1 test) 521ms
+ ✓ tests/integration/catalog/leakDetectionPuckMaterial.test.ts (1 test) 403ms
+ ✓ tests/integration/catalog/overheadPantographContactCopper.test.ts (1 test) 417ms
+ ✓ tests/integration/catalog/groundingBusbarCopper.test.ts (1 test) 494ms
+ ✓ tests/integration/catalog/inlineFlowMeterFlangeMaterial.test.ts (1 test) 408ms
+ ✓ tests/integration/catalog/dualPortAcPedestalCableMaterial.test.ts (1 test) 512ms
+ ✓ tests/integration/catalog/ferricDosingTankPolymerMaterial.test.ts (1 test) 546ms
+ ✓ tests/integration/catalog/liftPumpCableMaterial.test.ts (1 test) 579ms
+ ✓ tests/integration/catalog/scissorLiftTableMaterial.test.ts (1 test) 482ms
+ ✓ tests/integration/catalog/portableCoreDrillStandMaterial.test.ts (1 test) 447ms
+ ✓ tests/integration/catalog/electricChainHoistMaterials.test.ts (1 test) 579ms
+ ✓ tests/integration/catalog/electricalControlCabinetMaterials.test.ts (1 test) 439ms
+ ✓ tests/integration/catalog/windTowerSectionShellMaterial.test.ts (1 test) 481ms
+ ✓ tests/integration/catalog/windSiteBollardReflectorBandMaterial.test.ts (1 test) 432ms
+ ✓ tests/integration/catalog/gnssTimingAntennaRadome.test.ts (1 test) 500ms
+ ✓ tests/integration/catalog/dataCenterDayFuelTankMaterials.test.ts (1 test) 459ms
+ ✓ tests/integration/catalog/assetCatalogTools.test.ts (5 tests) 372ms
+ ✓ tests/integration/catalog/catalogIndex.test.ts (2 tests) 669653ms
+     ✓ every catalog source builds, exports inside its triangle budget on one material, and the committed index is fresh  669263ms
+
+ Test Files  236 passed (236)
+      Tests  396 passed (396)
+   Start at  12:05:48
+   Duration  675.57s (transform 18.43s, setup 3.37s, import 243.19s, tests 1008.52s, environment 24ms)

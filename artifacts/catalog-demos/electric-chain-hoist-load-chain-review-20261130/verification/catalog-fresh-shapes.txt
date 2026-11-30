@@ -1,0 +1,10 @@
+
+ RUN  v4.0.18 /data/worktrees/legacy-migrated/kernelcad-catalog-2000
+
+ ✓ tests/integration/catalog/catalogFreshShapes.test.ts (1 test) 21198ms
+   ✓ no catalogue model derives several copies from one shape handle  21197ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  05:42:44
+   Duration  25.44s (transform 3.39s, setup 76ms, import 4.06s, tests 21.20s, environment 0ms)

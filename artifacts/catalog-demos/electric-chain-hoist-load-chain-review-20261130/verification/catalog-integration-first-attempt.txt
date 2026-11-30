@@ -1,0 +1,6 @@
+First full-suite attempt — 2026-11-30
+
+Command: npx vitest run tests/integration/catalog/
+Result: 234/236 test files passed; 394/396 tests passed. The only failures were 60-second runtime timeouts in dinRailEndStopFidelity.test.ts and hoseBarbFidelity.test.ts while the whole catalog run was busy. No catalog-index or electric-chain-hoist regression failed; catalogIndex.test.ts passed in 727.8 seconds.
+
+Follow-up: both timed-out files were rerun together in isolation: 2 files and 10/10 tests passed in 14.51 seconds. The full suite was then rerun with --maxWorkers=2 --retry=1; see catalog-integration.txt.
