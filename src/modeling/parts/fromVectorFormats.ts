@@ -34,7 +34,7 @@
 
 import { readFile } from 'node:fs/promises';
 import { resolveScriptRelativePath } from '../../shared/runtime/scriptRelativePath';
-import { importDxfText, DxfParseError, type ImportDxfOptions } from '../../kernel/import/importDxf';
+import { importDxfBytes, DxfParseError, type ImportDxfOptions } from '../../kernel/import/importDxf';
 import { importSvgText, SvgParseError, type ImportSvgOptions } from '../../kernel/import/importSvg';
 import type { ImportedRegion } from '../../kernel/import/contourAssembly';
 import { Sketch } from '../capture/sketch';
@@ -75,6 +75,19 @@ async function readTextOrThrow(
   }
 }
 
+async function readBytesOrThrow(absPath: string, path: string): Promise<Uint8Array> {
+  try {
+    return await readFile(absPath);
+  } catch {
+    throw new KernelError(
+      'feature.invalid-args',
+      `lib.fromDXF: cannot read file at ${absPath}.`,
+      undefined,
+      `invalid-args.lib.fromDXF.path — verify the path '${path}' resolves under the script's directory; absolute paths are also accepted.`,
+    );
+  }
+}
+
 /**
  * Register one region as a sketch FeatureRecord.
  *
@@ -106,7 +119,7 @@ function registerRegions(
 }
 
 /**
- * `lib.fromDXF(path, opts?)` — import a 2D DXF drawing as closed sketches.
+ * `lib.fromDXF(path, opts?)` — import an ASCII or binary 2D DXF as closed sketches.
  *
  * Reads LINE, ARC, CIRCLE, planar ELLIPSE, LWPOLYLINE, POLYLINE, closed
  * planar HATCH boundaries (polyline paths, or edge paths of line,
@@ -141,11 +154,11 @@ export async function fromDXF(
 ): Promise<Sketch[]> {
   requirePath(path, 'fromDXF', '.dxf');
   const absPath = resolveScriptRelativePath(ctx.scriptDir, path);
-  const text = await readTextOrThrow(absPath, path, 'fromDXF');
+  const bytes = await readBytesOrThrow(absPath, path);
 
-  let result: ReturnType<typeof importDxfText>;
+  let result: ReturnType<typeof importDxfBytes>;
   try {
-    result = importDxfText(text, opts);
+    result = importDxfBytes(bytes, opts);
   } catch (e) {
     if (e instanceof DxfParseError) {
       throw new KernelError(
@@ -160,7 +173,7 @@ export async function fromDXF(
       'feature.kernel-failed',
       `lib.fromDXF: could not read DXF at ${absPath}: ${msg}`,
       undefined,
-      'kernel-failed.lib.fromDXF.parse — file is not a readable ASCII DXF.',
+      'kernel-failed.lib.fromDXF.parse — file is not a readable ASCII or binary DXF.',
     );
   }
 
@@ -177,7 +190,7 @@ export async function fromDXF(
 
 const DXF_HINTS: Record<string, string> = {
   empty: 'the file is empty.',
-  'not-dxf': 'the file is not group-code/value DXF text (binary DXF is not supported — re-export as ASCII DXF).',
+  'not-dxf': 'the file is neither readable group-code/value text nor a binary DXF stream with its required sentinel.',
   'no-entities': 'the file has no ENTITIES section, so it contains no drawable geometry.',
   'unsupported-entity': 'convert the named entity to lines, arcs or polylines in the source tool and re-export. For SPLINE, use a clamped continuous planar XY control-point spline; kernelCAD refuses the entity rather than dropping it from the profile.',
   'malformed-entity': 'the named entity is missing a required group code or carries a non-numeric value; the file is corrupt or truncated.',

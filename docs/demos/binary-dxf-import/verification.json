@@ -1,0 +1,70 @@
+{
+  "checkedAt": "2026-11-30T12:50:00.773Z",
+  "source": "examples/interoperability/dxf-binary/import-round-plate.kcad.ts",
+  "inputDxf": "examples/interoperability/dxf-binary/round-plate.dxf",
+  "sourceSha256": {
+    "model": "fd7065782140c2b2d9aef04d5e3a26fa77a4508bc5fd41f1002aabb9e8510367",
+    "dxf": "24542c0fb1da4b485ac9c93903f04d1091a460ed2118e74afd268014e0ac12fc",
+    "fixtureGenerator": "0a8c965d63c4a8a331b7a1814ad8c7c034d72d2c5bbfbe95253e19b7762db6f1",
+    "decoder": "1688ce1789e7f02b1f5503852cd2cddbe6ab3af22a29b552973bf7b0df95f0e4",
+    "profileImporter": "948ed1e2f71112005f794b552ea44f8642b41c9acf7e1f97b7b4f70af24b9575",
+    "apiAdapter": "099552a7288a4dc1666bf6336b29dabd33a8a3fb4dcb7ebc6ae162552815bf7a",
+    "capture": "25bb008f154bd4c2fde44e89e57c17b775cf2434687371c0d72b65fc09a25f78"
+  },
+  "invocation": "timeout 180s npx tsx docs/demos/binary-dxf-import/capture.mts",
+  "kernel": "occt",
+  "localBuild": "passed",
+  "diagnostics": [],
+  "topologicallyValid": true,
+  "volumeMm3": 1143.4513322353837,
+  "expectedVolumeMm3": 1143.4513322353837,
+  "boundsMm": {
+    "min": [
+      0,
+      0,
+      0
+    ],
+    "max": [
+      30,
+      20,
+      1.9999999999999998
+    ]
+  },
+  "meshedFeatureCount": 3,
+  "failedFeatureIds": [],
+  "renderer": "Software z-buffered triangle rasterizer using sharp; triangles from meshFeaturesPerFeature.",
+  "videoSettings": {
+    "width": 1280,
+    "height": 720,
+    "fps": 12,
+    "durationSeconds": 6,
+    "codec": "H.264 libx264",
+    "crf": 22,
+    "pixelFormat": "yuv420p"
+  },
+  "provenance": "Local script replay and OCCT B-rep validation. Not a simulation, deployed behavior, or hardware acceptance test.",
+  "video": {
+    "path": "demo.mp4",
+    "sha256": "b5a3156619ddbe3a1dbb7437be16c351d3229c655aa6239b844d49f95d6d4a21",
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "format": {
+        "duration": "6.000000",
+        "size": "99908"
+      }
+    }
+  },
+  "inspectedFrames": [
+    "review-frame-import.png",
+    "review-frame-result.png"
+  ]
+}
