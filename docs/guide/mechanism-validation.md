@@ -80,9 +80,11 @@ This walk is not the physics pose sweep. A physics sample starts each mate it do
 
 `kinematic.checkSweptCollision(arm, { joint, range })` samples one joint's declared travel and refines measured changes between clear and overlapping poses. Each overlap row in `result.walks[]` includes the measured worst volume and pose, its overlap stretches, and their remaining bisection widths. The volume cutoff and sample step are included in the same report. A short overlap with no state change at a sampled pose can still be missed; a pose listed in `unknown` was not measured and is never clear.
 
+For an inferred joint-range walk, `collidingPoses` lists moving pairs only; an explicit `samples` list retains every measured contact. A pair is left to the static interference check when its relative pose stays unchanged across the complete measured walk and that pair has no failed exact check. If a requested pose or pair is unknown, the sweep keeps any measured collision visible.
+
 When OCCT returns a topological vertex for the exact common B-rep, `witness` is a point on that shared region in world coordinates. It may be on the boundary. `overlapBounds` is the shared region's axis-aligned bounding box and is separate from the witness; its midpoint is not guaranteed to lie inside a non-convex overlap. Some mesh or vertexless common shapes omit `witness`.
 
-The check is local geometry validation, not a dynamic simulation or hardware acceptance. The [non-convex overlap witness demo](../demos/swept-overlap-witness-20261130/README.md) shows a measured L-shaped overlap and its exact common-B-rep witness.
+The check is local geometry validation, not a dynamic simulation or hardware acceptance. The [fixed-pair sweep demo](../demos/swept-static-pairs-20261130/README.md) shows a stationary overlap kept in the static result while the joint sweep reports no moving collision. The [non-convex overlap witness demo](../demos/swept-overlap-witness-20261130/README.md) shows a measured L-shaped overlap and its exact common-B-rep witness.
 
 ## Notes in the broken-mechanism banner
 

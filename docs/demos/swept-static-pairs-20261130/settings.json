@@ -1,0 +1,14 @@
+{
+  "fixture": "static-pair-sweep.kcad.ts",
+  "swept_tool": "checkSweptCollisionTool",
+  "joint": "swing",
+  "range": [0, 90, 2],
+  "collision_tolerance_mm3": 0.01,
+  "static_check": "checkInterference at authored rest pose",
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "duration_seconds": 7
+  }
+}

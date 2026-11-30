@@ -1,0 +1,47 @@
+{
+  "evidenceKind": "local_in_process_engine_replay",
+  "createdAt": "2026-11-30T06:28:42.753Z",
+  "repoHead": "23f47d817b47e589c2635c6cf1660746290366c8",
+  "source": {
+    "path": "docs/demos/swept-static-pairs-20261130/static-pair-sweep.kcad.ts",
+    "sha256": "62cb806319d38d2882d203debed333e032b97d92ab136c7e4565438703208389"
+  },
+  "request": {
+    "sweptEntrypoint": "checkSweptCollisionTool",
+    "staticEntrypoint": "checkInterference",
+    "assembly": "swept-static-pair-demo",
+    "joint": "swing",
+    "range": [
+      0,
+      90,
+      2
+    ],
+    "collision_tolerance_mm3": 0.01
+  },
+  "measurements": {
+    "static": {
+      "partial": false,
+      "partCount": 3,
+      "comparisonCount": 1,
+      "baseClampOverlapVolumeMm3": 180
+    },
+    "swept": {
+      "source": "local",
+      "ok": true,
+      "posesSampled": 46,
+      "movingPairs": 2,
+      "fixedPairs": 1,
+      "collidingPoses": [],
+      "overlaps": [],
+      "unknown": [],
+      "diagnosticCodes": []
+    }
+  },
+  "scope": {
+    "localStaticGeometryCheck": true,
+    "localSweptGeometryCheck": true,
+    "dynamicPhysicsSimulation": false,
+    "deployedBehaviorVerified": false,
+    "hardwareAcceptance": false
+  }
+}
