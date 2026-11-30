@@ -114,6 +114,13 @@ export interface StandardParts {
   shaftCollar(args: StandardElementArgs): Promise<Shape>;
   shaftCoupler(args: StandardElementArgs): Promise<Shape>;
   timingPulley(args: StandardElementArgs): Promise<Shape>;
+  robotWheel(args: StandardElementArgs): Promise<Shape>;
+  ballCaster(args: StandardElementArgs): Promise<Shape>;
+  /** Metric hex standoff; `lengthMm` is the hex body length (stud excluded). */
+  hexStandoff(args: StandardElementArgs): Promise<Shape>;
+  motorBracket(args: StandardElementArgs): Promise<Shape>;
+  batteryHolder(args: StandardElementArgs): Promise<Shape>;
+  flangedHub(args: StandardElementArgs): Promise<Shape>;
 }
 
 function elementPart(ctx: FetchPartCtx, family: string, args: StandardElementArgs): Promise<Shape> {
@@ -178,5 +185,11 @@ export function createStandardParts(ctx: FetchPartCtx): StandardParts {
     shaftCollar: (args) => elementPart(ctx, 'shaft-collar', args),
     shaftCoupler: (args) => elementPart(ctx, 'shaft-coupler', args),
     timingPulley: (args) => elementPart(ctx, 'timing-pulley', args),
+    robotWheel: (args) => elementPart(ctx, 'robot-wheel', args),
+    ballCaster: (args) => elementPart(ctx, 'ball-caster', args),
+    hexStandoff: (args) => elementPart(ctx, 'hex-standoff', args),
+    motorBracket: (args) => elementPart(ctx, 'motor-bracket', args),
+    batteryHolder: (args) => elementPart(ctx, 'battery-holder', args),
+    flangedHub: (args) => elementPart(ctx, 'flanged-hub', args),
   };
 }

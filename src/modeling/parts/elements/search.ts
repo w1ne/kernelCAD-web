@@ -2,8 +2,9 @@
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
 
 import type { PartRecord } from '../../../shared/parts/types';
-import { elementRecord, type ElementFamilySpec } from './types';
-import { elementFamilySpecs, isElementFamily, listElementCatalogSeedEntries, resolveElement } from './registry';
+import { elementRecord, type ElementFamilySpec, type ElementRequest } from './types';
+import { elementFamilySpecs, isElementFamily, listElementCatalogSeedEntries, resolveElement,
+  ROBOTICS_COTS_FAMILIES } from './registry';
 
 export interface ElementSearchOpts {
   category?: string;
@@ -19,26 +20,55 @@ export function isElementLibraryQuery(query: string, opts: ElementSearchOpts = {
 }
 
 export function searchElementLibrary(query: string, opts: ElementSearchOpts = {}): PartRecord[] {
-  if (opts.category !== undefined && opts.category !== 'mechanical') return [];
-  const family = isElementFamily(opts.family ?? '') ? opts.family : findFamily(query);
-  if (family === undefined) return [];
-  const spec = elementFamilySpecs().find((candidate) => candidate.family === family);
-  if (spec === undefined) return [];
-  const requestedSize = sizeForQuery(spec, query);
-  const lengthMm = lengthForQuery(family, query, requestedSize);
-  const candidates = requestedSize === undefined
-    ? listElementCatalogSeedEntries().filter((entry) => entry.family === family)
-    : [{ family, size: requestedSize, ...(lengthMm === undefined ? {} : { lengthMm }) }];
+  const spec = familySpecForSearch(query, opts);
+  if (spec === undefined || !isCategoryAllowed(opts.category, spec)) return [];
   const tag = opts.tag?.toLowerCase();
-  return candidates
+  return searchCandidates(spec, query)
     .map((request) => elementRecord(resolveElement(request)))
-    .filter((record) => opts.family === undefined || record.family === opts.family)
-    .filter((record) => opts.standard === undefined || record.standard === opts.standard)
-    .filter((record) => tag === undefined || record.tags.some((item) => item.toLowerCase() === tag))
+    .filter((record) => matchesSearchFilters(record, opts, tag))
     .slice(0, opts.limit ?? 5000);
 }
 
+/** The explicit `opts.family` when it names an element family, else the family the query implies. */
+function familySpecForSearch(query: string, opts: ElementSearchOpts): ElementFamilySpec | undefined {
+  const family = isElementFamily(opts.family ?? '') ? opts.family : findFamily(query);
+  if (family === undefined) return undefined;
+  return elementFamilySpecs().find((candidate) => candidate.family === family);
+}
+
+/** One request for an explicit size, else every catalog seed of the family; [] when the length is out of range. */
+function searchCandidates(spec: ElementFamilySpec, query: string): ElementRequest[] {
+  const { family } = spec;
+  const requestedSize = sizeForQuery(spec, query);
+  const lengthMm = lengthForQuery(family, query, requestedSize);
+  if (!isLengthInRange(lengthMm, spec)) return [];
+  if (requestedSize === undefined) return listElementCatalogSeedEntries().filter((entry) => entry.family === family);
+  return [{ family, size: requestedSize, ...(lengthMm === undefined ? {} : { lengthMm }) }];
+}
+
+/** 'mechanical' stays the umbrella for every element family. */
+function isCategoryAllowed(category: string | undefined, spec: ElementFamilySpec): boolean {
+  return category === undefined || category === 'mechanical' || category === spec.category;
+}
+
+function isLengthInRange(lengthMm: number | undefined, spec: ElementFamilySpec): boolean {
+  if (lengthMm === undefined || spec.lengthMm === undefined) return true;
+  return lengthMm >= spec.lengthMm.min && lengthMm <= spec.lengthMm.max;
+}
+
+function matchesSearchFilters(record: PartRecord, opts: ElementSearchOpts, tag: string | undefined): boolean {
+  if (opts.family !== undefined && record.family !== opts.family) return false;
+  if (opts.standard !== undefined && record.standard !== opts.standard) return false;
+  return tag === undefined || record.tags.some((item) => item.toLowerCase() === tag);
+}
+
 const FAMILY_RULES: ReadonlyArray<readonly [RegExp, string]> = [
+  [/standoff/, 'hex-standoff'],
+  [/caster/, 'ball-caster'],
+  [/(motor|servo)(mount|bracket)|(tt|n20|nema17|sg90|mg996r)(motor|servo)?bracket/, 'motor-bracket'],
+  [/batteryholder|batterybox|cellholder/, 'battery-holder'],
+  [/flangedhub|mountinghub|wheelhub|shafthub/, 'flanged-hub'],
+  [/wheel|omni/, 'robot-wheel'],
   [/mgn\d+[ch]|hgh\d+ca|hgw\d+cc/, 'linear-carriage'],
   [/(mgn|hgr)\d+/, 'linear-rail'],
   [/lm\d+uu/, 'linear-bearing'],
@@ -60,7 +90,8 @@ function findFamily(query: string): string | undefined {
   if (named !== undefined) return named.family;
   const rule = FAMILY_RULES.find(([pattern]) => pattern.test(text));
   if (rule !== undefined) return rule[1];
-  const bySize = elementFamilySpecs().find((c) =>
+  // Robotics COTS sizes (TT, N20, 5mm, ...) are too generic to name a family on their own.
+  const bySize = elementFamilySpecs().filter((c) => !isRoboticsCots(c.family)).find((c) =>
     Object.keys(c.sizes).some((size) => {
       const normalizedSize = normalize(size);
       // A numeric size such as a 5 mm collar must not match an unrelated
@@ -74,39 +105,81 @@ function findFamily(query: string): string | undefined {
 }
 
 function sizeForQuery(spec: ElementFamilySpec, query: string): string | undefined {
+  if (spec.family === 'hex-standoff') return standoffSize(query);
   const text = normalize(query);
   const sizes = Object.keys(spec.sizes);
   const exact = sizes.find((size) => text.includes(normalize(size)));
   if (exact !== undefined) return exact;
-  if (spec.family === 'shaft-coupler') {
-    const kind = text.includes('beam') ? 'beam-' : text.includes('jaw') ? 'jaw-' : '';
-    const bore = query.match(/(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)/i);
-    if (kind && bore) return `${kind}${bore[1]}x${bore[2]}`;
-  }
-  if (spec.family === 'timing-pulley' && text.includes('gt220t')) return 'GT2-20T-5';
-  if (spec.family === 'shaft-collar') {
-    const diameter = query.match(/\b(5|6|8|10|12|16|20)\s*mm\b/i)?.[1]
-      ?? query.match(/collar\s+(5|6|8|10|12|16|20)\b/i)?.[1];
-    if (diameter !== undefined) return diameter;
-  }
-  return undefined;
+  if (isRoboticsCots(spec.family)) return matchCotsSize(sizes, text);
+  return FAMILY_SIZE_PARSERS.get(spec.family)?.(query, text);
 }
 
+/** Word-order tolerant: '65x24 TT wheel' names the 'TT-65x24' row. */
+function matchCotsSize(sizes: string[], text: string): string | undefined {
+  return sizes.find((size) => size.split('-').every((token) => text.includes(normalize(token))));
+}
+
+function couplerSize(query: string, text: string): string | undefined {
+  const kind = text.includes('beam') ? 'beam-' : text.includes('jaw') ? 'jaw-' : '';
+  const bore = query.match(/(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)/i);
+  return kind && bore ? `${kind}${bore[1]}x${bore[2]}` : undefined;
+}
+
+function pulleySize(_query: string, text: string): string | undefined {
+  return text.includes('gt220t') ? 'GT2-20T-5' : undefined;
+}
+
+function collarSize(query: string): string | undefined {
+  return query.match(/\b(5|6|8|10|12|16|20)\s*mm\b/i)?.[1]
+    ?? query.match(/collar\s+(5|6|8|10|12|16|20)\b/i)?.[1];
+}
+
+/** Fallback size parsers for families whose sizes rarely appear verbatim in a query. */
+const FAMILY_SIZE_PARSERS = new Map<string, (query: string, text: string) => string | undefined>([
+  ['shaft-coupler', couplerSize],
+  ['timing-pulley', pulleySize],
+  ['shaft-collar', collarSize],
+]);
+
+function isRoboticsCots(family: string): boolean {
+  return (ROBOTICS_COTS_FAMILIES as readonly string[]).includes(family);
+}
+
+/** 'M3x20 standoff' -> M3-FF; 'M2.5 male-female standoff' -> M2.5-MF. */
+function standoffSize(query: string): string | undefined {
+  const thread = query.match(/\bM\s*(2\.5|2|3)(?![\d.])/i)?.[1];
+  if (thread === undefined) return undefined;
+  const male = /\b(?:m-?f|male)\b|male[\s-]*female/i.test(query);
+  return `M${thread}-${male ? 'MF' : 'FF'}`;
+}
+
+/** Family-specific '<size> <length>' patterns; group 1 is the length in mm. */
+const EXPLICIT_LENGTH_PATTERNS = new Map<string, RegExp>([
+  ['linear-rail', /\b(?:MGN|HGR)\s*\d+\s+(\d+(?:\.\d+)?)/i],
+  ['aluminum-extrusion',
+    /(?:2020|2040|2060|3030|4040|4080|v-slot-2020|v-slot-2040)\s+(?:extrusion\s+)?(\d+(?:\.\d+)?)/i],
+  ['leadscrew', /Tr8x[248]\s+(\d+(?:\.\d+)?)/i],
+]);
+
 function lengthForQuery(family: string, query: string, size: string | undefined): number | undefined {
-  if (!['linear-rail', 'aluminum-extrusion', 'leadscrew'].includes(family) || size === undefined) return undefined;
-  const normalized = normalize(query).replace(normalize(size), '');
-  const values = normalized.match(/\d+(?:\.\d+)?/g)?.map(Number) ?? [];
-  if (family === 'linear-rail' && query.match(/\b(?:MGN|HGR)\s*\d+\s+(\d+(?:\.\d+)?)/i)) {
-    return Number(query.match(/\b(?:MGN|HGR)\s*\d+\s+(\d+(?:\.\d+)?)/i)?.[1]);
-  }
-  if (family === 'aluminum-extrusion') {
-    const match = query.match(/(?:2020|2040|2060|3030|4040|4080|v-slot-2020|v-slot-2040)\s+(?:extrusion\s+)?(\d+(?:\.\d+)?)/i);
-    if (match?.[1] !== undefined) return Number(match[1]);
-  }
-  if (family === 'leadscrew') {
-    const match = query.match(/Tr8x[248]\s+(\d+(?:\.\d+)?)/i);
-    if (match?.[1] !== undefined) return Number(match[1]);
-  }
+  if (family === 'hex-standoff') return parseStandoffLength(query);
+  const pattern = EXPLICIT_LENGTH_PATTERNS.get(family);
+  if (pattern === undefined || size === undefined) return undefined;
+  const explicit = query.match(pattern)?.[1];
+  if (explicit !== undefined) return Number(explicit);
+  return soleNumberOutsideSize(query, size);
+}
+
+/** 'M3x20' or '20mm' -> 20. */
+function parseStandoffLength(query: string): number | undefined {
+  const length = query.match(/\bM\s*\d+(?:\.\d+)?\s*[x×]\s*(\d+(?:\.\d+)?)/i)?.[1]
+    ?? query.match(/(\d+(?:\.\d+)?)\s*mm\b/i)?.[1];
+  return length === undefined ? undefined : Number(length);
+}
+
+/** The only number left once the size designation is removed, if exactly one remains. */
+function soleNumberOutsideSize(query: string, size: string): number | undefined {
+  const values = normalize(query).replace(normalize(size), '').match(/\d+(?:\.\d+)?/g)?.map(Number) ?? [];
   return values.length === 1 ? values[0] : undefined;
 }
 

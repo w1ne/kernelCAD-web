@@ -5,10 +5,23 @@ import { invalidArgs } from '../../../shared/intent/invalidArgs';
 import type { ConnectorEntry } from '../../../shared/parts/connectorManifestSchema';
 import type { PartRecord } from '../../../shared/parts/types';
 
+/** Vendor-agnostic purchase metadata for a stocked size, aligned with BOM line fields. */
+export interface ElementSourcing {
+  vendor?: string;
+  buy_url?: string;
+  sku?: string;
+  mpn?: string;
+  moq?: number;
+  provenance?: string;
+}
+
+const SOURCING_KEYS = ['vendor', 'buy_url', 'sku', 'mpn', 'moq', 'provenance'] as const;
+
 export interface ElementSizeSpec {
   dims: Record<string, number>;
   tags?: readonly string[];
   standard?: string;
+  sourcing?: ElementSourcing;
 }
 
 export interface ElementFamilySpec {
@@ -38,6 +51,7 @@ export interface ResolvedElement {
   dims: Record<string, number>;
   tags: string[];
   connectors: ConnectorEntry[];
+  sourcing?: ElementSourcing;
 }
 
 export type ConnectorFactory = (
@@ -123,6 +137,7 @@ export function resolveFromSpec(
   if (standard !== undefined) resolved.standard = standard;
   if (length !== undefined) resolved.lengthMm = length;
   if (beltWidth !== undefined) resolved.beltWidthMm = beltWidth;
+  if (row.sourcing !== undefined) resolved.sourcing = { ...row.sourcing };
   return resolved;
 }
 
@@ -177,9 +192,19 @@ export function elementRecord(element: ResolvedElement, sha256 = elementDigest(e
     tags: [...element.tags],
     attributes: { size: element.size, ...element.dims,
       ...(element.lengthMm === undefined ? {} : { lengthMm: element.lengthMm }),
-      ...(element.beltWidthMm === undefined ? {} : { beltWidthMm: element.beltWidthMm }) },
+      ...(element.beltWidthMm === undefined ? {} : { beltWidthMm: element.beltWidthMm }),
+      ...sourcingAttributes(element.sourcing) },
     sha256, source: 'local-catalog', license: 'MIT', connectors: element.connectors.map(({ name }) => name),
     connectorManifest: { schemaVersion: 1, partId: element.id, family: element.family,
       geometrySha256: sha256, connectors: element.connectors },
   };
+}
+
+function sourcingAttributes(sourcing: ElementSourcing | undefined): Record<string, number | string> {
+  const attributes: Record<string, number | string> = {};
+  for (const key of SOURCING_KEYS) {
+    const value = sourcing?.[key];
+    if (value !== undefined) attributes[key] = value;
+  }
+  return attributes;
 }
