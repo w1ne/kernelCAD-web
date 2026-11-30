@@ -49,6 +49,11 @@ export interface WalkSample<S> extends PairState {
   readonly seed: S;
 }
 
+export interface FixedPairAnalysis {
+  readonly keys: Set<string>;
+  readonly total?: number;
+}
+
 /** Measure one joint value, continuing from `seed`. `undefined` means the
  *  walk cannot reach that value (loop stop); the bracket stays unrefined. */
 export type MeasureAt<S> = (value: number, seed: S) => Promise<{ state: PairState; seed: S } | undefined>;
@@ -85,7 +90,7 @@ export async function refineWalk<S>(
   rounds: number = DEFAULT_REFINE_ROUNDS,
   collisionToleranceMm3: number = DEFAULT_COLLISION_TOLERANCE_MM3,
 ): Promise<SweptWalkReport> {
-  const fixed = fixedPairs(samples);
+  const fixed = findFixedPairs(samples);
   if (fixed.keys.size > 0) samples = samples.map((s) => withoutPairs(s, fixed.keys));
   const worst = new Map<string, Worst>();
   const names = new Map<string, { a: string; b: string }>();
@@ -173,18 +178,20 @@ async function refineBrackets<S>(
   return { boundaries, refinementSamples };
 }
 
-/** Pairs whose relative pose key is the same at every measured sample.
- *  `total` is the number of pairs keyed, or undefined when the samples
- *  carry no keys. Fewer than two measured samples prove nothing fixed. */
-function fixedPairs(samples: ReadonlyArray<PairState>): { keys: Set<string>; total?: number } {
-  const keyed = samples.filter((s) => s.unknownReason === undefined && s.poseKeys !== undefined);
+/** Pairs whose relative pose stays constant across a complete measured walk.
+ *  A missing pose key, unknown pose, or failed pair check prevents that pair
+ *  from being classified as fixed. `total` is omitted without pose keys. */
+export function findFixedPairs(samples: ReadonlyArray<PairState>): FixedPairAnalysis {
+  const maps = samples.map((sample) => sample.poseKeys);
+  if (maps.some((poseKeys) => poseKeys === undefined)) return { keys: new Set() };
+  const keyed = maps as ReadonlyArray<ReadonlyMap<string, string>>;
   if (keyed.length === 0) return { keys: new Set() };
-  const maps = keyed.map((s) => s.poseKeys!);
-  const [first, ...rest] = maps;
-  const total = new Set(maps.flatMap((k) => [...k.keys()])).size;
+  const [first, ...rest] = keyed;
+  const total = new Set(keyed.flatMap((k) => [...k.keys()])).size;
   if (rest.length === 0) return { keys: new Set(), total };
   const keys = new Set<string>();
   for (const [pair, pose] of first) {
+    if (samples.some((sample) => sample.unknownReason !== undefined || sample.unknownPairs.has(pair))) continue;
     if (rest.every((k) => k.get(pair) === pose)) keys.add(pair);
   }
   return { keys, total };

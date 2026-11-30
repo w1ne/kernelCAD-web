@@ -9,6 +9,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   pairKey,
+  findFixedPairs,
   refineWalk,
   type MeasureAt,
   type PairState,
@@ -244,5 +245,25 @@ describe('refineWalk (#1680)', () => {
     expect(report.fixedPairs).toBe(0);
     expect(report.movingPairs).toBe(1);
     expect(report.overlaps).toHaveLength(1);
+  });
+
+  it('does not classify an overlap as fixed when a pose or pair was unmeasured', () => {
+    const FIXED = pairKey('frame', 'block');
+    const measured: PairState = {
+      hits: new Map([[FIXED, { a: 'frame', b: 'block', volumeMm3: 50 }]]),
+      unknownPairs: new Map(),
+      poseKeys: new Map([[FIXED, 'frame@0']]),
+    };
+    const poseUnknown: PairState = {
+      ...measured,
+      unknownReason: 'pose could not be lowered',
+    };
+    const pairUnknown: PairState = {
+      ...measured,
+      unknownPairs: new Map([[FIXED, { a: 'frame', b: 'block' }]]),
+    };
+
+    expect(findFixedPairs([measured, poseUnknown]).keys).toEqual(new Set());
+    expect(findFixedPairs([measured, pairUnknown]).keys).toEqual(new Set());
   });
 });

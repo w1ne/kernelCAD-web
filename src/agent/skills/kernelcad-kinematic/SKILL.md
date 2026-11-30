@@ -197,6 +197,9 @@ what you are validating:
   any pose in this joint's whole envelope a collision?" Use it as a feasibility
   gate while designing the mechanism — it does not care about timing, easing,
   or how multiple joints move together.
+  In the `collidingPoses` list, pairs with a known fixed relative pose across
+  the complete measured walk are left to the static interference check. Any
+  pose or pair that could not be measured remains unknown, not clear.
 
 - **Timeline-based animation verification (`kernelcad-authoring`)** —
   `kernelcad animate` / the `capture_animation` MCP tool verify the specific
