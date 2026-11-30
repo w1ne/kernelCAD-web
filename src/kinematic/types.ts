@@ -121,6 +121,9 @@ export interface SweptCollisionContact {
   readonly volumeMm3?: number;
 }
 
+/** One sampled pose with swept part pairs that intersect. For an inferred
+ *  joint walk, pairs fixed across every measured pose are left to the static
+ *  interference check; explicit pose lists retain their measured contacts. */
 export interface SweptCollidingPose {
   readonly pose: NumericPoses;
   readonly contacts: ReadonlyArray<SweptCollisionContact>;
@@ -172,11 +175,11 @@ export interface SweptWalkReport {
   readonly samples: number;
   readonly refineRounds: number;
   readonly refinementSamples: number;
-  /** BRep pairs whose relative pose changes along the walk; these are the
+  /** Part pairs whose relative pose changes along the walk; these are the
    *  pairs the report covers. Absent when the walk carried no pose keys. */
   readonly movingPairs?: number;
-  /** BRep pairs that keep their relative pose at every measured sample.
-   *  They are left to the static interference check. */
+  /** Pairs with a known unchanged relative pose across the complete measured
+   *  walk and no exact-check failure. They are left to the static check. */
   readonly fixedPairs?: number;
   readonly overlaps: ReadonlyArray<SweptOverlapPair>;
   readonly unknown: ReadonlyArray<SweptUnknownPose>;

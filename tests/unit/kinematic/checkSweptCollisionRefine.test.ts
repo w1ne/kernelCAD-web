@@ -193,8 +193,34 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     const plain = await checkSweptCollision(swingingBar(), { joint: 'swing', range: [0, 90, 15] });
     expect(walk.refinementSamples).toBe(plain.walks![0].refinementSamples);
     expect(walk.overlaps[0].stretches).toEqual(plain.walks![0].overlaps[0].stretches);
-    // The per-pose list is unchanged: the clamp overlap is still at every sample.
-    expect(swept.collidingPoses).toHaveLength(7);
+    // The per-pose list contains the moving bar/base overlap, not the
+    // stationary base/clamp overlap handled by the static interference check.
+    expect(swept.collidingPoses).toHaveLength(3);
+    expect(swept.collidingPoses.every((pose) => pose.contacts.every((contact) =>
+      [contact.partA, contact.partB].sort().join('/') === 'bar/base',
+    ))).toBe(true);
+  }, 60_000);
+
+  it('does not fail a sweep only because a fixed pair overlaps', async () => {
+    const arm = swingingBar({ fixedClamp: true });
+    const staticHits = await detectInterferencesForPoses(arm, { swing: 0 }, 0.01);
+    expect(staticHits.some((pair) => [pair.a, pair.b].sort().join('/') === 'base/clamp')).toBe(true);
+
+    const swept = await checkSweptCollision(arm, { joint: 'swing', range: [0, 15, 15] });
+    const walk = swept.walks![0];
+
+    expect(walk.fixedPairs).toBe(1);
+    expect(walk.overlaps).toEqual([]);
+    expect(swept.collidingPoses).toEqual([]);
+    expect(swept.ok).toBe(true);
+    expect(swept.diagnostics.some((diagnostic) => diagnostic.code === 'kinematic.collision.swept')).toBe(false);
+
+    const explicit = await checkSweptCollision(arm, { samples: [{ swing: 0 }, { swing: 15 }] });
+    expect(explicit.walks).toBeUndefined();
+    expect(explicit.collidingPoses).toHaveLength(2);
+    expect(explicit.collidingPoses.every((pose) => pose.contacts.some((contact) =>
+      [contact.partA, contact.partB].sort().join('/') === 'base/clamp',
+    ))).toBe(true);
   }, 60_000);
 
   it('does not refine an explicit pose list', async () => {

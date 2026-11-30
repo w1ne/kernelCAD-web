@@ -6,7 +6,8 @@
 // differentiator of the kinematic-grounding slice: agents declare a joint
 // range (or explicit pose list), the wrapper enumerates poses, solves
 // forward kinematics per pose, runs BREP interference detection on the
-// lowered scene, and aggregates colliding (pose, contacts[]) tuples.
+// lowered scene, and aggregates colliding (pose, contacts[]) tuples for
+// pairs whose relative pose changes across a complete measured joint walk.
 //
 // Reuses the existing in-process substrate:
 //   - sweptPoseEnumeration.enumeratePoses   — branch over opts shape.
@@ -56,6 +57,7 @@ import { forwardKinematics, jointGraphHasLoops, type NumericPoses as FullPoses }
 import {
   DEFAULT_REFINE_ROUNDS,
   DEFAULT_COLLISION_TOLERANCE_MM3,
+  findFixedPairs,
   pairKey,
   refineWalk,
   type MeasureAt,
@@ -75,8 +77,10 @@ import type {
 
 /**
  * Sweep the assembly across declared joint range(s) and report poses at
- * which any link-pair collides. Returns the empty-success envelope on an
- * assembly with no parts/joints (so the facade-shape gate keeps working).
+ * which moving link-pairs collide. Pairs with a known fixed relative pose
+ * are left to the static interference check. Explicit pose lists retain all
+ * measured contacts. Returns the empty-success envelope on an assembly with
+ * no parts/joints (so the facade-shape gate keeps working).
  *
  * Emits:
  *   - `kinematic.collision.swept` (error) per colliding pose.
@@ -224,7 +228,8 @@ async function sweepWalks(
     const joint = refine === undefined ? undefined : singleJoint(walk);
     const run = await walkSamples(ctx, walk, continuation, joint);
     posesSampled += run.posesSampled;
-    collidingPoses.push(...run.collidingPoses);
+    const fixedPairs = joint === undefined ? new Set<string>() : findFixedPairs(run.samples).keys;
+    collidingPoses.push(...withoutFixedContacts(run.collidingPoses, fixedPairs));
     unknownPoses.push(...run.unknownPoses);
     if (run.stop !== undefined) loopDiagnostics.push(run.stop);
     if (joint !== undefined && refine !== undefined) {
@@ -306,6 +311,21 @@ function singleJoint(walk: ReadonlyArray<NumericPoses>): string | undefined {
 
 function contactsOf(state: PairState): SweptCollisionContact[] {
   return [...state.hits.values()].map((p) => ({ partA: p.a, partB: p.b, volumeMm3: p.volumeMm3 }));
+}
+
+/** Static overlaps belong to the static interference check, not each pose in
+ *  a joint sweep. Keep a pose only when a changing pair still collides. */
+function withoutFixedContacts(
+  poses: ReadonlyArray<SweptCollidingPose>,
+  fixedPairs: ReadonlySet<string>,
+): SweptCollidingPose[] {
+  if (fixedPairs.size === 0) return [...poses];
+  const filtered: SweptCollidingPose[] = [];
+  for (const pose of poses) {
+    const contacts = pose.contacts.filter((contact) => !fixedPairs.has(pairKey(contact.partA, contact.partB)));
+    if (contacts.length > 0) filtered.push({ ...pose, contacts });
+  }
+  return filtered;
 }
 
 /** Solve one walk sample and measure it against the cached scene. A pose
