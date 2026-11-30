@@ -43,6 +43,8 @@ export interface InterferencePair {
    *  Lets a diagnostic name WHERE the parts overlap instead of only how
    *  much. */
   readonly overlapBounds?: { readonly min: readonly [number, number, number]; readonly max: readonly [number, number, number] };
+  /** A point on the exact common B-rep, when OCCT can provide one. */
+  readonly witness?: Vec3;
 }
 
 /**
@@ -142,6 +144,7 @@ interface OverlapMetrics {
   volumeMm3: number;
   thicknessMm?: number;
   bounds?: { min: [number, number, number]; max: [number, number, number] };
+  witness?: Vec3;
 }
 
 const intersectionVolumeMemo = new WeakMap<object, WeakMap<object, Map<string, OverlapMetrics>>>();
@@ -158,6 +161,7 @@ function measureOverlap(a: OcctBackend, b: OcctBackend): OverlapMetrics {
     volumeMm3: m.volumeMm3,
     thicknessMm: overlapThicknessMm(m.volumeMm3, m.areaMm2),
     ...(m.bounds !== undefined ? { bounds: m.bounds } : {}),
+    ...(m.witness !== undefined ? { witness: m.witness } : {}),
   };
 }
 
@@ -226,6 +230,7 @@ function overlapFromMemo(
     a: a.name, b: b.name, volumeMm3: vol.volumeMm3,
     ...(vol.thicknessMm !== undefined && Number.isFinite(vol.thicknessMm) ? { thicknessMm: vol.thicknessMm } : {}),
     ...(vol.bounds !== undefined ? { overlapBounds: vol.bounds } : {}),
+    ...(vol.witness !== undefined ? { witness: vol.witness } : {}),
   };
 }
 
@@ -553,6 +558,7 @@ function confirmOverlap(
     a: a.name, b: b.name, volumeMm3: vol.volumeMm3,
     ...(vol.thicknessMm !== undefined && Number.isFinite(vol.thicknessMm) ? { thicknessMm: vol.thicknessMm } : {}),
     ...(vol.bounds !== undefined ? { overlapBounds: vol.bounds } : {}),
+    ...(vol.witness !== undefined ? { witness: vol.witness } : {}),
   };
 }
 

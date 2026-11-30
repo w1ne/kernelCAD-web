@@ -1,0 +1,15 @@
+{
+  "entrypoint": "checkSweptCollisionTool",
+  "source": "nonconvex-overlap.kcad.ts",
+  "assembly": "nonconvex-overlap-witness",
+  "joint": "plunge",
+  "range": [0, 1, 0.04],
+  "collision_tolerance_mm3": 0.01,
+  "refine_rounds": 6,
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "duration_seconds": 8
+  }
+}

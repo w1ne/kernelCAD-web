@@ -341,6 +341,7 @@ async function sampleSweepPose(
       b: p.b,
       volumeMm3: p.volumeMm3,
       ...(p.overlapBounds === undefined ? {} : { overlapBounds: p.overlapBounds }),
+      ...(p.witness === undefined ? {} : { witness: p.witness }),
     });
   }
   const unknownPairs = new Map<string, { a: string; b: string }>();

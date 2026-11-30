@@ -76,6 +76,14 @@ The return value includes `patch` and `limitsSnippet`. Nothing in the check writ
 
 This walk is not the physics pose sweep. A physics sample starts each mate it does not name at coordinate 0. A joint-range sample starts every other mate at its authored pose, so a nonzero rest pose stays in the measurement.
 
+## Swept collision reports
+
+`kinematic.checkSweptCollision(arm, { joint, range })` samples one joint's declared travel and refines measured changes between clear and overlapping poses. Each overlap row in `result.walks[]` includes the measured worst volume and pose, its overlap stretches, and their remaining bisection widths. The volume cutoff and sample step are included in the same report. A short overlap with no state change at a sampled pose can still be missed; a pose listed in `unknown` was not measured and is never clear.
+
+When OCCT returns a topological vertex for the exact common B-rep, `witness` is a point on that shared region in world coordinates. It may be on the boundary. `overlapBounds` is the shared region's axis-aligned bounding box and is separate from the witness; its midpoint is not guaranteed to lie inside a non-convex overlap. Some mesh or vertexless common shapes omit `witness`.
+
+The check is local geometry validation, not a dynamic simulation or hardware acceptance. The [non-convex overlap witness demo](../demos/swept-overlap-witness-20261130/README.md) shows a measured L-shaped overlap and its exact common-B-rep witness.
+
 ## Notes in the broken-mechanism banner
 
 The `MECHANISM BROKEN` banner of `kernelcad validate` and strict `kernelcad render` counts only error-severity entries as failures and prints them as `[ERROR]`. Non-fatal entries follow the errors with their own label: `[NOTE]` for an informational entry, such as the drop of a free passive joint, and `[WARN]` for a warning, such as a skipped pose sweep. A note does not make a mechanism broken. The render watermark and the `mechanism_failure_codes` field of `render_preview` list error codes only; `diagnostics` keeps each entry with its severity.

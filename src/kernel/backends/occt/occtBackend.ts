@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
 import * as replicad from 'replicad';
-import { geometryBox, optimalBoundsOf } from './backendBounds';
+import { geometryBox } from './backendBounds';
 import { curvedFaceBounds, withSplineFaceBounds } from './splineFaceBounds';
 import { getOC } from 'replicad';
 import type { ShapeBackend, BackendTarget } from '../backend';
@@ -31,6 +31,7 @@ import { computeMassProperties, type MassProperties, type GyrationAxis } from '.
 import { integrateArea, integrateVolume } from './volumeIntegration';
 import { memoBox, memoMass, memoVolume } from './analysisMemo';
 import { disposeOcctHandles } from './occtDispose';
+import { measureIntersectionMetrics } from './occtIntersectionMetrics';
 import { KernelError } from '../../../shared/intent/kernelError';
 import {
   resolveExtrudeTwistAngle,
@@ -1090,43 +1091,10 @@ export class OcctBackend implements ShapeBackend {
     areaMm2: number;
     /** World-frame bounds of the common solid, when OCCT can compute them. */
     bounds?: { min: Vec3; max: Vec3 };
+    /** A point on the exact common B-rep, when it has a topological vertex. */
+    witness?: Vec3;
   } {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const oc = getOC() as any;
-    const progress = new oc.Message_ProgressRange_1();
-    const common = new oc.BRepAlgoAPI_Common_1();
-    const args = new oc.TopTools_ListOfShape_1();
-    const tools = new oc.TopTools_ListOfShape_1();
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    args.Append_1((this.shape as any).wrapped);
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    tools.Append_1((other.shape as any).wrapped);
-    common.SetArguments(args);
-    common.SetTools(tools);
-    common.Build(progress);
-    try {
-      if (!common.IsDone() || common.HasErrors()) {
-        throw new Error('OcctBackend.intersectionVolume: the common boolean reported a failure.');
-      }
-      const shape = common.Shape();
-      try {
-        const props = new oc.GProp_GProps_1();
-        oc.BRepGProp.VolumeProperties_1(shape, props, false, false, false);
-        const volumeMm3 = Math.abs(props.Mass());
-        props.delete(); if (!includeSurfaceContact && !(volumeMm3 > 0)) return { volumeMm3, areaMm2: 0 };
-        const surface = new oc.GProp_GProps_1();
-        oc.BRepGProp.SurfaceProperties_1(shape, surface, false, false);
-        const areaMm2 = Math.abs(surface.Mass());
-        surface.delete();
-        const bounds = optimalBoundsOf(shape);
-        return { volumeMm3, areaMm2, ...(bounds !== undefined ? { bounds } : {}) };
-      } finally {
-        // The handle holds a reference to the common solid; without this the result of every probe stays in the WASM heap until GC.
-        shape.delete();
-      }
-    } finally {
-      common.delete(); args.delete(); tools.delete(); progress.delete();
-    }
+    return measureIntersectionMetrics(this.shape, other.shape, includeSurfaceContact);
   }
 
   /**

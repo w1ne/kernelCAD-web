@@ -1,0 +1,446 @@
+{
+  "evidenceKind": "local_in_process_engine_replay",
+  "createdAt": "2026-11-30T04:04:55.395Z",
+  "repoHead": "f1716b7e9941fe8c12c923df5e724e8d187a2865",
+  "source": {
+    "path": "docs/demos/swept-overlap-witness-20261130/nonconvex-overlap.kcad.ts",
+    "sha256": "b2d707573fad0913b64949887eab2fe8ff63cbbd4e596ceb324ecd2795ae8f53"
+  },
+  "request": {
+    "entrypoint": "checkSweptCollisionTool",
+    "assembly": "nonconvex-overlap-witness",
+    "joint": "plunge",
+    "range": [
+      0,
+      1,
+      0.04
+    ],
+    "collision_tolerance_mm3": 0.01
+  },
+  "measurements": {
+    "source": "local",
+    "ok": false,
+    "posesSampled": 26,
+    "reportSamples": 26,
+    "worstVolumeMm3": 36,
+    "worstPose": {
+      "plunge": 0
+    },
+    "overlapBounds": {
+      "min": [
+        0,
+        0,
+        1
+      ],
+      "max": [
+        10,
+        10,
+        2
+      ]
+    },
+    "witness": [
+      0,
+      0,
+      1
+    ],
+    "witnessInsideLPlate": true,
+    "witnessInsideCommon": true,
+    "stretches": [
+      {
+        "start": 0,
+        "end": 0.999375,
+        "startResolution": 0,
+        "endResolution": 0.0006249999999999867,
+        "startsAtFirstSample": true,
+        "endsAtLastSample": false
+      }
+    ],
+    "unknown": [],
+    "diagnosticCodes": [
+      "kinematic.collision.swept"
+    ]
+  },
+  "result": {
+    "ok": false,
+    "source": "local",
+    "posesSampled": 26,
+    "collidingPoses": [
+      {
+        "pose": {
+          "plunge": 0
+        },
+        "contacts": [
+          {
+            "partA": "l-plate",
+            "partB": "square",
+            "volumeMm3": 36
+          }
+        ]
+      },
+      {
+        "pose": {
+          "plunge": 0.04
+        },
+        "contacts": [
+          {
+            "partA": "l-plate",
+            "partB": "square",
+            "volumeMm3": 34.56
+          }
+        ]
+      },
+      {
+        "pose": {
+          "plunge": 0.08
+        },
+        "contacts": [
+          {
+            "partA": "l-plate",
+            "partB": "square",
+            "volumeMm3": 33.12
+          }
+        ]
+      },
+      {
+        "pose": {
+          "plunge": 0.12
+        },
+        "contacts": [
+          {
+            "partA": "l-plate",
+            "partB": "square",
+            "volumeMm3": 31.68
+          }
+        ]
+      },
+      {
+        "pose": {
+          "plunge": 0.16
+        },
+        "contacts": [
+          {
+            "partA": "l-plate",
+            "partB": "square",
+            "volumeMm3": 30.24000000000001
+          }
+        ]
+      },
+      {
+        "pose": {
+          "plunge": 0.2
+        },
+        "contacts": [
+          {
+            "partA": "l-plate",
+            "partB": "square",
+            "volumeMm3": 28.800000000000004
+          }
+        ]
+      },
+      {
+        "pose": {
+          "plunge": 0.24
+        },
+        "contacts": [
+          {
+            "partA": "l-plate",
+            "partB": "square",
+            "volumeMm3": 27.359999999999996
+          }
+        ]
+      },
+      {
+        "pose": {
+          "plunge": 0.28
+        },
+        "contacts": [
+          {
+            "partA": "l-plate",
+            "partB": "square",
+            "volumeMm3": 25.920000000000005
+          }
+        ]
+      },
+      {
+        "pose": {
+          "plunge": 0.32
+        },
+        "contacts": [
+          {
+            "partA": "l-plate",
+            "partB": "square",
+            "volumeMm3": 24.47999999999999
+          }
+        ]
+      },
+      {
+        "pose": {
+          "plunge": 0.36
+        },
+        "contacts": [
+          {
+            "partA": "l-plate",
+            "partB": "square",
+            "volumeMm3": 23.040000000000003
+          }
+        ]
+      },
+      {
+        "pose": {
+          "plunge": 0.4
+        },
+        "contacts": [
+          {
+            "partA": "l-plate",
+            "partB": "square",
+            "volumeMm3": 21.6
+          }
+        ]
+      },
+      {
+        "pose": {
+          "plunge": 0.44
+        },
+        "contacts": [
+          {
+            "partA": "l-plate",
+            "partB": "square",
+            "volumeMm3": 20.160000000000004
+          }
+        ]
+      },
+      {
+        "pose": {
+          "plunge": 0.48
+        },
+        "contacts": [
+          {
+            "partA": "l-plate",
+            "partB": "square",
+            "volumeMm3": 18.720000000000002
+          }
+        ]
+      },
+      {
+        "pose": {
+          "plunge": 0.52
+        },
+        "contacts": [
+          {
+            "partA": "l-plate",
+            "partB": "square",
+            "volumeMm3": 17.28
+          }
+        ]
+      },
+      {
+        "pose": {
+          "plunge": 0.56
+        },
+        "contacts": [
+          {
+            "partA": "l-plate",
+            "partB": "square",
+            "volumeMm3": 15.84
+          }
+        ]
+      },
+      {
+        "pose": {
+          "plunge": 0.6
+        },
+        "contacts": [
+          {
+            "partA": "l-plate",
+            "partB": "square",
+            "volumeMm3": 14.400000000000002
+          }
+        ]
+      },
+      {
+        "pose": {
+          "plunge": 0.64
+        },
+        "contacts": [
+          {
+            "partA": "l-plate",
+            "partB": "square",
+            "volumeMm3": 12.96
+          }
+        ]
+      },
+      {
+        "pose": {
+          "plunge": 0.68
+        },
+        "contacts": [
+          {
+            "partA": "l-plate",
+            "partB": "square",
+            "volumeMm3": 11.519999999999998
+          }
+        ]
+      },
+      {
+        "pose": {
+          "plunge": 0.72
+        },
+        "contacts": [
+          {
+            "partA": "l-plate",
+            "partB": "square",
+            "volumeMm3": 10.080000000000002
+          }
+        ]
+      },
+      {
+        "pose": {
+          "plunge": 0.76
+        },
+        "contacts": [
+          {
+            "partA": "l-plate",
+            "partB": "square",
+            "volumeMm3": 8.639999999999999
+          }
+        ]
+      },
+      {
+        "pose": {
+          "plunge": 0.8
+        },
+        "contacts": [
+          {
+            "partA": "l-plate",
+            "partB": "square",
+            "volumeMm3": 7.2
+          }
+        ]
+      },
+      {
+        "pose": {
+          "plunge": 0.84
+        },
+        "contacts": [
+          {
+            "partA": "l-plate",
+            "partB": "square",
+            "volumeMm3": 5.760000000000006
+          }
+        ]
+      },
+      {
+        "pose": {
+          "plunge": 0.88
+        },
+        "contacts": [
+          {
+            "partA": "l-plate",
+            "partB": "square",
+            "volumeMm3": 4.320000000000005
+          }
+        ]
+      },
+      {
+        "pose": {
+          "plunge": 0.92
+        },
+        "contacts": [
+          {
+            "partA": "l-plate",
+            "partB": "square",
+            "volumeMm3": 2.8800000000000026
+          }
+        ]
+      },
+      {
+        "pose": {
+          "plunge": 0.96
+        },
+        "contacts": [
+          {
+            "partA": "l-plate",
+            "partB": "square",
+            "volumeMm3": 1.4400000000000013
+          }
+        ]
+      }
+    ],
+    "walks": [
+      {
+        "joint": "plunge",
+        "from": 0,
+        "to": 1,
+        "step": 0.04,
+        "collisionToleranceMm3": 0.01,
+        "samples": 26,
+        "refineRounds": 6,
+        "refinementSamples": 6,
+        "movingPairs": 1,
+        "fixedPairs": 0,
+        "overlaps": [
+          {
+            "partA": "l-plate",
+            "partB": "square",
+            "stretches": [
+              {
+                "start": 0,
+                "end": 0.999375,
+                "startResolution": 0,
+                "endResolution": 0.0006249999999999867,
+                "startsAtFirstSample": true,
+                "endsAtLastSample": false
+              }
+            ],
+            "worstVolumeMm3": 36,
+            "worstPose": {
+              "plunge": 0
+            },
+            "overlapBounds": {
+              "min": [
+                0,
+                0,
+                1
+              ],
+              "max": [
+                10,
+                10,
+                2
+              ]
+            },
+            "witness": [
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "unknown": [],
+        "clearNote": "Overlap state uses volume > 0.01 mm³; reported resolution is the final bisection bracket at that threshold, not a bound on sub-threshold geometric slivers. Pairs not listed in overlaps did not exceed the cutoff at any position checked (step 0.04). An overlap shorter than one step with no state change at a sample can be missed; positions in unknown were not measured."
+      }
+    ],
+    "diagnostics": [
+      {
+        "code": "kinematic.collision.swept",
+        "severity": "error",
+        "message": "Swept-collision sweep found 25 pose(s) at which two parts interpenetrate (first: l-plate ↔ square at plunge=0). Inspect result.collidingPoses for the full list.",
+        "hint": "Swept-collision found one or more poses at which two parts interpenetrate. Inspect result.collidingPoses[] for (pose, contacts[]) pairs; narrow joint limits, reshape the colliding parts, or insert clearance and re-run checkSweptCollision.",
+        "nextAction": {
+          "kind": "rewrite-feature",
+          "guidance": "narrow joint limits or reshape parts to eliminate the listed colliding poses"
+        },
+        "source": "local",
+        "poseContext": {
+          "plunge": 0
+        },
+        "element": "plunge"
+      }
+    ]
+  },
+  "scope": {
+    "localGeometryValidation": true,
+    "dynamicPhysicsSimulation": false,
+    "deployedBehaviorVerified": false,
+    "hardwareAcceptance": false
+  }
+}
