@@ -20,6 +20,13 @@ the silver rims and LPG bottle retain their metal finish. Its
 [review bundle](../../../artifacts/catalog-demos/forklift-seat-vinyl-material-review-20261129/README.md)
 contains the five-preview ledger, before/after renders and material regression.
 
+The Nov 30 electric-chain-hoist review replaces the smooth load rod with six
+separated alternating links along the near side of the case, gives them a
+nickel-color control, and shapes an open-throat load hook. Its [review bundle](../../../artifacts/catalog-demos/electric-chain-hoist-load-chain-review-20261130/README.md)
+contains the five-preview ledger, source snapshots, before/after renders,
+exported-GLB regression and local demo video. This remains a visualization prop,
+not lifting or manufacturing validation.
+
 The Nov 9 machine-detail follow-up refines the existing diesel generator,
 belt conveyor, and distribution transformer after preview review. Their
 material controls distinguish enclosure paint, radiator metal, rubber
@@ -163,7 +170,7 @@ fresh catalog index and inspected MP4. The branch is not deployed.
 | `bridge-crane` | Bridge crane | Double-girder top-running bridge crane in one runway bay at about real size: columns with corbels, runway beams and rails, end trucks, box girders, walkway, crab trolley with hoist drum, rope falls, hook block and pendant. | scale · girder · building · hoist · hook |
 | `gantry-crane` | Gantry crane | Mobile gantry crane with paired portal frames, caster trucks, crossbeam and chain hoist. | scale · steel · safety paint · rubber |
 | `jib-crane` | Jib crane | Floor-mounted jib crane with a base plate, mast, cantilevered boom, brace and chain block. | scale · steel · safety paint |
-| `electric-chain-hoist` | Electric chain hoist | Compact electric chain hoist with a trolley, chain fall, hook block and suspension eye. | scale · steel · safety paint |
+| `electric-chain-hoist` | Electric chain hoist | Compact electric chain hoist with trolley, nickel-plated visible chain links, hook block, open-throat load hook and suspension eye. | scale · steel · safety paint · nickel-plated load chain |
 | `forklift-truck` | Forklift truck | Counterbalance LPG forklift at about real size: rounded counterweight, drive and steer tyres, two-stage mast with lift and tilt cylinders, carriage with load backrest and L-shaped tines, overhead guard, vinyl seat, steering and silver LPG bottle. | scale · body · frame steel · rubber · seat vinyl |
 | `electric-pallet-jack` | Electric pallet jack | Walk-behind electric pallet jack with twin forks, steer tiller, battery case and load rollers. | scale · steel · safety paint · rubber |
 | `scissor-lift-table` | Scissor lift table | Mobile scissor lift table with crossed lifting arms, platform deck, casters and control box. | scale · steel · safety paint · rubber |

@@ -1,0 +1,3 @@
+The public kernelCAD detail page was checked on 2026-11-30 before the change; it showed the baseline 192-triangle model and steel/safety-paint controls.
+The updated detail page has been generated and checked locally from the rebuilt catalog index.
+The branch has not been deployed, so no post-deploy live-page result is claimed.

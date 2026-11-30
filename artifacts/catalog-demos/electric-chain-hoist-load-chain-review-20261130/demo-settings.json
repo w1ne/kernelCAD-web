@@ -1,0 +1,21 @@
+{
+  "capture": "local source, catalog preview render and software checks",
+  "date": "2026-11-30",
+  "video": {
+    "width": 720,
+    "height": 640,
+    "fps": 24,
+    "durationSeconds": 15,
+    "codec": "H.264",
+    "pixelFormat": "yuv420p",
+    "crf": 22
+  },
+  "slides": [
+    "five-preview audit contact sheet",
+    "before preview",
+    "source material and geometry controls",
+    "after preview",
+    "local verification summary"
+  ],
+  "evidenceBoundary": "Local rendering and software verification only. No deployment, load simulation, manufacturing acceptance or hardware test is shown."
+}

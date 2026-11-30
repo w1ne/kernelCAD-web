@@ -1,0 +1,6 @@
+Command: npx vitest run tests/integration/catalog/electricChainHoistMaterials.test.ts
+Exit code: 0.
+Test Files: 1 passed (1)
+Tests: 1 passed (1)
+Duration: 6.16s (transform 4.31s, setup 145ms, import 5.21s, tests 503ms).
+Run after the 18.8 mm link diameter and adjacent-overlap regression were added.

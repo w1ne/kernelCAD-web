@@ -143533,7 +143533,7 @@
       "id": "electric-chain-hoist",
       "kit": "industrial-plant",
       "title": "Electric chain hoist",
-      "description": "Compact electric chain hoist with a trolley, chain fall, hook block and suspension eye. Controls: overall scale, steel, safety paint.",
+      "description": "Compact electric chain hoist with trolley, six visible alternating load-chain links along the near side, hook block, open-throat load hook and suspension eye. Controls: overall scale, structural steel, safety paint and nickel-plated load chain.",
       "category": "prop",
       "origin": "base",
       "tags": [
@@ -143552,8 +143552,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/electric-chain-hoist.kcad.ts",
       "preview": "/assets/industrial-plant-electric-chain-hoist.png",
-      "sourceSha256": "4ae8b76625bb8e948b72e30b79dc0b6c24f1f83b5fbba83727b482462f923c78",
-      "triangleBudget": 1400,
+      "sourceSha256": "299b7149161e7962aa26389318f9aaca21a91e8ec3cf657d2734712fedfd9a7c",
+      "triangleBudget": 1800,
       "params": [
         {
           "name": "scale",
@@ -143575,19 +143575,27 @@
           "type": "color",
           "default": "#e8a93e",
           "label": "Safety paint"
+        },
+        {
+          "name": "loadChain",
+          "type": "color",
+          "default": "#b7c2c8",
+          "label": "Nickel-plated load chain"
         }
       ],
       "presets": {
         "weathered": {
           "steel": "#575851",
-          "safetyPaint": "#9e722f"
+          "safetyPaint": "#9e722f",
+          "loadChain": "#6a7479"
         },
         "highVisibility": {
-          "safetyPaint": "#f5c640"
+          "safetyPaint": "#f5c640",
+          "loadChain": "#e2e9ec"
         }
       },
       "stats": {
-        "triangles": 192,
+        "triangles": 1376,
         "sizeM": [
           0.448,
           0.441,
@@ -143604,7 +143612,6 @@
             "hoist-case",
             "trolley-wheel--1",
             "trolley-wheel-1",
-            "chain",
             "hook-block",
             "suspension-eye"
           ],
@@ -143615,9 +143622,22 @@
           "color": "#e8a93e",
           "parts": [
             "trolley-plate",
-            "hook-tip"
+            "load-hook"
           ],
           "param": "safetyPaint"
+        },
+        {
+          "name": "loadChain",
+          "color": "#b7c2c8",
+          "parts": [
+            "chain-link-01",
+            "chain-link-02",
+            "chain-link-03",
+            "chain-link-04",
+            "chain-link-05",
+            "chain-link-06"
+          ],
+          "param": "loadChain"
         }
       ]
     },
