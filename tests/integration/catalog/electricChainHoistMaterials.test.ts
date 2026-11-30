@@ -91,6 +91,11 @@ describe('industrial-plant/electric-chain-hoist materials', () => {
     for (let index = 1; index < linkCenters.length; index += 1) {
       expect(Math.abs(linkCenters[index]! - linkCenters[index - 1]!), 'load links follow an even vertical pitch')
         .toBeCloseTo(0.016, 3);
+      const upper = chainBounds[index - 1]![1]!;
+      const lower = chainBounds[index]![1]!;
+      const overlap = Math.min(upper.max, lower.max) - Math.max(upper.min, lower.min);
+      expect(overlap, 'neighboring load links overlap enough to read as a continuous chain')
+        .toBeGreaterThan(0.002);
     }
     const loadHook = document.getRoot().listNodes().find((node) => node.getName() === 'load-hook');
     expect(loadHook).toBeDefined();

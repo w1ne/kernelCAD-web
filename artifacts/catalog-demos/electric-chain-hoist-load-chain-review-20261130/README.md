@@ -3,11 +3,11 @@
 The five-preview industrial-plant audit selected `electric-chain-hoist`. Its
 load chain used the same gray control as the case and rendered as a smooth rod;
 the hook also lacked a clear open-throat silhouette. The revised native
-kernelCAD asset has six separated alternating links along the near side of the
+kernelCAD asset has six overlapping alternating rings along the near side of the
 case, a dedicated nickel-plated material control, two chain-finish preset values,
 and a larger extruded load-hook profile.
 
-The final preview shows the hoist case and trolley, six visible load links,
+The final preview shows the hoist case and trolley, six linked load-chain rings,
 separate hook block, and open-throat load hook. The model contains 1,376 triangles under an
 honest 1,800-triangle budget. No asset IDs or catalog counts changed. The four
 other audited previews needed no correction; the dated ledger records all five.
@@ -19,7 +19,7 @@ other audited previews needed no correction; the dated ledger records all five.
 - [`samples/`](samples/): audit-sheet previews.
 - [`electric-chain-hoist-load-chain-review.mp4`](electric-chain-hoist-load-chain-review.mp4): readable 15-second local workflow demo.
 - [`demo-settings.json`](demo-settings.json), [`make_demo.py`](make_demo.py), and [`build-demo.sh`](build-demo.sh): demo source and exact settings/invocation.
-- [`verification/`](verification/): source/index hashes, preview checks, quality and test logs, and local page inspection. The catalog-suite result is recorded in `verification/catalog-integration.txt`.
+- [`verification/`](verification/): source/index hashes, preview checks, quality and test logs, and local page inspection. The final 236-file catalog-suite pass is recorded in `verification/catalog-integration.txt`; `catalog-integration-first-attempt.txt` documents two resource timeouts from the first run and their isolated passes.
 
 ## Reproduce
 

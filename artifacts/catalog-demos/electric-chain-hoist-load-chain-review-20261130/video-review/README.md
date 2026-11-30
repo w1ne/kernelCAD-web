@@ -9,7 +9,9 @@ frames were regenerated and inspected again.
 The final file is 720 × 640, 24 fps, 15 seconds, H.264 with `yuv420p`. The
 source change and after slides remain readable at native size. Their footer
 states that this is a local render, the branch is not deployed and no hardware
-acceptance is claimed.
+acceptance is claimed. `build-demo.sh` regenerates the MP4, ffprobe record, five
+keyframes and contact sheet; `make_contact_sheet.py` composes the inspected
+frames.
 
 Files retained here: [`contact-sheet.png`](contact-sheet.png),
 [`ffprobe.json`](ffprobe.json), and the five extracted keyframes in

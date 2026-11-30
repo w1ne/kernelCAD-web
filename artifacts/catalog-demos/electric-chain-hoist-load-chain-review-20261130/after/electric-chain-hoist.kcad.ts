@@ -28,11 +28,11 @@ p.part('hoist-case', box(280, 250, 176.4, true).translate(0, 0, 268.8).translate
 p.part('trolley-plate', box(448, 145, 32, true).translate(0, 0, 382.2).translate(0, 0, -2).scale(scale).color(safetyPaint));
 p.part('trolley-wheel--1', cylinder(28, 44, 8).rotate([1, 0, 0], 90).translate(-162.4, 14, 399).translate(0, 0, -2).scale(scale).color(steel));
 p.part('trolley-wheel-1', cylinder(28, 44, 8).rotate([1, 0, 0], 90).translate(162.4, 14, 399).translate(0, 0, -2).scale(scale).color(steel));
-// Smaller open rings overlap only enough to read as a connected chain.
-// Alternating XZ and YZ planes keeps each link distinct in the preview.
+// Round-wire links overlap at their 16 mm pitch to read as a continuous chain.
+// Alternating XZ and YZ planes keeps adjacent links visually distinct.
 const chainFallX = -145;
 for (let i = 0; i < 6; i += 1) {
-  const chainLinkBlank = path().circle(6.2, 0, 1, 8).revolve();
+  const chainLinkBlank = path().circle(8, 0, 1.4, 8).revolve();
   const verticalLink = i % 2 === 0
     ? chainLinkBlank.rotateX(90)
     : chainLinkBlank.rotateY(90);

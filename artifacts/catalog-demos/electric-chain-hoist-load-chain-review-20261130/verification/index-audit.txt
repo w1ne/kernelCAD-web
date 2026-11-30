@@ -1,7 +1,7 @@
-Command: SHA256 and generated catalog index audit
+Command: generated-index source/preview audit
 Exit code: 0.
 Catalog: 2,402 assets across 50 kits.
-Source hash matches generated sourceSha256: True (90c22dfda0b46acd63b6bf9d74b1c2df3fe929ca2749e88957cb602c9936a69a).
+Source hash matches generated sourceSha256: True (299b7149161e7962aa26389318f9aaca21a91e8ec3cf657d2734712fedfd9a7c).
 Preview path recorded: /assets/industrial-plant-electric-chain-hoist.png; preview file exists: True.
-Preview SHA256: 88d70fe14f574e10cbb1c972da586a781b184e744cfa5f71cd121cb4bc802a06.
+Preview SHA256: e5e253e829fd38772978219db8091c5e4800014c9e493f525b79c04908ca2284.
 Geometry: 1,376 / 1,800 triangles; size: [0.448, 0.441, 0.25] m.

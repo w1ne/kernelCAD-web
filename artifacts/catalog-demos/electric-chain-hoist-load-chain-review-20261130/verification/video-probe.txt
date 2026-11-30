@@ -1,7 +1,5 @@
-codec_name=h264
-width=720
-height=640
-pix_fmt=yuv420p
-r_frame_rate=24/1
-duration=15.000000
-size=161694
+Command: ffprobe -v error -show_streams -show_format -of json
+Exit code: 0.
+Codec: h264; dimensions: 720 × 640; pixel format: yuv420p.
+Frame rate: 24/1; duration: 15.000 seconds; size: 165,906 bytes.
+Five extracted keyframes and the contact sheet were visually inspected.

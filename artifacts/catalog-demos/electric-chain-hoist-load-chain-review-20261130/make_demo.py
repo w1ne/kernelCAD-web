@@ -99,7 +99,7 @@ def main():
     put_preview(before, BUNDLE / "before" / "electric-chain-hoist.png", "Load was a smooth cylinder in the housing's gray finish.").save(SLIDES / "02-before.png")
     source_card().save(SLIDES / "03-source-change.png")
     after, _ = base("AFTER / LINKED CHAIN AND OPEN HOOK")
-    put_preview(after, BUNDLE / "after" / "electric-chain-hoist.png", "Six separated links hang on the near side; the hook has an open throat.").save(SLIDES / "04-after.png")
+    put_preview(after, BUNDLE / "after" / "electric-chain-hoist.png", "Six linked rings form a continuous chain; the load hook has an open throat.").save(SLIDES / "04-after.png")
     checks_card().save(SLIDES / "05-verification.png")
 
 
