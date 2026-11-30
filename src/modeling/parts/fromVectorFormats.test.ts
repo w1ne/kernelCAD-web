@@ -230,6 +230,24 @@ async function lower(session: CaptureSession, id: string): Promise<OcctBackend> 
 }
 
 describe('lib.fromDXF — round trip to a solid', () => {
+  it('imports a binary DXF mechanical plate and keeps the exact hole through B-rep extrusion', async () => {
+    const session = new CaptureSession();
+    const api = createModelingApi({ session, scriptDir: process.cwd() });
+
+    const [outline, hole] = await api.lib.fromDXF('examples/interoperability/dxf-binary/round-plate.dxf');
+    expect(outline).toBeDefined();
+    expect(hole).toBeDefined();
+
+    const plate = outline.extrude(2).subtract(hole.extrude(2));
+    const backend = await lower(session, plate.id);
+    expect(isValidShape(getOC(), backend.getReplicadShape().wrapped)).toBe(true);
+    expect(backend.volume()).toBeCloseTo((30 * 20 - Math.PI * 3 ** 2) * 2, 5);
+    expect(backend.boundingBox()).toMatchObject({
+      min: [expect.closeTo(0, 6), expect.closeTo(0, 6), expect.closeTo(0, 6)],
+      max: [expect.closeTo(30, 6), expect.closeTo(20, 6), expect.closeTo(2, 6)],
+    });
+  });
+
   it('imports a full rotated DXF ellipse as an exact closed profile and extrudes it to the analytic volume', async () => {
     const session = new CaptureSession();
     const api = createModelingApi({ session, scriptDir: process.cwd() });

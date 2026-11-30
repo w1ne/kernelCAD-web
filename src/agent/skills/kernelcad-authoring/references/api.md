@@ -287,7 +287,7 @@ lib.fromPLY(path: string, opts?: {
   maxTriangles?: number;  // triangles after triangulation (default 200000)
 }): Promise<Shape>;
 
-// ASCII DXF 2D profiles — returns Sketch[] ordered by descending enclosed
+// ASCII or binary DXF 2D profiles — returns Sketch[] ordered by descending enclosed
 // area so the caller can choose which regions are outlines, holes or parts.
 // LINE / ARC / CIRCLE / planar ELLIPSE / LWPOLYLINE / POLYLINE and closed,
 // planar DXF HATCH boundaries (polyline paths, or edge paths of line,

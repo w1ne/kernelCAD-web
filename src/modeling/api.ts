@@ -181,7 +181,8 @@ export interface PartsLib {
    */
   meshFromGLB(path: string, opts?: MeshFromGLBOptions): Promise<Shape>;
   /**
-   * Import a 2D DXF drawing as closed profiles.
+   * Import an ASCII or binary 2D DXF drawing as closed profiles. Binary DXF
+   * group codes and typed values are decoded before the shared profile parser.
    *
    * Returns `Sketch[]` ALWAYS — largest enclosed area first — because a
    * drawing routinely holds an outline plus its holes, and nothing in the

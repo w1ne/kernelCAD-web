@@ -1,0 +1,30 @@
+# Import a DXF profile
+
+`lib.fromDXF(path, opts?)` reads ASCII and binary DXF drawings into ordinary
+closed `Sketch` profiles. Binary files are recognized by the standard
+`AutoCAD Binary DXF` sentinel; their typed group-code values are decoded into
+the same profile importer used for ASCII DXF. Binary parser failures identify
+the source byte offset, while ASCII failures identify the source line.
+
+The importer returns `Sketch[]`, ordered by enclosed area. A drawing does not
+tell us whether an inner loop is a hole or a separate part, so the script
+chooses how to use each profile:
+
+```ts
+const [outline, ...holes] = await lib.fromDXF('./plate.dxf');
+let plate = outline.extrude(2);
+for (const hole of holes) plate = plate.subtract(hole.extrude(2));
+return plate;
+```
+
+Units come from `$INSUNITS` when present. Pass `{ units: 'mm' }` (or another
+supported length unit) to override the file. The importer keeps supported
+lines, arcs, circles, ellipses, polylines, HATCH boundaries, splines and block
+placements as exact sketch geometry. Unsupported or non-planar geometry is
+refused with a diagnostic rather than silently omitted. Binary encoding does
+not expand the supported DXF entity subset.
+
+The [binary plate example](../../examples/interoperability/dxf-binary/README.md)
+includes a 30 × 20 mm profile with a 6 mm through-hole and a reproducible
+binary fixture generator. Its [demo bundle](../demos/binary-dxf-import/README.md)
+contains a local replay video, capture source, and measured B-rep evidence.

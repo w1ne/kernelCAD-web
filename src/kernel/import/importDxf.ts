@@ -4,13 +4,10 @@
 //
 // DXF (`.dxf`) reader — 2D profiles only, pure TypeScript, no OCCT.
 //
-// WHAT A DXF ACTUALLY IS
-// ----------------------
-// A flat stream of (group code, value) pairs, two physical lines each: the
-// code on one line, its value on the next. Structure comes from sentinel
-// pairs — `0/SECTION`, `2/ENTITIES`, `0/ENDSEC` — not from nesting. That is
-// why every diagnostic here can quote a line number: the line number IS the
-// address of the data.
+// ASCII DXF is a flat stream of (group code, value) pairs on two physical
+// lines each; binary DXF stores the same pairs with typed binary values.
+// dxfBinary.ts decodes the latter and retains byte locations. Both formats
+// enter the same entity, contour and geometry pipeline below.
 //
 // WHAT WE READ
 // ------------
@@ -73,6 +70,7 @@ import { mirrorSegments, ocsSign } from './dxfOcs';
 import { blockDefinitions, placeInsert, resolveInsertBlock, skipAttributes, type BlockDefinition } from './dxfInsert';
 import { hatchSegments } from './dxfHatch';
 import { DxfParseError, get, num, polylineSegments, require, values, type EntityBlock, type Pair, type PolyVertex } from './dxfPairs';
+import { isBinaryDxf, parseBinaryDxf } from './dxfBinary';
 
 export { DxfParseError, type DxfParseFailure } from './dxfPairs';
 import { MM_PER_UNIT, isLengthUnit, LENGTH_UNIT_NAMES, type LengthUnit } from './lengthUnits';
@@ -694,12 +692,7 @@ function consumeInsert(blocks: readonly EntityBlock[], i: number, ctx: ReadConte
   return skipAttributes(blocks, i, out.ignoredEntities, note);
 }
 
-export function importDxfText(text: string, opts: ImportDxfOptions = {}): DxfImportResult {
-  if (text.trim().length === 0) {
-    throw new DxfParseError('empty', 'DXF payload is empty.');
-  }
-
-  const pairs = tokenize(text);
+function importDxfPairs(pairs: readonly Pair[], opts: ImportDxfOptions): DxfImportResult {
   if (pairs.length === 0) {
     throw new DxfParseError('not-dxf', 'DXF payload contains no group-code/value pairs.');
   }
@@ -733,4 +726,29 @@ export function importDxfText(text: string, opts: ImportDxfOptions = {}): DxfImp
     degeneratesDropped: assembled.degeneratesDropped,
     gapsClosed: assembled.gapsClosed,
   };
+}
+
+export function importDxfText(text: string, opts: ImportDxfOptions = {}): DxfImportResult {
+  if (text.trim().length === 0) {
+    throw new DxfParseError('empty', 'DXF payload is empty.');
+  }
+  return importDxfPairs(tokenize(text), opts);
+}
+
+/** Read ASCII or binary DXF bytes through the same profile and unit pipeline. */
+export function importDxfBytes(bytes: Uint8Array, opts: ImportDxfOptions = {}): DxfImportResult {
+  if (bytes.length === 0) throw new DxfParseError('empty', 'DXF payload is empty.');
+  if (!isBinaryDxf(bytes)) return importDxfText(new TextDecoder().decode(bytes), opts);
+
+  const { pairs, byteOffsetsByRecord } = parseBinaryDxf(bytes);
+  try {
+    return importDxfPairs(pairs, opts);
+  } catch (error) {
+    if (!(error instanceof DxfParseError)) throw error;
+    const message = error.message.replace(/\bline (\d+)\b/g, (match, lineText: string) => {
+      const byteOffset = byteOffsetsByRecord.get(Number(lineText));
+      return byteOffset === undefined ? match : `byte offset ${byteOffset}`;
+    });
+    throw new DxfParseError(error.reason, message);
+  }
 }
