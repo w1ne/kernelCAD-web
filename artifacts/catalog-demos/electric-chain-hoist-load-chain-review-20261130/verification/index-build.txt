@@ -1,0 +1,8 @@
+Command: npx tsx scripts/buildAssetCatalog.ts
+Exit code: 0; regenerated catalog/index.json from current catalog source.
+Catalog: 2,402 assets across 50 kits.
+Source SHA256: 90c22dfda0b46acd63b6bf9d74b1c2df3fe929ca2749e88957cb602c9936a69a
+Preview path: /assets/industrial-plant-electric-chain-hoist.png
+Geometry: 1,376 triangles / 1,800 budget.
+Material controls: steel, safetyPaint and loadChain; presets: weathered and highVisibility.
+Fresh base: origin/develop at 48c80b9f9

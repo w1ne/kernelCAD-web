@@ -1,0 +1,12 @@
+LOCAL SOURCE / PREVIEW REVIEW — 2026-11-30
+
+Catalog index: regenerated for 2,402 assets / 50 kits; electric-chain-hoist source SHA256 matches the index; rendered preview path exists and is current.
+Asset: 1,376 triangles / 1,800 budget; 3 material-named color controls plus scale; weathered and highVisibility presets.
+Preview: source-driven 512 × 512 software render; trolley, hoist case, six upright nickel-colored links, hook block and load hook are visible.
+ESLint: pass for catalog/kits/industrial-plant/ and electricChainHoistMaterials.test.ts.
+Focused GLB regression: pass; verifies chain color and preset values, six upright links at 16 mm pitch, hook silhouette, base plane and triangle budget.
+Catalog integration: pass; 235 test files and 392 tests passed, including the full source/index freshness test.
+Quality gate: 2,396/2,402 assets pass (99.75%); this asset passes. The six remaining thin assets are unchanged.
+Local generated catalog page: checked and shows the new control, presets, preview, 1,376/1,800 triangles and 0.448 × 0.441 × 0.25 m envelope.
+Deployment: branch not deployed; no live post-deploy check is claimed.
+Simulation / hardware acceptance: not performed; this visualization preview makes no lift-capacity, manufacturing or hardware claim.

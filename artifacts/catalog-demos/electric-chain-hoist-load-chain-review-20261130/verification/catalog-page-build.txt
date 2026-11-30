@@ -1,0 +1,2 @@
+Command: npx tsx scripts/buildCatalogPages.ts /tmp/kernelcad-hoist-static-site
+Exit code: 0; wrote 2,402 asset pages, kit landing pages and the catalog hub from catalog/index.json.

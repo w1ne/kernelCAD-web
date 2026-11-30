@@ -1,0 +1,3 @@
+Command: python3 scripts/checkCatalogQuality.py --kit industrial-plant --top 60
+Exit code: 1 because industrial-plant/roller-conveyor-line remains the sole thin asset in this kit.
+Industrial Plant: 59/60 pass (98.33%); electric-chain-hoist passes with 3 material color controls, 1 preset group and 5 geometry calls.
