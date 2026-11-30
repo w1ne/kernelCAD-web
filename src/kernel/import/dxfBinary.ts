@@ -47,7 +47,7 @@ export function parseBinaryDxf(bytes: Uint8Array): BinaryDxfPairs {
   return { pairs, byteOffsetsByRecord };
 }
 
-type ValueType = 'string' | 'double' | 'byte' | 'short' | 'long' | 'int64' | 'boolean' | 'binary';
+type ValueType = 'string' | 'double' | 'short' | 'long' | 'int64' | 'boolean' | 'binary';
 
 type CodeRange = readonly [number, number];
 
@@ -55,8 +55,7 @@ const VALUE_TYPES: readonly { type: ValueType; ranges: readonly CodeRange[]; cod
   { type: 'string', ranges: [[0, 9], [100, 102], [300, 309], [320, 369], [390, 399], [410, 419], [430, 439], [470, 481], [1000, 1003], [1005, 1009]], codes: [105, 999] },
   { type: 'binary', ranges: [[310, 319]], codes: [1004] },
   { type: 'double', ranges: [[10, 59], [110, 149], [210, 239], [460, 469], [1010, 1059]] },
-  { type: 'byte', ranges: [[280, 289]] },
-  { type: 'short', ranges: [[60, 79], [170, 179], [270, 279], [370, 389], [400, 409], [1060, 1070]] },
+  { type: 'short', ranges: [[60, 79], [170, 179], [270, 289], [370, 389], [400, 409], [1060, 1070]] },
   { type: 'long', ranges: [[90, 99], [420, 429], [440, 459]], codes: [1071] },
   { type: 'int64', ranges: [[160, 169]] },
   { type: 'boolean', ranges: [[290, 299]] },
@@ -162,7 +161,6 @@ function readScalar(
 
 function scalarWidth(type: Exclude<ValueType, 'string' | 'binary'>): number {
   switch (type) {
-    case 'byte':
     case 'boolean': return 1;
     case 'short': return 2;
     case 'long': return 4;
@@ -178,7 +176,6 @@ function scalarText(
   code: number,
 ): string {
   switch (type) {
-    case 'byte': return String(view.getUint8(start));
     case 'boolean': return booleanText(view.getUint8(start), start, code);
     case 'short': return String(view.getInt16(start, true));
     case 'long': return String(view.getInt32(start, true));

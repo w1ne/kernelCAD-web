@@ -26,23 +26,30 @@ describe('binary DXF group/value decoding', () => {
     expect(result.byteOffsetsByRecord.get(3)).toBe(41);
   });
 
-  it('decodes byte, boolean and binary-chunk value classes in the modern form', () => {
+  it('decodes 16-bit integer, boolean and binary-chunk value classes in the modern form', () => {
     const group = (code: number, value: Uint8Array): Uint8Array => {
       const codeBytes = Buffer.alloc(2);
       codeBytes.writeUInt16LE(code);
       return Buffer.concat([codeBytes, value]);
     };
+    const short = (value: number): Uint8Array => {
+      const bytes = Buffer.alloc(2);
+      bytes.writeInt16LE(value);
+      return bytes;
+    };
     const bytes = Buffer.concat([
       SENTINEL,
       group(0, Buffer.from('SECTION\0', 'ascii')),
       group(2, Buffer.from('ENTITIES\0', 'ascii')),
-      group(280, Buffer.from([255])),
+      group(280, short(255)),
+      group(281, short(-128)),
       group(290, Buffer.from([1])),
       group(1004, Buffer.from([3, 0xde, 0xad, 0xbe])),
     ]);
 
     expect(parseBinaryDxf(bytes).pairs.slice(2).map(({ code, value }) => [code, value])).toEqual([
       [280, '255'],
+      [281, '-128'],
       [290, '1'],
       [1004, '\u00de\u00ad\u00be'],
     ]);
