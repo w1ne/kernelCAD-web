@@ -60,4 +60,16 @@ describe('lib.fromIGES', () => {
       hint: expect.stringContaining('fromIGES.too-many-triangles'),
     });
   });
+
+  it('reports invalid tessellation options with the option path and received value', async () => {
+    const api = createModelingApi({ session: new CaptureSession(), scriptDir: dirname(fixture) });
+    await expect(api.lib.fromIGES('cube-10x10mm.igs', { angularDeflectionRad: 0 })).rejects.toMatchObject({
+      name: 'KernelError',
+      code: 'feature.invalid-args',
+      message: expect.stringContaining(
+        'lib.fromIGES(path, opts?): opts.angularDeflectionRad — got 0 (number); requires a finite positive number.',
+      ),
+      hint: expect.stringContaining('invalid-args.lib.fromIGES.options'),
+    });
+  });
 });

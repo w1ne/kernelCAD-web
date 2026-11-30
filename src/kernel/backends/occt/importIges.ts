@@ -35,12 +35,24 @@ export interface ImportIgesResult {
 
 export type IgesImportFailure = 'invalid-options' | 'kernel' | 'parse' | 'too-many-triangles' | 'not-solid';
 
+type IgesOptionName = 'tolerance' | 'maxTriangles' | 'linearDeflectionMm' | 'angularDeflectionRad';
+
 export class IgesImportError extends Error {
   readonly reason: IgesImportFailure;
+  readonly option?: IgesOptionName;
+  readonly received?: number;
+  readonly requires?: string;
 
-  constructor(reason: IgesImportFailure, message: string) {
+  constructor(
+    reason: IgesImportFailure,
+    message: string,
+    invalidOption?: { option: IgesOptionName; received: number; requires: string },
+  ) {
     super(message);
     this.reason = reason;
+    this.option = invalidOption?.option;
+    this.received = invalidOption?.received;
+    this.requires = invalidOption?.requires;
     this.name = 'IgesImportError';
   }
 }
@@ -74,10 +86,19 @@ function loadIgesReader(): Promise<IgesReader> {
   return readerPromise;
 }
 
-function positiveFinite(value: number | undefined, fallback: number, name: string): number {
+function positiveFinite(
+  value: number | undefined,
+  fallback: number,
+  name: Exclude<IgesOptionName, 'maxTriangles'>,
+): number {
   const resolved = value ?? fallback;
   if (!Number.isFinite(resolved) || resolved <= 0) {
-    throw new IgesImportError('invalid-options', `${name} must be a finite positive number.`);
+    const requires = 'a finite positive number';
+    throw new IgesImportError('invalid-options', `${name} must be ${requires}.`, {
+      option: name,
+      received: resolved,
+      requires,
+    });
   }
   return resolved;
 }
@@ -85,12 +106,29 @@ function positiveFinite(value: number | undefined, fallback: number, name: strin
 function positiveInteger(value: number | undefined, fallback: number): number {
   const resolved = value ?? fallback;
   if (!Number.isSafeInteger(resolved) || resolved <= 0) {
-    throw new IgesImportError('invalid-options', 'maxTriangles must be a positive safe integer.');
+    const requires = 'a positive safe integer';
+    throw new IgesImportError('invalid-options', `maxTriangles must be ${requires}.`, {
+      option: 'maxTriangles',
+      received: resolved,
+      requires,
+    });
   }
   return resolved;
 }
 
-function triangleSoup(meshes: readonly IgesMesh[], maxTriangles: number): PolygonTriangleMesh {
+interface IndexedIgesMesh {
+  points: NumberArrayLike;
+  indices: NumberArrayLike;
+}
+
+interface IgesMeshBatch {
+  meshes: IndexedIgesMesh[];
+  indexCount: number;
+  faceCount: number;
+}
+
+function inspectMeshes(meshes: readonly IgesMesh[], maxTriangles: number): IgesMeshBatch {
+  const indexedMeshes: IndexedIgesMesh[] = [];
   let indexCount = 0;
   let faceCount = 0;
   for (const mesh of meshes) {
@@ -107,32 +145,39 @@ function triangleSoup(meshes: readonly IgesMesh[], maxTriangles: number): Polygo
         `IGES tessellation exceeded the ${maxTriangles}-triangle import limit. Raise maxTriangles or reduce linearDeflectionMm.`,
       );
     }
+    indexedMeshes.push({ points, indices });
   }
   if (indexCount === 0) throw new IgesImportError('parse', 'IGES file contains no triangulated geometry.');
+  return { meshes: indexedMeshes, indexCount, faceCount };
+}
 
-  // Expand indexed vertices into nine coordinates per triangle.
-  const positions = new Float64Array(indexCount * 3);
-  let writeAt = 0;
-  for (const mesh of meshes) {
-    const points = mesh.attributes!.position!.array!;
-    const indices = mesh.index!.array!;
-    for (let i = 0; i < indices.length; i++) {
-      const vertex = indices[i]!;
-      if (!Number.isSafeInteger(vertex) || vertex < 0 || vertex * 3 + 2 >= points.length) {
-        throw new IgesImportError('parse', `OCCT returned an invalid IGES triangle index at ${i}.`);
-      }
-      const x = points[vertex * 3]!;
-      const y = points[vertex * 3 + 1]!;
-      const z = points[vertex * 3 + 2]!;
-      if (![x, y, z].every(Number.isFinite)) {
-        throw new IgesImportError('parse', `OCCT returned a non-finite IGES vertex at index ${vertex}.`);
-      }
-      positions[writeAt++] = x;
-      positions[writeAt++] = y;
-      positions[writeAt++] = z;
+function appendMeshPositions(mesh: IndexedIgesMesh, positions: Float64Array, offset: number): number {
+  let writeAt = offset;
+  for (let i = 0; i < mesh.indices.length; i++) {
+    const vertex = mesh.indices[i]!;
+    if (!Number.isSafeInteger(vertex) || vertex < 0 || vertex * 3 + 2 >= mesh.points.length) {
+      throw new IgesImportError('parse', `OCCT returned an invalid IGES triangle index at ${i}.`);
     }
+    const x = mesh.points[vertex * 3]!;
+    const y = mesh.points[vertex * 3 + 1]!;
+    const z = mesh.points[vertex * 3 + 2]!;
+    if (![x, y, z].every(Number.isFinite)) {
+      throw new IgesImportError('parse', `OCCT returned a non-finite IGES vertex at index ${vertex}.`);
+    }
+    positions[writeAt++] = x;
+    positions[writeAt++] = y;
+    positions[writeAt++] = z;
   }
-  return { positions, triangleCount: indexCount / 3, faceCount };
+  return writeAt;
+}
+
+function triangleSoup(meshes: readonly IgesMesh[], maxTriangles: number): PolygonTriangleMesh {
+  const batch = inspectMeshes(meshes, maxTriangles);
+  // Expand indexed vertices into nine coordinates per triangle.
+  const positions = new Float64Array(batch.indexCount * 3);
+  let writeAt = 0;
+  for (const mesh of batch.meshes) writeAt = appendMeshPositions(mesh, positions, writeAt);
+  return { positions, triangleCount: batch.indexCount / 3, faceCount: batch.faceCount };
 }
 
 /** Translate IGES bytes to a validated faceted B-rep solid in millimetres. */

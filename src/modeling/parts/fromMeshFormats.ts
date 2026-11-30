@@ -231,12 +231,19 @@ export async function fromIGES(
     const detail = error instanceof Error ? error.message : String(error);
     const reason = error instanceof IgesImportError ? error.reason : 'kernel';
     if (reason === 'invalid-options') {
-      throw new KernelError(
-        'feature.invalid-args',
-        `lib.fromIGES: invalid import options: ${detail}`,
-        undefined,
-        'invalid-args.lib.fromIGES.options — tolerance, maxTriangles, linearDeflectionMm and angularDeflectionRad must be finite positive values (maxTriangles must be an integer).',
-      );
+      const invalidOption = error instanceof IgesImportError ? error : undefined;
+      const option = invalidOption?.option;
+      invalidArgs({
+        api: 'lib.fromIGES(path, opts?)',
+        path: option === undefined ? 'opts' : `opts.${option}`,
+        got: invalidOption?.received ?? opts,
+        showType: true,
+        requires: invalidOption?.requires ?? `valid import options (${detail})`,
+        example: option === undefined
+          ? "lib.fromIGES('parts/widget.igs', { tolerance: 0.000001 })"
+          : `lib.fromIGES('parts/widget.igs', { ${option}: 1 })`,
+        hintSlug: 'invalid-args.lib.fromIGES.options',
+      });
     }
     const hint = {
       parse: 'kernel-failed.lib.fromIGES.parse — provide a valid IGES file containing supported 3D geometry; open curves and unsupported entities cannot form a solid.',
