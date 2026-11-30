@@ -125,6 +125,12 @@ parametric for rails, extrusions, and leadscrews (50–2000, 50–3000, and
 | `leadscrew` / `leadscrew-nut` | Tr8x2/Tr8x4/Tr8x8; T8-flange and T8-anti-backlash |
 | `shaft-collar` / `shaft-coupler` | 5–20 mm solid and split collars; jaw-5x5 through jaw-10x12 and beam-5x5 through beam-8x8 |
 | `timing-pulley` | GT2 16T/20T/30T/36T/40T/60T bores, plus 20T idlers |
+| `robot-wheel` | TT-65x24, N20-34x7, N20-43x19, omni-60mm |
+| `ball-caster` | metal-15mm, metal-20mm, pololu-3-8, pololu-1-2 |
+| `hex-standoff` | M2-FF, M2-MF, M2.5-FF, M2.5-MF, M3-FF, M3-MF (lengthMm: 3–100 mm) |
+| `motor-bracket` | TT, N20, NEMA17, SG90, MG996R |
+| `battery-holder` | 18650-1S, 18650-2S, AA-4S |
+| `flanged-hub` | 3mm, 4mm, 5mm, 6mm, TT |
 
 ```typescript
 const rail = await lib.standard.linearRail({ size: 'MGN12', lengthMm: 300 });
@@ -134,17 +140,32 @@ const nut = await lib.standard.extrusionTNut({ size: '20-M3' });
 const pulley = await lib.standard.timingPulley({ size: 'GT2-20T-5', beltWidthMm: 9 });
 const bearing = await lib.part({ family: 'linear-bearing', size: 'LM8UU' });
 const screw = await lib.part({ family: 'leadscrew', size: 'Tr8x8', lengthMm: 300 });
+const wheel = await lib.standard.robotWheel({ size: 'TT-65x24' });
+const caster = await lib.standard.ballCaster({ size: 'pololu-3-8' });
+const standoff = await lib.standard.hexStandoff({ size: 'M3-MF', lengthMm: 20 });
+const bracket = await lib.standard.motorBracket({ size: 'NEMA17' });
+const battery = await lib.standard.batteryHolder({ size: '18650-2S' });
+const hub = await lib.standard.flangedHub({ size: '4mm' });
 ```
 
 The corresponding shortcuts are `linearRail`, `linearCarriage`,
 `aluminumExtrusion`, `extrusionBracket`, `extrusionTNut`, `linearBearing`,
 `shaftSupport`, `leadscrew`, `leadscrewNut`, `shaftCollar`, `shaftCoupler`,
-and `timingPulley`. `find_part` accepts queries such as `MGN12 350`, `MGN12H`,
+`timingPulley`, `robotWheel`, `ballCaster`, `hexStandoff`, `motorBracket`,
+`batteryHolder`, and `flangedHub`. `find_part` accepts queries such as `MGN12 350`, `MGN12H`,
 `2020 extrusion 450`, `LM8UU`, `SK8`, `Tr8x8 300`, `T8 flange nut`,
-`jaw coupler 5x8`, `shaft collar 8`, and `GT2 20T`; stocked exemplars are
+`jaw coupler 5x8`, `shaft collar 8`, `GT2 20T`, `TT wheel 65x24`, `N20 wheel`,
+`pololu ball caster`, `M3 standoff 20`, `NEMA17 motor bracket`, `18650 battery holder`,
+and `flanged hub 5mm`; stocked exemplars are
 available through `fetch_part` by their returned ids. Rails expose
 `base-mount`, `rail-axis`, `end-a`, and `end-b`; carriages expose `rail-mate`,
-`top-mount`, `front-end`, and `rear-end` for assembly mates.
+`top-mount`, `front-end`, and `rear-end` for assembly mates. Standoffs expose
+`bottom`, `top`, `male-stud`, and `axis`; brackets expose `base-mount-left/right`,
+`motor-face`, and `motor-axis`; wheels expose `bore-entry`, `bore-exit`, and `hub-face`.
+All standard robotics components carry vendor-agnostic sourcing metadata (`vendor`,
+`buy_url`, `sku`/`mpn`, `moq`, `provenance`) ready for LabWired BOM alignment
+across suppliers including Pololu, McMaster-Carr, Amazon, AliExpress, DigiKey,
+and RobotShop.
 
 These solids are nominal reference envelopes with connector frames, not
 tolerance-certified purchasing geometry. Check the manufacturing drawing for

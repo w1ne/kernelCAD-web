@@ -86,15 +86,19 @@ describe('robotics and maker COTS element families', () => {
         const { attributes } = elementRecord(resolveElement({ family, size }));
         expect(typeof attributes.vendor, `${family}:${size}`).toBe('string');
         expect(String(attributes.buy_url)).toMatch(/^https:\/\//);
-        expect(attributes.sku ?? attributes.mpn, `${family}:${size}`).toBeDefined();
         expect(attributes.moq).toBeGreaterThanOrEqual(1);
         expect(String(attributes.provenance).length).toBeGreaterThan(0);
+        if (attributes.mpn !== undefined) {
+          expect(String(attributes.mpn)).not.toMatch(/\s/);
+        }
         vendors.add(String(attributes.vendor));
       }
     }
     expect([...vendors].sort()).toEqual(['AliExpress', 'Amazon', 'DigiKey', 'McMaster-Carr', 'Pololu', 'RobotShop']);
     expect(elementRecord(resolveElement({ family: 'ball-caster', size: 'pololu-3-8' })).attributes)
-      .toMatchObject({ vendor: 'Pololu', sku: '951', buy_url: 'https://www.pololu.com/product/951', moq: 1 });
+      .toMatchObject({ vendor: 'Pololu', sku: '951', mpn: '951', buy_url: 'https://www.pololu.com/product/951', moq: 1 });
+    expect(elementRecord(resolveElement({ family: 'battery-holder', size: 'AA-4S' })).attributes)
+      .toMatchObject({ vendor: 'DigiKey', sku: '303823', mpn: '2478', moq: 1 });
     expect(elementRecord(resolveElement({ family: 'linear-bearing', size: 'LM8UU' })).attributes.vendor).toBeUndefined();
   });
 

@@ -13,12 +13,12 @@ import { axisConnector, frameConnector, resolveFromSpec, type ElementFamilySpec,
 const LISTED = 'vendor listing checked 2026-11-30; nominal envelope, verify against vendor drawing';
 const COMMODITY = 'generic commodity designation; marketplace search, no single-vendor SKU; nominal envelope';
 
-function listed(vendor: string, buy_url: string, sku: string, moq = 1): ElementSourcing {
-  return { vendor, buy_url, sku, mpn: sku, moq, provenance: LISTED };
+function listed(vendor: string, buy_url: string, sku: string, moq = 1, mpn = sku): ElementSourcing {
+  return { vendor, buy_url, sku, mpn, moq, provenance: LISTED };
 }
 
-function commodity(vendor: string, buy_url: string, mpn: string, moq = 1): ElementSourcing {
-  return { vendor, buy_url, mpn, moq, provenance: COMMODITY };
+function commodity(vendor: string, buy_url: string, moq = 1, mpn?: string): ElementSourcing {
+  return { vendor, buy_url, moq, provenance: COMMODITY, ...(mpn !== undefined ? { mpn } : {}) };
 }
 
 const aliexpress = (terms: string) => `https://www.aliexpress.com/w/wholesale-${terms}.html`;
@@ -36,13 +36,13 @@ export const ROBOT_WHEELS: ElementFamilySpec = {
   family: 'robot-wheel', category: 'robotics', standard: 'hobby robot wheel envelope',
   sizes: {
     'TT-65x24': wheel(65, 24, 1, 5.4, 3.7, 12, 0,
-      commodity('AliExpress', aliexpress('tt-motor-wheel-65mm'), 'TT gear motor wheel 65 mm', 4)),
+      commodity('AliExpress', aliexpress('tt-motor-wheel-65mm'), 4)),
     'N20-34x7': wheel(34, 7, 2, 3, 2.5, 8, 0,
-      commodity('AliExpress', aliexpress('n20-motor-wheel-34mm'), 'N20 D-shaft wheel 34x7 mm', 2)),
+      commodity('AliExpress', aliexpress('n20-motor-wheel-34mm'), 2)),
     'N20-43x19': wheel(43, 19, 2, 3, 2.5, 10, 0,
-      commodity('AliExpress', aliexpress('n20-motor-wheel-43mm'), 'N20 D-shaft wheel 43x19 mm', 2)),
+      commodity('AliExpress', aliexpress('n20-motor-wheel-43mm'), 2)),
     'omni-60mm': wheel(60, 22, 3, 6, 0, 14, 8,
-      commodity('RobotShop', 'https://www.robotshop.com/search?q=60mm+omni+wheel', '60 mm omni wheel')),
+      commodity('RobotShop', 'https://www.robotshop.com/search?q=60mm+omni+wheel', 1)),
   },
 };
 
@@ -57,10 +57,10 @@ export const BALL_CASTERS: ElementFamilySpec = {
   family: 'ball-caster', category: 'robotics', standard: 'ball caster envelope',
   sizes: {
     'metal-15mm': caster(15, 22, 38, 24, 3, 24, 30, 4.2,
-      commodity('AliExpress', aliexpress('metal-ball-caster-15mm'), 'metal ball caster 15 mm ball', 2)),
+      commodity('AliExpress', aliexpress('metal-ball-caster-15mm'), 2)),
     'metal-20mm': caster(20, 30, 48, 30, 3, 30, 38, 4.5,
-      commodity('Amazon', amazon('metal+ball+caster+20mm'), 'metal ball caster 20 mm ball', 2)),
-    'pololu-3-8': caster(9.525, 10, 22, 13, 2.5, 13, 15.2, 2.3,
+      commodity('Amazon', amazon('metal+ball+caster+20mm'), 2)),
+    'pololu-3-8': caster(9.525, 10, 22, 13, 2.5, 12, 15.2, 2.3,
       listed('Pololu', pololu('951'), '951')),
     'pololu-1-2': caster(12.7, 12.7, 30, 17, 3, 17, 22, 2.3,
       listed('Pololu', pololu('953'), '953')),
@@ -75,14 +75,14 @@ export const HEX_STANDOFFS: ElementFamilySpec = {
   family: 'hex-standoff', category: 'fastener', standard: 'metric hex standoff envelope',
   lengthMm: { min: 3, max: 100, default: 10, exemplars: [5, 10, 15, 20, 25, 30] },
   sizes: {
-    'M2-FF': standoff(2, 3.5, 0, commodity('Amazon', amazon('m2+hex+standoff+female'), 'M2 F-F hex standoff', 10)),
-    'M2-MF': standoff(2, 3.5, 4, commodity('Amazon', amazon('m2+hex+standoff+male+female'), 'M2 M-F hex standoff', 10)),
+    'M2-FF': standoff(2, 3.5, 0, commodity('Amazon', amazon('m2+hex+standoff+female'), 10)),
+    'M2-MF': standoff(2, 3.5, 4, commodity('Amazon', amazon('m2+hex+standoff+male+female'), 10)),
     'M2.5-FF': standoff(2.5, 5, 0,
-      commodity('AliExpress', aliexpress('m2.5-hex-standoff-female'), 'M2.5 F-F hex standoff', 10)),
+      commodity('AliExpress', aliexpress('m2.5-hex-standoff-female'), 10)),
     'M2.5-MF': standoff(2.5, 5, 6,
-      commodity('AliExpress', aliexpress('m2.5-hex-standoff-male-female'), 'M2.5 M-F hex standoff', 10)),
-    'M3-FF': standoff(3, 5.5, 0, commodity('McMaster-Carr', 'https://www.mcmaster.com/standoffs/', 'M3 F-F hex standoff', 1)),
-    'M3-MF': standoff(3, 5.5, 6, commodity('McMaster-Carr', 'https://www.mcmaster.com/standoffs/', 'M3 M-F hex standoff', 1)),
+      commodity('AliExpress', aliexpress('m2.5-hex-standoff-male-female'), 10)),
+    'M3-FF': standoff(3, 5.5, 0, commodity('McMaster-Carr', 'https://www.mcmaster.com/standoffs/', 1)),
+    'M3-MF': standoff(3, 5.5, 6, commodity('McMaster-Carr', 'https://www.mcmaster.com/standoffs/', 1)),
   },
 };
 
@@ -104,19 +104,19 @@ export const MOTOR_BRACKETS: ElementFamilySpec = {
   sizes: {
     TT: bracket({ width: 30, height: 28, depth: 20, thickness: 2, axisHeight: 14, holePitch: 17.5, rowPitch: 0,
       hole: 3.2, bore: 7, windowWidth: 0, windowHeight: 0, basePitch: 20, baseHole: 3.4 },
-    commodity('AliExpress', aliexpress('tt-motor-bracket'), 'TT gear motor bracket', 2)),
+    commodity('AliExpress', aliexpress('tt-motor-bracket'), 2)),
     N20: bracket({ width: 16, height: 16, depth: 14, thickness: 1.5, axisHeight: 7, holePitch: 9, rowPitch: 0,
       hole: 1.8, bore: 4, windowWidth: 0, windowHeight: 0, basePitch: 10, baseHole: 2.2 },
-    commodity('AliExpress', aliexpress('n20-motor-bracket'), 'N20 gear motor L-bracket', 2)),
+    commodity('AliExpress', aliexpress('n20-motor-bracket'), 2)),
     NEMA17: bracket({ width: 43, height: 48, depth: 40, thickness: 3, axisHeight: 25, holePitch: 31, rowPitch: 31,
       hole: 3.4, bore: 22.5, windowWidth: 0, windowHeight: 0, basePitch: 25, baseHole: 4.4 },
     listed('Pololu', pololu('2266'), '2266')),
     SG90: bracket({ width: 36, height: 22, depth: 16, thickness: 2, axisHeight: 12, holePitch: 27.8, rowPitch: 0,
       hole: 2.2, bore: 0, windowWidth: 23.2, windowHeight: 12.8, basePitch: 26, baseHole: 3.4 },
-    commodity('AliExpress', aliexpress('sg90-servo-bracket'), 'SG90 micro servo bracket', 2)),
+    commodity('AliExpress', aliexpress('sg90-servo-bracket'), 2)),
     MG996R: bracket({ width: 60, height: 34, depth: 24, thickness: 2.5, axisHeight: 18, holePitch: 49.5, rowPitch: 10,
       hole: 4.2, bore: 0, windowWidth: 41, windowHeight: 20.5, basePitch: 40, baseHole: 4.4 },
-    commodity('Amazon', amazon('mg996r+servo+bracket'), 'MG996R standard servo bracket', 2)),
+    commodity('Amazon', amazon('mg996r+servo+bracket'), 2)),
   },
 };
 
@@ -131,11 +131,11 @@ export const BATTERY_HOLDERS: ElementFamilySpec = {
   family: 'battery-holder', category: 'robotics', standard: 'cylindrical cell holder envelope',
   sizes: {
     '18650-1S': holder(77, 22, 16, 18.6, 65, 1, 30, 3.2,
-      commodity('AliExpress', aliexpress('18650-battery-holder-1-slot'), '18650 1-cell holder with leads', 2)),
+      commodity('AliExpress', aliexpress('18650-battery-holder-1-slot'), 2)),
     '18650-2S': holder(77, 41, 16, 18.6, 65, 2, 30, 3.2,
-      commodity('AliExpress', aliexpress('18650-battery-holder-2-slot'), '18650 2-cell series holder', 2)),
+      commodity('AliExpress', aliexpress('18650-battery-holder-2-slot'), 2)),
     'AA-4S': holder(64, 62, 15, 14.5, 50.5, 4, 30, 3.2,
-      listed('DigiKey', 'https://www.digikey.com/en/products/detail/keystone-electronics/2478/303823', '2478')),
+      listed('DigiKey', 'https://www.digikey.com/en/products/detail/keystone-electronics/2478/303823', '303823', 1, '2478')),
   },
 };
 
@@ -154,7 +154,7 @@ export const FLANGED_HUBS: ElementFamilySpec = {
     '5mm': hub(19, 5, 0, 0, 5, 0, 12.7, 2.5, 2.5, listed('Pololu', pololu('1998'), '1998')),
     '6mm': hub(22, 5, 0, 0, 6, 0, 15.9, 2.5, 2.5, listed('Pololu', pololu('1999'), '1999')),
     TT: hub(20, 3, 10, 6, 5.4, 3.7, 14, 2.5, 0,
-      commodity('AliExpress', aliexpress('tt-motor-coupling-hub'), 'TT gear motor flange coupling', 2)),
+      commodity('AliExpress', aliexpress('tt-motor-coupling-hub'), 2)),
   },
 };
 
