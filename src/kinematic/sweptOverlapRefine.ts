@@ -21,6 +21,7 @@ import type {
   SweptUnknownPose,
   SweptWalkReport,
 } from './types';
+import type { Vec3 } from '../shared/intent/types';
 
 /** One measured pair overlap at one position. */
 export interface PairHit {
@@ -28,6 +29,7 @@ export interface PairHit {
   readonly b: string;
   readonly volumeMm3: number;
   readonly overlapBounds?: { readonly min: readonly [number, number, number]; readonly max: readonly [number, number, number] };
+  readonly witness?: Vec3;
 }
 
 /** Pair results at one position. `unknownReason` set means nothing at this
@@ -256,12 +258,8 @@ function overlapPair(
     stretches,
     worstVolumeMm3: w.hit.volumeMm3,
     worstPose: { [joint]: w.value },
-    ...(bounds === undefined
-      ? {}
-      : {
-        witness: [0, 1, 2].map((k) => (bounds.min[k] + bounds.max[k]) / 2) as [number, number, number],
-        overlapBounds: bounds,
-      }),
+    ...(bounds !== undefined ? { overlapBounds: bounds } : {}),
+    ...(w.hit.witness !== undefined ? { witness: w.hit.witness } : {}),
   };
 }
 

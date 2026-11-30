@@ -148,7 +148,7 @@ export interface SweptOverlapPair {
   /** Largest overlap volume measured (samples and refinement steps). */
   readonly worstVolumeMm3: number;
   readonly worstPose: NumericPoses;
-  /** Centre of the shared region at the worst pose, world frame (mm). */
+  /** Point on the exact shared region at the worst pose, world frame (mm), when available. */
   readonly witness?: readonly [number, number, number];
   readonly overlapBounds?: { readonly min: readonly [number, number, number]; readonly max: readonly [number, number, number] };
 }

@@ -1090,6 +1090,8 @@ export class OcctBackend implements ShapeBackend {
     areaMm2: number;
     /** World-frame bounds of the common solid, when OCCT can compute them. */
     bounds?: { min: Vec3; max: Vec3 };
+    /** A point on the exact common B-rep, when it has a topological vertex. */
+    witness?: Vec3;
   } {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const oc = getOC() as any;
@@ -1119,13 +1121,58 @@ export class OcctBackend implements ShapeBackend {
         const areaMm2 = Math.abs(surface.Mass());
         surface.delete();
         const bounds = optimalBoundsOf(shape);
-        return { volumeMm3, areaMm2, ...(bounds !== undefined ? { bounds } : {}) };
+        let witness: Vec3 | undefined;
+        try {
+          witness = this.firstVertexPoint(shape);
+        } catch {
+          // The witness is supplementary; it must not turn a measured
+          // intersection into an unconfirmed result.
+        }
+        return {
+          volumeMm3,
+          areaMm2,
+          ...(bounds !== undefined ? { bounds } : {}),
+          ...(witness !== undefined ? { witness } : {}),
+        };
       } finally {
         // The handle holds a reference to the common solid; without this the result of every probe stays in the WASM heap until GC.
         shape.delete();
       }
     } finally {
       common.delete(); args.delete(); tools.delete(); progress.delete();
+    }
+  }
+
+  /** Return an exact point on a common B-rep rather than the midpoint of its
+   *  bounding box, which can lie outside a non-convex intersection. */
+  private firstVertexPoint(shape: unknown): Vec3 | undefined {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const oc = getOC() as any;
+    const explorer = new oc.TopExp_Explorer_2(
+      shape,
+      oc.TopAbs_ShapeEnum.TopAbs_VERTEX,
+      oc.TopAbs_ShapeEnum.TopAbs_SHAPE,
+    );
+    try {
+      if (!explorer.More()) return undefined;
+      const current = explorer.Current();
+      try {
+        const vertex = oc.TopoDS.Vertex_1(current);
+        try {
+          const point = oc.BRep_Tool.Pnt(vertex);
+          try {
+            return [point.X(), point.Y(), point.Z()];
+          } finally {
+            point.delete();
+          }
+        } finally {
+          vertex.delete?.();
+        }
+      } finally {
+        current.delete?.();
+      }
+    } finally {
+      explorer.delete();
     }
   }
 

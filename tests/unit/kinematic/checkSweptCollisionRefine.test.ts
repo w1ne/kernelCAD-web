@@ -48,6 +48,19 @@ function swingingBar(opts: { fixedClamp?: boolean } = {}) {
   return arm;
 }
 
+function plungingSquareAcrossLShapedOverlap() {
+  const session = new CaptureSession();
+  const kcad = createModelingApi({ session });
+  const arm = kcad.assembly('swept-nonconvex-overlap-witness');
+  const axis = { type: 'axis' as const, origin: { kind: 'vec3' as const, value: [0, 0, 0] as [number, number, number] }, axis: [0, 0, 1] as [number, number, number] };
+  arm.part('l-plate', kcad.box(10, 2, 2).union(kcad.box(2, 10, 2)))
+    .connector('slide', axis);
+  arm.part('square', kcad.box(10, 10, 2).translate(0, 0, 1))
+    .connector('slide', axis);
+  arm.mate('plunge', 'l-plate.slide', 'square.slide', 'prismatic', { pose: 0, limitsMm: [0, 1] });
+  return arm;
+}
+
 describe('checkSweptCollision overlap refinement (#1680)', () => {
   it('brackets the start and end of the overlap stretch and names the worst pose', async () => {
     const arm = swingingBar();
@@ -86,6 +99,26 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     expect(pair.witness![0]).toBeLessThan(36.1);
     expect(pair.witness![1]).toBeGreaterThan(27.9);
     expect(pair.witness![1]).toBeLessThan(36.1);
+  }, 60_000);
+
+  it('returns a witness inside a non-convex shared overlap', async () => {
+    const swept = await checkSweptCollision(plungingSquareAcrossLShapedOverlap(), {
+      joint: 'plunge',
+      range: [0, 1, 1],
+      refineRounds: 0,
+    });
+    const pair = swept.walks![0].overlaps[0];
+
+    expect(pair.worstVolumeMm3).toBeCloseTo(36, 6);
+    expect(pair.overlapBounds).toMatchObject({ min: [0, 0, 1], max: [10, 10, 2] });
+    expect(pair.witness).toBeDefined();
+    const [x, y, z] = pair.witness!;
+    const insideLPlate =
+      (x >= 0 && x <= 10 && y >= 0 && y <= 2 && z >= 0 && z <= 2)
+      || (x >= 0 && x <= 2 && y >= 0 && y <= 10 && z >= 0 && z <= 2);
+    const insideSquare = x >= 0 && x <= 10 && y >= 0 && y <= 10 && z >= 1 && z <= 3;
+    const insideSharedRegion = insideLPlate && insideSquare && z <= 2;
+    expect(insideSharedRegion, `reported witness ${JSON.stringify(pair.witness)}`).toBe(true);
   }, 60_000);
 
   it('reports a pose whose exact check fails as unknown, never clear', async () => {

@@ -32,6 +32,7 @@ function stateAt(v: number, lo: number, hi: number, unknownAt?: (v: number) => b
       b: 'block',
       volumeMm3: 10 - Math.abs(v - centre),
       overlapBounds: { min: [v, 0, 0], max: [v + 2, 2, 2] },
+      witness: [v + 1, 1, 1],
     });
   }
   return { hits, unknownPairs: new Map() };
@@ -86,6 +87,24 @@ describe('refineWalk (#1680)', () => {
     expect(pair.worstVolumeMm3).toBe(10);
     expect(pair.worstPose).toEqual({ slide: 30 });
     expect(pair.witness).toEqual([31, 1, 1]);
+  });
+
+  it('does not substitute an overlap-bounds midpoint when no exact witness is available', async () => {
+    const state: PairState = {
+      hits: new Map([[KEY, {
+        a: 'pin',
+        b: 'block',
+        volumeMm3: 1,
+        overlapBounds: { min: [0, 0, 0], max: [4, 4, 4] },
+      }]]),
+      unknownPairs: new Map(),
+    };
+    const { measure } = measureFor(() => state);
+    const report = await refineWalk('slide', 1, walk([0], () => state), measure, 0);
+    const pair = report.overlaps[0];
+
+    expect(pair).not.toHaveProperty('witness');
+    expect(pair.overlapBounds).toEqual({ min: [0, 0, 0], max: [4, 4, 4] });
   });
 
   it('marks a stretch that runs past the walk ends with zero resolution', async () => {
