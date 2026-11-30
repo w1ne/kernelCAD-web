@@ -25,7 +25,7 @@ presets({
   fieldRental: { metal: '#657780', polymer: '#c75a2e', rubber: '#292b2d', fabric: '#d6b365' },
 });
 const p = assembly("backdrop-frame");
-p.part("crossbar", (cylinder(2600, 20, 8).rotate([0, 1, 0], 90).translate(0, 0, 2400)).translate(0, 0, 0).scale(scale).color(metal));
+p.part("crossbar", (cylinder(2600, 20, 8).rotate([0, 1, 0], 90).translate(-1300, 0, 2385)).translate(0, 0, 0).scale(scale).color(metal));
 p.part("left-upright-lower", (cylinder(1260, 25, 8).translate(-1240, 0, 20)).translate(0, 0, 0).scale(scale).color(metal));
 p.part("left-upright-upper", (cylinder(1120, 17, 8).translate(-1240, 0, 1260)).translate(0, 0, 0).scale(scale).color(metal));
 p.part("right-upright-lower", (cylinder(1260, 25, 8).translate(1240, 0, 20)).translate(0, 0, 0).scale(scale).color(metal));

@@ -210568,7 +210568,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/photo-video-studio/backdrop-frame.kcad.ts",
       "preview": "/assets/photo-video-studio-backdrop-frame.png",
-      "sourceSha256": "55d1100cc69d710e4da75ab7d8c276b1a6423bca516af7b0e710e1824e65a4ed",
+      "sourceSha256": "f7bca28e71a2992cc6bd935df1eae30f2d775745ac98b7d468d565da1bc6b11c",
       "triangleBudget": 1800,
       "params": [
         {
@@ -210622,8 +210622,8 @@
       "stats": {
         "triangles": 344,
         "sizeM": [
-          3.876,
-          2.42,
+          2.6,
+          2.405,
           0.47
         ],
         "minUpM": 0,
