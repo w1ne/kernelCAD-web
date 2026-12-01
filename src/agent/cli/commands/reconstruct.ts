@@ -13,6 +13,7 @@
 import { Command } from 'commander';
 import { formatHuman } from '../../../shared/diagnostics/formatter';
 import { meshToFeaturesTool } from '../../mcp/tools/meshToFeatures';
+import type { AssemblySuccess } from '../../mcp/tools/meshToFeaturesAssembly';
 
 export interface ReconstructCliInput {
   file: string;
@@ -23,6 +24,28 @@ export interface ReconstructCliInput {
   maxDeviationMm?: number;
   maxPasses?: number;
   solid?: number;
+  assembly?: boolean;
+}
+
+function printAssembly(r: AssemblySuccess): void {
+  const f = r.fidelity;
+  console.log(
+    `assembly verdict: ${f.verdict}  parts: ${r.parts.length} (${f.parametricParts} parametric, ${f.meshFallbackParts} mesh-fallback)` +
+      `  worst part: ${f.worstPart ?? 'none'} volumeIoU=${f.volumeIoU.toFixed(4)} maxDeviationMm=${f.maxDeviationMm.toFixed(3)}`,
+  );
+  for (const p of r.parts) {
+    const fid = p.fidelity ? ` ${p.fidelity.verdict} IoU=${p.fidelity.volumeIoU.toFixed(4)} maxDev=${p.fidelity.maxDeviationMm.toFixed(3)}` : '';
+    console.log(`  part ${p.name}: ${p.status}${fid}${p.reason ? ` — ${p.reason}` : ''}`);
+  }
+  for (const rel of r.relationships) {
+    if (rel.kind === 'coaxial') console.log(`  coaxial ${rel.a}/${rel.b}: Ø${rel.diameterAMm} ${rel.surfaceA} / Ø${rel.diameterBMm} ${rel.surfaceB}${rel.radialClearanceMm !== undefined ? `, radial clearance ${rel.radialClearanceMm} mm` : ''}`);
+    else if (rel.kind === 'planar-contact') console.log(`  planar-contact ${rel.a}/${rel.b}: gap ${rel.gapMm} mm, footprint ${rel.footprintOverlapMm2} mm²`);
+    else console.log(`  clearance ${rel.a}/${rel.b}: ${rel.unmeasured ? `not measured (${rel.unmeasured})` : rel.interference ? `INTERFERENCE ${rel.overlapVolumeMm3} mm³` : `min distance ${rel.minDistanceMm} mm`}`);
+  }
+  for (const fit of r.fits) console.log(`  fit ${fit.name}: ${fit.roundPart}.${fit.roundParam} follows ${fit.holePart}.${fit.holeParam} (clearance ${fit.value} mm)`);
+  if (r.diagnostics.length > 0) console.log(formatHuman(r.diagnostics));
+  if (r.written) console.log(`wrote ${r.written.script}\nwrote ${r.written.ledger}${r.written.parts.map((p) => `\nwrote ${p}`).join('')}`);
+  else console.log(r.script);
 }
 
 export async function runReconstructCli(input: ReconstructCliInput): Promise<{ exitCode: number }> {
@@ -33,12 +56,15 @@ export async function runReconstructCli(input: ReconstructCliInput): Promise<{ e
     maxDeviationMm: input.maxDeviationMm,
     maxPasses: input.maxPasses,
     ...(input.solid !== undefined ? { solid: input.solid } : {}),
+    ...(input.assembly ? { assembly: true } : {}),
   });
   if (input.json) {
     console.log(JSON.stringify(r, null, 2));
   } else if (!r.ok) {
     console.error(r.error);
     if (r.diagnostics.length > 0) console.error(formatHuman(r.diagnostics));
+  } else if ('mode' in r) {
+    printAssembly(r);
   } else {
     const f = r.fidelity;
     console.log(
@@ -57,6 +83,7 @@ export async function runReconstructCli(input: ReconstructCliInput): Promise<{ e
     else console.log(r.script);
   }
   if (!r.ok) return { exitCode: 2 };
+  if ('mode' in r) return { exitCode: input.strict && r.fidelity.verdict !== 'faithful' ? 1 : 0 };
   return { exitCode: input.strict && r.fidelity.verdict !== 'faithful' ? 1 : 0 };
 }
 
@@ -71,7 +98,8 @@ export function reconstructCommand(): Command {
     .option('--max-deviation <mm>', 'max surface deviation a faithful verdict allows', (v) => parseFloat(v))
     .option('--passes <n>', 'refinement passes, 1-4 (default 4)', (v) => parseInt(v, 10))
     .option('--solid <index>', 'STEP only: 0-based solid to rebuild from a multi-solid file', (v) => parseInt(v, 10))
-    .action(async (mesh: string, opts: { out?: string; json?: boolean; strict?: boolean; minIou?: number; maxDeviation?: number; passes?: number; solid?: number }) => {
+    .option('--assembly', 'rebuild every named object (OBJ o/g, 3MF build item, STEP solid) into one assembly script')
+    .action(async (mesh: string, opts: { out?: string; json?: boolean; strict?: boolean; minIou?: number; maxDeviation?: number; passes?: number; solid?: number; assembly?: boolean }) => {
       const r = await runReconstructCli({
         file: mesh,
         out: opts.out,
@@ -81,6 +109,7 @@ export function reconstructCommand(): Command {
         maxDeviationMm: opts.maxDeviation,
         maxPasses: opts.passes,
         solid: opts.solid,
+        assembly: opts.assembly ?? false,
       });
       process.exitCode = r.exitCode;
     });
