@@ -141,6 +141,14 @@ export interface SweptOverlapStretch {
   readonly startsAtFirstSample: boolean;
   /** The overlap still holds at the last position the walk sampled. */
   readonly endsAtLastSample: boolean;
+  /** No position before `start` measured this pair: the positions there were
+   *  unknown up to the walk's first sample, so the overlap may start earlier
+   *  than `start - startResolution`. */
+  readonly startUnbounded?: true;
+  /** No position after `end` measured this pair (for example a closed-loop
+   *  walk stopped there), so the overlap may continue past
+   *  `end + endResolution`. */
+  readonly endUnbounded?: true;
 }
 
 /** Every overlap of one part pair along one swept joint. */
