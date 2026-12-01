@@ -166,14 +166,16 @@ export async function runDfmChecksOnModel(model: BuiltModel): Promise<DfmCheckRe
   const sweep = newPartSweep();
   const lattices: LatticeDfmResult[] = [];
   const excluded = excludeMatcher(spec.exclude);
+  const purchased = declaredPurchasedParts(model, scene);
   for (const part of parts) {
     // Lattice (mesh-solid) parts have their own measured check and are built
     // FROM a display mesh, so they must be routed before the hardware skip.
     if (checkIfLatticePart(part.name, part.shape, spec, diagnostics, lattices)) continue;
     // Excluded parts are not printed. A display-mesh part is off-the-shelf
     // hardware (a KiCad PCB, sensor or relay), not a fabricated BRep solid;
-    // it still participates in clearance above.
-    if (excluded(part.name) || isMeshBackend(part.shape)) continue;
+    // it still participates in clearance above. A part declared
+    // `process: 'purchased'` is bought, not printed, and is skipped the same way.
+    if (excluded(part.name) || purchased.has(part.name) || isMeshBackend(part.shape)) continue;
     checkPrintedPart(part, spec, sweep, diagnostics);
   }
   Object.assign(timings, sweepTimings(spec, sweep));
@@ -519,6 +521,14 @@ export function resolveParts(model: BuiltModel): { scene?: SceneBackend; parts: 
     };
   }
   return { parts: [] };
+}
+
+/** Names of assembly parts declared `process: 'purchased'` (COTS). */
+function declaredPurchasedParts(model: BuiltModel, scene: SceneBackend | undefined): Set<string> {
+  if (scene === undefined) return new Set();
+  const assemblies = Array.from(model.session.assemblies.values()) as Assembly[];
+  const arm = assemblies.find(a => a.name === scene.assemblyName);
+  return new Set((arm?.__parts() ?? []).filter(p => p.process === 'purchased').map(p => p.name));
 }
 
 /** pairKey()-encoded part pairs joined by a mate that is intentionally exempt

@@ -34,6 +34,7 @@ function builtModel(): BuiltModel {
     { name: 'machined', shape: { name: 'machined', getReplicadShape: () => ({}) }, worldTransform: { point: (p: number[]) => p } },
     { name: 'cut', shape: { name: 'cut', getReplicadShape: () => ({}) }, worldTransform: { point: (p: number[]) => p } },
     { name: 'unspecified', shape: { name: 'unspecified', getReplicadShape: () => ({}) }, worldTransform: { point: (p: number[]) => p } },
+    { name: 'motor', shape: { name: 'motor', getReplicadShape: () => ({}) }, worldTransform: { point: (p: number[]) => p } },
   ];
   const scene = { _kind: 'scene', assemblyName: 'mixed-process', parts };
   const arm = {
@@ -42,6 +43,7 @@ function builtModel(): BuiltModel {
       { name: 'machined', process: 'cnc' },
       { name: 'cut', process: 'sheet-cut' },
       { name: 'unspecified' },
+      { name: 'motor', process: 'purchased' },
     ],
   };
   return {
@@ -89,5 +91,16 @@ describe('dfm_review per-part process defaults', () => {
     expect(result.processes).toEqual(['fdm']);
     expect(mocks.fdm).toHaveBeenCalledTimes(4);
     expect(result.checks.some(check => check.process === 'cnc' || check.process === 'sheet-metal')).toBe(false);
+  });
+
+  it("skips a part declared process: 'purchased', even under an explicit processes override", async () => {
+    for (const processes of [undefined, ['fdm', 'cnc'] as const]) {
+      vi.clearAllMocks();
+      const result = await dfmReviewTool({ code: 'return assembly', ...(processes ? { processes: [...processes] } : {}) });
+      expect(result.skippedPurchased).toEqual(['motor']);
+      expect(result.checks.some(check => check.part === 'motor')).toBe(false);
+      expect(mocks.fdm.mock.calls.some(([, options]) => options.part === 'motor')).toBe(false);
+      expect(mocks.cnc.mock.calls.some(([shape]) => shape.name === 'motor')).toBe(false);
+    }
   });
 });

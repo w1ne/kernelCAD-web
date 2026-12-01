@@ -15,8 +15,9 @@
 // `inspectAssembly.ts` makes) gives the per-part geometry directly, so no
 // second lowerer / RecomputeEngine pass is needed.
 //
-// Grouping is by GEOMETRY IDENTITY, not by name: purchased parts group by
-// `catalogPart.id`; fabricated parts group by a position-invariant geometry
+// Grouping is by GEOMETRY IDENTITY, not by name: catalog purchased parts
+// group by `catalogPart.id`; parts declared `process: 'purchased'` (COTS
+// without a catalog record) and fabricated parts group by a position-invariant geometry
 // fingerprint (volume + surface area + sorted bbox dimensions, rounded), plus
 // the declared material/density — one row carries one density for all of its
 // quantity, so identically-shaped parts with different declared densities
@@ -223,12 +224,23 @@ export function inferredProcess(
   return '3d-print';
 }
 
+/** A part is bought, not made, when it carries catalog provenance or its
+ *  `assembly.part` declared `process: 'purchased'`. Fabrication-only
+ *  consumers (BOM process, DFM review, cost estimate) skip such parts. */
+export function isPurchasedPart(records: readonly FeatureRecord[], part: AssemblyPartStored): boolean {
+  if (part.process === 'purchased') return true;
+  return records.find((r) => r.id === part.originalShape.id)?.metadata?.catalogPart !== undefined;
+}
+
 /** Declared process wins; otherwise the capture-graph heuristic. `declared`
- *  records provenance so a mixed group can be conservatively downgraded. */
+ *  records provenance so a mixed group can be conservatively downgraded.
+ *  Null for a purchased part: no fabrication process applies. */
 function effectiveProcess(
   records: readonly FeatureRecord[],
   part: AssemblyPartStored,
-): { process: FabProcess; declared: boolean } {
+  kind: BomKind,
+): { process: FabProcess; declared: boolean } | null {
+  if (kind === 'purchased' || part.process === 'purchased') return null;
   if (part.process !== undefined) return { process: part.process, declared: true };
   return { process: inferredProcess(records, part.originalShape.id, part.material), declared: false };
 }
@@ -240,8 +252,29 @@ interface PartMeasurement {
   density: number | null;
   materialName: string | null;
   massGPerUnit: number | null;
-  proc: { process: FabProcess; declared: boolean };
+  proc: { process: FabProcess; declared: boolean } | null;
   groupKey: string;
+}
+
+/** Catalog provenance or a declared `process: 'purchased'` makes a part bought, not made. */
+function bomKindOf(part: AssemblyPartStored, catalogPart: CatalogPartMetadata | undefined): BomKind {
+  return catalogPart !== undefined || part.process === 'purchased' ? 'purchased' : 'fabricated';
+}
+
+/** Grouping identity: configuration, else catalog id, else geometry. A
+ *  declared-purchased instance never merges with a fabricated instance of
+ *  the same geometry, so a mixed declaration stays two rows. */
+function groupKeyFor(
+  part: AssemblyPartStored,
+  catalogPart: CatalogPartMetadata | undefined,
+  kind: BomKind,
+  geometryKey: string,
+): string {
+  if (part.configuration !== undefined) {
+    return `config:${part.configuration.source}|${part.configuration.name}${kind === 'purchased' ? '|purchased' : ''}`;
+  }
+  if (catalogPart !== undefined) return `catalog:${catalogPart.id}`;
+  return kind === 'purchased' ? `${geometryKey}|purchased` : geometryKey;
 }
 
 /** Lower one part and resolve its grouping identity + density/material. */
@@ -254,19 +287,15 @@ async function measurePart(part: AssemblyPartStored, records: readonly FeatureRe
   const volumeMm3 = lowered.volume();
   const surfaceAreaMm2 = lowered.surfaceArea();
 
-  const kind: BomKind = catalogPart !== undefined ? 'purchased' : 'fabricated';
+  const kind = bomKindOf(part, catalogPart);
   // Sheet-metal fabricated parts report the flat blank bbox (stock size);
   // every other part reports the lowered body's bbox.
   const bbox = kind === 'fabricated'
     ? (flatSheetMetalBbox(records, part) ?? loweredBbox)
     : loweredBbox;
-  const identityKey = part.configuration !== undefined
-    ? `config:${part.configuration.source}|${part.configuration.name}`
-    : catalogPart !== undefined
-      ? `catalog:${catalogPart.id}`
-      : fingerprint(volumeMm3, surfaceAreaMm2, bbox);
-  const proc = effectiveProcess(records, part);
-  const groupKey = identityKey + declarationKey(part, kind === 'fabricated' ? proc : null);
+  const proc = effectiveProcess(records, part, kind);
+  const groupKey = groupKeyFor(part, catalogPart, kind, fingerprint(volumeMm3, surfaceAreaMm2, bbox)) +
+    declarationKey(part, proc);
 
   // Density resolution: explicit density wins, else the named material's
   // catalog density, else no guess (unlike inspect({ of: 'mass' }), which
@@ -330,7 +359,7 @@ function mergeBomGroup(
   part: AssemblyPartStored,
   density: number | null,
   massGPerUnit: number | null,
-  proc: { process: FabProcess; declared: boolean },
+  proc: { process: FabProcess; declared: boolean } | null,
 ): void {
   existing.quantity += 1;
   existing.instancePaths.push(part.name);
@@ -341,7 +370,7 @@ function mergeBomGroup(
   }
   // Conservative provenance: a group is `declared` only if every instance
   // declared the same effective process; one inferred instance downgrades it.
-  if (existing.processSource === 'declared' && !proc.declared) existing.processSource = 'inferred';
+  if (existing.processSource === 'declared' && proc !== null && !proc.declared) existing.processSource = 'inferred';
   existing.massGTotal = existing.massGPerUnit !== null ? round(existing.massGPerUnit * existing.quantity, 4) : null;
 }
 
@@ -362,8 +391,8 @@ function createBomRow(
     massGPerUnit,
     massGTotal: massGPerUnit,
     bboxMm: bbox,
-    process: kind === 'fabricated' ? proc.process : null,
-    processSource: kind === 'fabricated' ? (proc.declared ? 'declared' : 'inferred') : null,
+    process: proc !== null ? proc.process : null,
+    processSource: proc !== null ? (proc.declared ? 'declared' : 'inferred') : null,
     ...(part.stock !== undefined ? { stock: part.stock } : {}),
     ...(catalogPart !== undefined ? { catalog: catalogInfo(catalogPart) } : {}),
     ...(part.configuration !== undefined

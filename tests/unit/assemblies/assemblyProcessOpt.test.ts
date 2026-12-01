@@ -44,5 +44,13 @@ describe('assembly.part process option', () => {
     expect(thrown, 'an unknown process must be rejected at capture time').toBeDefined();
     expect((thrown as { code?: string }).code).toBe('feature.invalid-args');
     expect(String((thrown as Error).message)).toMatch(/opts\.process/);
+    expect(String((thrown as Error).message)).toContain("'3d-print' | 'cnc' | 'sheet-cut' | 'purchased'");
+  }, 60000);
+
+  it("accepts process: 'purchased' for an off-the-shelf part (kernelCAD-server#977)", async () => {
+    const code = SCRIPT.replace("arm.part('spacer', box(4, 4, 4));", "arm.part('motor', cylinder(20, 12), { process: 'purchased' });");
+    const r = await runScript({ code, fileName: 'demo.kcad.ts' });
+    const arm = [...(r.session.assemblies as Map<string, Assembly>).values()][0] as Assembly;
+    expect(arm.__parts().find((p) => p.name === 'motor')?.process).toBe('purchased');
   }, 60000);
 });

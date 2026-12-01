@@ -9,6 +9,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inspectBomTool } from '../../../../src/agent/mcp/tools/inspectBom';
+import { bomToCsv } from '../../../../src/agent/script-runtime/bom';
 
 const BOM_EXAMPLE = join(
   dirname(fileURLToPath(import.meta.url)),
@@ -308,4 +309,69 @@ describe("inspect({ of: 'bom' })", () => {
     expect(row.process).toBeNull();
     expect(row.processSource).toBeNull();
   }, 60000);
+
+  describe("declared process: 'purchased' (kernelCAD-server#977)", () => {
+    it('lists a declared COTS part as purchased with no process, grouped by geometry', async () => {
+      const script = `
+        const arm = assembly('demo');
+        arm.part('motor_0', cylinder(20, 12), { process: 'purchased' });
+        arm.part('motor_1', cylinder(20, 12), { at: [40, 0, 0], process: 'purchased' });
+        arm.part('bracket', box(30, 30, 4), { at: [0, 40, 0], material: 'pla' });
+        return arm.model();
+      `;
+      const r = await inspectBomTool({ code: script });
+      if (!r.ok) throw new Error(r.error);
+      const motor = r.rows.find((row) => row.instancePaths.includes('motor_0'));
+      expect(motor).toMatchObject({
+        kind: 'purchased', process: null, processSource: null, quantity: 2, instancePaths: ['motor_0', 'motor_1'],
+      });
+      expect(motor!.catalog).toBeUndefined();
+      // A purchased part has no density source by design: no material warning.
+      expect(r.diagnostics.some((d) => d.code === 'bom.material.unassigned')).toBe(false);
+      const bracket = r.rows.find((row) => row.instancePaths.includes('bracket'));
+      expect(bracket).toMatchObject({ kind: 'fabricated', process: '3d-print', processSource: 'inferred' });
+
+      const csvLine = bomToCsv(r.rows).split('\n').find((line) => line.includes('motor_0;motor_1'));
+      const cells = csvLine!.split(',');
+      expect(cells[3]).toBe('purchased');
+      // process column (index 14) is empty, never an assumed cnc / 3d-print.
+      expect(cells[14]).toBe('');
+    }, 60000);
+
+    it('marks a catalog part and a declared COTS part both purchased', async () => {
+      const script = `
+        const arm = assembly('demo');
+        const screw = await lib.fetchPart('iso-4762-m2x4');
+        arm.part('screw_0', screw, { at: [0, 0, 0] });
+        arm.part('oled', box(27, 27, 4), { at: [0, 30, 0], process: 'purchased' });
+        return arm.model();
+      `;
+      const r = await inspectBomTool({ code: script });
+      if (!r.ok) throw new Error(r.error);
+      expect(r.rows).toHaveLength(2);
+      for (const row of r.rows) {
+        expect(row.kind).toBe('purchased');
+        expect(row.process).toBeNull();
+        expect(row.processSource).toBeNull();
+      }
+      expect(r.rows.find((row) => row.name === 'screw_0')?.catalog?.id).toBe('iso-4762-m2x4');
+      expect(r.rows.find((row) => row.name === 'oled')?.catalog).toBeUndefined();
+    }, 60000);
+
+    it('keeps purchased and fabricated instances of one geometry as separate rows', async () => {
+      const script = `
+        const arm = assembly('demo');
+        arm.part('bought', box(10, 10, 10), { process: 'purchased' });
+        arm.part('made', box(10, 10, 10), { at: [20, 0, 0], process: 'cnc' });
+        arm.part('guessed', box(10, 10, 10), { at: [40, 0, 0] });
+        return arm.model();
+      `;
+      const r = await inspectBomTool({ code: script });
+      if (!r.ok) throw new Error(r.error);
+      const byName = new Map(r.rows.flatMap((row) => row.instancePaths.map((p) => [p, row] as const)));
+      expect(byName.get('bought')).toMatchObject({ kind: 'purchased', quantity: 1, process: null });
+      expect(byName.get('made')).toMatchObject({ kind: 'fabricated', process: 'cnc', processSource: 'declared' });
+      expect(byName.get('guessed')).toMatchObject({ kind: 'fabricated', process: '3d-print', processSource: 'inferred' });
+    }, 60000);
+  });
 });

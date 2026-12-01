@@ -25,6 +25,7 @@ import { kernelErrorToDiagnostic } from '../../script-runtime/kernelErrorToDiagn
 import { invalidArgsText } from '../../../shared/intent/invalidArgs';
 import type { BuiltModel } from '../../../modeling/buildModel';
 import type { Assembly } from '../../../modeling/capture/assembly';
+import type { FabProcess } from '../../../shared/fab';
 import type { ResolvedPart } from '../../../modeling/runtime/dfm/runDfmChecks';
 import type { CncSettings } from '../../../modeling/runtime/dfm/cncCheck';
 import { FDM_DEFAULTS, type DfmFdmMetadata } from '../../../shared/intent/dfmSpecRecord';
@@ -111,6 +112,8 @@ export interface DfmReviewOutput {
   sheetMetal?: { part: string; result: SheetMetalPartReport }[];
   /** Injection-molding reports (the dfmSpec moulding engine's report; part-local coordinates, with optional `@kc` face refs). */
   injectionMolding?: { part: string; result: MouldingPartReport }[];
+  /** Parts declared `assembly.part(..., { process: 'purchased' })`: bought, not made, so not reviewed. */
+  skippedPurchased?: string[];
   diagnostics: CompilerDiagnostic[];
   error?: string;
 }
@@ -225,7 +228,7 @@ function parseOptions(input: DfmReviewInput): ReviewOptions | DfmReviewOutput {
   };
 }
 
-function defaultProcessesForPart(process: '3d-print' | 'cnc' | 'sheet-cut' | undefined): DfmProcess[] {
+function defaultProcessesForPart(process: FabProcess | undefined): DfmProcess[] {
   switch (process) {
     case '3d-print': return ['fdm'];
     case 'cnc': return ['cnc'];
@@ -239,17 +242,22 @@ function resolvePartProcesses(
   scene: { assemblyName: string } | undefined,
   parts: ResolvedPart[],
   inputProcesses: DfmProcess[] | undefined,
-): { processesForPart: (part: ResolvedPart) => DfmProcess[]; reviewedProcesses: DfmProcess[] } {
+): { processesForPart: (part: ResolvedPart) => DfmProcess[]; reviewedProcesses: DfmProcess[]; purchased: Set<string> } {
   const assembly = scene === undefined
     ? undefined
     : (model.session.assemblies.get(scene.assemblyName) as Assembly | undefined);
   const declaredProcesses = new Map(assembly?.__parts().map(part => [part.name, part.process] as const) ?? []);
-  const processesForPart = (part: ResolvedPart): DfmProcess[] =>
-    inputProcesses ?? defaultProcessesForPart(declaredProcesses.get(part.name));
+  // A part declared `process: 'purchased'` is bought, not made: no process review applies.
+  const purchased = new Set([...declaredProcesses].filter(([, p]) => p === 'purchased').map(([name]) => name));
+  const processesForPart = (part: ResolvedPart): DfmProcess[] => {
+    const declared = declaredProcesses.get(part.name);
+    if (declared === 'purchased') return [];
+    return inputProcesses ?? defaultProcessesForPart(declared);
+  };
   const reviewedProcesses =
     inputProcesses ??
     PROCESSES.filter(process => parts.some(part => processesForPart(part).includes(process)));
-  return { processesForPart, reviewedProcesses };
+  return { processesForPart, reviewedProcesses, purchased };
 }
 
 function sheetSettingsFor(input: DfmReviewInput): SheetMetalSettings {
@@ -418,15 +426,15 @@ export async function dfmReviewTool(input: DfmReviewInput): Promise<DfmReviewOut
   const { scene, parts } = resolveParts(model);
   if (parts.length === 0) return invalid('code', '(no solid)', 'a script that returns a solid or an assembly');
 
-  const { processesForPart, reviewedProcesses } = resolvePartProcesses(model, scene, parts, input.processes);
+  const { processesForPart, reviewedProcesses, purchased } = resolvePartProcesses(model, scene, parts, input.processes);
+  const skippedPurchased = parts.filter(part => purchased.has(part.name)).map(part => part.name);
 
-  const fdmSettings = fdmSettingsFor(model, input, opts.buildDirection);
-  const reviews: { part: string; review: PartReview }[] = [];
-  const settings = { fdm: fdmSettings, mould: mouldSettingsFor(model, input, opts.pullDirection) };
-  for (const part of parts) {
-    const partOptions = { ...opts, processes: processesForPart(part) };
-    reviews.push({ part: part.name, review: await reviewPart(part, partOptions, settings, model) });
-  }
+  const settings = {
+    fdm: fdmSettingsFor(model, input, opts.buildDirection),
+    mould: mouldSettingsFor(model, input, opts.pullDirection),
+  };
+  const reviewed = parts.filter(part => !purchased.has(part.name));
+  const reviews = await reviewEachPart(reviewed, part => ({ ...opts, processes: processesForPart(part) }), settings, model);
   const checks = reviews.flatMap(r => r.review.checks);
   const fdm = perPart(reviews, r => r.fdm);
   const cnc = perPart(reviews, r => r.cnc);
@@ -446,8 +454,22 @@ export async function dfmReviewTool(input: DfmReviewInput): Promise<DfmReviewOut
     ...(cnc.length > 0 ? { cnc } : {}),
     ...(sheetMetal.length > 0 ? { sheetMetal } : {}),
     ...(injectionMolding.length > 0 ? { injectionMolding } : {}),
+    ...(skippedPurchased.length > 0 ? { skippedPurchased } : {}),
     diagnostics: [...evaluation.diagnostics, ...reviews.flatMap(r => r.review.diagnostics)],
   };
+}
+
+async function reviewEachPart(
+  parts: readonly ResolvedPart[],
+  optionsFor: (part: ResolvedPart) => ReviewOptions,
+  settings: { fdm: DfmFdmMetadata; mould: DfmMouldingMetadata },
+  model: BuiltModel,
+): Promise<{ part: string; review: PartReview }[]> {
+  const reviews: { part: string; review: PartReview }[] = [];
+  for (const part of parts) {
+    reviews.push({ part: part.name, review: await reviewPart(part, optionsFor(part), settings, model) });
+  }
+  return reviews;
 }
 
 function perPart<T>(reviews: { part: string; review: PartReview }[], pick: (r: PartReview) => T | undefined): { part: string; result: T }[] {
