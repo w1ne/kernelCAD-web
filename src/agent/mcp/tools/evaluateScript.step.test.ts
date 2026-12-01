@@ -97,3 +97,14 @@ it('serializes no BREP and leaves no step directory when no browser can render t
     expect(exportBREP).not.toHaveBeenCalled();
   } finally { exportBREP.mockRestore(); vi.unstubAllEnvs(); }
 });
+it.each(['', '   \n'])('refuses empty source with ok:false (server#979) %#', async (code) => {
+  const out = await evaluateScriptTool({ code });
+  expect(out.ok).toBe(false);
+  expect(out.diagnostics[0]).toMatchObject({ code: 'feature.invalid-args', severity: 'error' });
+});
+it('refuses a script that does not parse (server#982)', async () => {
+  const out = await evaluateScriptTool({ code: 'const a = assembly("x");\nreturn a.model(' });
+  expect(out.ok).toBe(false);
+  expect(out.diagnostics[0]).toMatchObject({ code: 'cli.script-exception', severity: 'error' });
+  expect(out.diagnostics[0]?.message).toMatch(/^SyntaxError: /);
+});

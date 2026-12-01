@@ -29,4 +29,14 @@ describe('verify physics diagnostic severity', () => {
     const result = await checkPhysicsTool({ code: 'assembly script' });
     expect(result).toMatchObject({ ok: true, source: 'local', mechanism: 'real', failures: [infoFinding] });
   });
+
+  it('reports a non-assembly script as invalid args, not an evaluation failure (server#979)', async () => {
+    vi.mocked(evaluateAndBuildScript).mockResolvedValueOnce({
+      evaluation: { exitCode: 0, diagnostics: [] },
+      model: { session: { assemblies: new Map() } },
+    } as unknown as Awaited<ReturnType<typeof evaluateAndBuildScript>>);
+    const result = await checkPhysicsTool({ code: 'return box(1, 1, 1);' });
+    expect(result).toMatchObject({ ok: false, errorCode: 'feature.invalid-args' });
+    expect((result as { error: string }).error).toMatch(/no assembly captured/);
+  });
 });

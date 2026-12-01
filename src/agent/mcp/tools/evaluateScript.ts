@@ -193,6 +193,8 @@ export async function evaluateScriptTool(
 ): Promise<EvaluateScriptOutput> {
   const kernelRejection = rejectUnavailableKernel(input.kernel);
   if (kernelRejection) return kernelRejection;
+  const emptyRejection = rejectEmptySource(input);
+  if (emptyRejection) return emptyRejection;
   if (input.dryRun) return evaluateDryRun(input);
 
   const before = capturePreviousStep();
@@ -316,6 +318,27 @@ function rejectUnavailableKernel(kernel: unknown): EvaluateScriptOutput | undefi
       featureHealth: [],
     };
   }
+}
+
+/** ok:false when inline `code` is empty or whitespace: there is no model to
+ *  evaluate, so the call must not report success (server#979). */
+function rejectEmptySource(input: EvaluateScriptInput): EvaluateScriptOutput | undefined {
+  if (input.file !== undefined || typeof input.code !== 'string' || input.code.trim() !== '') return undefined;
+  const diagnostics = withNextActions([{
+    target: 'export-occt',
+    code: 'feature.invalid-args',
+    severity: 'error',
+    message: 'evaluate_script: `code` is empty — pass the script source that builds and returns the model.',
+    hint: 'Pass the full script source in `code` (or a `file` path the server can read).',
+  }]);
+  return {
+    ok: false,
+    sceneSummary: unavailableSceneSummary(),
+    featureCount: 0,
+    diagnostics,
+    ...refuseEnvelope(false, diagnostics),
+    featureHealth: [],
+  };
 }
 
 type BuildOutcome = Awaited<ReturnType<typeof evaluateAndBuildScript>>;
