@@ -1,5 +1,8 @@
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { initOcct, OcctBackend } from '../../../src/kernel/backends/occt/occtBackend';
 import { clearActiveMcpSession } from '../../../src/agent/mcp/activeSession';
 import { reviewCadTool } from '../../../src/agent/mcp/tools/reviewCad';
 
@@ -224,6 +227,37 @@ describe('review_cad MCP tool', () => {
       expect(r.fitness?.blockingReasons.some((reason) => reason.code === 'assembly.mechanical.part-disconnected')).toBe(true);
       expect(r.suggestedRepairPrompt).toMatch(/assembly\.mechanical\.part-disconnected/);
     }
+  });
+
+  it('accepts a multi-solid imported PCB STEP placed as-is but checks it once edited (#967)', async () => {
+    // A KiCad/LabWired PCB STEP export is the board plus its headers and
+    // components as separate solids; the import is a faithful purchased
+    // assembly, not floating geometry the script authored.
+    const dir = mkdtempSync(join(tmpdir(), 'kcad-pcb-step-'));
+    const stepPath = join(dir, 'carrier-pcb.step');
+    const board = OcctBackend.box(76, 58, 1.6, false);
+    const header = OcctBackend.box(10, 2.5, 8.5, false).translate(60, 20, 10);
+    writeFileSync(stepPath, Buffer.from(await board.union(header).exportSTEPAsync()));
+
+    const r = await reviewCadTool({
+      includeInterference: false,
+      code: `
+        const pcb = (await lib.fromSTEP(${JSON.stringify(stepPath)})).translate(-10, 5, 8).color('#17694c');
+        const arm = assembly('pcb-import');
+        arm.part('base', box(90, 70, 4))
+          .connector('mount', { type: 'frame', origin: { kind: 'vec3', value: [0, 0, 4] } });
+        arm.part('carrier-pcb', pcb)
+          .connector('mount', { type: 'frame', origin: { kind: 'vec3', value: [0, 0, 0] } });
+        arm.part('edited-pcb', (await lib.fromSTEP(${JSON.stringify(stepPath)})).subtract(box(2, 2, 2).translate(1, 1, -0.2)))
+          .connector('mount', { type: 'frame', origin: { kind: 'vec3', value: [0, 0, 0] } });
+        arm.mate('pcb-fix', 'base.mount', 'carrier-pcb.mount', 'fastened');
+        arm.mate('edited-fix', 'base.mount', 'edited-pcb.mount', 'fastened');
+        return arm.model();
+      `,
+    });
+
+    const disconnected = r.diagnostics.filter((d) => d.code === 'assembly.mechanical.part-disconnected');
+    expect(disconnected.map((d) => (d as { partName?: string }).partName)).toEqual(['edited-pcb']);
   });
 
   it('passes a declared mechanical joint intent when actuator, shaft, support, and output are realized', async () => {
