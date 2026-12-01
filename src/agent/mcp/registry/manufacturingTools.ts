@@ -17,7 +17,7 @@ export const manufacturingToolEntries: ToolRegistryEntry[] = [
       name: 'dfm_review',
       description:
         'Use this when you need a manufacturability (DFM) report before printing, machining, bending (sheet metal) or injection molding a part: returns a three-state checklist, no dfmSpec(...) needed. ' +
-        "Pass { file | code } and optional processes: 'fdm' | 'cnc' | 'sheet-metal' | 'injection-molding' (default ['fdm', 'cnc']). " +
+        "Pass { file | code } and optional processes: 'fdm' | 'cnc' | 'sheet-metal' | 'injection-molding'. Without an override, declared part processes select fdm for '3d-print', cnc for 'cnc', and sheet-metal for 'sheet-cut'; parts with no declaration keep the ['fdm', 'cnc'] defaults. An explicit processes list applies to every part. " +
         'FDM 3D printing checks: fdm.overhangs (unsupported overhang steeper than max_overhang_deg, default 45° from vertical), fdm.bridging (bridges over max_bridge_mm, default 10), ' +
         'fdm.min-wall (walls under 2 × nozzle_mm, default 0.4 mm nozzle), fdm.min-hole (holes under 5 × nozzle), fdm.min-pin (warn), fdm.bed-fit (printer profile bed, default generic-fdm), fdm.bed-contact (warn). ' +
         'CNC 3-axis milling checks: cnc.undercuts (surface unreachable from approach_axes, default [\'+z\']; list several axes for several setups) and ' +
@@ -39,7 +39,7 @@ export const manufacturingToolEntries: ToolRegistryEntry[] = [
           processes: {
             type: 'array',
             items: { type: 'string', enum: ['fdm', 'cnc', 'sheet-metal', 'injection-molding'] },
-            description: "Processes to review. Default ['fdm', 'cnc'].",
+            description: "Override the process checks for every part. When omitted, declared assembly-part processes select fdm ('3d-print'), cnc, or sheet-metal ('sheet-cut'); undeclared parts and non-assembly models default to ['fdm', 'cnc'].",
           },
           nozzle_mm: { type: 'number', description: 'FDM nozzle diameter, mm. Default 0.4.' },
           max_overhang_deg: { type: 'number', description: 'FDM steepest printable overhang, degrees from vertical (0 = wall, 90 = flat ceiling). Default 45.' },

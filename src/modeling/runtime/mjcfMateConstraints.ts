@@ -84,6 +84,8 @@ function scalarCoordinate(mate: MateRecord): ScalarCoordinate | undefined {
   }
 }
 
+const pairKey = (a: string, b: string): string => [a, b].sort().join('\u0000');
+
 /**
  * Emit native collision exclusions for articulated mate pairs and ideal
  * gear meshes. A declared scalar equality already models a gear pair's
@@ -102,7 +104,7 @@ export function emitContactBlock(
   const seen = new Set<string>();
   const lines: string[] = [];
   const exclude = (a: string, b: string) => {
-    const key = [a, b].sort().join('\u0000');
+    const key = pairKey(a, b);
     if (a === b || seen.has(key)) return;
     seen.add(key);
     lines.push(`    <exclude body1="${escapeXml(a)}" body2="${escapeXml(b)}"/>`);
@@ -115,6 +117,34 @@ export function emitContactBlock(
 }
 
 type AddContactExclusion = (a: string, b: string) => void;
+
+/**
+ * Part pairs that the exported MJCF deliberately excludes from contact
+ * because they share a rigid group or sit on opposite sides of a moving
+ * mate. Contact-dynamics requirements must not claim a negative
+ * measurement for any of these pairs. Names outside `parts` are dropped.
+ */
+export function mateExcludedContactPairs(
+  parts: readonly { readonly name: string }[],
+  mates: readonly MateRecord[],
+): Set<string> {
+  const names = new Set(parts.map((part) => part.name));
+  const excluded = new Set<string>();
+  appendMateExclusions(mates, rigidGroups(mates), (a, b) => {
+    if (a !== b && names.has(a) && names.has(b)) excluded.add(pairKey(a, b));
+  });
+  return excluded;
+}
+
+/** Whether the exported MJCF contact policy suppresses contact between these parts. */
+export function isMateExcludedContactPair(
+  parts: readonly { readonly name: string }[],
+  mates: readonly MateRecord[],
+  a: string,
+  b: string,
+): boolean {
+  return mateExcludedContactPairs(parts, mates).has(pairKey(a, b));
+}
 
 function appendMateExclusions(
   mates: readonly MateRecord[],

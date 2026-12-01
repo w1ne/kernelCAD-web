@@ -75,6 +75,7 @@ import { buildMateTree, type MateTree } from './mjcfMateTree';
 import { escapeXml, fmtNum, sanitizeJointName } from './mjcfXmlFormat';
 
 export { buildMateTree };
+export { isMateExcludedContactPair, mateExcludedContactPairs } from './mjcfMateConstraints';
 export type { MateTree };
 
 const MM_TO_M = 1e-3;

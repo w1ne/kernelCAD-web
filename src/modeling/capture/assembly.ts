@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
 import { Scene } from '../validation/scene';
 import type { MateCouplingRecord } from '../mates/coupledPoses';
-import type { MateRecord } from '../mates/mate';
+import { resolveMateRecordLimits, type MateRecord } from '../mates/mate';
 import type { MateType } from '../mates/mateTypes';
 import type {
   TendonOptions,
@@ -301,7 +301,7 @@ export class Assembly {
    * `Scene.mates`, but without forcing a `makeScene` round-trip. Not public.
    */
   __mates(): readonly MateRecord[] {
-    return this.state.mates;
+    return this.state.mates.map((mate) => resolveMateRecordLimits(mate, this.state.session.paramTable));
   }
 
   __mateCouplings(): readonly MateCouplingRecord[] {

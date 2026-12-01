@@ -86,7 +86,7 @@ export async function checkPhysicsTool(input: CheckPhysicsInput): Promise<CheckP
     ? await checkMechanismTruth(arm)
     : await checkMechanismTruth(arm, { physicsCheck: true, physicsSessionFactory: loadMujocoSession });
   return {
-    ok: verdict.mechanism === 'real' && verdict.failures.length === 0,
+    ok: verdict.mechanism === 'real' && !verdict.failures.some(failure => failure.severity === 'error'),
     source: 'local',
     mechanism: verdict.mechanism,
     failures: verdict.failures,

@@ -5,7 +5,7 @@ import { invalidArgs } from '../../shared/intent/invalidArgs';
 import { formatScalarForError } from '../../shared/intent/types';
 import type { FeatureId, Vec3 } from '../../shared/intent/types';
 import type { Connector } from '../mates/connector';
-import { parseConnectorRef } from '../mates/mate';
+import { parseConnectorRef, resolveMateRecordLimits } from '../mates/mate';
 import { currentValue, toParam } from '../../shared/runtime/editableHelpers';
 import { isParamRef, type Editable } from '../../shared/runtime/paramRef';
 import { Transform } from '../../shared/runtime/se3';
@@ -312,9 +312,13 @@ export function buildMateMetadata(state: AssemblyState): import('./captureSessio
   const encodedMates: import('./captureSession').EncodedMateRecord[] = state.mates.map((m) => {
     // Slice 2C: round-trip limit ranges through the encoded record so the
     // Studio's JointsTab can render limit marks on slider tracks.
+    const encodeRange = (range: readonly [Editable<number>, Editable<number>] | undefined, unit: 'deg' | 'mm') =>
+      range === undefined ? undefined : [toParam(range[0], unit), toParam(range[1], unit)] as const;
+    const limitsDeg = encodeRange(m.limitParams?.limitsDeg ?? m.limitsDeg, 'deg');
+    const limitsMm = encodeRange(m.limitParams?.limitsMm ?? m.limitsMm, 'mm');
     const limits = {
-      ...(m.limitsDeg !== undefined ? { limitsDeg: m.limitsDeg } : {}),
-      ...(m.limitsMm !== undefined ? { limitsMm: m.limitsMm } : {}),
+      ...(limitsDeg !== undefined ? { limitsDeg } : {}),
+      ...(limitsMm !== undefined ? { limitsMm } : {}),
     };
     if (m.pose === undefined) {
       return { name: m.name, a: m.a, b: m.b, type: m.type, ...limits };
@@ -434,7 +438,9 @@ export function makeScene(
     },
     (op) => session.assemblyExport(sceneFeatureId, op),
     sceneFeatureId,
-    state.mates.length > 0 ? [...state.mates] : undefined,
+    state.mates.length > 0
+      ? state.mates.map((mate) => resolveMateRecordLimits(mate, session.paramTable))
+      : undefined,
     warnings,
     state.tendons.length > 0 ? [...state.tendons] : undefined,
     deferredValidationDiagnostics,

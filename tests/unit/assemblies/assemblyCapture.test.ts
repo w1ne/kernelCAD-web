@@ -113,7 +113,10 @@ describe('assembly capture contract', () => {
               paramRef: 'stroke',
             }),
           },
-          limitsMm: [0, 20],
+          limitsMm: [
+            expect.objectContaining({ evaluated: 0 }),
+            expect.objectContaining({ evaluated: 20 }),
+          ],
         },
       ],
     });

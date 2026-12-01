@@ -37,8 +37,8 @@ type EncodedMate = {
   b: string;
   type: MateType;
   pose?: EncodedPose;
-  limitsDeg?: readonly [number, number];
-  limitsMm?: readonly [number, number];
+  limitsDeg?: readonly [Param, Param];
+  limitsMm?: readonly [Param, Param];
 };
 
 /** `[inputKey, backend]` pairs for the `part_*` inputs, in numeric key order. */
@@ -489,8 +489,8 @@ function applyModelMateFk(
     a: m.a,
     b: m.b,
     type: m.type,
-    ...(m.limitsDeg !== undefined ? { limitsDeg: m.limitsDeg } : {}),
-    ...(m.limitsMm !== undefined ? { limitsMm: m.limitsMm } : {}),
+    ...(m.limitsDeg !== undefined ? { limitsDeg: m.limitsDeg.map((value) => value.evaluated) as [number, number] } : {}),
+    ...(m.limitsMm !== undefined ? { limitsMm: m.limitsMm.map((value) => value.evaluated) as [number, number] } : {}),
   }));
   const expandedMatePoses = expandCoupledPoses(mates, mateCouplings, matePoses);
   args.onResolved?.(resolvedParts, mates, expandedMatePoses);
@@ -862,8 +862,8 @@ function applySolvedMateFk(
     a: m.a,
     b: m.b,
     type: m.type,
-    ...(m.limitsDeg !== undefined ? { limitsDeg: m.limitsDeg } : {}),
-    ...(m.limitsMm !== undefined ? { limitsMm: m.limitsMm } : {}),
+    ...(m.limitsDeg !== undefined ? { limitsDeg: m.limitsDeg.map((value) => value.evaluated) as [number, number] } : {}),
+    ...(m.limitsMm !== undefined ? { limitsMm: m.limitsMm.map((value) => value.evaluated) as [number, number] } : {}),
   }));
   const expandedMatePoses = expandCoupledPoses(mates, mateCouplings, matePoses);
   args.onResolved?.(resolvedParts, mates, expandedMatePoses);

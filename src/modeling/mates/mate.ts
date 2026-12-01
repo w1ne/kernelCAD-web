@@ -10,6 +10,10 @@
 // `Assembly.model()` / `Assembly.solvedModel()`.
 
 import type { Editable } from '../../shared/runtime/paramRef';
+import { isParamRef } from '../../shared/runtime/paramRef';
+import { currentValue } from '../../shared/runtime/editableHelpers';
+import type { ParamTable } from '../../shared/runtime/paramTable';
+import { invalidArgs } from '../../shared/intent/invalidArgs';
 import type { ClevisStructuralModel } from '../joints/types';
 import type { FastenerHandedness, FitKind, ToolEnvelope } from '../runtime/assemblyFastener';
 import type { Vec3 } from '../../shared/intent/types';
@@ -31,6 +35,13 @@ export type MatePose =
   | [Editable<number>, Editable<number>, Editable<number>];
 
 export type MateLimitRange = readonly [number, number];
+/** Authored mate limits may stay symbolic until the active ParamTable resolves them. */
+export type MateLimitInputRange = readonly [Editable<number>, Editable<number>];
+
+export interface MateLimitParams {
+  readonly limitsDeg?: MateLimitInputRange;
+  readonly limitsMm?: MateLimitInputRange;
+}
 
 export interface MateCapacityEnvelope {
   readonly maxResultantForceN: number;
@@ -103,6 +114,8 @@ export interface MateRecord {
   readonly limitsDeg?: MateLimitRange;
   /** Linear scalar pose limits in mm for prismatic mates. */
   readonly limitsMm?: MateLimitRange;
+  /** Original symbolic values retained for solve, kinematics and Studio relowering. */
+  readonly limitParams?: MateLimitParams;
   /** Declared resultant rating; comparison against it is not structural proof. */
   readonly capacity?: MateCapacity;
   /** @deprecated legacy manual-load API */
@@ -135,6 +148,51 @@ export interface MateRecord {
   readonly aConfiguration?: { readonly source: string; readonly name: string };
   /** Configuration of the part that owns connector `b`, when it has one. */
   readonly bConfiguration?: { readonly source: string; readonly name: string };
+}
+
+function resolveLimitRange(
+  mateName: string,
+  field: 'limitsDeg' | 'limitsMm',
+  values: MateLimitInputRange,
+  table: ParamTable,
+): MateLimitRange {
+  const min = currentValue(values[0], table);
+  const max = currentValue(values[1], table);
+  if (!Number.isFinite(min) || !Number.isFinite(max) || min > max) {
+    invalidArgs({
+      api: `arm.mate('${mateName}', ...)`,
+      path: `opts.${field}`,
+      got: [min, max],
+      requires: 'a finite [min, max] range with min <= max at the current parameter values',
+      example: field === 'limitsDeg'
+        ? "arm.mate('hinge', 'base.pin', 'lid.pin', 'revolute', { limitsDeg: [0, swing] })"
+        : "arm.mate('slide', 'base.rail', 'carriage.rail', 'prismatic', { limitsMm: [0, travel] })",
+      hintSlug: 'invalid-args.assembly.mate-invalid-limits',
+    });
+  }
+  return [min, max];
+}
+
+/** Return a numeric view for consumers while the stored record retains refs. */
+export function resolveMateRecordLimits(mate: MateRecord, table: ParamTable): MateRecord {
+  if (mate.limitParams === undefined) return mate;
+  const { limitParams: _refs, ...record } = mate;
+  const limitsDeg = _refs.limitsDeg === undefined
+    ? mate.limitsDeg
+    : resolveLimitRange(mate.name, 'limitsDeg', _refs.limitsDeg, table);
+  const limitsMm = _refs.limitsMm === undefined
+    ? mate.limitsMm
+    : resolveLimitRange(mate.name, 'limitsMm', _refs.limitsMm, table);
+  return {
+    ...record,
+    ...(limitsDeg !== undefined ? { limitsDeg } : {}),
+    ...(limitsMm !== undefined ? { limitsMm } : {}),
+  };
+}
+
+/** True when a range contains at least one symbolic ParamRef. */
+export function hasParametricLimit(values: MateLimitInputRange): boolean {
+  return values.some(isParamRef);
 }
 
 export function parseConnectorRef(ref: string): { partName: string; connectorName: string } {

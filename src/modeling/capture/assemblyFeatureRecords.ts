@@ -56,8 +56,8 @@ export interface EncodedMateRecord {
   readonly pose?:
     | { kind: 'scalar'; value: Param }
     | { kind: 'ball'; value: [Param, Param, Param] };
-  readonly limitsDeg?: readonly [number, number];
-  readonly limitsMm?: readonly [number, number];
+  readonly limitsDeg?: readonly [Param, Param];
+  readonly limitsMm?: readonly [Param, Param];
 }
 
 export interface MateCouplingRecord {

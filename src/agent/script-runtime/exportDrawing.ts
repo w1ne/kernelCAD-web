@@ -195,19 +195,33 @@ function resolvePdfTargetMetadata(
       };
     }
   }
+  const arm = firstAssemblyOrUndefined(assemblies);
   return {
-    pdf,
-    material: pdf.material ?? sharedAssemblyMaterial(firstAssemblyOrUndefined(assemblies)),
+    pdf: assemblyDrawingDefaults(pdf, arm),
+    material: pdf.material ?? assemblyMaterialSummary(arm),
   };
 }
 
-/** The material every assembly part declares, when they all declare the same one. */
-function sharedAssemblyMaterial(arm: Assembly | undefined): string | undefined {
+/** Fill whole-assembly title fields from the assembly name without replacing authored values. */
+function assemblyDrawingDefaults(pdf: PdfDrawingOptions, arm: Assembly | undefined): PdfDrawingOptions {
+  if (arm === undefined) return pdf;
+  return {
+    ...pdf,
+    ...(pdf.title === undefined ? { title: arm.name } : {}),
+    ...(pdf.partName === undefined ? { partName: arm.name } : {}),
+    ...(pdf.modelName === undefined ? { modelName: arm.name } : {}),
+  };
+}
+
+/** The shared material when every part declares the same one; otherwise state that the assembly mixes materials. */
+function assemblyMaterialSummary(arm: Assembly | undefined): string | undefined {
   if (arm === undefined) return undefined;
   const names = new Set(arm.__parts().map(p => p.material));
-  if (names.size !== 1) return undefined;
-  const [only] = names;
-  return only;
+  if (names.size === 1) {
+    const [only] = names;
+    return only;
+  }
+  return [...names].some(name => name !== undefined) ? 'Multiple materials' : undefined;
 }
 
 async function renderDrawingSheet(

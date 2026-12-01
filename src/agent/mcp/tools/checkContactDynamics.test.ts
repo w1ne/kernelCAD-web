@@ -22,6 +22,16 @@ arm.mate('drive', 'base.drive', 'driver.drive', 'revolute', { dampingNmmsPerDeg:
 arm.mate('passive', 'base.guide', 'follower.guide', 'prismatic', { stiffnessNPerMm: 0.01, dampingNsPerMm: 0.00001 });
 return arm.model();
 `;
+const directlyMatedContactCode = `
+const arm = assembly('directly-mated-contact');
+const axis = (origin, direction) => ({ type: 'axis', origin: { kind: 'vec3', value: origin }, axis: direction });
+const base = box(30, 30, 10, true);
+const slider = box(8, 8, 8, true);
+arm.part('Base', base).collision([base]).connector('rail', axis([0, 0, 0], [1, 0, 0]));
+arm.part('Slider', slider).collision([slider]).connector('rail', axis([0, 0, 0], [1, 0, 0]));
+arm.mate('travel', 'Base.rail', 'Slider.rail', 'prismatic', { limitsMm: [0, 12] });
+return arm.model();
+`;
 const dynamics = {
     steps: 1000, dt_seconds: 0.0005, efforts: { drive: 0.01 },
     contact_model: { friction: [1, 0.005, 0.0001], solref: [0.002, 1], solimp: [0.99, 0.999, 0.001] },
@@ -73,5 +83,14 @@ describe('CAD contact dynamics MCP path', () => {
         expect(result.pairs[0].peakNormalForceN).toBeGreaterThan(0.01);
         expect(result.finalJoints.find(j => j.kind === 'slide')?.appliedEffort).toBe(0);
         expect(Math.abs(result.finalJoints.find(j => j.kind === 'slide')!.position)).toBeGreaterThan(0.001);
+    }, 60000);
+
+    it('fails closed with a domain diagnostic for a requested pair excluded by a direct mate', async () => {
+        const result = await callMcpTool('verify', { check: 'physics', code: directlyMatedContactCode,
+            dynamics: { steps: 2, dt_seconds: 0.002, efforts: { travel: 1 },
+                pairs: [{ bodies: ['Slider', 'Base'], min_episodes: 1, max_penetration_mm: 1 }] } }) as CheckContactDynamicsOutput;
+        expect(result).toMatchObject({ ok: false, source: 'local', mode: 'contact-dynamics',
+            errorCode: 'mechanism.contact-pair-excluded',
+            error: "Requested contact pair 'Slider' / 'Base' is excluded by the mate contact policy, so its contact cannot be measured." });
     }, 60000);
 });
