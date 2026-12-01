@@ -72,6 +72,12 @@ interface Boundary {
   readonly clear: number;
 }
 
+/** A bisection position whose pair states were measured. */
+interface RefinedPoint {
+  readonly value: number;
+  readonly state: PairState;
+}
+
 interface Worst {
   hit: PairHit;
   value: number;
@@ -119,10 +125,18 @@ export async function refineWalk<S>(
     noteUnknown(s, s.value);
   }
 
-  const { boundaries, refinementSamples } = await refineBrackets(samples, measure, rounds, noteHits, noteUnknown);
+  // Bisecting one pair's bracket measures every pair at that position, so it
+  // can find another pair's overlap between two samples where it was clear.
+  const refined: RefinedPoint[] = [];
+  const measureAndKeep: MeasureAt<S> = async (value, seed) => {
+    const measured = await measure(value, seed);
+    if (measured !== undefined) refined.push({ value, state: measured.state });
+    return measured;
+  };
+  const { boundaries, refinementSamples } = await refineBrackets(samples, measureAndKeep, rounds, noteHits, noteUnknown);
 
   const overlaps = [...worst].map(([key, w]) =>
-    overlapPair(joint, names.get(key)!, w, stretchesFor(key, samples, boundaries.get(key), step)));
+    overlapPair(joint, names.get(key)!, w, stretchesFor(key, samples, boundaries.get(key), step, refined)));
   overlaps.sort((x, y) => y.worstVolumeMm3 - x.worstVolumeMm3);
 
   const values = samples.map((s) => s.value);
@@ -270,14 +284,15 @@ function overlapPair(
   };
 }
 
-/** Contiguous overlap runs over the walk samples, with refined ends. A
- *  bisection hit between two clear samples cannot happen (no state change),
- *  so runs are read from the samples alone. */
+/** Contiguous overlap runs over the walk samples, with refined ends, plus
+ *  runs found only by another pair's bisection between two clear samples.
+ *  Stretches are in walk order. */
 function stretchesFor<S>(
   key: string,
   samples: ReadonlyArray<WalkSample<S>>,
   bounds: ReadonlyMap<number, Boundary> | undefined,
   step: number,
+  refined: ReadonlyArray<RefinedPoint>,
 ): SweptOverlapStretch[] {
   const out: SweptOverlapStretch[] = [];
   let i = 0;
@@ -300,6 +315,51 @@ function stretchesFor<S>(
       endsAtLastSample: last === samples.length - 1,
     });
     i++;
+  }
+  out.push(...refinementOnlyStretches(key, samples, refined));
+  const origin = samples[0]?.value ?? 0;
+  return out.sort((x, y) => Math.abs(x.start - origin) - Math.abs(y.start - origin));
+}
+
+/** Overlap runs of `key` inside a step where both samples measured it clear.
+ *  Each end's resolution is the distance to the nearest position on that
+ *  side where the pair was measured clear. */
+function refinementOnlyStretches<S>(
+  key: string,
+  samples: ReadonlyArray<WalkSample<S>>,
+  refined: ReadonlyArray<RefinedPoint>,
+): SweptOverlapStretch[] {
+  const out: SweptOverlapStretch[] = [];
+  const measuredClear = (s: PairState) =>
+    s.unknownReason === undefined && !s.unknownPairs.has(key) && !s.hits.has(key);
+  for (let i = 0; i + 1 < samples.length; i++) {
+    const lo = samples[i];
+    const hi = samples[i + 1];
+    if (!measuredClear(lo) || !measuredClear(hi)) continue;
+    const span = hi.value - lo.value;
+    const inner = refined
+      .map((p) => ({ ...p, t: (p.value - lo.value) / span }))
+      .filter((p) => p.t > 0 && p.t < 1)
+      .filter((p) => p.state.unknownReason === undefined && !p.state.unknownPairs.has(key));
+    if (!inner.some((p) => p.state.hits.has(key))) continue;
+    const points = [
+      { value: lo.value, t: 0, hit: false },
+      ...inner.map((p) => ({ value: p.value, t: p.t, hit: p.state.hits.has(key) })),
+      { value: hi.value, t: 1, hit: false },
+    ].sort((x, y) => x.t - y.t);
+    for (let j = 1; j < points.length - 1; j++) {
+      if (!points[j].hit) continue;
+      const first = j;
+      while (points[j + 1].hit) j++;
+      out.push({
+        start: points[first].value,
+        end: points[j].value,
+        startResolution: Math.abs(points[first].value - points[first - 1].value),
+        endResolution: Math.abs(points[j + 1].value - points[j].value),
+        startsAtFirstSample: false,
+        endsAtLastSample: false,
+      });
+    }
   }
   return out;
 }
