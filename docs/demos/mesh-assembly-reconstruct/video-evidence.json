@@ -1,0 +1,36 @@
+{
+  "invocation": "node --import tsx docs/demos/mesh-assembly-reconstruct/make-demo.mts",
+  "settings": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "secondsPerScene": 4,
+    "scenes": 4,
+    "codec": "H.264 libx264",
+    "crf": 26,
+    "pixelFormat": "yuv420p",
+    "audio": false
+  },
+  "media": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1"
+      }
+    ],
+    "format": {
+      "duration": "16.041667",
+      "size": "127104"
+    }
+  },
+  "videoSha256": "bad2e84bcebb47b864112c0f886fc1d7411734c4f09cf5067f0a0b899a0c27ae",
+  "posterSha256": "7cc06dfc88b54c63f5974722008881b91fb6aed3a475aa980e62669fde6005f6",
+  "scope": "Local mesh_to_features({ assembly: true }) and OCCT recompute on Blender 4.0.2 OBJ exports; no simulation, deployment or hardware acceptance.",
+  "simulationRun": false,
+  "deployed": false,
+  "hardwareAccepted": false
+}
