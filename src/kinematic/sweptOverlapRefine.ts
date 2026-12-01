@@ -305,8 +305,8 @@ function stretchesFor<S>(
     const first = i;
     while (i + 1 < samples.length && samples[i + 1].hits.has(key)) i++;
     const last = i;
-    const start = stretchEnd(samples[first].value, first === 0, bounds?.get(first - 1), step);
-    const end = stretchEnd(samples[last].value, last === samples.length - 1, bounds?.get(last), step);
+    const start = stretchEnd(key, samples, first, -1, bounds?.get(first - 1), step);
+    const end = stretchEnd(key, samples, last, 1, bounds?.get(last), step);
     const run: SweptOverlapStretch = {
       start: start.value,
       end: end.value,
@@ -314,6 +314,8 @@ function stretchesFor<S>(
       endResolution: end.resolution,
       startsAtFirstSample: first === 0,
       endsAtLastSample: last === samples.length - 1,
+      ...(start.unbounded ? { startUnbounded: true as const } : {}),
+      ...(end.unbounded ? { endUnbounded: true as const } : {}),
     };
     out.push(...splitAtRefinedClear(key, samples.slice(first, last + 1), refined, run));
     i++;
@@ -358,11 +360,24 @@ function splitAtRefinedClear<S>(
       end: atEnd ? outer.end : points[j].value,
       startResolution: atStart ? outer.startResolution : Math.abs(points[first].value - points[first - 1].value),
       endResolution: atEnd ? outer.endResolution : Math.abs(points[j + 1].value - points[j].value),
-      startsAtFirstSample: atStart && outer.startsAtFirstSample,
-      endsAtLastSample: atEnd && outer.endsAtLastSample,
+      ...outerEndFlags(outer, atStart, atEnd),
     });
   }
   return out;
+}
+
+/** Walk-end flags a split piece keeps only where it shares the run's end. */
+function outerEndFlags(
+  outer: SweptOverlapStretch,
+  atStart: boolean,
+  atEnd: boolean,
+): Pick<SweptOverlapStretch, 'startsAtFirstSample' | 'endsAtLastSample' | 'startUnbounded' | 'endUnbounded'> {
+  return {
+    startsAtFirstSample: atStart && outer.startsAtFirstSample,
+    endsAtLastSample: atEnd && outer.endsAtLastSample,
+    ...(atStart && outer.startUnbounded ? { startUnbounded: true as const } : {}),
+    ...(atEnd && outer.endUnbounded ? { endUnbounded: true as const } : {}),
+  };
 }
 
 /** Overlap runs of `key` inside a step where both samples measured it clear.
@@ -409,14 +424,28 @@ function refinementOnlyStretches<S>(
 }
 
 /** One stretch end: the walk end itself, the refined bracket, or the
- *  overlapping sample with one step of doubt when no bracket was refined. */
-function stretchEnd(
-  sampled: number,
-  atWalkEnd: boolean,
+ *  overlapping sample with one step of doubt when no bracket was refined.
+ *  Neighbours that did not measure `key` (unknown pose or failed pair
+ *  check) are not clear: the doubt reaches the nearest sample past them
+ *  that measured the pair, or the walk end, which is then `unbounded`. */
+function stretchEnd<S>(
+  key: string,
+  samples: ReadonlyArray<WalkSample<S>>,
+  index: number,
+  dir: 1 | -1,
   bound: Boundary | undefined,
   step: number,
-): { value: number; resolution: number } {
-  if (atWalkEnd) return { value: sampled, resolution: 0 };
-  if (bound === undefined) return { value: sampled, resolution: Math.abs(step) };
-  return { value: bound.hit, resolution: Math.abs(bound.hit - bound.clear) };
+): { value: number; resolution: number; unbounded?: boolean } {
+  const sampled = samples[index].value;
+  let next = index + dir;
+  if (next < 0 || next >= samples.length) return { value: sampled, resolution: 0 };
+  if (bound !== undefined) return { value: bound.hit, resolution: Math.abs(bound.hit - bound.clear) };
+  if (measuresPair(samples[next], key)) return { value: sampled, resolution: Math.abs(step) };
+  while (next + dir >= 0 && next + dir < samples.length && !measuresPair(samples[next], key)) next += dir;
+  const resolution = Math.abs(samples[next].value - sampled);
+  return measuresPair(samples[next], key) ? { value: sampled, resolution } : { value: sampled, resolution, unbounded: true };
+}
+
+function measuresPair(state: PairState, key: string): boolean {
+  return state.unknownReason === undefined && !state.unknownPairs.has(key);
 }

@@ -134,9 +134,11 @@ describe('refineWalk (#1680)', () => {
     expect(report.refinementSamples).toBe(8);
   });
 
-  it('lists an unmeasured position as unknown and leaves its bracket at one step', async () => {
+  it('lists an unmeasured position as unknown and widens the end past it', async () => {
     const unknownAt = (v: number) => v === 20;
-    const state = (v: number) => stateAt(v, 25, 60, unknownAt);
+    // The true start, 12, is outside the one-step bracket [20, 30]: the
+    // unmeasured position at 20 is not a clear position.
+    const state = (v: number) => stateAt(v, 12, 60, unknownAt);
     const { measure, calls } = measureFor(state);
     const report = await refineWalk('slide', 10, walk([0, 10, 20, 30, 40], state), measure, 4);
     expect(report.unknown).toEqual([
@@ -146,7 +148,40 @@ describe('refineWalk (#1680)', () => {
     expect(calls).toEqual([]);
     const [s] = report.overlaps[0].stretches;
     expect(s.start).toBe(30);
-    expect(s.startResolution).toBe(10);
+    expect(s.startResolution).toBe(20);
+    expect(s.start - s.startResolution).toBeLessThanOrEqual(12);
+    expect(s.startUnbounded).toBeUndefined();
+  });
+
+  it('marks a stretch end unbounded when the walk stops at an unreached pose', async () => {
+    const state = (v: number) => stateAt(v, 15, 60);
+    const { measure, calls } = measureFor(state);
+    const samples: WalkSample<number>[] = [
+      ...walk([0, 10, 20, 30], state),
+      { value: 40, seed: 40, hits: new Map(), unknownPairs: new Map(), unknownReason: 'joint closure could not reach the sampled pose' },
+    ];
+    const report = await refineWalk('slide', 10, samples, measure, 3);
+    const [s] = report.overlaps[0].stretches;
+    expect(s.end).toBe(30);
+    expect(s.endsAtLastSample).toBe(false);
+    expect(s.endUnbounded).toBe(true);
+    expect(s.endResolution).toBe(10);
+    expect(s.startUnbounded).toBeUndefined();
+    expect(s.startResolution).toBeCloseTo(10 / 8, 9);
+    expect(calls).toHaveLength(3);
+  });
+
+  it('marks a stretch start unbounded when no earlier position measured the pair', async () => {
+    const unknownAt = (v: number) => v <= 10;
+    const state = (v: number) => stateAt(v, -5, 25, unknownAt);
+    const { measure } = measureFor(state);
+    const report = await refineWalk('slide', 10, walk([0, 10, 20, 30], state), measure, 3);
+    const [s] = report.overlaps[0].stretches;
+    expect(s.start).toBe(20);
+    expect(s.startsAtFirstSample).toBe(false);
+    expect(s.startUnbounded).toBe(true);
+    expect(s.startResolution).toBe(20);
+    expect(s.endUnbounded).toBeUndefined();
   });
 
   it('records an unmeasured bisection step and stops refining that bracket', async () => {
