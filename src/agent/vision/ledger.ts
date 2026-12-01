@@ -39,7 +39,8 @@ export type AssumptionEvidenceSource =
   | 'mesh';
 
 /** Classification of how a fact was established. */
-export type AssumptionKind = 'visible' | 'inferred' | 'assumed' | 'missing';
+/** `measured`: a value read between inputs (e.g. two mesh parts) and reported, never turned into a constraint. */
+export type AssumptionKind = 'visible' | 'inferred' | 'assumed' | 'missing' | 'measured';
 
 /** Resolution state of a ledger fact. */
 export type AssumptionResolution = 'confirmed' | 'overridden' | 'open';

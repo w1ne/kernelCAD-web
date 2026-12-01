@@ -36,7 +36,19 @@ const meshToFeaturesToolEntry: ToolRegistryEntry = {
       'unmatchedRegions (reference.mesh.freeform-region-unmatched), never silently dropped. The ledger ' +
       'uses fact ids equal to param names, so resolve_assumptions on the written ' +
       '<out>.ledger.json yields paramOverrides for set_param. Pass { out } to write the script and ' +
-      'ledger; the mesh itself is never modified.',
+      'ledger; the mesh itself is never modified. Pass { assembly: true } for a multi-object export ' +
+      '(OBJ o/g objects, 3MF build items with their transforms, every STEP solid): each object is ' +
+      'rebuilt on its own and the result is ONE assembly() script with one named part per object at ' +
+      'its source placement. A faithful part keeps its features with params prefixed by the part name ' +
+      '(plate_hole1Diameter); any other part is loaded from <out-stem>.parts/<name>.stl with ' +
+      'lib.fromSTL and flagged reconstruct.assembly.part-unsupported — no features are invented. ' +
+      'Returns parts [{ name, status: parametric | mesh-fallback, fidelity, features, reason }], ' +
+      'relationships (coaxial with radial clearance, planar-contact, clearance with min distance, ' +
+      'interference flag and overlap volume) — measured, never turned into mates — and fidelity ' +
+      '{ verdict: faithful only when every part is parametric and faithful, else partial; worst-part ' +
+      'IoU and deviation }. A coaxial hole/round fit with positive clearance between two parametric ' +
+      'parts gets a shared fitNClearance param so editing the hole diameter regenerates the round part. ' +
+      'A single-object input with assembly is refused with reconstruct.assembly.single-object.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -56,6 +68,11 @@ const meshToFeaturesToolEntry: ToolRegistryEntry = {
         max_passes: { type: 'number', description: 'Refinement passes, 1–4. Default 4; stops early at the first faithful pass.' },
         weld_tolerance_mm: { type: 'number', description: 'Vertex weld distance in mm. Default max(1e-4, 1e-6 × bbox diagonal).' },
         max_triangles: { type: 'number', description: 'Refuse meshes above this triangle count instead of stalling. Default 300000.' },
+        assembly: {
+          type: 'boolean',
+          description:
+            'Split a multi-object OBJ / 3MF / STEP into named parts and emit one assembly script (parametric parts plus lib.fromSTL fallbacks, measured relationships). Needs at least two objects. Default false.',
+        },
       },
     },
   },

@@ -53,6 +53,7 @@ import { SCRIPT_CODES } from './script';
 import { TUBE_CODES } from './tube';
 import { COLLAB_CODES } from './collab';
 import { LATTICE_CODES } from './lattice';
+import { RECONSTRUCT_CODES } from './reconstruct';
 
 export type { DiagnosticGroup, DiagnosticSeverityLevel, DiagnosticCodeSpec } from './types';
 
@@ -90,6 +91,7 @@ export const DIAGNOSTIC_REGISTRY = {
   ...LATTICE_CODES,
   ...CFD_CODES,
   ...FLIGHT_CODES,
+  ...RECONSTRUCT_CODES,
 } as const satisfies Record<string, DiagnosticCodeSpec>;
 
 export type DiagnosticCode = keyof typeof DIAGNOSTIC_REGISTRY;

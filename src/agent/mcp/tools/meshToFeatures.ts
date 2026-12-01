@@ -30,6 +30,7 @@ import { FILE_READ_CODE, fileReadErrorMessage } from '../../../shared/diagnostic
 import { runMcpScript } from '../runMcpScript';
 import { detectMeshFormat, isStepSource, MeshParseError, parseMeshBytes, type MeshFormat, type TriangleSoup } from '../../reconstruct/meshIO';
 import { stepBytesToSoup, type StepSourceReport } from './stepSoup';
+import { meshToFeaturesAssembly, type AssemblyResult } from './meshToFeaturesAssembly';
 import {
   reconstructFromSoup,
   type ReconstructEvaluator,
@@ -57,19 +58,25 @@ export interface MeshToFeaturesInput {
   weldToleranceMm?: number;
   /** Refuse meshes above this triangle count (default 300000) instead of stalling. */
   maxTriangles?: number;
+  /**
+   * Split the input into named objects (OBJ `o`/`g`, 3MF build items, STEP
+   * solids) and emit one assembly script: faithful parts as prefixed-param
+   * feature trees, other parts as lib.fromSTL facets, measured relationships.
+   */
+  assembly?: boolean;
 }
 
 /** Surface deviation is point-to-triangle per sample, so cost grows with the
  *  triangle count; past this budget the call fails fast with a decimation hint. */
 export const DEFAULT_MAX_MESH_TRIANGLES = 300_000;
 
-export type MeshToFeaturesOutput = ReconstructResult & {
+export type MeshToFeaturesOutput = (ReconstructResult & {
   written?: { script: string; ledger: string };
   /** Present for a STEP input: which solid was rebuilt and how finely its exact B-rep was tessellated. */
   source?: StepSourceReport;
-};
+}) | AssemblyResult;
 
-function fail(error: string, errorCode: CompilerDiagnostic['code']): MeshToFeaturesOutput {
+function fail(error: string, errorCode: CompilerDiagnostic['code']): ReconstructResult {
   return {
     ok: false,
     error,
@@ -181,7 +188,7 @@ export const occtReconstructionEvaluator: ReconstructEvaluator = async (script, 
   };
 };
 
-type Loaded<T> = T | { failure: MeshToFeaturesOutput };
+type Loaded<T> = T | { failure: ReconstructResult };
 
 async function readSourceBytes(input: MeshToFeaturesInput): Promise<Loaded<{ bytes: Uint8Array; name?: string }>> {
   if ((input.file === undefined) === (input.data === undefined)) {
@@ -214,7 +221,7 @@ async function loadSoup(
   }
 }
 
-function overBudget(triangles: number, budget: number, source: StepSourceReport | undefined): MeshToFeaturesOutput {
+function overBudget(triangles: number, budget: number, source: StepSourceReport | undefined): ReconstructResult {
   return fail(
     source
       ? `mesh_to_features: the STEP solid tessellated to ${triangles} triangles at ${source.tessellation.linearMm} mm, over the ${budget} budget. Raise maxTriangles; a part this detailed is usually outside what the prismatic rebuild can represent.`
@@ -244,6 +251,21 @@ async function writeOutputs(out: string, script: string, ledger: unknown): Promi
 export async function meshToFeaturesTool(input: MeshToFeaturesInput): Promise<MeshToFeaturesOutput> {
   const read = await readSourceBytes(input);
   if ('failure' in read) return read.failure;
+  if (input.assembly === true) {
+    if (input.solid !== undefined) return fail('mesh_to_features: `solid` picks one STEP solid; assembly mode rebuilds every solid, so pass one or the other.', 'cli.invalid-args');
+    return meshToFeaturesAssembly({
+      bytes: read.bytes,
+      fileName: read.name,
+      format: input.format,
+      out: input.out,
+      minIoU: input.minIoU,
+      maxDeviationMm: input.maxDeviationMm,
+      maxPasses: input.maxPasses,
+      weldToleranceMm: input.weldToleranceMm,
+      maxTriangles: input.maxTriangles ?? DEFAULT_MAX_MESH_TRIANGLES,
+      evaluate: occtReconstructionEvaluator,
+    });
+  }
   const loaded = await loadSoup(input, read.bytes, read.name);
   if ('failure' in loaded) return loaded.failure;
   const { soup, source } = loaded;
@@ -257,7 +279,7 @@ export async function meshToFeaturesTool(input: MeshToFeaturesInput): Promise<Me
     maxPasses: input.maxPasses,
     weldToleranceMm: input.weldToleranceMm,
   });
-  const out: MeshToFeaturesOutput = { ...result, ...(source ? { source } : {}), diagnostics: withNextActions(result.diagnostics) };
+  const out: ReconstructResult & { written?: { script: string; ledger: string }; source?: StepSourceReport } = { ...result, ...(source ? { source } : {}), diagnostics: withNextActions(result.diagnostics) };
   if (!result.ok || input.out === undefined) return out;
   const written = await writeOutputs(input.out, result.script, result.ledger);
   if ('failure' in written) return written.failure;

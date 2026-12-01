@@ -43,6 +43,7 @@ const ALLOWED_GROUPS = new Set([
   'collab',
   'cfd',
   'flight',
+  'reconstruct',
 ]);
 
 // Mirror of the well-formed-shape predicate from nextAction.test.ts so the
