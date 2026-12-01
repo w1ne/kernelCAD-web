@@ -282,6 +282,19 @@ function isSingleSolid(backend: ShapeBackend): boolean {
   }
 }
 
+const FILE_IMPORT_KINDS: ReadonlySet<string> = new Set(['importedStep', 'importedBrep', 'importedStl']);
+
+/** True when the part's shape is a file import (STEP/BREP/STL/native CAD)
+ *  that only had transforms or colours applied: those land on the import's
+ *  own record, so its kind is still the import kind. A configured-instance
+ *  clone is also `importedBrep` but carries no `sourcePath`, so authored
+ *  geometry parked that way is still checked. */
+function isUneditedFileImport(arm: Assembly, part: AssemblyPartStored): boolean {
+  const record = arm.__session().getRecords().find((r) => r.id === part.originalShape.id);
+  if (record === undefined || !FILE_IMPORT_KINDS.has(record.kind)) return false;
+  return typeof record.metadata?.sourcePath === 'string';
+}
+
 async function collectDisconnectedPartDiagnostics(
   context: PlausibilityContext,
   diagnostics: MechanicalPlausibilityDiagnostic[],
@@ -295,6 +308,11 @@ async function collectDisconnectedPartDiagnostics(
     // tessellate. Its solids being separate is the model being faithful, not a
     // missing load path in a part we fabricate.
     if (isMeshBackend(backend)) continue;
+    // The same holds for an imported BREP file used as-is (only placed or
+    // coloured): a KiCad/LabWired PCB STEP export is the FR-4 substrate plus
+    // its headers and components as separate solids. Once the script edits the
+    // import with a boolean, the result is a part we fabricate and is checked.
+    if (isUneditedFileImport(context.arm, part)) continue;
     const disconnected = isSingleSolid(backend) ? undefined : analyzeDisconnectedMesh(backend.getMesh());
     if (disconnected === undefined) continue;
     const bbox = await context.localBoundsFor(part.name);
