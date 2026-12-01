@@ -238,4 +238,12 @@ export const MECHANISM_CODES = {
     group: 'mechanism',
     description: 'A driven joint load could not be resolved over its supports in the motion-load study (closed loop or a statically indeterminate support set).',
   },
+  'mechanism.contact-pair-excluded': {
+    hintTemplate:
+      'MJCF suppresses contacts within a rigid group and across a moving mate, so this requested pair cannot be measured. Model the stop or contact surface as a separate unconnected part with explicit collision pieces, then request that pair.',
+    nextAction: { kind: 'rewrite-feature', guidance: 'move the contact surface to a separate unconnected part and declare explicit collision pieces' },
+    defaultSeverity: 'error',
+    group: 'mechanism',
+    description: 'Contact dynamics refused a requested pair because the MJCF contact policy excludes contacts within the same rigid group or across a moving mate.',
+  },
 } as const satisfies Record<`mechanism.${string}`, DiagnosticCodeSpec>;

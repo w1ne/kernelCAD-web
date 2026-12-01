@@ -3,7 +3,7 @@
 import { KernelError } from '../../shared/intent/kernelError';
 import { invalidArgs } from '../../shared/intent/invalidArgs';
 import { formatScalarForError, isValidVec3 } from '../../shared/intent/types';
-import { parseConnectorRef, type AdhesiveMateMetadata, type FastenerMateMetadata, type FitMateMetadata, type MateCapacity, type MateLimitRange, type MateLoadLimit, type MatePose, type MateRecord } from '../mates/mate';
+import { parseConnectorRef, type AdhesiveMateMetadata, type FastenerMateMetadata, type FitMateMetadata, type MateCapacity, type MateLimitInputRange, type MateLimitRange, type MateLoadLimit, type MatePose, type MateRecord } from '../mates/mate';
 import { adhesiveRecordOf, fastenerRecordOf, fitRecordOf, validateAdhesiveMateMetadata, validateFastenerMateMetadata, type FastenerMateOptionsFields } from './assemblyMateFastener';
 import type { Connector } from '../mates/connector';
 import { isCompatiblePair, type MateType } from '../mates/mateTypes';
@@ -35,7 +35,7 @@ import type {
   RevoluteJointOpts,
 } from './assemblyTypes';
 import type { AssemblyState } from './assemblyState';
-import { copyMateCapacity, validateLimitRange, validateMateCapacityOptions } from './assemblyMateCapacity';
+import { copyMateCapacity, extractLimitParams, maxLoadRecordOf, validateLimitRange, validateMateCapacityOptions } from './assemblyMateCapacity';
 
 function isValidJointLimits(value: [number, number]): boolean {
   return (
@@ -308,8 +308,8 @@ export function connectFixed(state: AssemblyState, name: string, a: AssemblyConn
  */
 export interface MateOptions extends FastenerMateOptionsFields {
   pose?: MatePose;
-  limitsDeg?: MateLimitRange;
-  limitsMm?: MateLimitRange;
+  limitsDeg?: MateLimitInputRange;
+  limitsMm?: MateLimitInputRange;
   exposure?: 'exposed' | 'concealed';
   capacity?: MateCapacity;
   /** @deprecated legacy manual-load API */
@@ -383,12 +383,12 @@ export function recordMate(
   const b = resolveMateConnector(state, bRef);
   assertMateConnectorPair(name, type, aRef, bRef, a, b);
   validateMatePoseAllowed(name, type, opts);
-  validateMateLimits(name, type, opts);
+  const resolvedLimits = validateMateLimits(name, type, opts, state.session.paramTable);
   validateJointDynamics(name, type, opts);
   validateMateCapacityOptions(name, type, opts);
   validateFastenerMateMetadata(name, type, aRef, bRef, opts);
   validateAdhesiveMateMetadata(type, opts?.adhesive);
-  state.mates.push(buildMateRecord(name, aRef, bRef, type, opts));
+  state.mates.push(buildMateRecord(name, aRef, bRef, type, opts, resolvedLimits));
   stampMateConfiguration(state);
 }
 
@@ -470,26 +470,21 @@ function buildMateRecord(
   bRef: string,
   type: MateType,
   opts: MateOptions = {},
+  resolvedLimits: { limitsDeg?: MateLimitRange; limitsMm?: MateLimitRange } = {},
 ): MateRecord {
+  const limitParams = extractLimitParams(opts);
   return {
     name,
     a: aRef,
     b: bRef,
     type,
     ...(opts.pose !== undefined ? { pose: opts.pose } : {}),
-    ...(opts.limitsDeg !== undefined ? { limitsDeg: opts.limitsDeg } : {}),
-    ...(opts.limitsMm !== undefined ? { limitsMm: opts.limitsMm } : {}),
+    ...resolvedLimits,
+    ...(limitParams !== undefined ? { limitParams } : {}),
     ...(opts.exposure !== undefined ? { exposure: opts.exposure } : {}),
     ...jointDynamicsOf(opts),
     ...(opts.capacity !== undefined ? { capacity: copyMateCapacity(opts.capacity) } : {}),
-    ...(opts.maxLoad !== undefined
-      ? {
-          maxLoad: {
-            ...(opts.maxLoad.force !== undefined ? { force: opts.maxLoad.force } : {}),
-            ...(opts.maxLoad.torque !== undefined ? { torque: opts.maxLoad.torque } : {}),
-          },
-        }
-      : {}),
+    ...maxLoadRecordOf(opts.maxLoad),
     ...fastenerRecordOf(opts),
     ...fitRecordOf(opts),
     ...adhesiveRecordOf(opts.adhesive),
@@ -869,30 +864,37 @@ export function recordWorkspaceTarget(state: AssemblyState, connectorRef: string
 function validateMateLimits(
   name: string,
   type: MateType,
-  opts?: { limitsDeg?: MateLimitRange; limitsMm?: MateLimitRange },
-): void {
+  opts: { limitsDeg?: MateLimitInputRange; limitsMm?: MateLimitInputRange } | undefined,
+  paramTable: AssemblyState['session']['paramTable'],
+): { limitsDeg?: MateLimitRange; limitsMm?: MateLimitRange } {
+  let limitsDeg: MateLimitRange | undefined;
+  let limitsMm: MateLimitRange | undefined;
   if (opts?.limitsDeg !== undefined) {
-    validateLimitRange(name, 'limitsDeg', opts.limitsDeg);
+    limitsDeg = validateLimitRange(name, 'limitsDeg', opts.limitsDeg, paramTable);
     if (type !== 'revolute' && type !== 'cylindrical' && type !== 'pin_slot') {
       throw new KernelError(
         'feature.invalid-args',
         `assembly.mate.limit-type-mismatch: mate '${name}' type '${type}' does not accept limitsDeg.`,
         undefined,
-        `invalid-args.assembly.mate-limit-type-mismatch — limitsDeg applies to revolute, cylindrical, and pin_slot mates.`,
+        'invalid-args.assembly.mate-limit-type-mismatch — limitsDeg applies to revolute, cylindrical, and pin_slot mates.',
       );
     }
   }
   if (opts?.limitsMm !== undefined) {
-    validateLimitRange(name, 'limitsMm', opts.limitsMm);
+    limitsMm = validateLimitRange(name, 'limitsMm', opts.limitsMm, paramTable);
     if (type !== 'prismatic') {
       throw new KernelError(
         'feature.invalid-args',
         `assembly.mate.limit-type-mismatch: mate '${name}' type '${type}' does not accept limitsMm.`,
         undefined,
-        `invalid-args.assembly.mate-limit-type-mismatch — limitsMm applies to prismatic mates.`,
+        'invalid-args.assembly.mate-limit-type-mismatch — limitsMm applies to prismatic mates.',
       );
     }
   }
+  return {
+    ...(limitsDeg !== undefined ? { limitsDeg } : {}),
+    ...(limitsMm !== undefined ? { limitsMm } : {}),
+  };
 }
 
 /** Resolve `"<partName>.<connectorName>"` to its part + connector. Throws

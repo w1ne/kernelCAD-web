@@ -1,0 +1,32 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { checkMechanismTruth } from '../../../modeling/runtime/mechanismTruth';
+import { evaluateAndBuildScript } from '../../cli/commands/evaluate';
+import { checkPhysicsTool } from './checkPhysics';
+
+vi.mock('../../cli/commands/evaluate', () => ({ evaluateAndBuildScript: vi.fn() }));
+vi.mock('../../../modeling/runtime/mechanismTruth', () => ({ checkMechanismTruth: vi.fn() }));
+vi.mock('../../../modeling/runtime/mujocoSession', () => ({ loadMujocoSession: vi.fn() }));
+
+const infoFinding = {
+  target: 'export-occt', code: 'mechanism.drops-on-release', severity: 'info' as const,
+  message: 'A free passive joint moved under gravity; this is informational, not a defect.',
+};
+
+describe('verify physics diagnostic severity', () => {
+  beforeEach(() => {
+    vi.mocked(evaluateAndBuildScript).mockResolvedValue({
+      evaluation: { exitCode: 0, diagnostics: [] },
+      model: { session: { assemblies: new Map([['arm', {}]]) } },
+    } as Awaited<ReturnType<typeof evaluateAndBuildScript>>);
+    vi.mocked(checkMechanismTruth).mockResolvedValue({
+      mechanism: 'real', failures: [infoFinding], coverage: { poses: 1, joints: 1, physics: true, sweep: true },
+    } as Awaited<ReturnType<typeof checkMechanismTruth>>);
+  });
+
+  it('passes an info-only passive-joint diagnostic', async () => {
+    const result = await checkPhysicsTool({ code: 'assembly script' });
+    expect(result).toMatchObject({ ok: true, source: 'local', mechanism: 'real', failures: [infoFinding] });
+  });
+});

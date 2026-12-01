@@ -1,16 +1,21 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
 import { KernelError } from '../../shared/intent/kernelError';
-import type { MateCapacity, MateLimitRange, MateLoadLimit } from '../mates/mate';
+import { currentValue } from '../../shared/runtime/editableHelpers';
+import type { ParamTable } from '../../shared/runtime/paramTable';
+import type { MateCapacity, MateLimitInputRange, MateLimitRange, MateLoadLimit } from '../mates/mate';
 import type { MateType } from '../mates/mateTypes';
 import type { ClevisStructuralModel, StructuralMaterial } from '../joints/types';
 
 export function validateLimitRange(
   mateName: string,
   field: 'limitsDeg' | 'limitsMm',
-  range: MateLimitRange,
-): void {
-  const [min, max] = range;
+  range: MateLimitInputRange,
+  table: ParamTable,
+): MateLimitRange {
+  const [rawMin, rawMax] = range;
+  const min = currentValue(rawMin, table);
+  const max = currentValue(rawMax, table);
   if (!Number.isFinite(min) || !Number.isFinite(max) || min > max) {
     throw new KernelError(
       'feature.invalid-args',
@@ -19,6 +24,7 @@ export function validateLimitRange(
       `invalid-args.assembly.mate-invalid-limits — pass ${field}: [min, max] with finite numbers and min <= max.`,
     );
   }
+  return [min, max];
 }
 
 const NMM_PER_NM = 1000;
@@ -253,3 +259,28 @@ function validatePositiveFiniteMateValue(
   );
 }
 
+import { hasParametricLimit } from '../mates/mate';
+
+export function extractLimitParams(opts: {
+  limitsDeg?: MateLimitInputRange;
+  limitsMm?: MateLimitInputRange;
+}): { limitsDeg?: MateLimitInputRange; limitsMm?: MateLimitInputRange } | undefined {
+  const limitParams: { limitsDeg?: MateLimitInputRange; limitsMm?: MateLimitInputRange } = {};
+  if (opts.limitsDeg !== undefined && hasParametricLimit(opts.limitsDeg)) {
+    limitParams.limitsDeg = opts.limitsDeg;
+  }
+  if (opts.limitsMm !== undefined && hasParametricLimit(opts.limitsMm)) {
+    limitParams.limitsMm = opts.limitsMm;
+  }
+  return Object.keys(limitParams).length > 0 ? limitParams : undefined;
+}
+
+export function maxLoadRecordOf(maxLoad?: MateLoadLimit): { maxLoad?: MateLoadLimit } {
+  if (!maxLoad) return {};
+  return {
+    maxLoad: {
+      ...(maxLoad.force !== undefined ? { force: maxLoad.force } : {}),
+      ...(maxLoad.torque !== undefined ? { torque: maxLoad.torque } : {}),
+    },
+  };
+}

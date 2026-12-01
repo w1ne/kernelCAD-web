@@ -24,6 +24,7 @@ import type { CompilerDiagnostic } from '../../../shared/diagnostics/diagnostic'
 import { kernelErrorToDiagnostic } from '../../script-runtime/kernelErrorToDiagnostic';
 import { invalidArgsText } from '../../../shared/intent/invalidArgs';
 import type { BuiltModel } from '../../../modeling/buildModel';
+import type { Assembly } from '../../../modeling/capture/assembly';
 import type { ResolvedPart } from '../../../modeling/runtime/dfm/runDfmChecks';
 import type { CncSettings } from '../../../modeling/runtime/dfm/cncCheck';
 import { FDM_DEFAULTS, type DfmFdmMetadata } from '../../../shared/intent/dfmSpecRecord';
@@ -224,6 +225,33 @@ function parseOptions(input: DfmReviewInput): ReviewOptions | DfmReviewOutput {
   };
 }
 
+function defaultProcessesForPart(process: '3d-print' | 'cnc' | 'sheet-cut' | undefined): DfmProcess[] {
+  switch (process) {
+    case '3d-print': return ['fdm'];
+    case 'cnc': return ['cnc'];
+    case 'sheet-cut': return ['sheet-metal'];
+    default: return ['fdm', 'cnc'];
+  }
+}
+
+function resolvePartProcesses(
+  model: BuiltModel,
+  scene: { assemblyName: string } | undefined,
+  parts: ResolvedPart[],
+  inputProcesses: DfmProcess[] | undefined,
+): { processesForPart: (part: ResolvedPart) => DfmProcess[]; reviewedProcesses: DfmProcess[] } {
+  const assembly = scene === undefined
+    ? undefined
+    : (model.session.assemblies.get(scene.assemblyName) as Assembly | undefined);
+  const declaredProcesses = new Map(assembly?.__parts().map(part => [part.name, part.process] as const) ?? []);
+  const processesForPart = (part: ResolvedPart): DfmProcess[] =>
+    inputProcesses ?? defaultProcessesForPart(declaredProcesses.get(part.name));
+  const reviewedProcesses =
+    inputProcesses ??
+    PROCESSES.filter(process => parts.some(part => processesForPart(part).includes(process)));
+  return { processesForPart, reviewedProcesses };
+}
+
 function sheetSettingsFor(input: DfmReviewInput): SheetMetalSettings {
   const d = SHEET_METAL_DEFAULTS;
   return {
@@ -387,13 +415,18 @@ export async function dfmReviewTool(input: DfmReviewInput): Promise<DfmReviewOut
   if (model === undefined || evaluation.exitCode !== 0) {
     return { ok: false, processes, checks: [], diagnostics: evaluation.diagnostics };
   }
-  const { parts } = resolveParts(model);
+  const { scene, parts } = resolveParts(model);
   if (parts.length === 0) return invalid('code', '(no solid)', 'a script that returns a solid or an assembly');
+
+  const { processesForPart, reviewedProcesses } = resolvePartProcesses(model, scene, parts, input.processes);
 
   const fdmSettings = fdmSettingsFor(model, input, opts.buildDirection);
   const reviews: { part: string; review: PartReview }[] = [];
   const settings = { fdm: fdmSettings, mould: mouldSettingsFor(model, input, opts.pullDirection) };
-  for (const part of parts) reviews.push({ part: part.name, review: await reviewPart(part, opts, settings, model) });
+  for (const part of parts) {
+    const partOptions = { ...opts, processes: processesForPart(part) };
+    reviews.push({ part: part.name, review: await reviewPart(part, partOptions, settings, model) });
+  }
   const checks = reviews.flatMap(r => r.review.checks);
   const fdm = perPart(reviews, r => r.fdm);
   const cnc = perPart(reviews, r => r.cnc);
@@ -407,7 +440,7 @@ export async function dfmReviewTool(input: DfmReviewInput): Promise<DfmReviewOut
     ok: !analysisFailed,
     verdict: hasFailure ? 'fail' : incomplete ? 'not-checked' : 'pass',
     ...(analysisFailed ? { error: 'Part of the analysis failed; see the *.analysis checks and diagnostics.' } : {}),
-    processes,
+    processes: reviewedProcesses,
     checks,
     ...(fdm.length > 0 ? { fdm } : {}),
     ...(cnc.length > 0 ? { cnc } : {}),

@@ -1,14 +1,15 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
 import type { Assembly, AssemblyPartStored } from '../capture/assembly';
-import { assemblyToMjcf, type MjcfExportResult } from './mjcfExport';
+import { assemblyToMjcf, isMateExcludedContactPair, type MjcfExportResult } from './mjcfExport';
+import type { CompilerDiagnostic } from '../../shared/diagnostics/diagnostic';
 import type { MujocoSession, MujocoSessionFactory } from './mujocoSessionCore';
 import { runContactDynamics, validateContactDynamicsStudyInput, type ContactDynamicsStudyInput,
     type ContactDynamicsResult, type ContactModel } from './contactDynamics';
 
 export type AssemblyContactDynamicsResult =
     | (ContactDynamicsResult & { source: 'local'; mode: 'contact-dynamics'; inertiaNotes: readonly string[]; contactModel: ContactModel; assumedDensityParts: readonly string[] })
-    | { ok: false; source: 'local'; mode: 'contact-dynamics'; error: string };
+    | { ok: false; source: 'local'; mode: 'contact-dynamics'; error: string; errorCode?: string; diagnostics?: readonly CompilerDiagnostic[] };
 
 function contactStudyParts(arm: Assembly, input: ContactDynamicsStudyInput): Map<string, AssemblyPartStored> {
     const unsupported = arm.__mates().find((mate) => !['revolute', 'prismatic', 'fastened'].includes(mate.type));
@@ -21,6 +22,23 @@ function contactStudyParts(arm: Assembly, input: ContactDynamicsStudyInput): Map
         }
     }
     return parts;
+}
+
+/** Fail closed when MJCF would never resolve contact for a requested pair. */
+function excludedContactPairDiagnostic(
+    arm: Assembly,
+    parts: ReadonlyMap<string, AssemblyPartStored>,
+    input: ContactDynamicsStudyInput,
+): CompilerDiagnostic | undefined {
+    const pair = input.pairs.find(({ bodies }) =>
+        isMateExcludedContactPair([...parts.values()], arm.__mates(), bodies[0], bodies[1]));
+    if (pair === undefined) return undefined;
+    const [a, b] = pair.bodies;
+    return {
+        target: 'export-occt', code: 'mechanism.contact-pair-excluded', severity: 'error',
+        message: `Requested contact pair '${a}' / '${b}' is excluded by the mate contact policy, so its contact cannot be measured.`,
+        hint: 'MJCF suppresses contact between parts in the same rigid group and across a moving mate. Model the stop or contact surface as a separate unconnected part with explicit collision pieces, then request that pair.',
+    };
 }
 
 function compiledEfforts(exported: MjcfExportResult, input: ContactDynamicsStudyInput): Record<string, number> {
@@ -52,6 +70,11 @@ export async function runAssemblyContactDynamics(
     try {
         validateContactDynamicsStudyInput(input);
         const parts = contactStudyParts(arm, input);
+        const excluded = excludedContactPairDiagnostic(arm, parts, input);
+        if (excluded !== undefined) {
+            return { ok: false, source: 'local', mode: 'contact-dynamics', error: excluded.message,
+                errorCode: excluded.code, diagnostics: [excluded] };
+        }
         const contactModel: ContactModel = input.contactModel ?? {
             friction: [1, 0.005, 0.0001], solref: [0.02, 1], solimp: [0.9, 0.95, 0.001],
         };
