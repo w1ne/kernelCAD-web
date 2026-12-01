@@ -27,6 +27,13 @@ export interface ReconstructCliInput {
   assembly?: boolean;
 }
 
+function fitLine(fit: AssemblySuccess['fits'][number]): string {
+  const hole = `${fit.holePart}.${fit.holeParam}`;
+  const round = `${fit.roundPart}.${fit.roundParam}`;
+  const [follower, leader] = fit.kind === 'hole-follows-round' ? [hole, round] : [round, hole];
+  return `  fit ${fit.name}: ${follower} follows ${leader} (clearance ${fit.value} mm)`;
+}
+
 function printAssembly(r: AssemblySuccess): void {
   const f = r.fidelity;
   console.log(
@@ -42,7 +49,7 @@ function printAssembly(r: AssemblySuccess): void {
     else if (rel.kind === 'planar-contact') console.log(`  planar-contact ${rel.a}/${rel.b}: gap ${rel.gapMm} mm, footprint ${rel.footprintOverlapMm2} mm²`);
     else console.log(`  clearance ${rel.a}/${rel.b}: ${rel.unmeasured ? `not measured (${rel.unmeasured})` : rel.interference ? `INTERFERENCE ${rel.overlapVolumeMm3} mm³` : `min distance ${rel.minDistanceMm} mm`}`);
   }
-  for (const fit of r.fits) console.log(`  fit ${fit.name}: ${fit.roundPart}.${fit.roundParam} follows ${fit.holePart}.${fit.holeParam} (clearance ${fit.value} mm)`);
+  for (const fit of r.fits) console.log(fitLine(fit));
   if (r.diagnostics.length > 0) console.log(formatHuman(r.diagnostics));
   if (r.written) console.log(`wrote ${r.written.script}\nwrote ${r.written.ledger}${r.written.parts.map((p) => `\nwrote ${p}`).join('')}`);
   else console.log(r.script);

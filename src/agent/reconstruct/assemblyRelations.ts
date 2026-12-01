@@ -232,6 +232,15 @@ function coaxialPair(a: PartGeometry, ca: PartCylinder, b: PartGeometry, cb: Par
   return rel;
 }
 
+/** Whether a cylinder lies on the line through `point` along `axis` (unit), within `tol` mm. */
+export function cylinderOnAxis(c: PartCylinder, axis: V3, point: V3, tol: number): boolean {
+  const angle = (Math.acos(Math.min(1, Math.abs(dot(c.axis, axis)))) * 180) / Math.PI;
+  if (angle > PARALLEL_DEG) return false;
+  const d = sub(c.origin, point);
+  const along = dot(d, axis);
+  return len(sub(d, [axis[0] * along, axis[1] * along, axis[2] * along])) <= tol;
+}
+
 /** Interference a round body may have with the hole it sits in: beyond it the hole is a different, smaller bore. */
 function interferenceLimit(round: PartCylinder, tol: number): number {
   return Math.max(tol, 0.1 * round.radius);

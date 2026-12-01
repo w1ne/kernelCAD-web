@@ -264,8 +264,8 @@
       "resolution": "open"
     },
     {
-      "id": "screw1_step1Radius",
-      "statement": "[screw1] Outer radius of turned step 1 (from the base). Measured 1.499 mm, snapped to 1.5 mm (grid 0.5).",
+      "id": "screw1.step1Radius",
+      "statement": "[screw1] Outer radius of turned step 1 (from the base). Measured 1.499 mm, snapped to 1.5 mm (grid 0.5). Driven by fit3Clearance in the assembly; it has no param of its own.",
       "kind": "inferred",
       "evidence": {
         "source": "mesh"
@@ -396,8 +396,8 @@
       "resolution": "open"
     },
     {
-      "id": "screw2_step1Radius",
-      "statement": "[screw2] Outer radius of turned step 1 (from the base). Measured 1.499 mm, snapped to 1.5 mm (grid 0.5).",
+      "id": "screw2.step1Radius",
+      "statement": "[screw2] Outer radius of turned step 1 (from the base). Measured 1.499 mm, snapped to 1.5 mm (grid 0.5). Driven by fit1Clearance in the assembly; it has no param of its own.",
       "kind": "inferred",
       "evidence": {
         "source": "mesh"
@@ -523,8 +523,8 @@
       "resolution": "open"
     },
     {
-      "id": "screw3_step1Radius",
-      "statement": "[screw3] Outer radius of turned step 1 (from the base). Measured 1.499 mm, snapped to 1.5 mm (grid 0.5).",
+      "id": "screw3.step1Radius",
+      "statement": "[screw3] Outer radius of turned step 1 (from the base). Measured 1.499 mm, snapped to 1.5 mm (grid 0.5). Driven by fit2Clearance in the assembly; it has no param of its own.",
       "kind": "inferred",
       "evidence": {
         "source": "mesh"
@@ -650,8 +650,8 @@
       "resolution": "open"
     },
     {
-      "id": "screw4_step1Radius",
-      "statement": "[screw4] Outer radius of turned step 1 (from the base). Measured 1.499 mm, snapped to 1.5 mm (grid 0.5).",
+      "id": "screw4.step1Radius",
+      "statement": "[screw4] Outer radius of turned step 1 (from the base). Measured 1.499 mm, snapped to 1.5 mm (grid 0.5). Driven by fit4Clearance in the assembly; it has no param of its own.",
       "kind": "inferred",
       "evidence": {
         "source": "mesh"

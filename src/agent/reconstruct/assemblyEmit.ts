@@ -9,7 +9,10 @@
 // features use. A mesh-fallback part is a faceted `lib.fromSTL` import. A
 // recognised clearance fit replaces the round part's radius param with an
 // expression of the hole's diameter param and a shared clearance param, so
-// editing the hole regenerates the round part.
+// editing the hole regenerates the round part. A further bore the same round
+// part sits in follows the round part instead: its diameter param becomes an
+// expression of the round radius and its own clearance param, so one edit
+// regenerates every bore on the pin.
 
 import { commentText, num } from './emit';
 import type { AssemblyRelationship } from './assemblyRelations';
@@ -22,6 +25,12 @@ export type AssemblyPartSource =
 export interface FitLink {
   /** Param name, e.g. `fit1Clearance`. */
   name: string;
+  /**
+   * Which side follows: `round-follows-hole` drives the round radius from the
+   * hole diameter; `hole-follows-round` drives a further bore's diameter from
+   * the round radius (itself fit-driven when the round has a leader fit).
+   */
+  kind: 'round-follows-hole' | 'hole-follows-round';
   holePart: string;
   /** Unprefixed diameter param of the hole part. */
   holeParam: string;
@@ -86,6 +95,14 @@ function fitRange(v: number): string {
   return `{ min: 0, max: ${num(Math.max(1, v * 10))} }`;
 }
 
+/** The expression a round part's radius takes in the assembly: fit-driven or its prefixed param. */
+function roundRadiusExpr(part: string, param: string, fits: FitLink[], prefixes: ReadonlyMap<string, string>): string {
+  const leader = fits.find((f) => f.kind === 'round-follows-hole' && f.roundPart === part && f.roundParam === param);
+  return leader
+    ? `${partParamName(prefixes.get(leader.holePart)!, leader.holeParam)}.divide(2).subtract(${leader.name})`
+    : partParamName(prefixes.get(part)!, param);
+}
+
 /** Split a single-part script into hoisted (prefixed) param lines and the aliased function body. */
 function splitPartScript(part: string, script: string, fits: FitLink[], prefixes: ReadonlyMap<string, string>): { params: string[]; body: string[] } {
   const lines = script.replace(/\n+$/, '').split('\n');
@@ -101,9 +118,15 @@ function splitPartScript(part: string, script: string, fits: FitLink[], prefixes
       continue;
     }
     const [, local, , args, trailing] = m;
-    const fit = fits.find((f) => f.roundPart === part && f.roundParam === local);
+    const fit = fits.find((f) => f.kind === 'round-follows-hole' && f.roundPart === part && f.roundParam === local);
     if (fit) {
       body.push(`const ${local} = ${partParamName(prefixes.get(fit.holePart)!, fit.holeParam)}.divide(2).subtract(${fit.name}); // ${fit.name}: follows ${fit.holePart}.${fit.holeParam}`);
+      continue;
+    }
+    const follower = fits.find((f) => f.kind === 'hole-follows-round' && f.holePart === part && f.holeParam === local);
+    if (follower) {
+      const radius = roundRadiusExpr(follower.roundPart, follower.roundParam, fits, prefixes);
+      body.push(`const ${local} = ${radius}.add(${follower.name}).multiply(2); // ${follower.name}: follows ${follower.roundPart}.${follower.roundParam}`);
       continue;
     }
     const prefixed = partParamName(prefixes.get(part)!, local);
@@ -150,7 +173,7 @@ export function emitAssemblyScript(input: AssemblyEmitInput): string {
   }
   for (const fit of input.fits) {
     out.push(
-      `const ${fit.name} = param(${lit(fit.name)}, ${num(fit.value)}, ${fitRange(fit.value)}); // radial clearance of ${fit.roundPart} in ${fit.holePart}.${fit.holeParam}`,
+      `const ${fit.name} = param(${lit(fit.name)}, ${num(fit.value)}, ${fitRange(fit.value)}); // radial clearance of ${fit.roundPart} in ${fit.holePart}.${fit.holeParam}${fit.kind === 'hole-follows-round' ? `, ${fit.holePart}.${fit.holeParam} follows ${fit.roundPart}.${fit.roundParam}` : ''}`,
     );
   }
   out.push('');

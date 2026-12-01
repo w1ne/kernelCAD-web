@@ -224,8 +224,8 @@
       "resolution": "open"
     },
     {
-      "id": "knob_step1Radius",
-      "statement": "[knob] Outer radius of turned step 1 (from the base). Measured 4.897 mm, snapped to 4.9 mm (grid 0.1).",
+      "id": "knob.step1Radius",
+      "statement": "[knob] Outer radius of turned step 1 (from the base). Measured 4.897 mm, snapped to 4.9 mm (grid 0.1). Driven by fit1Clearance in the assembly; it has no param of its own.",
       "kind": "inferred",
       "evidence": {
         "source": "mesh"

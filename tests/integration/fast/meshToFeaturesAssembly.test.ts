@@ -82,7 +82,7 @@ type Result = {
   fidelity?: { verdict: string; volumeIoU: number; maxDeviationMm: number; rmsMm: number; parametricParts: number; meshFallbackParts: number; measuredParts: number };
   parts?: Array<{ name: string; sourceName: string; status: string; reason?: string; fidelity?: { verdict: string; meshVolumeMm3: number; reconstructedVolumeMm3: number; volumeIoU: number }; features?: { holes: Array<{ axis: string; diameterMm: number }> } }>;
   relationships?: Rel[];
-  fits?: Array<{ name: string; holePart: string; holeParam: string; roundPart: string; roundParam: string; value: number }>;
+  fits?: Array<{ name: string; kind?: string; holePart: string; holeParam: string; roundPart: string; roundParam: string; value: number }>;
   ledger?: { facts: Array<{ id: string; kind: string }> };
   diagnostics?: Array<{ code: string; message: string; severity?: string }>;
   written?: { script: string; ledger: string; parts: string[] };
@@ -290,6 +290,79 @@ return asm.model();`;
     expect(withClearance.map((x) => [x.a, x.b, x.radialClearanceMm])).toEqual([['shaft', 'bushing', 0.1], ['bushing', 'housing', 0.1]].map(([a, b, c]) => [a, b, expect.closeTo(c as number, 2)]));
     expect(r.script).not.toMatch(/interference fit/);
     expect(r.fits!.map((f) => [f.roundPart, f.holePart]).sort()).toEqual([['bushing', 'housing'], ['shaft', 'bushing']]);
+  });
+
+  it('a pin through two bores drives both: editing the clevis bore regenerates the link bore with no interference (revolute joint)', async () => {
+    const bytes = await readFile(join(__dirname, '../../../examples/reconstruct/blender-assembly/revolute_joint.obj'));
+    const r = await call({ data: b64(bytes), format: 'obj', assembly: true });
+    expect(r.ok, r.error).toBe(true);
+    expect(r.fits).toEqual([
+      expect.objectContaining({ name: 'fit1Clearance', kind: 'round-follows-hole', holePart: 'clevisBracket', holeParam: 'crossHole1Diameter', roundPart: 'pin', roundParam: 'radius' }),
+      expect.objectContaining({ name: 'fit2Clearance', kind: 'hole-follows-round', holePart: 'link', holeParam: 'crossHole1Diameter', roundPart: 'pin', roundParam: 'radius' }),
+    ]);
+    expect(r.fits![1].value).toBeCloseTo(0.1, 6);
+    expect(r.script).not.toMatch(/param\("link_crossHole1Diameter"/);
+    expect(r.script).toContain('const crossHole1Diameter = clevisBracke_crossHole1Diameter.divide(2).subtract(fit1Clearance).add(fit2Clearance).multiply(2); // fit2Clearance: follows pin.radius');
+    expect(r.ledger!.facts.find((f) => f.id === 'fit2Clearance')).toBeDefined();
+    // Driven params are not set_param targets in the ledger.
+    expect(r.ledger!.facts.find((f) => f.id === 'link_crossHole1Diameter')).toBeUndefined();
+    expect(r.ledger!.facts.find((f) => f.id === 'link.crossHole1Diameter')).toBeDefined();
+
+    const { verifyTool } = await import('../../../src/agent/mcp/tools/verify');
+    const { clearActiveMcpSession } = await import('../../../src/agent/mcp/activeSession');
+    const verifyAssembly = async (code: string) => {
+      clearActiveMcpSession();
+      return (await verifyTool({ check: 'assembly', code })) as { ok: boolean; diagnostics?: Array<{ code: string; partA?: string; partB?: string }> };
+    };
+    const overlaps = (v: Awaited<ReturnType<typeof verifyAssembly>>) => (v.diagnostics ?? []).filter((d) => d.code === 'assembly.interference.overlap');
+    const setDefault = (code: string, name: string, value: number) => {
+      const re = new RegExp(`param\\("${name}", [-\\d.]+,`);
+      expect(re.test(code), name).toBe(true);
+      return code.replace(re, `param("${name}", ${value},`);
+    };
+
+    const before = await partVolumes(r.script!);
+    const grown = setDefault(r.script!, 'clevisBracke_crossHole1Diameter', 8);
+    const after = await partVolumes(grown);
+    // Link bore Ø6.2 -> Ø8 through 27 mm: π (4² - 3.1²) 27 ≈ 542 mm³ less link.
+    expect(before.link - after.link).toBeCloseTo(Math.PI * (4 ** 2 - 3.1 ** 2) * 27, -1);
+    expect(after.pin).toBeGreaterThan(before.pin + 100);
+    const grownVerdict = await verifyAssembly(grown);
+    expect(overlaps(grownVerdict)).toEqual([]);
+    expect(grownVerdict.ok, JSON.stringify(grownVerdict.diagnostics)).toBe(true);
+    const run = await runScript({ code: grown, fileName: 'grown.kcad.ts' });
+    const { scene } = await lowerScriptScene(run);
+    expect(detectInterferences(scene!, 0.01, new Set(), []).pairs).toEqual([]);
+
+    // NEGATIVE CONTROL: a negative fit1 clearance (range widened, `min: 0` would clamp it) makes the pin
+    // interfere with the clevis bore it follows; the link bore follows the pin, so it grows with it.
+    const tight = setDefault(r.script!, 'fit1Clearance', -0.3).replace('param("fit1Clearance", -0.3, { min: 0,', 'param("fit1Clearance", -0.3, { min: -1,');
+    const tightVerdict = await verifyAssembly(tight);
+    expect(tightVerdict.ok).toBe(false);
+    expect(overlaps(tightVerdict).map((d) => [d.partA, d.partB].sort().join('|'))).toEqual(['clevisBracket|pin']);
+  });
+
+  it('a bore param shared with an off-axis bore stays independent; a lone second bore follows the pin', async () => {
+    // All bores Ø8: the pin follows the thicker lower plate (longer axial overlap); the upper plate's bores tie with it.
+    const lower = 'return box(60, 40, 12).subtract(cylinder(30, 4).translate(15, 10, -5));';
+    const upper = (bores: number[][]) => `return box(60, 40, 10)${bores.map(([x, y]) => `.subtract(cylinder(30, 4).translate(${x}, ${y}, -5))`).join('')}.translate(0, 0, 14);`;
+    const pinSoup = await scriptSoup(pin(3.9));
+    const lowerSoup = await scriptSoup(lower);
+    const fitsOf = async (upperBores: number[][]) => {
+      const r = await call({ data: b64(objText([['Lower', lowerSoup], ['Upper', await scriptSoup(upper(upperBores))], ['Pin', pinSoup]])), format: 'obj', assembly: true, maxPasses: 2 });
+      expect(r.ok, r.error).toBe(true);
+      expect(r.parts!.every((p) => p.status === 'parametric')).toBe(true);
+      return r;
+    };
+    const shared = await fitsOf([[15, 10], [45, 10]]);
+    expect(shared.fits!.map((f) => [f.kind, f.holePart, f.roundPart])).toEqual([['round-follows-hole', 'lower', 'pin']]);
+    // The coaxial bore was measured with clearance: only the shared param kept it from following.
+    expect(shared.relationships!.some((x) => x.kind === 'coaxial' && [x.a, x.b].sort().join('|') === 'pin|upper' && (x.radialClearanceMm ?? 0) > 0)).toBe(true);
+    expect(shared.script).toMatch(/param\("upper_\w*Diameter", 8,/);
+    const lone = await fitsOf([[15, 10]]);
+    expect(lone.fits!.map((f) => [f.kind, f.holePart, f.roundPart])).toEqual([['round-follows-hole', 'lower', 'pin'], ['hole-follows-round', 'upper', 'pin']]);
+    expect(lone.fits![1].value).toBeCloseTo(0.1, 6);
+    expect(lone.script).not.toMatch(/param\("upper_\w*Diameter"/);
   });
 
   it('keeps bores on the shared pin axis when outer dimensions are edited (revolute joint)', async () => {

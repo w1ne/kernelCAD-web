@@ -270,8 +270,8 @@
       "resolution": "confirmed"
     },
     {
-      "id": "link_crossHole1Diameter",
-      "statement": "[link] Bore diameter of crossHole1. Measured 6.2 mm, snapped to 6.2 mm (grid 0.1).",
+      "id": "link.crossHole1Diameter",
+      "statement": "[link] Bore diameter of crossHole1. Measured 6.2 mm, snapped to 6.2 mm (grid 0.1). Driven by fit2Clearance in the assembly; it has no param of its own.",
       "kind": "inferred",
       "evidence": {
         "source": "mesh"
@@ -344,8 +344,8 @@
       "resolution": "open"
     },
     {
-      "id": "pin_radius",
-      "statement": "[pin] Outer radius of the turned body. Measured 2.999 mm, snapped to 3 mm (grid 1).",
+      "id": "pin.radius",
+      "statement": "[pin] Outer radius of the turned body. Measured 2.999 mm, snapped to 3 mm (grid 1). Driven by fit1Clearance in the assembly; it has no param of its own.",
       "kind": "inferred",
       "evidence": {
         "source": "mesh"
@@ -551,7 +551,18 @@
       "value": 0.1,
       "confidence": 1,
       "resolution": "open"
+    },
+    {
+      "id": "fit2Clearance",
+      "statement": "Derived relationship: link.crossHole1Diameter = 2 * (pin.radius + fit2Clearance). Param values give 0.1 mm; the mesh cylinders measure 0.101199 mm radial clearance. link.crossHole1Diameter has no param of its own: editing clevisBracket.crossHole1Diameter (which pin.radius follows through fit1Clearance) regenerates the link bore.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 0.1,
+      "confidence": 1,
+      "resolution": "open"
     }
   ],
-  "unresolvedCount": 25
+  "unresolvedCount": 26
 }

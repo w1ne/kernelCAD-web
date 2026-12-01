@@ -19,10 +19,10 @@ const clevisBracke_crossHoles2Diameter = param("clevisBracke_crossHoles2Diameter
 const link_length = param("link_length", 27, { min: 6.75, max: 108 });
 const link_width = param("link_width", 52, { min: 13, max: 208 });
 const link_height = param("link_height", 16, { min: 4, max: 64 });
-const link_crossHole1Diameter = param("link_crossHole1Diameter", 6.2, { min: 1.55, max: 24.8 });
 // pin (source object 'Pin'): parametric — revolve body, volume IoU 0.9985, max deviation 0.004 mm.
 const pin_height = param("pin_height", 50, { min: 12.5, max: 200 });
 const fit1Clearance = param("fit1Clearance", 0.1, { min: 0, max: 1 }); // radial clearance of pin in clevisBracket.crossHole1Diameter
+const fit2Clearance = param("fit2Clearance", 0.1, { min: 0, max: 1 }); // radial clearance of pin in link.crossHole1Diameter, link.crossHole1Diameter follows pin.radius
 
 function clevisBracketShape() {
   const length = clevisBracke_length;
@@ -78,7 +78,7 @@ function linkShape() {
   const length = link_length;
   const width = link_width;
   const height = link_height;
-  const crossHole1Diameter = link_crossHole1Diameter;
+  const crossHole1Diameter = clevisBracke_crossHole1Diameter.divide(2).subtract(fit1Clearance).add(fit2Clearance).multiply(2); // fit2Clearance: follows pin.radius
 
   // Block 1: rectangle profile, extruded z 0 → 16.
   const body = path()
