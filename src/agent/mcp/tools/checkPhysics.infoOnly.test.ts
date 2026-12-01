@@ -57,4 +57,13 @@ describe('verify physics diagnostic severity', () => {
     const result = await checkPhysicsTool({ code: 'f(' });
     expect(result).toMatchObject({ ok: false, errorCode: 'cli.script-exception' });
   });
+
+  it('reports the real error when a non-assembly script also failed (server#979)', async () => {
+    vi.mocked(evaluateAndBuildScript).mockResolvedValueOnce({
+      evaluation: { exitCode: 1, diagnostics: [{ target: 'export-occt', code: 'cli.script-exception', severity: 'error', message: 'ReferenceError: nope is not defined' }] },
+      model: { session: { assemblies: new Map() } },
+    } as unknown as Awaited<ReturnType<typeof evaluateAndBuildScript>>);
+    const result = await checkPhysicsTool({ code: 'nope(); return box(1, 1, 1);' });
+    expect(result).toMatchObject({ ok: false, errorCode: 'cli.script-exception', error: 'ReferenceError: nope is not defined' });
+  });
 });

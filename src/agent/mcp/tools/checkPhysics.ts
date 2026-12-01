@@ -62,7 +62,7 @@ export async function checkPhysicsTool(input: CheckPhysicsInput): Promise<CheckP
   }
   const { evaluation, model } = await evaluateAndBuildScript(input);
   const firstError = evaluation.diagnostics.find(d => d.severity === 'error');
-  if (!model && firstError) {
+  if (firstError && (!model || model.session.assemblies.size === 0)) {
     return { ok: false, source: 'local', error: firstError.message, errorCode: firstError.code };
   }
   // A script that built no model (empty source) or captured no assembly (a
