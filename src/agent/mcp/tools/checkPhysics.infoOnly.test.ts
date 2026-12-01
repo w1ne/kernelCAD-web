@@ -29,4 +29,41 @@ describe('verify physics diagnostic severity', () => {
     const result = await checkPhysicsTool({ code: 'assembly script' });
     expect(result).toMatchObject({ ok: true, source: 'local', mechanism: 'real', failures: [infoFinding] });
   });
+
+  it('reports a non-assembly script as invalid args, not an evaluation failure (server#979)', async () => {
+    vi.mocked(evaluateAndBuildScript).mockResolvedValueOnce({
+      evaluation: { exitCode: 0, diagnostics: [] },
+      model: { session: { assemblies: new Map() } },
+    } as unknown as Awaited<ReturnType<typeof evaluateAndBuildScript>>);
+    const result = await checkPhysicsTool({ code: 'return box(1, 1, 1);' });
+    expect(result).toMatchObject({ ok: false, errorCode: 'feature.invalid-args' });
+    expect((result as { error: string }).error).toMatch(/no assembly captured/);
+  });
+
+  it('reports empty source as invalid args, not "Script evaluation failed." (server#979)', async () => {
+    vi.mocked(evaluateAndBuildScript).mockResolvedValueOnce({
+      evaluation: { exitCode: 0, diagnostics: [] },
+      model: undefined,
+    } as unknown as Awaited<ReturnType<typeof evaluateAndBuildScript>>);
+    const result = await checkPhysicsTool({ code: '' });
+    expect(result).toMatchObject({ ok: false, errorCode: 'feature.invalid-args' });
+  });
+
+  it('keeps the script exception when evaluation failed (server#982)', async () => {
+    vi.mocked(evaluateAndBuildScript).mockResolvedValueOnce({
+      evaluation: { exitCode: 1, diagnostics: [{ target: 'export-occt', code: 'cli.script-exception', severity: 'error', message: "SyntaxError: ')' expected. (input.ts:1:5)" }] },
+      model: undefined,
+    } as unknown as Awaited<ReturnType<typeof evaluateAndBuildScript>>);
+    const result = await checkPhysicsTool({ code: 'f(' });
+    expect(result).toMatchObject({ ok: false, errorCode: 'cli.script-exception' });
+  });
+
+  it('reports the real error when a non-assembly script also failed (server#979)', async () => {
+    vi.mocked(evaluateAndBuildScript).mockResolvedValueOnce({
+      evaluation: { exitCode: 1, diagnostics: [{ target: 'export-occt', code: 'cli.script-exception', severity: 'error', message: 'ReferenceError: nope is not defined' }] },
+      model: { session: { assemblies: new Map() } },
+    } as unknown as Awaited<ReturnType<typeof evaluateAndBuildScript>>);
+    const result = await checkPhysicsTool({ code: 'nope(); return box(1, 1, 1);' });
+    expect(result).toMatchObject({ ok: false, errorCode: 'cli.script-exception', error: 'ReferenceError: nope is not defined' });
+  });
 });
