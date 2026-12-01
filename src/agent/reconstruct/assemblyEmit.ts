@@ -11,7 +11,7 @@
 // expression of the hole's diameter param and a shared clearance param, so
 // editing the hole regenerates the round part.
 
-import { num } from './emit';
+import { commentText, num } from './emit';
 import type { AssemblyRelationship } from './assemblyRelations';
 
 export type AssemblyPartSource =
@@ -44,6 +44,9 @@ export interface AssemblyEmitInput {
 }
 
 const PARAM_LINE = /^const (\w+) = param\('(\w+)', (.+)\);(.*)$/;
+
+/** A JS string literal; every string the assembly script carries goes through here. */
+const lit = (s: string): string => JSON.stringify(s);
 
 /** Prefixed param name: `plate` + `hole1Diameter` -> `plate_hole1Diameter`. */
 export function partParamName(prefix: string, param: string): string {
@@ -104,7 +107,7 @@ function splitPartScript(part: string, script: string, fits: FitLink[], prefixes
       continue;
     }
     const prefixed = partParamName(prefixes.get(part)!, local);
-    params.push(`const ${prefixed} = param('${prefixed}', ${args});${trailing}`);
+    params.push(`const ${prefixed} = param(${lit(prefixed)}, ${args});${trailing}`);
     body.push(`const ${local} = ${prefixed};`);
   }
   while (body.length > 0 && body[0].trim() === '') body.shift();
@@ -129,8 +132,8 @@ function relationshipComment(r: AssemblyRelationship): string {
 
 export function emitAssemblyScript(input: AssemblyEmitInput): string {
   const out: string[] = [];
-  out.push(`// Assembly reconstructed from ${input.sourceName} by mesh_to_features (assembly mode).`);
-  out.push(`// ${input.verdictLine}`);
+  out.push(`// Assembly reconstructed from ${commentText(input.sourceName)} by mesh_to_features (assembly mode).`);
+  out.push(`// ${commentText(input.verdictLine)}`);
   out.push('// Every part keeps the source frame: a parametric part ends with the transform');
   out.push('// back into it, a mesh-fallback part is the source facets. Params are prefixed');
   out.push('// with the part name. The relationships at the end are MEASURED, not mates:');
@@ -138,7 +141,7 @@ export function emitAssemblyScript(input: AssemblyEmitInput): string {
   out.push('');
   const fns: string[] = [];
   for (const part of input.parts) {
-    out.push(`// ${part.name}${part.sourceName !== part.name ? ` (source object '${part.sourceName}')` : ''}: ${part.status} — ${part.note}`);
+    out.push(`// ${part.name}${part.sourceName !== part.name ? ` (source object '${commentText(part.sourceName)}')` : ''}: ${part.status} — ${commentText(part.note)}`);
     if (part.status === 'parametric') {
       const { params, body } = splitPartScript(part.name, part.script, input.fits, input.prefixes);
       out.push(...params);
@@ -147,20 +150,20 @@ export function emitAssemblyScript(input: AssemblyEmitInput): string {
   }
   for (const fit of input.fits) {
     out.push(
-      `const ${fit.name} = param('${fit.name}', ${num(fit.value)}, ${fitRange(fit.value)}); // radial clearance of ${fit.roundPart} in ${fit.holePart}.${fit.holeParam}`,
+      `const ${fit.name} = param(${lit(fit.name)}, ${num(fit.value)}, ${fitRange(fit.value)}); // radial clearance of ${fit.roundPart} in ${fit.holePart}.${fit.holeParam}`,
     );
   }
   out.push('');
   out.push(...fns);
-  out.push(`const asm = assembly('${input.assemblyName.replace(/'/g, '')}');`);
+  out.push(`const asm = assembly(${lit(input.assemblyName)});`);
   for (const part of input.parts) {
-    if (part.status === 'parametric') out.push(`asm.part('${part.name}', ${shapeFn(part.name)}());`);
-    else out.push(`asm.part('${part.name}', await lib.fromSTL('${part.stlPath}')); // faceted mesh, not editable features`);
+    if (part.status === 'parametric') out.push(`asm.part(${lit(part.name)}, ${shapeFn(part.name)}());`);
+    else out.push(`asm.part(${lit(part.name)}, await lib.fromSTL(${lit(part.stlPath)})); // faceted mesh, not editable features`);
   }
   if (input.relationships.length > 0) {
     out.push('');
     out.push('// Measured relationships (not mates):');
-    for (const r of input.relationships) out.push(`// - ${relationshipComment(r)}`);
+    for (const r of input.relationships) out.push(`// - ${commentText(relationshipComment(r))}`);
   }
   out.push('');
   out.push('return asm.model();');

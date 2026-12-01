@@ -87,7 +87,6 @@ export async function runReconstructCli(input: ReconstructCliInput): Promise<{ e
     printSinglePart(r);
   }
   if (!r.ok) return { exitCode: 2 };
-  if ('mode' in r) return { exitCode: input.strict && r.fidelity.verdict !== 'faithful' ? 1 : 0 };
   return { exitCode: input.strict && r.fidelity.verdict !== 'faithful' ? 1 : 0 };
 }
 

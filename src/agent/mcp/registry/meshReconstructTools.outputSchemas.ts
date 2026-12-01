@@ -34,7 +34,7 @@ export const MESH_RECONSTRUCT_OUTPUT_SCHEMAS: Record<string, JSONSchemaObject> =
         },
         required: ['maxDeviationMm', 'rmsMm', 'volumeIoU', 'verdict'],
         additionalProperties: true,
-        description: 'Measured fidelity of the returned script (success). Assembly mode: the worst part (lowest IoU, largest deviation) plus parametricParts / meshFallbackParts.',
+        description: 'Measured fidelity of the returned script (success). Assembly mode: the worst part (lowest IoU, largest deviation) plus parametricParts / meshFallbackParts / measuredParts; with measuredParts 0 the three numbers are 0 placeholders.',
       },
       mode: { type: 'string', enum: ['assembly'], description: 'Present (assembly) when the call ran with assembly: true.' },
       parts: {

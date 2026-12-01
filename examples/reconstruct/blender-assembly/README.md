@@ -44,6 +44,14 @@ Relationships:
 - clearance: clevisBracket/link 0.5 mm, clevisBracket/pin 0.0997 mm, link/pin 0.0997 mm. No interference.
 - Fit param `fit1Clearance` = 0.1 mm: `pin.radius = clevisBracke_crossHole1Diameter / 2 − fit1Clearance`. The clevis prefix is shortened to `clevisBracke` because `clevisBracket_crossHoles2Diameter` would be longer than the 32-character `param()` name limit.
 
+Edit check: each bore is placed with `at` from the part's profile origin, and
+the clevis cross bore depth is `crossHole1Depth.add(length).subtract(40)`, so
+it still runs to the far prong. With `link_width` 52 → 60 and
+`clevisBracke_length` 40 → 48, `kernelcad interference` reports no
+interferences, and both Ø6.2 bores stay on the pin axis. Before this
+placement, the width edit alone moved the link bore 4 mm off the axis
+(link/pin interference 582 mm³), and the length edit failed to evaluate.
+
 ### 2. Enclosure (base + lid + 4 screw stand-ins): verdict `partial`
 
 | Part | Status | Verdict | Volume IoU | Max deviation |
@@ -68,7 +76,7 @@ largest deviation is 4.585 mm at the bore bottoms.
 
 | Part | Status | Verdict | Volume IoU | Max deviation |
 |---|---|---|---|---|
-| housing | mesh-fallback | approximate | 0.9985 | 0.434 mm |
+| housing | parametric | faithful | 0.9999 | 0.006 mm |
 | knob | parametric | faithful | 0.9983 | 0.010 mm |
 | grip | mesh-fallback | refused (best pass `failed`) | 0.6482 | 7.197 mm |
 
@@ -77,15 +85,14 @@ Relationships:
 - planar-contact housing/knob (cap on the top face): gap 0 mm, footprint 256 mm².
 - clearance housing/grip: INTERFERENCE, overlap volume 72.07 mm³. The grip is pressed into the housing face in the source scene; the overlap is real.
 - clearance knob/grip: 41.76 mm.
-- No fit param: the housing is not parametric.
+- Fit param `fit1Clearance` = 0.1 mm: `knob.step1Radius = housing_hole1Diameter / 2 − fit1Clearance`.
 
-Why the housing falls back: the housing has two holes of different sizes on
-one face. The rebuild measures the second hole's `u` from the face centroid
-after the first hole (u = 14.567 mm). The kernel measures it from the
-centroid before the first hole and puts the Ø5 hole at x = 49.567 mm instead
-of 50 mm. The 0.433 mm offset is the 0.434 mm max deviation. This is a
-defect in the single-part pipeline. Assembly mode reports it and does not
-change it.
+The housing has two holes of different sizes on one face. The default
+single-part rebuild places them with `{ u, v }` from the face centroid and
+puts the Ø5 hole 0.433 mm off (max deviation 0.434 mm, verdict
+`approximate`). Assembly mode places each bore with `at` from the profile
+origin, so the housing rebuilds `faithful`. The single-part default output is
+unchanged.
 
 Why the grip falls back: it is a freeform surface. No plane, cylinder or
 supported feature represents it.
@@ -101,8 +108,8 @@ These parts fall back to `lib.fromSTL` facets with
 - lofts and sweeps;
 - bores and bosses not parallel to one of the three axes of the part's own
   extrusion frame, and tilted planes;
-- any part whose single-part rebuild is not `faithful`, including the two
-  pipeline defects above.
+- any part whose rebuild is not `faithful`, including the blind-depth
+  defect of the enclosure base above.
 
 Relationships are measured, never turned into mates. Add connectors and
 mates yourself where the design needs them.

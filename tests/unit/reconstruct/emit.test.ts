@@ -390,3 +390,50 @@ describe('emitScript op arms', () => {
     `);
   });
 });
+
+describe('emitScript anchorHoles', () => {
+  // A 40 x 36 x 30 block: corners at x 0 / length and y 0 / width.
+  function blockPlan(ops: Op[]): FeaturePlan {
+    const plan = planWith(ops);
+    plan.params = [
+      { name: 'length', value: 40, measured: 40, snapped: false, grid: 0, description: '' },
+      { name: 'width', value: 36, measured: 36, snapped: false, grid: 0, description: '' },
+      { name: 'height', value: 30, measured: 30, snapped: false, grid: 0, description: '' },
+    ];
+    plan.body = {
+      kind: 'extrude',
+      blocks: [{
+        z0: 0, z1: 30, loops: [], hParam: 'height', outline: 'rectangle', rounds: 'none',
+        profile: { kind: 'corners', corners: [
+          { x: '0', y: '0', inDir: [0, -1], outDir: [1, 0] },
+          { x: 'length', y: '0', inDir: [1, 0], outDir: [0, 1] },
+          { x: 'length', y: 'width', inDir: [0, 1], outDir: [-1, 0] },
+          { x: '0', y: 'width', inDir: [-1, 0], outDir: [0, -1] },
+        ] },
+      }],
+    };
+    return plan;
+  }
+  const crossBore = (depth: number): Op => ({
+    kind: 'holes', name: 'crossHole1', axis: 'X', face: { byNormal: 'X', level: 40 },
+    positions: [{ u: -8, v: 0, at: [40, 10, 15] }], diameter: 6.2, diameterParam: 'crossHole1Diameter', depth, depthParam: 'crossHole1Depth',
+  });
+
+  it('places a bore from the profile origin, with the entry level and a far-face depth as param expressions', () => {
+    const script = emitScript(blockPlan([crossBore(40)]), { frame: FRAME, sourceName: 'test.stl', anchorHoles: true });
+    expect(script).toContain(`  .hole({ byNormal: 'X' }, {
+    at: [length, 10, 15],
+    diameter: crossHole1Diameter,
+    depth: crossHole1Depth.add(length).subtract(40),
+    name: 'crossHole1',
+  })`);
+  });
+
+  it('keeps the depth of a blind bore that ends inside the material, and the default emit keeps u/v', () => {
+    const anchored = emitScript(blockPlan([crossBore(12)]), { frame: FRAME, sourceName: 'test.stl', anchorHoles: true });
+    expect(anchored).toContain('    at: [length, 10, 15],\n    diameter: crossHole1Diameter,\n    depth: crossHole1Depth,');
+    const plain = emitScript(blockPlan([crossBore(12)]), { frame: FRAME, sourceName: 'test.stl' });
+    expect(plain).toContain(`.hole({ byNormal: 'X', atX: 40 }, {\n    u: -8,\n    v: 0,`);
+    expect(plain).not.toContain('at: [');
+  });
+});

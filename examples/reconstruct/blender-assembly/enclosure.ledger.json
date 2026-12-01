@@ -1755,7 +1755,7 @@
     },
     {
       "id": "fit1Clearance",
-      "statement": "Derived relationship: screw1.step1Radius = lid.holes1Diameter / 2 - fit1Clearance. Param values give 0.2 mm; the mesh cylinders measure 0.200842 mm radial clearance. Editing the hole diameter regenerates screw1.",
+      "statement": "Derived relationship: screw2.step1Radius = lid.holes1Diameter / 2 - fit1Clearance. Param values give 0.2 mm; the mesh cylinders measure 0.2006 mm radial clearance. Editing the hole diameter regenerates screw2.",
       "kind": "inferred",
       "evidence": {
         "source": "mesh"
@@ -1766,7 +1766,7 @@
     },
     {
       "id": "fit2Clearance",
-      "statement": "Derived relationship: screw2.step1Radius = lid.holes1Diameter / 2 - fit2Clearance. Param values give 0.2 mm; the mesh cylinders measure 0.2006 mm radial clearance. Editing the hole diameter regenerates screw2.",
+      "statement": "Derived relationship: screw3.step1Radius = lid.holes1Diameter / 2 - fit2Clearance. Param values give 0.2 mm; the mesh cylinders measure 0.2006 mm radial clearance. Editing the hole diameter regenerates screw3.",
       "kind": "inferred",
       "evidence": {
         "source": "mesh"
@@ -1777,7 +1777,7 @@
     },
     {
       "id": "fit3Clearance",
-      "statement": "Derived relationship: screw3.step1Radius = lid.holes1Diameter / 2 - fit3Clearance. Param values give 0.2 mm; the mesh cylinders measure 0.2006 mm radial clearance. Editing the hole diameter regenerates screw3.",
+      "statement": "Derived relationship: screw1.step1Radius = lid.holes1Diameter / 2 - fit3Clearance. Param values give 0.2 mm; the mesh cylinders measure 0.200842 mm radial clearance. Editing the hole diameter regenerates screw1.",
       "kind": "inferred",
       "evidence": {
         "source": "mesh"
