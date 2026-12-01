@@ -64,6 +64,23 @@ function plungingSquareAcrossLShapedOverlap() {
   return arm;
 }
 
+// A slider carriage at z [16, 20] carries a 4 mm square pin down to z 8. It
+// slides along +X over a rail (z [0, 4]) through a 10 mm block at x [30, 40],
+// z [4, 14]. The pin (x in [p - 2, p + 2]) overlaps the block for p in
+// (28, 42); the carriage clears the block top and the pin clears the rail.
+function pinSliderThroughBlock() {
+  const session = new CaptureSession();
+  const kcad = createModelingApi({ session });
+  const arm = kcad.assembly('swept-refine-slider-pin');
+  const axis = { type: 'axis' as const, origin: { kind: 'vec3' as const, value: [0, 0, 0] as [number, number, number] }, axis: [1, 0, 0] as [number, number, number] };
+  arm.part('base', kcad.box(100, 10, 4).union(kcad.box(10, 10, 10).translate(30, 0, 4)))
+    .connector('rail', axis);
+  arm.part('slider', kcad.box(10, 10, 4).translate(-5, 0, 16).union(kcad.box(4, 4, 8).translate(-2, 3, 8)))
+    .connector('rail', axis);
+  arm.mate('slide', 'base.rail', 'slider.rail', 'prismatic', { pose: 0, limitsMm: [0, 80] });
+  return arm;
+}
+
 describe('checkSweptCollision overlap refinement (#1680)', () => {
   it('brackets the start and end of the overlap stretch and names the worst pose', async () => {
     const arm = swingingBar();
@@ -102,6 +119,50 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     expect(pair.witness![0]).toBeLessThan(36.1);
     expect(pair.witness![1]).toBeGreaterThan(27.9);
     expect(pair.witness![1]).toBeLessThan(36.1);
+  }, 60_000);
+
+  it('brackets a slider pin passing through a block in mm', async () => {
+    const arm = pinSliderThroughBlock();
+    // Samples 0, 20, 40, 60, 80 mm: only 40 overlaps the block.
+    const swept = await checkSweptCollision(arm, { joint: 'slide', range: [0, 80, 20] });
+
+    expect(swept.ok).toBe(false);
+    expect(swept.posesSampled).toBe(5);
+    const walk = swept.walks![0];
+    expect(walk.joint).toBe('slide');
+    expect(walk.unknown).toEqual([]);
+    expect(walk.overlaps.map((p) => [p.partA, p.partB].sort().join('/'))).toEqual(['base/slider']);
+    const pair = walk.overlaps[0];
+    expect(pair.stretches).toHaveLength(1);
+    const [s] = pair.stretches;
+    expect(s.startResolution).toBeCloseTo(20 / 64, 9);
+    expect(s.endResolution).toBeCloseTo(20 / 64, 9);
+    expect(s.startsAtFirstSample).toBe(false);
+    expect(s.endsAtLastSample).toBe(false);
+    expect(s.startUnbounded).toBeUndefined();
+    expect(s.endUnbounded).toBeUndefined();
+    // Overlap-side ends lie inside (28, 42) mm, within one resolution of it.
+    expect(s.start).toBeGreaterThan(28);
+    expect(s.start - 28).toBeLessThan(s.startResolution + 0.01);
+    expect(s.end).toBeLessThan(42);
+    expect(42 - s.end).toBeLessThan(s.endResolution + 0.01);
+
+    // Worst measured overlap: a single-pose probe there agrees, and the
+    // witness lies in the pin/block shared region.
+    const worst = Number(pair.worstPose.slide);
+    expect(worst).toBeGreaterThanOrEqual(s.start);
+    expect(worst).toBeLessThanOrEqual(s.end);
+    const single = await detectInterferencesForPoses(arm, { slide: worst }, 0.01);
+    const hit = single.find((p) => [p.a, p.b].sort().join() === 'base,slider');
+    expect(pair.worstVolumeMm3).toBeCloseTo(hit!.volumeMm3, 5);
+    expect(pair.worstVolumeMm3).toBeGreaterThanOrEqual(48 - 1e-6);
+    const [x, y, z] = pair.witness!;
+    expect(x).toBeGreaterThanOrEqual(Math.max(30, worst - 2) - 1e-6);
+    expect(x).toBeLessThanOrEqual(Math.min(40, worst + 2) + 1e-6);
+    expect(y).toBeGreaterThanOrEqual(3 - 1e-6);
+    expect(y).toBeLessThanOrEqual(7 + 1e-6);
+    expect(z).toBeGreaterThanOrEqual(8 - 1e-6);
+    expect(z).toBeLessThanOrEqual(14 + 1e-6);
   }, 60_000);
 
   it('returns a witness inside a non-convex shared overlap', async () => {
