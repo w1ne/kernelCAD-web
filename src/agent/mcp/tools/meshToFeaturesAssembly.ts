@@ -84,6 +84,8 @@ export interface AssemblyFidelity {
   worstDeviationPart?: string;
   parametricParts: number;
   meshFallbackParts: number;
+  /** Parts with a fidelity measurement; 0 means volumeIoU, maxDeviationMm and rmsMm are 0 placeholders, not measurements. */
+  measuredParts: number;
 }
 
 export interface AssemblySuccess {
@@ -124,6 +126,25 @@ function failure(error: string, code: CompilerDiagnostic['code'], hint: string, 
 }
 
 type Loaded = { objects: NamedSoup[]; source?: AssemblySuccess['source'] } | { failure: AssemblyFailure };
+
+/**
+ * Most objects assembly mode accepts. Every object gets up to four rebuild
+ * passes and every pair of parts a relationship scan plus kernel interference
+ * and distance queries, so the work grows with the square of the count.
+ */
+export const MAX_ASSEMBLY_OBJECTS = 64;
+
+function tooManyObjects(count: number, where: string): AssemblyFailure {
+  return failure(
+    `mesh_to_features: assembly mode found ${count} objects in ${where}, over the limit of ${MAX_ASSEMBLY_OBJECTS}.`,
+    'reconstruct.assembly.too-many-objects',
+    `Split the scene into assemblies of at most ${MAX_ASSEMBLY_OBJECTS} objects, or merge small parts that do not need their own feature tree.`,
+  );
+}
+
+function overBudget(triangles: number, maxTriangles: number): AssemblyFailure {
+  return failure(`mesh_to_features: the assembly has ${triangles} triangles, over the ${maxTriangles} budget. Decimate the parts or raise maxTriangles.`, 'cli.invalid-args', 'Decimate the parts or raise maxTriangles.');
+}
 
 function bboxOf(positions: Float64Array): { min: number[]; max: number[] } {
   const min = [Infinity, Infinity, Infinity];
@@ -168,18 +189,23 @@ async function stepSolidNames(bytes: Uint8Array, boxes: Array<{ min: number[]; m
   }
 }
 
-async function loadStepObjects(bytes: Uint8Array): Promise<Loaded> {
+async function loadStepObjects(bytes: Uint8Array, maxTriangles: number): Promise<Loaded> {
   const first = await stepBytesToSoup(bytes, { solid: 0 });
   if (!first.ok) {
     // A single-solid file refuses `solid: 0` only when it cannot be read at all.
     return { failure: failure(`mesh_to_features: ${first.error}`, 'cli.invalid-args', 'Pass a readable STEP file with one solid per part.') };
   }
   const count = first.source.solidCount;
+  // Each further solid re-reads and tessellates the file: refuse before that work.
+  if (count > MAX_ASSEMBLY_OBJECTS) return { failure: tooManyObjects(count, 'the STEP file') };
   const soups: TriangleSoup[] = [first.soup];
+  let triangles = first.soup.positions.length / 9;
   for (let i = 1; i < count; i++) {
+    if (triangles > maxTriangles) return { failure: overBudget(triangles, maxTriangles) };
     const s = await stepBytesToSoup(bytes, { solid: i });
     if (!s.ok) return { failure: failure(`mesh_to_features: STEP solid ${i}: ${s.error}`, 'cli.invalid-args', 'Re-export the STEP with closed solids.') };
     soups.push(s.soup);
+    triangles += s.soup.positions.length / 9;
   }
   const names = count > 1 ? await stepSolidNames(bytes, soups.map((s) => bboxOf(s.positions))) : [undefined];
   const used = new Set<string>();
@@ -196,7 +222,7 @@ async function loadStepObjects(bytes: Uint8Array): Promise<Loaded> {
 
 async function loadObjects(opts: AssemblyRunOptions): Promise<Loaded> {
   const isStep = opts.format === 'step' || (opts.format === undefined && isStepSource(opts.fileName, opts.bytes));
-  if (isStep) return loadStepObjects(opts.bytes);
+  if (isStep) return loadStepObjects(opts.bytes, opts.maxTriangles);
   try {
     const format = (opts.format ?? detectMeshFormat(opts.fileName, opts.bytes)) as MeshFormat;
     return { objects: splitMeshObjects(opts.bytes, format) };
@@ -229,6 +255,8 @@ async function reconstructPart(object: NamedSoup, opts: AssemblyRunOptions, labe
     maxDeviationMm: opts.maxDeviationMm,
     maxPasses: opts.maxPasses,
     weldToleranceMm: opts.weldToleranceMm,
+    // Bores stay on the axes they share with other parts when an outer dimension is edited.
+    anchorHoles: true,
   });
   if (r.ok && r.fidelity.verdict === 'faithful') {
     return {
@@ -258,7 +286,7 @@ async function reconstructPart(object: NamedSoup, opts: AssemblyRunOptions, labe
       ...(r.ok ? { fidelity: fidelityOf(r) } : {}),
       reason,
       stl: stlRel,
-      diagnostics: [diag, ...(r.ok ? r.diagnostics : r.diagnostics)],
+      diagnostics: [diag, ...r.diagnostics],
     },
   };
 }
@@ -287,7 +315,8 @@ function findFits(works: PartWork[], rels: AssemblyRelationship[]): Array<FitLin
   const roundTaken = new Set<string>();
   const coaxial = rels
     .filter((r): r is CoaxialRelationship => r.kind === 'coaxial' && (r.radialClearanceMm ?? 0) > 0 && r.axialOverlapMm > 0)
-    .sort((a, b) => b.axialOverlapMm - a.axialOverlapMm);
+    // The tightest fit first: a round body is linked to the hole it sits in, not to a looser coaxial bore.
+    .sort((a, b) => a.radialClearanceMm! - b.radialClearanceMm! || b.axialOverlapMm - a.axialOverlapMm);
   for (const r of coaxial) {
     const holeIsA = r.surfaceA === 'hole';
     const hole = byName.get(holeIsA ? r.a : r.b);
@@ -428,27 +457,30 @@ function buildLedger(works: PartWork[], rels: AssemblyRelationship[], fits: Asse
   return { facts, unresolvedCount: facts.filter((f) => f.resolution === 'open').length };
 }
 
-function aggregate(parts: AssemblyPartResult[]): AssemblyFidelity {
+export function aggregateFidelity(parts: AssemblyPartResult[]): AssemblyFidelity {
   const measured = parts.filter((p) => p.fidelity);
   const pick = (better: (a: AssemblyPartFidelity, b: AssemblyPartFidelity) => boolean) =>
     measured.reduce<AssemblyPartResult | undefined>((w, p) => (!w || better(p.fidelity!, w.fidelity!) ? p : w), undefined);
   const byIoU = pick((a, b) => a.volumeIoU < b.volumeIoU);
   const byDev = pick((a, b) => a.maxDeviationMm > b.maxDeviationMm);
   const parametric = parts.filter((p) => p.status === 'parametric').length;
+  // With no measured part the three values are 0 placeholders (measuredParts 0), finite so the JSON keeps numbers.
   return {
     verdict: parametric === parts.length ? 'faithful' : 'partial',
     volumeIoU: byIoU ? byIoU.fidelity!.volumeIoU : 0,
-    maxDeviationMm: byDev ? byDev.fidelity!.maxDeviationMm : Infinity,
-    rmsMm: measured.length > 0 ? Math.max(...measured.map((p) => p.fidelity!.rmsMm)) : Infinity,
+    maxDeviationMm: byDev ? byDev.fidelity!.maxDeviationMm : 0,
+    rmsMm: measured.length > 0 ? Math.max(...measured.map((p) => p.fidelity!.rmsMm)) : 0,
     ...(byIoU ? { worstPart: byIoU.name } : {}),
     ...(byDev ? { worstDeviationPart: byDev.name } : {}),
     parametricParts: parametric,
     meshFallbackParts: parts.length - parametric,
+    measuredParts: measured.length,
   };
 }
 
 function stemOf(out: string | undefined, fileName: string | undefined): string {
-  const from = out ? basename(out) : fileName ?? 'assembly';
+  // basename on both: a caller-supplied fileName must not steer the fallback STL directory.
+  const from = basename(out ?? fileName ?? 'assembly');
   return from.replace(/(\.kcad)?\.ts$/, '').replace(/\.(obj|3mf|step|stp|stl)$/i, '') || 'assembly';
 }
 
@@ -476,10 +508,9 @@ function refuseObjects(objects: NamedSoup[], opts: AssemblyRunOptions): Assembly
       'Drop `assembly` to rebuild the single part, or export each part as its own object (OBJ `o <name>`, one 3MF build item, or one STEP solid per part).',
     );
   }
+  if (objects.length > MAX_ASSEMBLY_OBJECTS) return tooManyObjects(objects.length, opts.fileName ?? 'the input');
   const triangles = objects.reduce((n, o) => n + o.soup.positions.length / 9, 0);
-  if (triangles > opts.maxTriangles) {
-    return failure(`mesh_to_features: the assembly has ${triangles} triangles, over the ${opts.maxTriangles} budget. Decimate the parts or raise maxTriangles.`, 'cli.invalid-args', 'Decimate the parts or raise maxTriangles.');
-  }
+  if (triangles > opts.maxTriangles) return overBudget(triangles, opts.maxTriangles);
   return undefined;
 }
 
@@ -488,6 +519,26 @@ function partSource(w: PartWork): AssemblyPartSource {
   if (!w.recon) return { status: 'mesh-fallback', name, sourceName, stlPath: w.result.stl!, note: `${w.result.reason}.` };
   const f = w.recon.fidelity;
   return { status: 'parametric', name, sourceName, script: w.recon.script, note: `${w.recon.features.body} body, volume IoU ${fixed(f.volumeIoU, 4)}, max deviation ${fixed(f.maxDeviationMm, 3)} mm.` };
+}
+
+/** Per-part fallback warnings; without `out`, also that the returned script cannot load the fallback STLs. */
+function assemblyDiagnostics(works: PartWork[], written: boolean): CompilerDiagnostic[] {
+  const parts = works.flatMap((w) => w.result.diagnostics.filter((d) => d.code === 'reconstruct.assembly.part-unsupported'));
+  return withNextActions(written ? parts : [...parts, ...fallbackNotWritten(works)]);
+}
+
+/** The fallback STLs lived only for the evaluation: the returned script cannot load them. */
+function fallbackNotWritten(works: PartWork[]): CompilerDiagnostic[] {
+  const names = works.filter((w) => !w.recon).map((w) => w.result.name);
+  if (names.length === 0) return [];
+  return [{
+    target: 'export-occt',
+    code: 'reconstruct.assembly.fallback-not-written',
+    severity: 'warn',
+    message: `The returned script loads ${names.length} mesh-fallback part(s) (${names.join(', ')}) from STL files that were not written: no \`out\` path was given, so they lived only in a scratch directory for the evaluation.`,
+    hint: 'Run again with `out` to write the script, the ledger and the part STLs together.',
+    nextAction: NEXT_ACTIONS['reconstruct.assembly.fallback-not-written'],
+  }];
 }
 
 /** Write each mesh-fallback part's facets to `<dir>/<stem>.parts/<name>.stl`. */
@@ -527,7 +578,7 @@ export async function meshToFeaturesAssembly(opts: AssemblyRunOptions): Promise<
   const measured = measureRelationships(works.map(geometryOf));
   const fits = findFits(works, measured);
   const parts = works.map((w) => w.result);
-  const fidelity = aggregate(parts);
+  const fidelity = aggregateFidelity(parts);
   const verdictLine = `${parts.length} parts: ${fidelity.parametricParts} parametric, ${fidelity.meshFallbackParts} mesh-fallback; assembly verdict ${fidelity.verdict} (lowest volume IoU ${fixed(fidelity.volumeIoU, 4)} on ${fidelity.worstPart ?? 'none'}, largest max deviation ${fixed(fidelity.maxDeviationMm, 3)} mm on ${fidelity.worstDeviationPart ?? 'none'}).`;
   const prefixes = paramPrefixes(works.map((w) => ({ name: w.result.name, params: (w.recon?.features.params ?? []).map((p) => p.name) })));
   const emitInput = { assemblyName: stem, sourceName: label, verdictLine, parts: works.map(partSource), fits, prefixes };
@@ -546,7 +597,7 @@ export async function meshToFeaturesAssembly(opts: AssemblyRunOptions): Promise<
     const relationships: AssemblyRelationship[] = [...measured, ...evaluated.clearances];
     const script = emitAssemblyScript({ ...emitInput, relationships });
     const ledger = buildLedger(works, relationships, fits, prefixes);
-    const diagnostics = withNextActions(works.flatMap((w) => w.result.diagnostics.filter((d) => d.code === 'reconstruct.assembly.part-unsupported')));
+    const diagnostics = assemblyDiagnostics(works, scriptPath !== undefined);
     const result: AssemblySuccess = { ok: true, mode: 'assembly', script, ledger, fidelity, parts, relationships, fits, diagnostics, ...(source ? { source } : {}) };
     if (scriptPath === undefined) return result;
     const written = await writeScriptAndLedger(scriptPath, script, ledger);

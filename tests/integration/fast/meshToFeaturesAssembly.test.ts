@@ -6,17 +6,21 @@
 // way a Blender OBJ export lays out a scene.
 import { describe, expect, it, vi } from 'vitest';
 vi.setConfig({ hookTimeout: 60_000, testTimeout: 600_000 });
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { strToU8, zipSync } from 'fflate';
 import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
 import { OcctBackend } from '../../../src/kernel/backends/occt/occtBackend';
 import { runAndExport } from '../../../src/agent/script-runtime/export';
 import { runScript } from '../../../src/composition/runScript';
 import { lowerScriptScene } from '../../../src/agent/script-runtime/checkInterference';
 import { parseStl, type TriangleSoup } from '../../../src/agent/reconstruct/meshIO';
-import { blobSoup } from '../../unit/reconstruct/testMeshes';
+import { blobSoup, boxSoup } from '../../unit/reconstruct/testMeshes';
+import { detectInterferences } from '../../../src/modeling/runtime/detectInterferences';
+import { detectCylindricalHoles } from '../../../src/kernel/backends/occt/holeDetection';
+import { MAX_ASSEMBLY_OBJECTS } from '../../../src/agent/mcp/tools/meshToFeaturesAssembly';
 
 const init = initOcct();
 
@@ -55,6 +59,19 @@ function translated(soup: TriangleSoup, d: [number, number, number]): TriangleSo
   return { ...soup, positions: p };
 }
 
+/** A 3MF with one object and build item per part. */
+function threeMfBytes(parts: Array<[string, TriangleSoup]>): Uint8Array {
+  const objects = parts.map(([name, soup], i) => {
+    const n = soup.positions.length / 3;
+    const verts = Array.from({ length: n }, (_, k) => `<vertex x="${soup.positions[k * 3]}" y="${soup.positions[k * 3 + 1]}" z="${soup.positions[k * 3 + 2]}"/>`).join('');
+    const tris = Array.from({ length: n / 3 }, (_, t) => `<triangle v1="${t * 3}" v2="${t * 3 + 1}" v3="${t * 3 + 2}"/>`).join('');
+    return `<object id="${i + 1}" name="${name}" type="model"><mesh><vertices>${verts}</vertices><triangles>${tris}</triangles></mesh></object>`;
+  });
+  const items = parts.map((_, i) => `<item objectid="${i + 1}"/>`).join('');
+  const model = `<?xml version="1.0"?><model unit="millimeter" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><resources>${objects.join('')}</resources><build>${items}</build></model>`;
+  return zipSync({ '3D/3dmodel.model': strToU8(model) });
+}
+
 type Rel = { kind: string; a: string; b: string; radialClearanceMm?: number; interference?: boolean; overlapVolumeMm3?: number; minDistanceMm?: number; surfaceA?: string; diameterAMm?: number; diameterBMm?: number };
 type Result = {
   ok: boolean;
@@ -62,12 +79,12 @@ type Result = {
   error?: string;
   errorCode?: string;
   script?: string;
-  fidelity?: { verdict: string; volumeIoU: number; maxDeviationMm: number; parametricParts: number; meshFallbackParts: number };
-  parts?: Array<{ name: string; status: string; reason?: string; fidelity?: { verdict: string; meshVolumeMm3: number; volumeIoU: number }; features?: { holes: Array<{ axis: string; diameterMm: number }> } }>;
+  fidelity?: { verdict: string; volumeIoU: number; maxDeviationMm: number; rmsMm: number; parametricParts: number; meshFallbackParts: number; measuredParts: number };
+  parts?: Array<{ name: string; sourceName: string; status: string; reason?: string; fidelity?: { verdict: string; meshVolumeMm3: number; reconstructedVolumeMm3: number; volumeIoU: number }; features?: { holes: Array<{ axis: string; diameterMm: number }> } }>;
   relationships?: Rel[];
   fits?: Array<{ name: string; holePart: string; holeParam: string; roundPart: string; roundParam: string; value: number }>;
   ledger?: { facts: Array<{ id: string; kind: string }> };
-  diagnostics?: Array<{ code: string; message: string }>;
+  diagnostics?: Array<{ code: string; message: string; severity?: string }>;
   written?: { script: string; ledger: string; parts: string[] };
 };
 
@@ -107,10 +124,10 @@ describe('mesh_to_features assembly mode', () => {
     expect(clear.minDistanceMm!).toBeCloseTo(0.1, 2);
 
     // Params are prefixed by part name; the fit links the pin radius to the hole diameter.
-    expect(r.script).toMatch(/param\('plate_hole1Diameter', 8,/);
+    expect(r.script).toMatch(/param\("plate_hole1Diameter", 8,/);
     expect(r.fits).toEqual([expect.objectContaining({ name: 'fit1Clearance', holePart: 'plate', holeParam: 'hole1Diameter', roundPart: 'pin', roundParam: 'radius' })]);
     expect(r.fits![0].value).toBeCloseTo(0.1, 6);
-    expect(r.script).not.toMatch(/param\('pin_radius'/);
+    expect(r.script).not.toMatch(/param\("pin_radius"/);
     expect(r.ledger!.facts.some((f) => f.kind === 'measured' && f.id.endsWith('.coaxial'))).toBe(true);
     expect(r.ledger!.facts.find((f) => f.id === 'plate_hole1Diameter')).toBeDefined();
 
@@ -153,7 +170,7 @@ describe('mesh_to_features assembly mode', () => {
       expect(r.fidelity!.meshFallbackParts).toBe(1);
       const diag = r.diagnostics!.find((d) => d.code === 'reconstruct.assembly.part-unsupported');
       expect(diag?.message).toMatch(/'grip'/);
-      expect(r.script).toMatch(/asm\.part\('grip', await lib\.fromSTL\('\.\/grip\.parts\/grip\.stl'\)\)/);
+      expect(r.script).toMatch(/asm\.part\("grip", await lib\.fromSTL\("\.\/grip\.parts\/grip\.stl"\)\)/);
       expect(r.written!.parts).toEqual([join(dir, 'grip.parts', 'grip.stl')]);
       expect(existsSync(r.written!.parts[0])).toBe(true);
       // The written script evaluates next to its mesh-fallback file.
@@ -176,11 +193,15 @@ return asm.model();`;
     const expected = await partVolumes(code);
     const r = await call({ data: b64(step.bytes), format: 'step', assembly: true, maxPasses: 2 });
     expect(r.ok, r.error).toBe(true);
-    expect(r.parts).toHaveLength(2);
-    const got = r.parts!.map((p) => p.fidelity!.meshVolumeMm3).sort((a, b) => a - b);
-    const want = Object.values(expected).sort((a, b) => a - b);
-    got.forEach((v, i) => expect(Math.abs(v - want[i]) / want[i]).toBeLessThan(0.005));
+    // The STEP product names come back as the part names.
+    expect(r.parts!.map((p) => p.name).sort()).toEqual(['pin', 'plate']);
     expect(r.parts!.every((p) => p.status === 'parametric')).toBe(true);
+    // The rebuilt feature trees, not only the tessellated input, match the source volumes.
+    for (const p of r.parts!) expect(Math.abs(p.fidelity!.reconstructedVolumeMm3 - expected[p.name]) / expected[p.name]).toBeLessThan(0.005);
+    // And so does the evaluated assembly script.
+    const rebuilt = await partVolumes(r.script!);
+    for (const name of ['plate', 'pin']) expect(Math.abs(rebuilt[name] - expected[name]) / expected[name]).toBeLessThan(0.005);
+    expect(coaxialOf(r)!.radialClearanceMm!).toBeCloseTo(0.1, 2);
   });
 
   it('refuses a single-object input in assembly mode with reconstruct.assembly.single-object', async () => {
@@ -189,5 +210,132 @@ return asm.model();`;
     expect(r.ok).toBe(false);
     expect(r.errorCode).toBe('reconstruct.assembly.single-object');
     expect(r.diagnostics![0].code).toBe('reconstruct.assembly.single-object');
+  });
+
+  it('refuses more than MAX_ASSEMBLY_OBJECTS objects with reconstruct.assembly.too-many-objects before any rebuild', async () => {
+    const boxes: Array<[string, TriangleSoup]> = Array.from({ length: MAX_ASSEMBLY_OBJECTS + 1 }, (_, i) => [`Box${i}`, boxSoup(1, 1, 1, [i * 2, 0, 0])]);
+    const t0 = Date.now();
+    const r = await call({ data: b64(objText(boxes)), format: 'obj', assembly: true });
+    expect(r.ok).toBe(false);
+    expect(r.errorCode).toBe('reconstruct.assembly.too-many-objects');
+    expect(r.diagnostics![0].code).toBe('reconstruct.assembly.too-many-objects');
+    expect(r.error).toContain(`${MAX_ASSEMBLY_OBJECTS + 1} objects`);
+    // No part was rebuilt: a rebuild of 65 parts takes far longer than this.
+    expect(Date.now() - t0).toBeLessThan(5_000);
+  });
+
+  it('a newline in a 3MF object name and a lone CR in an OBJ object name stay inside comments', async () => {
+    const payload = "throw new Error('INJECTED')";
+    const plate = await scriptSoup(PLATE);
+    const pinSoup = await scriptSoup(pin(3.9));
+    const viaThreeMf = await call({ data: b64(threeMfBytes([[`Plate\n${payload}`, plate], ['Pin', pinSoup]])), format: '3mf', assembly: true });
+    const viaObj = await call({ data: b64(objText([[`Plate\r${payload}`, plate], ['Pin', pinSoup]])), format: 'obj', assembly: true });
+    for (const r of [viaThreeMf, viaObj]) {
+      expect(r.ok, r.error).toBe(true);
+      expect(r.parts![0].sourceName).toContain(payload);
+      // The payload text sits on comment lines only (the part name keeps a sanitized identifier); the script evaluated, so it did not run.
+      const lines = r.script!.split(/\r\n|\r|\n|\u2028|\u2029/).filter((l) => l.includes(payload));
+      expect(lines.length).toBeGreaterThan(0);
+      expect(lines.every((l) => l.trimStart().startsWith('//'))).toBe(true);
+      expect(r.parts!.map((p) => p.status)).toEqual(['parametric', 'parametric']);
+      expect(Object.keys(await partVolumes(r.script!)).length).toBe(2);
+    }
+  });
+
+  it("a file stem with an apostrophe (john's bracket) and a mesh-fallback part evaluates, with and without out", async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'kcad-asm-test-'));
+    try {
+      const obj = objText([['Pin', await scriptSoup(pin(3.9))], ['Grip', translated(blobSoup(24, 12), [120, 20, 10])]]);
+      const out = join(dir, "john's bracket.kcad.ts");
+      const written = await call({ data: b64(obj), fileName: "john's bracket.obj", assembly: true, out, maxPasses: 2 });
+      expect(written.ok, written.error).toBe(true);
+      expect(written.script).toContain(`assembly("john's bracket")`);
+      expect(written.script).toContain(`lib.fromSTL("./john's bracket.parts/grip.stl")`);
+      expect(written.diagnostics!.some((d) => d.code === 'reconstruct.assembly.fallback-not-written')).toBe(false);
+      expect(Object.keys(await partVolumes(await readFile(out, 'utf8'), dir)).sort()).toEqual(['grip', 'pin']);
+
+      // Without out the fallback STL lives only for the evaluation: the result says so.
+      const inline = await call({ data: b64(obj), fileName: "john's bracket.obj", assembly: true, maxPasses: 2 });
+      expect(inline.ok, inline.error).toBe(true);
+      const warn = inline.diagnostics!.find((d) => d.code === 'reconstruct.assembly.fallback-not-written');
+      expect(warn?.severity).toBe('warn');
+      expect(warn?.message).toMatch(/grip/);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('keeps fidelity numbers finite when no part has a measurement', async () => {
+    const { aggregateFidelity } = await import('../../../src/agent/mcp/tools/meshToFeaturesAssembly');
+    const f = aggregateFidelity([
+      { name: 'a', sourceName: 'A', status: 'mesh-fallback', triangles: 4, diagnostics: [] },
+      { name: 'b', sourceName: 'B', status: 'mesh-fallback', triangles: 4, diagnostics: [] },
+    ]);
+    expect(f.measuredParts).toBe(0);
+    for (const v of [f.volumeIoU, f.maxDeviationMm, f.rmsMm]) expect(Number.isFinite(v)).toBe(true);
+    expect(JSON.parse(JSON.stringify(f)).maxDeviationMm).toBe(0);
+  });
+
+  it('links a nested shaft / bushing / housing to the bore each sits in, with no false interference fit', async () => {
+    const tube = (h: number, ro: number, ri: number) => `return cylinder(${h}, ${ro}).subtract(cylinder(${h + 2}, ${ri}).translate(0, 0, -1)).translate(0, 0, ${-h / 2});`;
+    const obj = objText([
+      ['Shaft', await scriptSoup('return cylinder(40, 3).translate(0, 0, -20);')],
+      ['Bushing', await scriptSoup(tube(10, 5, 3.1))],
+      ['Housing', await scriptSoup(tube(30, 15, 5.1))],
+    ]);
+    const r = await call({ data: b64(obj), format: 'obj', assembly: true });
+    expect(r.ok, r.error).toBe(true);
+    expect(r.parts!.map((p) => [p.name, p.status])).toEqual([['shaft', 'parametric'], ['bushing', 'parametric'], ['housing', 'parametric']]);
+    const withClearance = r.relationships!.filter((x) => x.kind === 'coaxial' && x.radialClearanceMm !== undefined);
+    expect(withClearance.map((x) => [x.a, x.b, x.radialClearanceMm])).toEqual([['shaft', 'bushing', 0.1], ['bushing', 'housing', 0.1]].map(([a, b, c]) => [a, b, expect.closeTo(c as number, 2)]));
+    expect(r.script).not.toMatch(/interference fit/);
+    expect(r.fits!.map((f) => [f.roundPart, f.holePart]).sort()).toEqual([['bushing', 'housing'], ['shaft', 'bushing']]);
+  });
+
+  it('keeps bores on the shared pin axis when outer dimensions are edited (revolute joint)', async () => {
+    const bytes = await readFile(join(__dirname, '../../../examples/reconstruct/blender-assembly/revolute_joint.obj'));
+    const r = await call({ data: b64(bytes), format: 'obj', assembly: true });
+    expect(r.ok, r.error).toBe(true);
+    expect(r.parts!.map((p) => [p.name, p.status])).toEqual([['clevisBracket', 'parametric'], ['link', 'parametric'], ['pin', 'parametric']]);
+    const { callMcpTool } = await import('../../../src/agent/mcp/toolRegistry');
+    let code = r.script!;
+    for (const [name, delta] of [['link_width', 8], ['clevisBracke_length', 8]] as const) {
+      const m = new RegExp(`param\\(["']${name}["'], ([\\d.]+),`).exec(code);
+      expect(m, name).not.toBeNull();
+      const edited = (await callMcpTool('set_param', { code, param_name: name, new_value: Number(m![1]) + delta })) as { new_code?: string; error?: string };
+      expect(edited.new_code, edited.error).toBeDefined();
+      code = edited.new_code!;
+    }
+    const run = await runScript({ code, fileName: 'edited.kcad.ts' });
+    const { scene, diagnostics } = await lowerScriptScene(run);
+    expect(diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
+    const pairs = detectInterferences(scene!, 0.01, new Set(), []).pairs;
+    expect(pairs.filter((p) => [p.a, p.b].sort().join('|') === 'link|pin')).toEqual([]);
+    // The clevis cross bore runs to the far prong, so it still reaches it after the clevis grows.
+    expect(pairs).toEqual([]);
+
+    // The pin is a body of revolution: its axis runs through its bbox centre along the long side.
+    const located = (name: string) => {
+      const p = scene!.parts.find((x) => x.name === name)!;
+      return (p.shape as OcctBackend).located(p.worldTransform);
+    };
+    const bb = located('pin').boundingBox();
+    const size = [0, 1, 2].map((k) => bb.max[k] - bb.min[k]);
+    const k = size.indexOf(Math.max(...size));
+    const dir = [0, 1, 2].map((j) => (j === k ? 1 : 0));
+    const centre = [0, 1, 2].map((j) => (bb.min[j] + bb.max[j]) / 2);
+    const offsetFromPin = (o: number[]) => {
+      const d = o.map((v, j) => v - centre[j]);
+      const along = d[0] * dir[0] + d[1] * dir[1] + d[2] * dir[2];
+      return Math.hypot(...d.map((v, j) => v - along * dir[j]));
+    };
+    for (const name of ['clevisBracket', 'link']) {
+      const bores = detectCylindricalHoles(located(name)).filter((h) => Math.abs(h.diameterMm - 6.2) < 0.01);
+      expect(bores.length, name).toBeGreaterThan(0);
+      for (const h of bores) {
+        expect(Math.abs(Math.abs(h.axisDirection[k]) - 1), name).toBeLessThan(1e-6);
+        expect(offsetFromPin(h.axisOrigin), name).toBeLessThan(0.01);
+      }
+    }
   });
 });

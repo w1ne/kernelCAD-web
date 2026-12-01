@@ -10,8 +10,13 @@
 //
 //  - coaxial: two cylinder regions (a bore or a round body) whose axes are
 //    parallel within 0.5 deg and offset by less than max(0.05 mm, 1e-4 x the
-//    assembly diagonal). A hole wall against a round body reports the radial
-//    clearance (negative = interference fit).
+//    assembly diagonal). A round body reports the radial clearance (negative
+//    = interference fit) only against the hole it sits in: the coaxial,
+//    axially overlapping hole of another part nearest its radius, among the
+//    holes no more than max(tol, 10 % of the round radius) smaller than it.
+//    A shaft in a bushing in a housing then pairs shaft/bushing bore and
+//    bushing/housing bore, never the shaft with the housing bore or the
+//    bushing bore with the housing outside.
 //  - planar-contact: two opposite-facing plane regions at a gap within the
 //    contact tolerance whose footprints overlap.
 //
@@ -67,7 +72,7 @@ export interface CoaxialRelationship {
   axisOffsetMm: number;
   /** Length along the axis where both cylinders exist (mm); 0 when they only line up. */
   axialOverlapMm: number;
-  /** Hole radius minus round-body radius (mm) for a hole/round pair that overlaps axially; negative = interference fit. */
+  /** Hole radius minus round-body radius (mm), only on the hole the round body sits in (see the file header); negative = interference fit. */
   radialClearanceMm?: number;
   axis: V3;
   /** A point on the shared axis. */
@@ -224,13 +229,39 @@ function coaxialPair(a: PartGeometry, ca: PartCylinder, b: PartGeometry, cb: Par
     axis: ca.axis.map(r6) as V3,
     point: ca.origin.map(r6) as V3,
   };
-  // A clearance only means something where the hole and the round body share axial length.
-  if (ca.concave !== cb.concave && overlap > 0) {
+  return rel;
+}
+
+/** Interference a round body may have with the hole it sits in: beyond it the hole is a different, smaller bore. */
+function interferenceLimit(round: PartCylinder, tol: number): number {
+  return Math.max(tol, 0.1 * round.radius);
+}
+
+/**
+ * Radial clearance on the coaxial pairs where a round body sits in a hole.
+ * For each round cylinder, of the axially overlapping holes it fits in, the
+ * nearest in radius wins; holes of the same size in other parts (a pin
+ * through a clevis and a link) tie and all keep it.
+ */
+function assignClearances(found: Array<{ rel: CoaxialRelationship; ca: PartCylinder; cb: PartCylinder }>, tol: number): void {
+  const byRound = new Map<PartCylinder, Array<{ rel: CoaxialRelationship; clearance: number }>>();
+  for (const { rel, ca, cb } of found) {
+    // A clearance only means something where the hole and the round body share axial length.
+    if (ca.concave === cb.concave || rel.axialOverlapMm <= 0) continue;
     const hole = ca.concave ? ca : cb;
     const round = ca.concave ? cb : ca;
-    rel.radialClearanceMm = r6(hole.radius - round.radius);
+    const clearance = hole.radius - round.radius;
+    if (clearance < -interferenceLimit(round, tol)) continue;
+    const list = byRound.get(round) ?? [];
+    list.push({ rel, clearance });
+    byRound.set(round, list);
   }
-  return rel;
+  for (const list of byRound.values()) {
+    const nearest = Math.min(...list.map((c) => Math.abs(c.clearance)));
+    for (const c of list) {
+      if (Math.abs(c.clearance) <= nearest + 1e-3) c.rel.radialClearanceMm = r6(c.clearance);
+    }
+  }
 }
 
 /** In-plane basis for a unit normal. */
@@ -286,22 +317,25 @@ function planarContacts(a: PartGeometry, b: PartGeometry, tol: number): PlanarCo
 export function measureRelationships(parts: PartGeometry[]): Array<CoaxialRelationship | PlanarContactRelationship> {
   const tol = relationToleranceMm(parts);
   const out: Array<CoaxialRelationship | PlanarContactRelationship> = [];
+  const found: Array<{ rel: CoaxialRelationship; ca: PartCylinder; cb: PartCylinder }> = [];
   for (let i = 0; i < parts.length; i++) {
     for (let j = i + 1; j < parts.length; j++) {
       const a = parts[i], b = parts[j];
-      const seen = new Map<string, CoaxialRelationship>();
+      const seen = new Map<string, { rel: CoaxialRelationship; ca: PartCylinder; cb: PartCylinder }>();
       for (const ca of a.cylinders) {
         for (const cb of b.cylinders) {
           const rel = coaxialPair(a, ca, b, cb, tol);
           if (!rel) continue;
           const key = `${rel.diameterAMm.toFixed(3)}|${rel.diameterBMm.toFixed(3)}|${rel.point.map((v) => v.toFixed(1)).join(',')}`;
           const prev = seen.get(key);
-          if (!prev || rel.axialOverlapMm > prev.axialOverlapMm) seen.set(key, rel);
+          if (!prev || rel.axialOverlapMm > prev.rel.axialOverlapMm) seen.set(key, { rel, ca, cb });
         }
       }
-      out.push(...seen.values());
+      found.push(...seen.values());
+      out.push(...[...seen.values()].map((f) => f.rel));
       out.push(...planarContacts(a, b, tol));
     }
   }
+  assignClearances(found, tol);
   return out;
 }

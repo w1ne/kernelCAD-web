@@ -43,12 +43,12 @@ const meshToFeaturesToolEntry: ToolRegistryEntry = {
       '(plate_hole1Diameter); any other part is loaded from <out-stem>.parts/<name>.stl with ' +
       'lib.fromSTL and flagged reconstruct.assembly.part-unsupported — no features are invented. ' +
       'Returns parts [{ name, status: parametric | mesh-fallback, fidelity, features, reason }], ' +
-      'relationships (coaxial with radial clearance, planar-contact, clearance with min distance, ' +
+      'relationships (coaxial, with radial clearance only between a round body and the hole it sits in; planar-contact; clearance with min distance, ' +
       'interference flag and overlap volume) — measured, never turned into mates — and fidelity ' +
       '{ verdict: faithful only when every part is parametric and faithful, else partial; worst-part ' +
       'IoU and deviation }. A coaxial hole/round fit with positive clearance between two parametric ' +
       'parts gets a shared fitNClearance param so editing the hole diameter regenerates the round part. ' +
-      'A single-object input with assembly is refused with reconstruct.assembly.single-object.',
+      'A single-object input with assembly is refused with reconstruct.assembly.single-object, and an input with more than 64 objects with reconstruct.assembly.too-many-objects.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -71,7 +71,7 @@ const meshToFeaturesToolEntry: ToolRegistryEntry = {
         assembly: {
           type: 'boolean',
           description:
-            'Split a multi-object OBJ / 3MF / STEP into named parts and emit one assembly script (parametric parts plus lib.fromSTL fallbacks, measured relationships). Needs at least two objects. Default false.',
+            'Split a multi-object OBJ / 3MF / STEP into named parts and emit one assembly script (parametric parts plus lib.fromSTL fallbacks, measured relationships). Needs at least two and at most 64 objects. Default false.',
         },
       },
     },

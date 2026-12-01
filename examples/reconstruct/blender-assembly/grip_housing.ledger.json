@@ -1,13 +1,185 @@
 {
   "facts": [
     {
-      "id": "housing.mesh-fallback",
-      "statement": "Part 'housing' is its source facets (lib.fromSTL): the rebuilt feature tree is approximate: volume IoU 0.9985 (needs >= 0.98), max deviation 0.434 mm (needs <= 0.250 mm).",
-      "kind": "missing",
+      "id": "housing.units",
+      "statement": "[housing] OBJ carries no unit; coordinates were read as millimetres (bbox 70 x 40 x 25).",
+      "kind": "assumed",
       "evidence": {
         "source": "mesh"
       },
-      "confidence": 0,
+      "value": "mm",
+      "confidence": 0.5,
+      "resolution": "open"
+    },
+    {
+      "id": "housing.mesh.watertight",
+      "statement": "[housing] The mesh is closed and consistently oriented (532 triangles).",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "watertight": true,
+        "openEdges": 0,
+        "nonManifoldEdges": 0
+      },
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "housing.frame.axis",
+      "statement": "[housing] Extrusion axis inferred as [0, 0, 1]: it explains 100.0 % of the surface as caps, walls or cross bores in 1 band(s).",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": [
+        0,
+        0,
+        1
+      ],
+      "confidence": 0.9999999999999991,
+      "resolution": "open"
+    },
+    {
+      "id": "housing_length",
+      "statement": "[housing] Profile size along X. Measured 70 mm, used as measured.",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 70,
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "housing_width",
+      "statement": "[housing] Profile size along Y. Measured 40 mm, used as measured.",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 40,
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "housing_height",
+      "statement": "[housing] Extrusion length of the profile. Measured 25 mm, used as measured.",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 25,
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "housing_hole1Diameter",
+      "statement": "[housing] Bore diameter of hole1. Measured 9.996 mm, snapped to 10 mm (grid 1).",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 10,
+      "confidence": 0.6005143368643431,
+      "resolution": "open"
+    },
+    {
+      "id": "housing_hole2Diameter",
+      "statement": "[housing] Bore diameter of hole2. Measured 4.998 mm, snapped to 5 mm (grid 1).",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 5,
+      "confidence": 0.8002407569004824,
+      "resolution": "open"
+    },
+    {
+      "id": "housing.profile.snaps",
+      "statement": "[housing] 6 literal coordinate(s) (profile corners, arc centres, bore positions, origin) were snapped to a round grid within 0.01 mm.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": [
+        {
+          "what": "band0.loop1.diameter",
+          "measured": 9.996005,
+          "value": 10
+        },
+        {
+          "what": "band0.loop1.cx",
+          "measured": 20.000026,
+          "value": 20
+        },
+        {
+          "what": "band0.loop1.cy",
+          "measured": 20.000026,
+          "value": 20
+        },
+        {
+          "what": "band0.loop2.diameter",
+          "measured": 4.998002,
+          "value": 5
+        },
+        {
+          "what": "band0.loop2.cx",
+          "measured": 50.000013,
+          "value": 50
+        },
+        {
+          "what": "band0.loop2.cy",
+          "measured": 20.000013,
+          "value": 20
+        }
+      ],
+      "confidence": 0.6005143368643431,
+      "resolution": "open"
+    },
+    {
+      "id": "housing.hole1.kind",
+      "statement": "[housing] hole1: 1 through hole(s), Ø10 mm — classified from which bore ends open to air.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": "through",
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "housing.hole2.kind",
+      "statement": "[housing] hole2: 1 through hole(s), Ø5 mm — classified from which bore ends open to air.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": "through",
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "housing.entry.1",
+      "statement": "[housing] hole at (20, 20): both ends are open and equal in size, so the drilling side is not recoverable from geometry; drilled from the +Z (top) face.",
+      "kind": "assumed",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": "hole at (20, 20)",
+      "confidence": 0.5,
+      "resolution": "open"
+    },
+    {
+      "id": "housing.entry.2",
+      "statement": "[housing] hole at (50, 20): both ends are open and equal in size, so the drilling side is not recoverable from geometry; drilled from the +Z (top) face.",
+      "kind": "assumed",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": "hole at (50, 20)",
+      "confidence": 0.5,
       "resolution": "open"
     },
     {
@@ -280,7 +452,18 @@
       },
       "confidence": 1,
       "resolution": "open"
+    },
+    {
+      "id": "fit1Clearance",
+      "statement": "Derived relationship: knob.step1Radius = housing.hole1Diameter / 2 - fit1Clearance. Param values give 0.1 mm; the mesh cylinders measure 0.1 mm radial clearance. Editing the hole diameter regenerates knob.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 0.1,
+      "confidence": 1,
+      "resolution": "open"
     }
   ],
-  "unresolvedCount": 13
+  "unresolvedCount": 22
 }

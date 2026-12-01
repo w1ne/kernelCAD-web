@@ -23,4 +23,20 @@ export const RECONSTRUCT_CODES = {
     group: 'reconstruct',
     description: 'mesh_to_features was called with assembly: true on an input that holds only one object.',
   },
+  'reconstruct.assembly.too-many-objects': {
+    hintTemplate:
+      'Assembly mode rebuilds every object and measures every pair of parts, so it refuses an input with more objects than its fixed limit (the message gives the count and the limit) before any rebuild starts. Split the scene into smaller assemblies, or merge small parts that do not need their own feature tree.',
+    nextAction: { kind: 'fix-arg', field: 'data' },
+    defaultSeverity: 'error',
+    group: 'reconstruct',
+    description: 'mesh_to_features was called with assembly: true on an input with more objects than assembly mode accepts.',
+  },
+  'reconstruct.assembly.fallback-not-written': {
+    hintTemplate:
+      'The assembly has mesh-fallback parts, and no `out` path was given, so their STL files lived only in a scratch directory for the evaluation and are deleted. The returned script loads files that do not exist. Run again with `out` to write the script, the ledger and the part STLs together.',
+    nextAction: { kind: 'fix-arg', field: 'out' },
+    defaultSeverity: 'warn',
+    group: 'reconstruct',
+    description: 'mesh_to_features assembly mode returned a script whose lib.fromSTL parts were not written, because no out path was given.',
+  },
 } as const satisfies Record<`reconstruct.${string}`, DiagnosticCodeSpec>;
