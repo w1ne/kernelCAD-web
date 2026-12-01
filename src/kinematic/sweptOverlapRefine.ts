@@ -284,8 +284,9 @@ function overlapPair(
   };
 }
 
-/** Contiguous overlap runs over the walk samples, with refined ends, plus
- *  runs found only by another pair's bisection between two clear samples.
+/** Contiguous overlap runs over the walk samples, with refined ends, split
+ *  where another pair's bisection measured the pair clear, plus runs found
+ *  only by such a bisection between two clear samples.
  *  Stretches are in walk order. */
 function stretchesFor<S>(
   key: string,
@@ -306,19 +307,62 @@ function stretchesFor<S>(
     const last = i;
     const start = stretchEnd(samples[first].value, first === 0, bounds?.get(first - 1), step);
     const end = stretchEnd(samples[last].value, last === samples.length - 1, bounds?.get(last), step);
-    out.push({
+    const run: SweptOverlapStretch = {
       start: start.value,
       end: end.value,
       startResolution: start.resolution,
       endResolution: end.resolution,
       startsAtFirstSample: first === 0,
       endsAtLastSample: last === samples.length - 1,
-    });
+    };
+    out.push(...splitAtRefinedClear(key, samples.slice(first, last + 1), refined, run));
     i++;
   }
   out.push(...refinementOnlyStretches(key, samples, refined));
   const origin = samples[0]?.value ?? 0;
   return out.sort((x, y) => Math.abs(x.start - origin) - Math.abs(y.start - origin));
+}
+
+/** Split a run of overlapping samples where a refinement position between
+ *  them measured `key` clear. Inner ends are the nearest overlapping
+ *  position, with the distance to the clear position as resolution; the
+ *  run's outer ends are kept. A position where `key` was not measured does
+ *  not split the run. */
+function splitAtRefinedClear<S>(
+  key: string,
+  run: ReadonlyArray<WalkSample<S>>,
+  refined: ReadonlyArray<RefinedPoint>,
+  outer: SweptOverlapStretch,
+): SweptOverlapStretch[] {
+  const from = run[0].value;
+  const span = run[run.length - 1].value - from;
+  if (span === 0) return [outer];
+  const inner = refined
+    .map((p) => ({ value: p.value, t: (p.value - from) / span, state: p.state }))
+    .filter((p) => p.t > 0 && p.t < 1)
+    .filter((p) => p.state.unknownReason === undefined && !p.state.unknownPairs.has(key));
+  if (inner.every((p) => p.state.hits.has(key))) return [outer];
+  const points = [
+    ...run.map((s) => ({ value: s.value, t: (s.value - from) / span, hit: true })),
+    ...inner.map((p) => ({ value: p.value, t: p.t, hit: p.state.hits.has(key) })),
+  ].sort((x, y) => x.t - y.t);
+  const out: SweptOverlapStretch[] = [];
+  for (let j = 0; j < points.length; j++) {
+    if (!points[j].hit) continue;
+    const first = j;
+    while (j + 1 < points.length && points[j + 1].hit) j++;
+    const atStart = first === 0;
+    const atEnd = j === points.length - 1;
+    out.push({
+      start: atStart ? outer.start : points[first].value,
+      end: atEnd ? outer.end : points[j].value,
+      startResolution: atStart ? outer.startResolution : Math.abs(points[first].value - points[first - 1].value),
+      endResolution: atEnd ? outer.endResolution : Math.abs(points[j + 1].value - points[j].value),
+      startsAtFirstSample: atStart && outer.startsAtFirstSample,
+      endsAtLastSample: atEnd && outer.endsAtLastSample,
+    });
+  }
+  return out;
 }
 
 /** Overlap runs of `key` inside a step where both samples measured it clear.
