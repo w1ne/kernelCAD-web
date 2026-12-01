@@ -39,9 +39,12 @@ The asset ID, title, kit and catalog count are unchanged.
   that revision with `expected 3.79... to be less than 0.5`
   (`verification/review-gap-test.txt`). `inspect/skirt-contact-front.png`
   and `inspect/skirt-contact-iso.png` are `kernelcad render inspect` views
-  focused on the tube, skirt and clamp. Their `mechanism.interpenetration`
-  badge is also present on the develop source (the cross-brace passes through
-  the fixed chute); this change does not add it.
+  focused on the tube, skirt and clamp. They show a
+  `mechanism.interpenetration` badge. The develop source shows the same badge
+  (the cross-brace passes through the fixed chute). This change adds one
+  intended overlap: the clamp band (inner radius 51 mm) presses 1 mm into the
+  rubber collar (outer radius 52 mm). The bundle does not isolate which pair
+  sets the badge.
 - `npx eslint catalog/kits/industrial-plant ...` is clean
   (`verification/eslint.txt`).
 - `python3 scripts/checkCatalogQuality.py --kit industrial-plant` reports the
