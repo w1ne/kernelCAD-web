@@ -154,6 +154,24 @@ describe('lib.from3MF', () => {
     expect(result.diagnostics.filter(diagnostic => diagnostic.severity === 'error')).toHaveLength(0);
   });
 
+  it('cuts every touching solid of an imported compound that one tool crosses', async () => {
+    const session = new CaptureSession();
+    const api = createModelingApi({ session, scriptDir: dirname(productionFixture) });
+    const imported = await api.lib.from3MF(basename(productionFixture));
+    // A 3 mm through-bore at (10, 20): 3 mm of plate plus the 8 mm standoff that sits on the plate top face.
+    const drilled = imported.subtract(api.cylinder(20, 1.5).translate(10, 20, -5));
+    const result = await new RecomputeEngine(createOcctLowerer(session)).run(
+      session.getRecords(),
+      { paramTable: session.paramTable },
+    );
+    const drilledBackend = result.shapes.get(drilled.id)! as OcctBackend;
+
+    expect(drilledBackend.volume()).toBeCloseTo(PRODUCTION_VOLUME - 1.5 ** 2 * Math.PI * (3 + 8), 3);
+    expect(solidCount(drilledBackend)).toBe(3);
+    expect(validBrep(drilledBackend)).toBe(true);
+    expect(result.diagnostics.filter(diagnostic => diagnostic.severity !== 'info')).toHaveLength(0);
+  });
+
   it('imports separated positive mesh shells in one 3MF object as a valid compound', async () => {
     const session = new CaptureSession();
     const api = createModelingApi({ session, scriptDir: dirname(disconnectedShellFixture) });
