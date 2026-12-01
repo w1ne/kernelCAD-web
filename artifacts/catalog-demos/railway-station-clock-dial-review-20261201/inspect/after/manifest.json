@@ -1,0 +1,56 @@
+{
+  "bundleVersion": 1,
+  "scriptPath": "/data/worktrees/legacy-migrated/kernelcad-catalog-2000/catalog/kits/railway/station-clock.kcad.ts",
+  "generatedAt": "2026-12-01T18:30:24.974Z",
+  "requestedChannels": [
+    "rgb"
+  ],
+  "emittedChannels": [
+    "rgb"
+  ],
+  "viewport": {
+    "width": 1024,
+    "height": 1024
+  },
+  "views": [
+    "front",
+    "right",
+    "top",
+    "iso"
+  ],
+  "bounds": {
+    "min": [
+      -200,
+      -90,
+      0
+    ],
+    "max": [
+      200,
+      90,
+      959
+    ]
+  },
+  "command": {
+    "name": "kernelcad render inspect",
+    "channels": [
+      "rgb"
+    ],
+    "views": [
+      "front",
+      "right",
+      "top",
+      "iso"
+    ]
+  },
+  "caveats": [
+    "Channels are view-dependent and reflect the same camera, visibility filter, tail-feature filtering, and reference-image visibility used for RGB."
+  ],
+  "channels": {
+    "rgb": {
+      "front": "channels/rgb/front.png",
+      "right": "channels/rgb/right.png",
+      "top": "channels/rgb/top.png",
+      "iso": "channels/rgb/iso.png"
+    }
+  }
+}

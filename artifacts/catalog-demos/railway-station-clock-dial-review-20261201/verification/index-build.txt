@@ -1,0 +1,5 @@
+wrote /data/worktrees/legacy-migrated/kernelcad-catalog-2000/catalog/index.json
+
+real	14m8.959s
+user	14m16.179s
+sys	0m15.288s

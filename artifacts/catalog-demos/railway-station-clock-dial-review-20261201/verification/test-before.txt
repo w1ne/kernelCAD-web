@@ -1,0 +1,65 @@
+
+ RUN  v4.0.18 /data/worktrees/legacy-migrated/kernelcad-catalog-2000
+
+ ❯ tests/integration/catalog/tmpStationClockBefore.test.ts (1 test | 1 failed) 813ms
+     × shows the time on two recessed dials with pivoted hands, and seats the case on the post and cap 398ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/catalog/tmpStationClockBefore.test.ts > railway/station-clock dial > shows the time on two recessed dials with pivoted hands, and seats the case on the post and cap
+AssertionError: expected [ 'scale', 'paintedSteel', …(2) ] to deeply equal [ 'scale', 'hour', 'minute', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "scale",
+-   "hour",
+-   "minute",
+    "paintedSteel",
+    "enamel",
+    "brass",
+  ]
+
+ ❯ tests/integration/catalog/tmpStationClockBefore.test.ts:22:53
+     20| 
+     21|     expect(Object.keys(asset.presets)).toEqual(['weathered', 'freshSer…
+     22|     expect(asset.params.map((param) => param.name)).toEqual(['scale', …
+       |                                                     ^
+     23|     expect(asset.stats.minUpM).toBeCloseTo(0, 6);
+     24| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  18:24:09
+   Duration  13.79s (transform 10.27s, setup 193ms, import 12.50s, tests 813ms, environment 0ms)
+
+
+ RUN  v4.0.18 /data/worktrees/legacy-migrated/kernelcad-catalog-2000
+
+ ❯ tests/integration/catalog/tmpStationClockBefore.test.ts (1 test | 1 failed) 772ms
+     × shows the time on two recessed dials with pivoted hands, and seats the case on the post and cap 355ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/catalog/tmpStationClockBefore.test.ts > railway/station-clock dial > shows the time on two recessed dials with pivoted hands, and seats the case on the post and cap
+AssertionError: rim proud of the dial: expected -10 to be greater than 8
+ ❯ tests/integration/catalog/tmpStationClockBefore.test.ts:65:92
+     63|       const inner = (b: ReturnType<typeof bounds>) => (sign < 0 ? b.y[…
+     64|       // The bezel stands in front of the dial and frames it.
+     65|       expect(Math.abs(outer(rim)) - Math.abs(outer(dial)), `rim${side}…
+       |                                                                                            ^
+     66| 
+     67|       // Default time is 10:10: hour hand at 305 degrees, minute hand …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  18:24:24
+   Duration  14.55s (transform 11.05s, setup 145ms, import 13.44s, tests 772ms, environment 0ms)
+

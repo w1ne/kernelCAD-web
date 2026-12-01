@@ -1,0 +1,36 @@
+== crossing-warning-light
+Detected 12 interferences in 8-part assembly:
+  post  ↔  backplate    260173.539 mm³
+  post  ↔  mount    61524.951 mm³
+  post  ↔  base    61524.951 mm³
+  backplate  ↔  hood-left    73440.000 mm³
+  backplate  ↔  hood-right    73440.000 mm³
+  backplate  ↔  mount    247520.000 mm³
+  lamp-left  ↔  lamp-right    99441.623 mm³
+  lamp-left  ↔  hood-left    93673.934 mm³
+  lamp-left  ↔  hood-right    1439.936 mm³
+  lamp-right  ↔  hood-left    1439.936 mm³
+  lamp-right  ↔  hood-right    93673.934 mm³
+  hood-left  ↔  hood-right    23800.000 mm³
+== milepost
+Detected 4 interferences in 7-part assembly:
+  post  ↔  board    465520.000 mm³
+  post  ↔  foot    59248.000 mm³
+  distance-mark-vertical  ↔  distance-mark-top    784.000 mm³
+  distance-mark-vertical  ↔  distance-mark-bottom    1008.000 mm³
+== railway-lantern
+Detected 4 interferences in 7-part assembly:
+  body  ↔  globe    14526.724 mm³
+  globe  ↔  top-cap    116213.795 mm³
+  top-cap  ↔  handle-left    3032.754 mm³
+  top-cap  ↔  handle-right    3032.754 mm³
+== luggage-stack
+Detected 8 interferences in 8-part assembly:
+  case-bottom  ↔  case-middle    149600.000 mm³
+  case-bottom  ↔  handle-bottom    18480.000 mm³
+  case-bottom  ↔  wheel-left    14294.994 mm³
+  case-bottom  ↔  wheel-right    14294.994 mm³
+  case-middle  ↔  handle-bottom    50160.000 mm³
+  case-middle  ↔  handle-middle    2400.000 mm³
+  case-top  ↔  handle-middle    50400.000 mm³
+  case-top  ↔  handle-top    9900.000 mm³

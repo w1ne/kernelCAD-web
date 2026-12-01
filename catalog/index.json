@@ -231911,7 +231911,7 @@
       "id": "station-clock",
       "kit": "railway",
       "title": "Station clock",
-      "description": "Round station clock with a marked enamel face, brass bezel, hour and minute hands, and a tall support post. Editable material controls: painted steel, railway enamel, brass. Includes weathered and fresh service presets.",
+      "description": "Double-sided platform clock on a round pillar: case drum with an enamel dial, brass bezel, tapered hour and minute hands and 12 hour marks on each face, a saddle on the post and a capped brass finial. Editable controls: time (hour, minute), painted steel, railway enamel, brass. Includes weathered and fresh service presets.",
       "category": "prop",
       "origin": "base",
       "tags": [
@@ -231932,7 +231932,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/railway/station-clock.kcad.ts",
       "preview": "/assets/railway-station-clock.png",
-      "sourceSha256": "b6c9ea773c37c9fe9e4cd53dad65b615d55c5c61e0f63d46c4ecb5fed7f94242",
+      "sourceSha256": "7936e3e2109fe1ae5db71e5dde0ec2145c3a2980f95acd2ac1f9c4ee732e68ca",
       "triangleBudget": 1800,
       "params": [
         {
@@ -231943,6 +231943,24 @@
           "min": 0.65,
           "max": 1.35,
           "step": 0.05
+        },
+        {
+          "name": "hour",
+          "type": "number",
+          "default": 10,
+          "label": "Hour",
+          "min": 0,
+          "max": 11,
+          "step": 1
+        },
+        {
+          "name": "minute",
+          "type": "number",
+          "default": 10,
+          "label": "Minute",
+          "min": 0,
+          "max": 55,
+          "step": 5
         },
         {
           "name": "paintedSteel",
@@ -231976,11 +231994,11 @@
         }
       },
       "stats": {
-        "triangles": 248,
+        "triangles": 992,
         "sizeM": [
-          0.396,
-          0.914,
-          0.21
+          0.4,
+          0.959,
+          0.18
         ],
         "minUpM": 0,
         "materials": 1
@@ -231990,33 +232008,62 @@
           "name": "paintedSteel",
           "color": "#6b6255",
           "parts": [
+            "base",
             "post",
+            "saddle",
+            "case",
+            "top-cap",
+            "dial-mark-top",
+            "dial-mark-1",
+            "dial-mark-2",
+            "dial-mark-right",
+            "dial-mark-4",
+            "dial-mark-5",
+            "dial-mark-bottom",
+            "dial-mark-7",
+            "dial-mark-8",
+            "dial-mark-left",
+            "dial-mark-10",
+            "dial-mark-11",
             "hour-hand",
             "minute-hand",
-            "dial-mark-top",
-            "dial-mark-bottom",
-            "dial-mark-left",
-            "dial-mark-right",
-            "top-cap",
-            "base"
+            "dial-mark-top-back",
+            "dial-mark-1-back",
+            "dial-mark-2-back",
+            "dial-mark-right-back",
+            "dial-mark-4-back",
+            "dial-mark-5-back",
+            "dial-mark-bottom-back",
+            "dial-mark-7-back",
+            "dial-mark-8-back",
+            "dial-mark-left-back",
+            "dial-mark-10-back",
+            "dial-mark-11-back",
+            "hour-hand-back",
+            "minute-hand-back"
           ],
           "param": "paintedSteel"
-        },
-        {
-          "name": "enamel",
-          "color": "#eee5cf",
-          "parts": [
-            "face"
-          ],
-          "param": "enamel"
         },
         {
           "name": "brass",
           "color": "#c29b46",
           "parts": [
-            "rim"
+            "finial",
+            "rim",
+            "centre-boss",
+            "rim-back",
+            "centre-boss-back"
           ],
           "param": "brass"
+        },
+        {
+          "name": "enamel",
+          "color": "#eee5cf",
+          "parts": [
+            "face",
+            "face-back"
+          ],
+          "param": "enamel"
         }
       ]
     },

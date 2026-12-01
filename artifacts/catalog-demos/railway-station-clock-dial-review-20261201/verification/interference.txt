@@ -1,0 +1,16 @@
+Detected 13 interferences in 11-part assembly:
+  post  ↔  face    9548.663 mm³
+  post  ↔  rim    15405.224 mm³
+  post  ↔  base    115200.000 mm³
+  face  ↔  rim    365228.996 mm³
+  face  ↔  hour-hand    1008.000 mm³
+  face  ↔  minute-hand    1120.000 mm³
+  face  ↔  dial-mark-top    240.000 mm³
+  face  ↔  dial-mark-bottom    240.000 mm³
+  face  ↔  dial-mark-left    240.000 mm³
+  face  ↔  dial-mark-right    240.000 mm³
+  face  ↔  top-cap    6858.133 mm³
+  rim  ↔  top-cap    86138.327 mm³
+  hour-hand  ↔  minute-hand    1532.491 mm³
+--- after
+No interferences detected (40 parts, 71 comparisons, ε=0.01mm³).
