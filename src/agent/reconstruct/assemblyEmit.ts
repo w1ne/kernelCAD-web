@@ -39,13 +39,40 @@ export interface AssemblyEmitInput {
   parts: AssemblyPartSource[];
   fits: FitLink[];
   relationships: AssemblyRelationship[];
+  /** Param prefix per part name, from `paramPrefixes`. */
+  prefixes: ReadonlyMap<string, string>;
 }
 
 const PARAM_LINE = /^const (\w+) = param\('(\w+)', (.+)\);(.*)$/;
 
 /** Prefixed param name: `plate` + `hole1Diameter` -> `plate_hole1Diameter`. */
-export function partParamName(part: string, param: string): string {
-  return `${part}_${param}`;
+export function partParamName(prefix: string, param: string): string {
+  return `${prefix}_${param}`;
+}
+
+/** `param()` names are at most 32 characters. */
+const PARAM_NAME_MAX = 32;
+
+/**
+ * One param prefix per part: the part name, cut short when a prefixed param
+ * would pass the 32-character param-name limit, and made unique; `p<n>` when
+ * not even two characters of the name fit.
+ */
+export function paramPrefixes(parts: Array<{ name: string; params: string[] }>): Map<string, string> {
+  const out = new Map<string, string>();
+  const used = new Set<string>();
+  parts.forEach((part, i) => {
+    const longest = Math.max(0, ...part.params.map((p) => p.length));
+    const room = PARAM_NAME_MAX - 1 - longest;
+    let prefix = part.name.length <= room ? part.name : room >= 2 ? part.name.slice(0, room) : `p${i + 1}`;
+    for (let k = 2; used.has(prefix); k++) {
+      const tag = `${k}`;
+      prefix = room >= 2 + tag.length ? `${part.name.slice(0, room - tag.length)}${tag}` : `p${i + 1}_${k}`;
+    }
+    used.add(prefix);
+    out.set(part.name, prefix);
+  });
+  return out;
 }
 
 function shapeFn(part: string): string {
@@ -57,7 +84,7 @@ function fitRange(v: number): string {
 }
 
 /** Split a single-part script into hoisted (prefixed) param lines and the aliased function body. */
-function splitPartScript(part: string, script: string, fits: FitLink[]): { params: string[]; body: string[] } {
+function splitPartScript(part: string, script: string, fits: FitLink[], prefixes: ReadonlyMap<string, string>): { params: string[]; body: string[] } {
   const lines = script.replace(/\n+$/, '').split('\n');
   // Drop the single-part banner: the comment block before the first blank line.
   let start = 0;
@@ -73,10 +100,10 @@ function splitPartScript(part: string, script: string, fits: FitLink[]): { param
     const [, local, , args, trailing] = m;
     const fit = fits.find((f) => f.roundPart === part && f.roundParam === local);
     if (fit) {
-      body.push(`const ${local} = ${partParamName(fit.holePart, fit.holeParam)}.divide(2).subtract(${fit.name}); // ${fit.name}: follows ${fit.holePart}.${fit.holeParam}`);
+      body.push(`const ${local} = ${partParamName(prefixes.get(fit.holePart)!, fit.holeParam)}.divide(2).subtract(${fit.name}); // ${fit.name}: follows ${fit.holePart}.${fit.holeParam}`);
       continue;
     }
-    const prefixed = partParamName(part, local);
+    const prefixed = partParamName(prefixes.get(part)!, local);
     params.push(`const ${prefixed} = param('${prefixed}', ${args});${trailing}`);
     body.push(`const ${local} = ${prefixed};`);
   }
@@ -113,7 +140,7 @@ export function emitAssemblyScript(input: AssemblyEmitInput): string {
   for (const part of input.parts) {
     out.push(`// ${part.name}${part.sourceName !== part.name ? ` (source object '${part.sourceName}')` : ''}: ${part.status} — ${part.note}`);
     if (part.status === 'parametric') {
-      const { params, body } = splitPartScript(part.name, part.script, input.fits);
+      const { params, body } = splitPartScript(part.name, part.script, input.fits, input.prefixes);
       out.push(...params);
       fns.push(`function ${shapeFn(part.name)}() {`, ...body.map((l) => (l === '' ? '' : `  ${l}`)), '}', '');
     }

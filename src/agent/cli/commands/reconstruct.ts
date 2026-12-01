@@ -12,7 +12,7 @@
 
 import { Command } from 'commander';
 import { formatHuman } from '../../../shared/diagnostics/formatter';
-import { meshToFeaturesTool } from '../../mcp/tools/meshToFeatures';
+import { meshToFeaturesTool, type MeshToFeaturesOutput } from '../../mcp/tools/meshToFeatures';
 import type { AssemblySuccess } from '../../mcp/tools/meshToFeaturesAssembly';
 
 export interface ReconstructCliInput {
@@ -31,7 +31,7 @@ function printAssembly(r: AssemblySuccess): void {
   const f = r.fidelity;
   console.log(
     `assembly verdict: ${f.verdict}  parts: ${r.parts.length} (${f.parametricParts} parametric, ${f.meshFallbackParts} mesh-fallback)` +
-      `  worst part: ${f.worstPart ?? 'none'} volumeIoU=${f.volumeIoU.toFixed(4)} maxDeviationMm=${f.maxDeviationMm.toFixed(3)}`,
+      `  lowest volumeIoU=${f.volumeIoU.toFixed(4)} (${f.worstPart ?? 'none'})  largest maxDeviationMm=${f.maxDeviationMm.toFixed(3)} (${f.worstDeviationPart ?? 'none'})`,
   );
   for (const p of r.parts) {
     const fid = p.fidelity ? ` ${p.fidelity.verdict} IoU=${p.fidelity.volumeIoU.toFixed(4)} maxDev=${p.fidelity.maxDeviationMm.toFixed(3)}` : '';
@@ -45,6 +45,24 @@ function printAssembly(r: AssemblySuccess): void {
   for (const fit of r.fits) console.log(`  fit ${fit.name}: ${fit.roundPart}.${fit.roundParam} follows ${fit.holePart}.${fit.holeParam} (clearance ${fit.value} mm)`);
   if (r.diagnostics.length > 0) console.log(formatHuman(r.diagnostics));
   if (r.written) console.log(`wrote ${r.written.script}\nwrote ${r.written.ledger}${r.written.parts.map((p) => `\nwrote ${p}`).join('')}`);
+  else console.log(r.script);
+}
+
+function printSinglePart(r: Extract<MeshToFeaturesOutput, { ok: true; features: unknown }>): void {
+  const f = r.fidelity;
+  console.log(
+    `verdict: ${f.verdict}  volumeIoU=${f.volumeIoU.toFixed(4)}  maxDeviationMm=${f.maxDeviationMm.toFixed(3)}  rmsMm=${f.rmsMm.toFixed(3)}` +
+      `  (faithful needs IoU >= ${f.thresholds.minIoU}, max dev <= ${f.thresholds.maxDeviationMm} mm; pass ${f.pass})`,
+  );
+  const holes = r.features.holes.map((h) => `${h.name} ${h.count}x Ø${h.diameterMm} ${h.kind}${h.counterbore ? ` cb Ø${h.counterbore.diameterMm}x${h.counterbore.depthMm}` : ''}`);
+  const fillets = r.features.fillets.map((f) => `R${f.radiusMm} x${f.edges} edges`);
+  console.log(`body: ${r.features.body} (${r.features.bodyBlocks})  holes: ${holes.length > 0 ? holes.join(', ') : 'none'}  fillets: ${fillets.length > 0 ? fillets.join(', ') : 'none'}  cutouts: ${r.features.cutouts}  boolean remainders: ${r.features.booleanRemainders}`);
+  console.log(`profile: ${r.features.profiles.map((p) => `block ${p.block} ${p.outline}${p.rounds === 'none' ? '' : `, rounds as ${p.rounds}`}`).join('; ')}`);
+  console.log(`params: ${r.features.params.map((p) => `${p.name}=${p.value}`).join(', ')}`);
+  if (r.source) console.log(`source: STEP solid ${r.source.solid} of ${r.source.solidCount}, tessellated at ${r.source.tessellation.linearMm} mm (${r.source.tessellation.triangles} triangles)`);
+  console.log(`mesh: ${r.mesh.triangles} triangles, watertight=${r.mesh.watertight}; unmatched regions: ${r.unmatchedRegions.length}; open ledger facts: ${r.ledger.unresolvedCount}`);
+  if (r.diagnostics.length > 0) console.log(formatHuman(r.diagnostics));
+  if (r.written) console.log(`wrote ${r.written.script}\nwrote ${r.written.ledger}`);
   else console.log(r.script);
 }
 
@@ -66,21 +84,7 @@ export async function runReconstructCli(input: ReconstructCliInput): Promise<{ e
   } else if ('mode' in r) {
     printAssembly(r);
   } else {
-    const f = r.fidelity;
-    console.log(
-      `verdict: ${f.verdict}  volumeIoU=${f.volumeIoU.toFixed(4)}  maxDeviationMm=${f.maxDeviationMm.toFixed(3)}  rmsMm=${f.rmsMm.toFixed(3)}` +
-        `  (faithful needs IoU >= ${f.thresholds.minIoU}, max dev <= ${f.thresholds.maxDeviationMm} mm; pass ${f.pass})`,
-    );
-    const holes = r.features.holes.map((h) => `${h.name} ${h.count}x Ø${h.diameterMm} ${h.kind}${h.counterbore ? ` cb Ø${h.counterbore.diameterMm}x${h.counterbore.depthMm}` : ''}`);
-    const fillets = r.features.fillets.map((f) => `R${f.radiusMm} x${f.edges} edges`);
-    console.log(`body: ${r.features.body} (${r.features.bodyBlocks})  holes: ${holes.length > 0 ? holes.join(', ') : 'none'}  fillets: ${fillets.length > 0 ? fillets.join(', ') : 'none'}  cutouts: ${r.features.cutouts}  boolean remainders: ${r.features.booleanRemainders}`);
-    console.log(`profile: ${r.features.profiles.map((p) => `block ${p.block} ${p.outline}${p.rounds === 'none' ? '' : `, rounds as ${p.rounds}`}`).join('; ')}`);
-    console.log(`params: ${r.features.params.map((p) => `${p.name}=${p.value}`).join(', ')}`);
-    if (r.source) console.log(`source: STEP solid ${r.source.solid} of ${r.source.solidCount}, tessellated at ${r.source.tessellation.linearMm} mm (${r.source.tessellation.triangles} triangles)`);
-    console.log(`mesh: ${r.mesh.triangles} triangles, watertight=${r.mesh.watertight}; unmatched regions: ${r.unmatchedRegions.length}; open ledger facts: ${r.ledger.unresolvedCount}`);
-    if (r.diagnostics.length > 0) console.log(formatHuman(r.diagnostics));
-    if (r.written) console.log(`wrote ${r.written.script}\nwrote ${r.written.ledger}`);
-    else console.log(r.script);
+    printSinglePart(r);
   }
   if (!r.ok) return { exitCode: 2 };
   if ('mode' in r) return { exitCode: input.strict && r.fidelity.verdict !== 'faithful' ? 1 : 0 };

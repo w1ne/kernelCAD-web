@@ -25,10 +25,10 @@ import { importStepAssembly } from '../../../kernel/import/stepAssemblyImport';
 import { wrappedShape } from '../../../modeling/runtime/brepDistance';
 import { detectInterferences } from '../../../modeling/runtime/detectInterferences';
 import { lowerScriptScene } from '../../script-runtime/checkInterference';
-import { MeshParseError, detectMeshFormat, type MeshFormat, type TriangleSoup } from '../../reconstruct/meshIO';
+import { MeshParseError, detectMeshFormat, isStepSource, type MeshFormat, type TriangleSoup } from '../../reconstruct/meshIO';
 import { sanitizePartName, soupToBinaryStl, splitMeshObjects, type NamedSoup } from '../../reconstruct/meshObjects';
-import { measureRelationships, partGeometry, type AssemblyRelationship, type ClearanceRelationship, type CoaxialRelationship } from '../../reconstruct/assemblyRelations';
-import { emitAssemblyScript, partParamName, type AssemblyPartSource, type FitLink } from '../../reconstruct/assemblyEmit';
+import { addTurnedSteps, measureRelationships, partGeometry, type AssemblyRelationship, type ClearanceRelationship, type CoaxialRelationship, type PartGeometry } from '../../reconstruct/assemblyRelations';
+import { emitAssemblyScript, paramPrefixes, partParamName, type AssemblyPartSource, type FitLink } from '../../reconstruct/assemblyEmit';
 import { reconstructFromSoup, type PassSummary, type ReconstructEvaluator, type ReconstructSuccess } from '../../reconstruct/reconstruct';
 import type { AssumptionFact, AssumptionLedger } from '../../vision/ledger';
 import { stepBytesToSoup } from './stepSoup';
@@ -74,11 +74,14 @@ export interface AssemblyPartResult {
 export interface AssemblyFidelity {
   /** `faithful` only when every part is parametric and faithful. */
   verdict: 'faithful' | 'partial';
-  /** Worst measured part: lowest IoU / largest deviation over the parts that have a measurement. */
+  /** Lowest volume IoU and largest deviations over the parts that have a measurement. */
   volumeIoU: number;
   maxDeviationMm: number;
   rmsMm: number;
+  /** Part with the lowest volume IoU. */
   worstPart?: string;
+  /** Part with the largest max deviation. */
+  worstDeviationPart?: string;
   parametricParts: number;
   meshFallbackParts: number;
 }
@@ -192,7 +195,7 @@ async function loadStepObjects(bytes: Uint8Array): Promise<Loaded> {
 }
 
 async function loadObjects(opts: AssemblyRunOptions): Promise<Loaded> {
-  const isStep = opts.format === 'step' || (opts.format === undefined && /\.(step|stp)$/i.test(opts.fileName ?? '')) || (opts.format === undefined && new TextDecoder().decode(opts.bytes.subarray(0, 64)).replace(/^﻿/, '').trimStart().startsWith('ISO-10303-21'));
+  const isStep = opts.format === 'step' || (opts.format === undefined && isStepSource(opts.fileName, opts.bytes));
   if (isStep) return loadStepObjects(opts.bytes);
   try {
     const format = (opts.format ?? detectMeshFormat(opts.fileName, opts.bytes)) as MeshFormat;
@@ -379,7 +382,7 @@ function relationshipStatement(r: AssemblyRelationship): string {
   }
 }
 
-function buildLedger(works: PartWork[], rels: AssemblyRelationship[], fits: AssemblySuccess['fits']): AssumptionLedger {
+function buildLedger(works: PartWork[], rels: AssemblyRelationship[], fits: AssemblySuccess['fits'], prefixes: ReadonlyMap<string, string>): AssumptionLedger {
   const facts: AssumptionFact[] = [];
   for (const w of works) {
     if (!w.recon) {
@@ -396,7 +399,7 @@ function buildLedger(works: PartWork[], rels: AssemblyRelationship[], fits: Asse
     const params = new Set(w.recon.features.params.map((p) => p.name));
     for (const f of w.recon.ledger.facts) {
       // Param facts keep the param name, so resolve_assumptions still yields set_param overrides.
-      const id = params.has(f.id) ? partParamName(w.result.name, f.id) : `${w.result.name}.${f.id}`;
+      const id = params.has(f.id) ? partParamName(prefixes.get(w.result.name)!, f.id) : `${w.result.name}.${f.id}`;
       facts.push({ ...f, id, statement: `[${w.result.name}] ${f.statement}` });
     }
   }
@@ -427,17 +430,18 @@ function buildLedger(works: PartWork[], rels: AssemblyRelationship[], fits: Asse
 
 function aggregate(parts: AssemblyPartResult[]): AssemblyFidelity {
   const measured = parts.filter((p) => p.fidelity);
-  let worst: AssemblyPartResult | undefined;
-  for (const p of measured) {
-    if (!worst || p.fidelity!.volumeIoU < worst.fidelity!.volumeIoU) worst = p;
-  }
+  const pick = (better: (a: AssemblyPartFidelity, b: AssemblyPartFidelity) => boolean) =>
+    measured.reduce<AssemblyPartResult | undefined>((w, p) => (!w || better(p.fidelity!, w.fidelity!) ? p : w), undefined);
+  const byIoU = pick((a, b) => a.volumeIoU < b.volumeIoU);
+  const byDev = pick((a, b) => a.maxDeviationMm > b.maxDeviationMm);
   const parametric = parts.filter((p) => p.status === 'parametric').length;
   return {
     verdict: parametric === parts.length ? 'faithful' : 'partial',
-    volumeIoU: measured.length > 0 ? Math.min(...measured.map((p) => p.fidelity!.volumeIoU)) : 0,
-    maxDeviationMm: measured.length > 0 ? Math.max(...measured.map((p) => p.fidelity!.maxDeviationMm)) : Infinity,
+    volumeIoU: byIoU ? byIoU.fidelity!.volumeIoU : 0,
+    maxDeviationMm: byDev ? byDev.fidelity!.maxDeviationMm : Infinity,
     rmsMm: measured.length > 0 ? Math.max(...measured.map((p) => p.fidelity!.rmsMm)) : Infinity,
-    ...(worst ? { worstPart: worst.name } : {}),
+    ...(byIoU ? { worstPart: byIoU.name } : {}),
+    ...(byDev ? { worstDeviationPart: byDev.name } : {}),
     parametricParts: parametric,
     meshFallbackParts: parts.length - parametric,
   };
@@ -448,10 +452,23 @@ function stemOf(out: string | undefined, fileName: string | undefined): string {
   return from.replace(/(\.kcad)?\.ts$/, '').replace(/\.(obj|3mf|step|stp|stl)$/i, '') || 'assembly';
 }
 
-export async function meshToFeaturesAssembly(opts: AssemblyRunOptions): Promise<AssemblyResult> {
-  const loaded = await loadObjects(opts);
-  if ('failure' in loaded) return loaded.failure;
-  const { objects, source } = loaded;
+/** Measured cylinders and planes of a part; a rebuilt revolve adds its turned steps as round bodies. */
+function geometryOf(w: PartWork): PartGeometry {
+  const g = partGeometry(w.object.name, w.object.soup);
+  const f = w.recon?.features;
+  if (f?.body === 'revolve') {
+    const measured = new Map(f.params.map((p) => [p.name, p.measured]));
+    const steps = f.bodyBlocks === 1
+      ? [{ radius: measured.get('radius'), height: measured.get('height') }]
+      : Array.from({ length: f.bodyBlocks }, (_, k) => ({ radius: measured.get(`step${k + 1}Radius`), height: measured.get(`step${k + 1}Height`) }));
+    if (steps.every((s) => s.radius !== undefined && s.height !== undefined)) {
+      addTurnedSteps(g, w.object.soup, f.extrusionAxis, steps as Array<{ radius: number; height: number }>);
+    }
+  }
+  return g;
+}
+
+function refuseObjects(objects: NamedSoup[], opts: AssemblyRunOptions): AssemblyFailure | undefined {
   if (objects.length < 2) {
     return failure(
       `mesh_to_features: assembly mode found ${objects.length} object in ${opts.fileName ?? 'the input'}${objects[0] ? ` ('${objects[0].sourceName}')` : ''}; an assembly needs at least two named objects.`,
@@ -463,57 +480,78 @@ export async function meshToFeaturesAssembly(opts: AssemblyRunOptions): Promise<
   if (triangles > opts.maxTriangles) {
     return failure(`mesh_to_features: the assembly has ${triangles} triangles, over the ${opts.maxTriangles} budget. Decimate the parts or raise maxTriangles.`, 'cli.invalid-args', 'Decimate the parts or raise maxTriangles.');
   }
+  return undefined;
+}
+
+function partSource(w: PartWork): AssemblyPartSource {
+  const { name, sourceName } = w.result;
+  if (!w.recon) return { status: 'mesh-fallback', name, sourceName, stlPath: w.result.stl!, note: `${w.result.reason}.` };
+  const f = w.recon.fidelity;
+  return { status: 'parametric', name, sourceName, script: w.recon.script, note: `${w.recon.features.body} body, volume IoU ${fixed(f.volumeIoU, 4)}, max deviation ${fixed(f.maxDeviationMm, 3)} mm.` };
+}
+
+/** Write each mesh-fallback part's facets to `<dir>/<stem>.parts/<name>.stl`. */
+async function writeFallbackStls(works: PartWork[], dir: string, stem: string): Promise<string[]> {
+  const fallback = works.filter((w) => !w.recon);
+  if (fallback.length > 0) await mkdir(join(dir, `${stem}.parts`), { recursive: true });
+  const paths: string[] = [];
+  for (const w of fallback) {
+    const p = join(dir, `${stem}.parts`, `${w.result.name}.stl`);
+    await writeFile(p, soupToBinaryStl(w.object.soup));
+    paths.push(p);
+  }
+  return paths;
+}
+
+async function writeScriptAndLedger(scriptPath: string, script: string, ledger: AssumptionLedger): Promise<{ ledger: string } | AssemblyFailure> {
+  const ledgerPath = scriptPath.replace(/(\.kcad)?\.ts$/, '') + '.ledger.json';
+  try {
+    await writeFile(scriptPath, script, 'utf8');
+    await writeFile(ledgerPath, JSON.stringify(ledger, null, 2) + '\n', 'utf8');
+  } catch (e) {
+    return failure(`mesh_to_features: could not write ${scriptPath}: ${e instanceof Error ? e.message : String(e)}`, 'cli.file-write', 'Check that the output directory is writable.');
+  }
+  return { ledger: ledgerPath };
+}
+
+export async function meshToFeaturesAssembly(opts: AssemblyRunOptions): Promise<AssemblyResult> {
+  const loaded = await loadObjects(opts);
+  if ('failure' in loaded) return loaded.failure;
+  const { objects, source } = loaded;
+  const refused = refuseObjects(objects, opts);
+  if (refused) return refused;
   const stem = stemOf(opts.out, opts.fileName);
   const label = opts.fileName ?? 'inline data';
   const works: PartWork[] = [];
   for (const o of objects) works.push(await reconstructPart(o, opts, label, `./${stem}.parts/${o.name}.stl`));
-  const geometries = objects.map((o) => partGeometry(o.name, o.soup));
-  const measured = measureRelationships(geometries);
+  const measured = measureRelationships(works.map(geometryOf));
   const fits = findFits(works, measured);
   const parts = works.map((w) => w.result);
   const fidelity = aggregate(parts);
-  const verdictLine = `${parts.length} parts: ${fidelity.parametricParts} parametric, ${fidelity.meshFallbackParts} mesh-fallback; assembly verdict ${fidelity.verdict} (worst part ${fidelity.worstPart ?? 'none'}: volume IoU ${fixed(fidelity.volumeIoU, 4)}, max deviation ${fixed(fidelity.maxDeviationMm, 3)} mm).`;
-  const sources: AssemblyPartSource[] = works.map((w) =>
-    w.recon
-      ? { status: 'parametric', name: w.result.name, sourceName: w.result.sourceName, script: w.recon.script, note: `${w.recon.features.body} body, volume IoU ${fixed(w.recon.fidelity.volumeIoU, 4)}, max deviation ${fixed(w.recon.fidelity.maxDeviationMm, 3)} mm.` }
-      : { status: 'mesh-fallback', name: w.result.name, sourceName: w.result.sourceName, stlPath: w.result.stl!, note: `${w.result.reason}.` },
-  );
-  const emitInput = { assemblyName: stem, sourceName: label, verdictLine, parts: sources, fits };
+  const verdictLine = `${parts.length} parts: ${fidelity.parametricParts} parametric, ${fidelity.meshFallbackParts} mesh-fallback; assembly verdict ${fidelity.verdict} (lowest volume IoU ${fixed(fidelity.volumeIoU, 4)} on ${fidelity.worstPart ?? 'none'}, largest max deviation ${fixed(fidelity.maxDeviationMm, 3)} mm on ${fidelity.worstDeviationPart ?? 'none'}).`;
+  const prefixes = paramPrefixes(works.map((w) => ({ name: w.result.name, params: (w.recon?.features.params ?? []).map((p) => p.name) })));
+  const emitInput = { assemblyName: stem, sourceName: label, verdictLine, parts: works.map(partSource), fits, prefixes };
 
   // Mesh-fallback parts are files next to the script: written beside `out`,
   // or into a scratch directory that only lives for the evaluation.
   const scriptPath = opts.out !== undefined ? resolve(opts.out) : undefined;
   const scratch = scriptPath === undefined ? await mkdtemp(join(tmpdir(), 'kcad-mesh-assembly-')) : undefined;
-  const scriptDir = scriptPath !== undefined ? dirname(scriptPath) : scratch!;
-  const fallback = works.filter((w) => !w.recon);
-  const stlPaths: string[] = [];
   try {
-    if (fallback.length > 0) await mkdir(join(scriptDir, `${stem}.parts`), { recursive: true });
-    for (const w of fallback) {
-      const p = join(scriptDir, `${stem}.parts`, `${w.result.name}.stl`);
-      await writeFile(p, soupToBinaryStl(w.object.soup));
-      stlPaths.push(p);
-    }
-    const draft = emitAssemblyScript({ ...emitInput, relationships: measured });
-    const evaluated = await evaluateAssembly(draft, scriptDir, parts.map((p) => p.name));
+    const scriptDir = scriptPath !== undefined ? dirname(scriptPath) : scratch!;
+    const stlPaths = await writeFallbackStls(works, scriptDir, stem);
+    const evaluated = await evaluateAssembly(emitAssemblyScript({ ...emitInput, relationships: measured }), scriptDir, parts.map((p) => p.name));
     if (!evaluated.ok) {
       return failure(`mesh_to_features: the emitted assembly script does not evaluate: ${evaluated.error}`, 'cli.script-exception', 'Report this: every part script evaluated on its own, so the composition is at fault.', parts);
     }
     const relationships: AssemblyRelationship[] = [...measured, ...evaluated.clearances];
     const script = emitAssemblyScript({ ...emitInput, relationships });
-    const ledger = buildLedger(works, relationships, fits);
+    const ledger = buildLedger(works, relationships, fits, prefixes);
     const diagnostics = withNextActions(works.flatMap((w) => w.result.diagnostics.filter((d) => d.code === 'reconstruct.assembly.part-unsupported')));
     const result: AssemblySuccess = { ok: true, mode: 'assembly', script, ledger, fidelity, parts, relationships, fits, diagnostics, ...(source ? { source } : {}) };
-    if (scriptPath !== undefined) {
-      const ledgerPath = scriptPath.replace(/(\.kcad)?\.ts$/, '') + '.ledger.json';
-      try {
-        await writeFile(scriptPath, script, 'utf8');
-        await writeFile(ledgerPath, JSON.stringify(ledger, null, 2) + '\n', 'utf8');
-      } catch (e) {
-        return failure(`mesh_to_features: could not write ${scriptPath}: ${e instanceof Error ? e.message : String(e)}`, 'cli.file-write', 'Check that the output directory is writable.');
-      }
-      result.written = { script: scriptPath, ledger: ledgerPath, parts: stlPaths };
-    }
+    if (scriptPath === undefined) return result;
+    const written = await writeScriptAndLedger(scriptPath, script, ledger);
+    if ('ok' in written) return written;
+    result.written = { script: scriptPath, ledger: written.ledger, parts: stlPaths };
     return result;
   } finally {
     if (scratch) await rm(scratch, { recursive: true, force: true });

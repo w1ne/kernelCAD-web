@@ -67,7 +67,7 @@ export interface CoaxialRelationship {
   axisOffsetMm: number;
   /** Length along the axis where both cylinders exist (mm); 0 when they only line up. */
   axialOverlapMm: number;
-  /** Hole radius minus round-body radius (mm) for a hole/round pair; negative = interference fit. */
+  /** Hole radius minus round-body radius (mm) for a hole/round pair that overlaps axially; negative = interference fit. */
   radialClearanceMm?: number;
   axis: V3;
   /** A point on the shared axis. */
@@ -135,6 +135,48 @@ function toPlane(p: PlaneRegion, mesh: IndexedMesh): PartPlane {
   return { normal: [...p.normal] as V3, offset: p.offset, area: p.area, points };
 }
 
+/** One turned step of a rebuilt revolve body: measured radius and axial height, from the base up. */
+export interface TurnedStep {
+  radius: number;
+  height: number;
+}
+
+/**
+ * Round-body cylinders of a part the pipeline rebuilt as a revolve. A slender
+ * faceted pin can carry no cylinder region (each long facet reads as a
+ * plane), yet its revolve is measured; its steps sit on `axis` (the
+ * extrusion axis, base at the lowest vertex along it) and the axis passes
+ * through the surface-area centroid, which a closed body of revolution keeps
+ * on its axis. Steps that the segmenter already found are not repeated.
+ */
+export function addTurnedSteps(geometry: PartGeometry, soup: TriangleSoup, axis: V3, steps: TurnedStep[]): void {
+  const p = soup.positions;
+  let area = 0;
+  const c: V3 = [0, 0, 0];
+  let tMin = Infinity;
+  for (let t = 0; t < p.length; t += 9) {
+    const e1: V3 = [p[t + 3] - p[t], p[t + 4] - p[t + 1], p[t + 5] - p[t + 2]];
+    const e2: V3 = [p[t + 6] - p[t], p[t + 7] - p[t + 1], p[t + 8] - p[t + 2]];
+    const a = len([e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]]) / 2;
+    area += a;
+    for (let k = 0; k < 3; k++) c[k] += (a * (p[t + k] + p[t + 3 + k] + p[t + 6 + k])) / 3;
+    for (let v = 0; v < 9; v += 3) tMin = Math.min(tMin, p[t + v] * axis[0] + p[t + v + 1] * axis[1] + p[t + v + 2] * axis[2]);
+  }
+  if (!(area > 0)) return;
+  const centroid: V3 = [c[0] / area, c[1] / area, c[2] / area];
+  const along = dot(centroid, axis);
+  const origin: V3 = [centroid[0] - along * axis[0], centroid[1] - along * axis[1], centroid[2] - along * axis[2]];
+  let t0 = tMin;
+  for (const step of steps) {
+    const cyl: PartCylinder = { axis: [...axis] as V3, origin, radius: step.radius, tMin: t0, tMax: t0 + step.height, concave: false };
+    t0 += step.height;
+    const known = geometry.cylinders.some(
+      (k) => !k.concave && Math.abs(k.radius - cyl.radius) <= 0.01 * cyl.radius + 1e-3 && Math.abs(Math.abs(dot(k.axis, axis)) - 1) < 1e-4,
+    );
+    if (!known) geometry.cylinders.push(cyl);
+  }
+}
+
 const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const len = (a: V3) => Math.hypot(a[0], a[1], a[2]);
@@ -182,7 +224,8 @@ function coaxialPair(a: PartGeometry, ca: PartCylinder, b: PartGeometry, cb: Par
     axis: ca.axis.map(r6) as V3,
     point: ca.origin.map(r6) as V3,
   };
-  if (ca.concave !== cb.concave) {
+  // A clearance only means something where the hole and the round body share axial length.
+  if (ca.concave !== cb.concave && overlap > 0) {
     const hole = ca.concave ? ca : cb;
     const round = ca.concave ? cb : ca;
     rel.radialClearanceMm = r6(hole.radius - round.radius);

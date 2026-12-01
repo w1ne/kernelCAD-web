@@ -51,11 +51,19 @@ function nameAll(objects: Array<{ sourceName: string; soup: TriangleSoup }>): Na
   });
 }
 
-function splitObj(text: string): Array<{ sourceName: string; soup: TriangleSoup }> {
-  const lines = text.split(/\r?\n/).map((l) => l.trim());
-  // Blender writes `o` per object and `g` only for optional groups; split on
-  // `o` when the file has any, else on `g`.
-  const key = lines.some((l) => /^o\s/.test(l)) ? 'o' : 'g';
+/** Face vertex indices (0-based) of one `f` line; negative indices count back from the last vertex. */
+function faceIndices(line: string, vertexCount: number): number[] {
+  return line
+    .split(/\s+/)
+    .slice(1)
+    .map((tok) => {
+      const i = parseInt(tok.split('/')[0], 10);
+      return i < 0 ? vertexCount + i : i - 1;
+    });
+}
+
+/** Vertices and per-object fan-triangulated faces of an OBJ, split on `key` statements. */
+function readObjObjects(lines: string[], key: 'o' | 'g'): { verts: number[]; faces: Map<string, number[]> } {
   const verts: number[] = [];
   const faces = new Map<string, number[]>();
   let current = 'object';
@@ -66,19 +74,20 @@ function splitObj(text: string): Array<{ sourceName: string; soup: TriangleSoup 
       const p = line.split(/\s+/);
       verts.push(Number(p[1]), Number(p[2]), Number(p[3]));
     } else if (line.startsWith('f ')) {
-      const count = verts.length / 3;
-      const idx = line
-        .split(/\s+/)
-        .slice(1)
-        .map((tok) => {
-          const i = parseInt(tok.split('/')[0], 10);
-          return i < 0 ? count + i : i - 1;
-        });
+      const idx = faceIndices(line, verts.length / 3);
       let tris = faces.get(current);
       if (!tris) faces.set(current, (tris = []));
       for (let k = 1; k + 1 < idx.length; k++) tris.push(idx[0], idx[k], idx[k + 1]);
     }
   }
+  return { verts, faces };
+}
+
+function splitObj(text: string): Array<{ sourceName: string; soup: TriangleSoup }> {
+  const lines = text.split(/\r?\n/).map((l) => l.trim());
+  // Blender writes `o` per object and `g` only for optional groups; split on
+  // `o` when the file has any, else on `g`.
+  const { verts, faces } = readObjObjects(lines, lines.some((l) => /^o\s/.test(l)) ? 'o' : 'g');
   const vCount = verts.length / 3;
   if (verts.some((c) => !Number.isFinite(c))) throw new MeshParseError('OBJ parse failed — a vertex has a non-numeric coordinate.');
   const out: Array<{ sourceName: string; soup: TriangleSoup }> = [];
