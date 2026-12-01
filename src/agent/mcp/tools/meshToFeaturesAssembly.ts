@@ -29,7 +29,7 @@ import { MeshParseError, detectMeshFormat, type MeshFormat, type TriangleSoup } 
 import { sanitizePartName, soupToBinaryStl, splitMeshObjects, type NamedSoup } from '../../reconstruct/meshObjects';
 import { measureRelationships, partGeometry, type AssemblyRelationship, type ClearanceRelationship, type CoaxialRelationship } from '../../reconstruct/assemblyRelations';
 import { emitAssemblyScript, partParamName, type AssemblyPartSource, type FitLink } from '../../reconstruct/assemblyEmit';
-import { reconstructFromSoup, type ReconstructEvaluator, type ReconstructSuccess } from '../../reconstruct/reconstruct';
+import { reconstructFromSoup, type PassSummary, type ReconstructEvaluator, type ReconstructSuccess } from '../../reconstruct/reconstruct';
 import type { AssumptionFact, AssumptionLedger } from '../../vision/ledger';
 import { stepBytesToSoup } from './stepSoup';
 
@@ -51,6 +51,10 @@ export interface AssemblyPartFidelity {
   volumeIoU: number;
   maxDeviationMm: number;
   rmsMm: number;
+  /** Volume of the part's source mesh, mm³. */
+  meshVolumeMm3: number;
+  /** Volume of the rebuilt feature tree, mm³. */
+  reconstructedVolumeMm3: number;
 }
 
 export interface AssemblyPartResult {
@@ -200,7 +204,8 @@ async function loadObjects(opts: AssemblyRunOptions): Promise<Loaded> {
 }
 
 function fidelityOf(r: ReconstructSuccess): AssemblyPartFidelity {
-  return { verdict: r.fidelity.verdict, volumeIoU: r.fidelity.volumeIoU, maxDeviationMm: r.fidelity.maxDeviationMm, rmsMm: r.fidelity.rmsMm };
+  const f = r.fidelity;
+  return { verdict: f.verdict, volumeIoU: f.volumeIoU, maxDeviationMm: f.maxDeviationMm, rmsMm: f.rmsMm, meshVolumeMm3: f.meshVolumeMm3, reconstructedVolumeMm3: f.reconstructedVolumeMm3 };
 }
 
 function fixed(v: number, d: number): string {
@@ -231,7 +236,7 @@ async function reconstructPart(object: NamedSoup, opts: AssemblyRunOptions, labe
   }
   const reason = r.ok
     ? `the rebuilt feature tree is ${r.fidelity.verdict}: volume IoU ${fixed(r.fidelity.volumeIoU, 4)} (needs >= ${r.fidelity.thresholds.minIoU}), max deviation ${fixed(r.fidelity.maxDeviationMm, 3)} mm (needs <= ${fixed(r.fidelity.thresholds.maxDeviationMm, 3)} mm)${r.unmatchedRegions.length > 0 ? `, ${r.unmatchedRegions.length} unmatched surface region(s)` : ''}`
-    : `no editable feature tree: ${r.error.replace(/^mesh_to_features: /, '')}`;
+    : `no editable feature tree: ${r.error.replace(/^mesh_to_features: /, '').replace(/\.\s*Leave the mesh as lib\.fromSTL or lib\.fromSTEP\.?$/, '').replace(/\.$/, '')}${bestPassNote(r.passes)}`;
   const diag: CompilerDiagnostic = {
     target: 'export-occt',
     code: 'reconstruct.assembly.part-unsupported',
@@ -253,6 +258,14 @@ async function reconstructPart(object: NamedSoup, opts: AssemblyRunOptions, labe
       diagnostics: [diag, ...(r.ok ? r.diagnostics : r.diagnostics)],
     },
   };
+}
+
+/** The best measured pass of a refused rebuild, so the reason still carries IoU and deviation. */
+function bestPassNote(passes: PassSummary[] | undefined): string {
+  const measured = (passes ?? []).filter((p) => p.volumeIoU !== undefined && p.maxDeviationMm !== undefined);
+  if (measured.length === 0) return '';
+  const best = measured.reduce((a, b) => (b.volumeIoU! > a.volumeIoU! ? b : a));
+  return ` (best pass: ${best.verdict ?? 'unclassified'}, volume IoU ${fixed(best.volumeIoU!, 4)}, max deviation ${fixed(best.maxDeviationMm!, 3)} mm)`;
 }
 
 const RADIUS_PARAM = /^(radius|step\d+Radius|block\d+Radius)$/;
