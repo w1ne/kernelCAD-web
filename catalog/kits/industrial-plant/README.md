@@ -29,8 +29,8 @@ not lifting or manufacturing validation.
 
 The Nov 30 bulk-loading-spout review separates the flexible outlet dust skirt
 from the painted steel frame. The skirt now has its own rubber control, a
-hollow flared cuff profile and a steel clamp band, and the telescoping tube
-extends down to meet it. Its [review bundle](../../../artifacts/catalog-demos/bulk-loading-spout-dust-skirt-material-review-20261130/README.md)
+hollow flared cuff whose collar grips the telescoping tube, and a steel
+clamp band on the collar. Its [review bundle](../../../artifacts/catalog-demos/bulk-loading-spout-dust-skirt-material-review-20261130/README.md)
 contains the five-preview ledger, source snapshots, before/after renders and
 the exported-GLB regression.
 

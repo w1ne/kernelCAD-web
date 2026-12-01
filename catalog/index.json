@@ -141910,7 +141910,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/bulk-loading-spout.kcad.ts",
       "preview": "/assets/industrial-plant-bulk-loading-spout.png",
-      "sourceSha256": "9c669be2186a480b52381ade7a3357f6c823c20d30afa6f72d5712ae122d1035",
+      "sourceSha256": "035167bbe97b0cf4607d6e5fe2fa5be230962f751394f2d52fd3a5f276db8e31",
       "triangleBudget": 1400,
       "params": [
         {
@@ -141953,7 +141953,7 @@
         }
       },
       "stats": {
-        "triangles": 564,
+        "triangles": 612,
         "sizeM": [
           0.612,
           0.8342,

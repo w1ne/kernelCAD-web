@@ -1,0 +1,4 @@
+Previous PR head 8a1983472 geometry, triangle-count assertion relaxed to reach the contact check:
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: skirt inner radius should meet the tube wall: expected 3.7999972287749912 to be less than 0.5
+      Tests  1 failed (1)

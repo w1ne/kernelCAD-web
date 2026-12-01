@@ -83,7 +83,7 @@ def main() -> None:
         frame(
             'After · default render',
             'Flexible rubber cuff on the outlet',
-            'The skirt now has its own dustSkirt rubber control, a hollow flared profile and a steel clamp band. The tube extends down to meet the skirt.',
+            'The skirt now has its own dustSkirt rubber control, a hollow flared profile and a steel clamp band. Its collar grips the telescoping tube.',
             ROOT / 'after' / 'bulk-loading-spout.png',
         ),
         frame(

@@ -14,12 +14,13 @@ After:
 
 - The skirt has its own `dustSkirt` rubber control (`#2b3032`).
 - The skirt is a hollow, flared cuff made from a revolved profile, not a solid
-  puck.
-- A steel `dust-skirt-clamp` band holds the cuff at the top.
-- The telescoping tube is longer and extends down to overlap the skirt.
+  puck. Its upper collar has an inner radius equal to the tube radius
+  (44.2 mm), so it grips the outlet tube.
+- A steel `dust-skirt-clamp` band sits on the collar.
+- The telescoping tube is longer and extends 10 mm into the collar.
 - The `weathered` and `highVisibility` presets set `dustSkirt` as well.
 - The model exposes `scale`, `steel`, `safetyPaint` and `dustSkirt`.
-- Triangles: 224 -> 564, budget 1,400 unchanged and still comfortable.
+- Triangles: 224 -> 612, budget 1,400 unchanged and still comfortable.
 
 The asset ID, title, kit and catalog count are unchanged.
 
@@ -28,14 +29,24 @@ The asset ID, title, kit and catalog count are unchanged.
 - `tests/integration/catalog/bulkLoadingSpoutDustSkirtMaterial.test.ts`
   passes. It checks the exported GLB colours for the skirt, clamp, tube and
   fixed chute; the three material controls; both presets; the palette zones;
-  the triangle count and size; and that the skirt top overlaps the tube while
-  the skirt stays above the floor. On the original source the same test fails
-  at `expected 224 to be 564` (`verification/before-test.txt`); the before run
-  used a temporary copy of the source under `/data/tmp`.
+  the triangle count and size; that the skirt top overlaps the tube while
+  the skirt stays above the floor; and radial contact: the skirt inner radius
+  is within 0.5 mm of the tube wall and the clamp bears on the collar. On the
+  original source the test fails at `expected 224 to be 612`
+  (`verification/before-test.txt`).
+- Review follow-up (2026-12-01): the first revision of this fix left the
+  skirt and clamp 3.8 to 8 mm clear of the tube. The contact check fails on
+  that revision with `expected 3.79... to be less than 0.5`
+  (`verification/review-gap-test.txt`). `inspect/skirt-contact-front.png`
+  and `inspect/skirt-contact-iso.png` are `kernelcad render inspect` views
+  focused on the tube, skirt and clamp. Their `mechanism.interpenetration`
+  badge is also present on the develop source (the cross-brace passes through
+  the fixed chute); this change does not add it.
 - `npx eslint catalog/kits/industrial-plant ...` is clean
   (`verification/eslint.txt`).
 - `python3 scripts/checkCatalogQuality.py --kit industrial-plant` reports the
-  edited asset passing at 3 colour knobs and 1 preset. The kit remains 59/60
+  edited asset passing at 3 colour knobs. The checker counts `presets()`
+  blocks, so it prints `presets=1` for the one block with two presets. The kit remains 59/60
   because `roller-conveyor-line` is outside this selection
   (`verification/kit-quality-full.txt`).
 - The preview was re-rendered with
@@ -45,8 +56,8 @@ The asset ID, title, kit and catalog count are unchanged.
   changed (`verification/index-build.txt`).
 - The catalog integration suite result is in
   `verification/catalog-integration.txt`.
-- `video-review/` retains decoded frames, a contact sheet and the ffprobe
-  result for the MP4.
+- `verification/video-probe.txt` holds the ffprobe result for the MP4. The
+  decoded frames under `video-review/` are gitignored and not committed.
 
 ## Limits
 

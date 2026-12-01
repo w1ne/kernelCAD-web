@@ -28,17 +28,20 @@ p.part('frame-post-left', box(42, 42, 739.6, true).translate(-238, 0, 369.8).sca
 p.part('frame-post-right', box(42, 42, 739.6, true).translate(238, 0, 369.8).scale(scale).color(steel));
 p.part('fixed-chute', cylinder(412.8, 64.6, 10).translate(0, 0, 421.4).scale(scale).color(safetyPaint));
 p.part('telescoping-tube', cylinder(360, 44.2, 10).translate(0, 0, 70).scale(scale).color(steel));
-// Flexible skirt: a hollow, open rubber cuff that flares from the outlet,
-// held by a steel clamp band at the top.
+// Flexible skirt: a hollow, open rubber cuff. Its upper collar grips the
+// outlet tube (inner radius = tube radius) and the cuff flares out below it.
+// A steel clamp band sits on the collar.
 const skirtProfile = path()
-  .moveTo(48, 46)
-  .lineTo(56, 46)
+  .moveTo(44.2, 46)
+  .lineTo(52, 46)
+  .lineTo(52, 30)
   .lineTo(86, -24)
   .lineTo(78, -24)
+  .lineTo(44.2, 30)
   .close()
   .revolve();
 p.part('dust-skirt', skirtProfile.translate(0, 0, 34).scale(scale).color(dustSkirt));
-p.part('dust-skirt-clamp', torus(58, 4, 12).translate(0, 0, 76).scale(scale).color(steel));
+p.part('dust-skirt-clamp', torus(55, 4, 12).translate(0, 0, 73).scale(scale).color(steel));
 p.part('hoist-motor', box(160, 130, 90, true).translate(0, -128, 705.2).scale(scale).color(steel));
 p.part('cross-brace', cylinder(408, 16, 10).rotate([0, 1, 0], 90).translate(-204, 0, 481.6).scale(scale).color(safetyPaint));
 
