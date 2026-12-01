@@ -61,18 +61,13 @@ export async function checkPhysicsTool(input: CheckPhysicsInput): Promise<CheckP
     return { ok: false, source: 'local', mode: 'contact-dynamics', error: error instanceof Error ? error.message : String(error) };
   }
   const { evaluation, model } = await evaluateAndBuildScript(input);
-  if (!model) {
-    const first = evaluation.diagnostics.find(d => d.severity === 'error') ?? evaluation.diagnostics[0];
-    return {
-      ok: false,
-      source: 'local',
-      error: first?.message ?? 'Script evaluation failed.',
-      errorCode: first?.code,
-    };
+  const firstError = evaluation.diagnostics.find(d => d.severity === 'error');
+  if (!model && firstError) {
+    return { ok: false, source: 'local', error: firstError.message, errorCode: firstError.code };
   }
-  // A script that built but captured no assembly (a plain part, or empty
-  // source) is a caller error, not an evaluation failure (server#979).
-  if (model.session.assemblies.size === 0) {
+  // A script that built no model (empty source) or captured no assembly (a
+  // plain part) is a caller error, not an evaluation failure (server#979).
+  if (!model || model.session.assemblies.size === 0) {
     return {
       ok: false,
       source: 'local',
