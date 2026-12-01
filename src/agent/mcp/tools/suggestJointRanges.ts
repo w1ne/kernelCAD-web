@@ -34,13 +34,14 @@ export interface SuggestJointRangesInput extends EvaluateInput {
  */
 export async function suggestJointRangesTool(
   input: SuggestJointRangesInput,
-): Promise<SuggestJointRangesResult | { ok: false; source: 'local'; error: string; joints: [] }> {
+): Promise<SuggestJointRangesResult | { ok: false; source: 'local'; error: string; errorCode?: string; joints: [] }> {
   const { evaluation, model } = await evaluateAndBuildScript(input);
   if (evaluation.exitCode !== 0 || !model) {
     return {
       ok: false,
       source: 'local',
       error: evaluation.diagnostics[0]?.message ?? 'Script evaluation failed.',
+      errorCode: evaluation.diagnostics[0]?.code,
       joints: [],
     };
   }
@@ -52,6 +53,7 @@ export async function suggestJointRangesTool(
       error: input.assembly
         ? `joint-range: assembly '${input.assembly}' not found.`
         : 'joint-range: no assembly captured by the script.',
+      errorCode: 'feature.invalid-args',
       joints: [],
     };
   }
