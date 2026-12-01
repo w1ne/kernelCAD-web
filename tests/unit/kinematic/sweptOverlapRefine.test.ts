@@ -200,6 +200,53 @@ describe('refineWalk (#1680)', () => {
     expect(stretch.startResolution).toBe(10);
   });
 
+  it('reports a stretch for another pair found only by a refinement step', async () => {
+    // `bearing`/`frame` overlaps in [24.5, 25.5]: clear at both coarse samples
+    // 20 and 30, so only the bisection of the pin/block bracket at 25 finds it.
+    const state = (v: number): PairState => {
+      const base = stateAt(v, 23.3, 41.7);
+      if (v < 24.5 || v > 25.5) return base;
+      const hits = new Map(base.hits);
+      hits.set(OTHER_KEY, { a: 'bearing', b: 'frame', volumeMm3: 3, witness: [v, 0, 0] });
+      return { ...base, hits };
+    };
+    const { measure, calls } = measureFor(state);
+    const report = await refineWalk('slide', 10, walk([0, 10, 20, 30, 40, 50], state), measure, 6);
+
+    expect(calls).toContain(25);
+    const other = report.overlaps.find((p) => p.partA === 'bearing');
+    expect(other?.worstPose).toEqual({ slide: 25 });
+    expect(other?.stretches).toHaveLength(1);
+    const [s] = other!.stretches;
+    expect(s.start).toBe(25);
+    expect(s.end).toBe(25);
+    // Nearest clear positions measured: refinement 23.75 below, sample 30 above.
+    expect(s.startResolution).toBeCloseTo(1.25, 9);
+    expect(s.endResolution).toBe(5);
+    expect(s.startsAtFirstSample).toBe(false);
+    expect(s.endsAtLastSample).toBe(false);
+  });
+
+  it('orders a refinement-only stretch in walk order on a descending walk', async () => {
+    // pin/block changes state between 30 and 20; its bisection measures 25
+    // (other pair hit), then 22.5 (other pair clear).
+    const state = (v: number): PairState => {
+      const base = stateAt(v, 3.3, 21.7);
+      if (v < 24 || v > 26) return base;
+      const hits = new Map(base.hits);
+      hits.set(OTHER_KEY, { a: 'bearing', b: 'frame', volumeMm3: 3 });
+      return { ...base, hits };
+    };
+    const { measure } = measureFor(state);
+    const report = await refineWalk('slide', -10, walk([30, 20, 10, 0], state), measure, 6);
+
+    const [s] = report.overlaps.find((p) => p.partA === 'bearing')!.stretches;
+    expect(s.start).toBe(25);
+    expect(s.end).toBe(25);
+    expect(s.startResolution).toBe(5);
+    expect(s.endResolution).toBe(2.5);
+  });
+
   it('states that pairs not listed stayed below the overlap-volume cutoff', async () => {
     const state = (): PairState => ({ hits: new Map(), unknownPairs: new Map() });
     const { measure } = measureFor(state);

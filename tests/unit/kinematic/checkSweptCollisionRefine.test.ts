@@ -25,7 +25,7 @@ vi.mock('../../../src/modeling/runtime/detectInterferences', async (importOrigin
 const START_DEG = 29.251;
 const END_DEG = 60.749;
 
-function swingingBar(opts: { fixedClamp?: boolean } = {}) {
+function swingingBar(opts: { fixedClamp?: boolean; stopPin?: boolean } = {}) {
   const session = new CaptureSession();
   const kcad = createModelingApi({ session });
   const arm = kcad.assembly('swept-refine-hinge');
@@ -45,6 +45,9 @@ function swingingBar(opts: { fixedClamp?: boolean } = {}) {
   // An unmated clamp sunk 1 mm into the base: it never moves relative to
   // the base, and the bar never reaches it.
   if (opts.fixedClamp) arm.part('clamp', kcad.box(6, 6, 6).translate(2, 2, 3));
+  // An unmated 1 mm pin at hinge-frame radius 35 mm, 22.5 deg. The bar
+  // (half-width 3 mm) reaches it only between the 15 and 30 deg samples.
+  if (opts.stopPin) arm.part('pin', kcad.box(1, 1, 6).translate(41.84, 22.89, 8));
   return arm;
 }
 
@@ -221,6 +224,24 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     expect(explicit.collidingPoses.every((pose) => pose.contacts.some((contact) =>
       [contact.partA, contact.partB].sort().join('/') === 'base/clamp',
     ))).toBe(true);
+  }, 60_000);
+
+  it("reports an overlap found only by another pair's refinement step", async () => {
+    const swept = await checkSweptCollision(swingingBar({ stopPin: true }), { joint: 'swing', range: [0, 90, 15] });
+    const walk = swept.walks![0];
+    const byPair = new Map(walk.overlaps.map((p) => [[p.partA, p.partB].sort().join('/'), p]));
+    expect([...byPair.keys()].sort()).toEqual(['bar/base', 'bar/pin']);
+    // bar/pin is clear at samples 15 and 30; bisecting bar/base at 22.5 hits it.
+    const pin = byPair.get('bar/pin')!;
+    expect(pin.worstPose.swing).toBe(22.5);
+    expect(pin.stretches).toHaveLength(1);
+    const [s] = pin.stretches;
+    expect(s.start).toBe(22.5);
+    expect(s.startResolution).toBe(7.5);
+    expect(s.end).toBeGreaterThan(22.5);
+    expect(s.end + s.endResolution).toBeLessThanOrEqual(30);
+    expect(s.startsAtFirstSample).toBe(false);
+    expect(s.endsAtLastSample).toBe(false);
   }, 60_000);
 
   it('does not refine an explicit pose list', async () => {
