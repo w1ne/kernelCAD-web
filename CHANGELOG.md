@@ -1,5 +1,6 @@
 # Unreleased
 
+- A boolean cut now removes material from every solid of a compound body that the tool crosses, when those solids touch or overlap. Before, OCCT treated such a compound (for example an imported 3MF plate with standoffs on its top face) as one self-interfering argument: the exact cut raised a warning, returned valid topology, and silently skipped some solids. On `examples/interoperability/3mf-production/standoff-plate.3mf`, a 3 mm through-bore at (10, 20) left 7843.902 mm³ (plate cut only); it now leaves 7787.353 mm³ (3 mm of plate plus 8 mm of standoff, `24.75π mm³` removed), 3 valid solids. A compound of solids is now passed to the cut as one argument per solid. A compound that also holds free shells, faces, edges or vertices is passed unchanged. Fuse and intersect are not changed.
 - Fillet/chamfer refusals no longer report that selected edges limit each
   other when the bounded edge probe left some unchecked. The refusal marks
   that result incomplete, retains any edges already proven to fail alone, and

@@ -34,6 +34,7 @@ import {
   type BooleanAttemptPlan,
   type BooleanStrategy,
 } from './booleanRecovery';
+import { appendCutBodyArguments } from './booleanArguments';
 import { nearCoincidentGap } from './nearCoincidentFaces';
 import { registerOcctResetHook } from './backendInit';
 
@@ -573,7 +574,8 @@ function attemptBoolean(
   const toolList = new o.TopTools_ListOfShape_1();
   const builder = newBuilder(o, op);
   try {
-    args.Append_1(inputs[0]);
+    if (op === 'cut') appendCutBodyArguments(oc, args, inputs[0]);
+    else args.Append_1(inputs[0]);
     for (const t of inputs.slice(1)) toolList.Append_1(t);
     builder.SetArguments(args);
     builder.SetTools(toolList);
