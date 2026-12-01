@@ -1,8 +1,11 @@
+Command: npx vitest run tests/integration/catalog/
 
-[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/data/worktrees/legacy-migrated/kernelcad-catalog-2000[39m
+ RUN  v4.0.18 /data/worktrees/legacy-migrated/kernelcad-catalog-2000
 
-[90mstdout[2m | tests/integration/catalog/airfieldAssetFidelity.test.ts[2m > [22m[2mairfield assets retain real-scale geometry and working controls[2m > [22m[2m'aircraft-fuel-truck': default, STEP, scale limits and both palettes
-[22m[39m
+ ✓ tests/integration/catalog/bulkLoadingSpoutDustSkirtMaterial.test.ts (1 test) 4615ms
+     ✓ uses a rubber control for the flexible skirt and keeps it on the outlet tube  609ms
+stdout | tests/integration/catalog/airfieldAssetFidelity.test.ts > airfield assets retain real-scale geometry and working controls > 'aircraft-fuel-truck': default, STEP, scale limits and both palettes
+
 *******************************************************************
 ******        Statistics on Transfer (Write)                 ******
 
@@ -277,12 +280,21 @@
  Step File Name : kernelcad-assembly.step(7090 ents)  Write  Done
 
 
- [32m✓[39m tests/integration/catalog/verticalTurbinePumpTerminalGland.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 7705[2mms[22m[39m
-     [33m[2m✓[22m[39m seats the cable gland on the terminal box underside [33m 3416[2mms[22m[39m
-     [33m[2m✓[22m[39m rejects the original gland that floated beside the terminal cover [33m 1808[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the gland seated at both scale limits [33m 1961[2mms[22m[39m
-[90mstdout[2m | tests/integration/catalog/airfieldAssetFidelity.test.ts[2m > [22m[2mairfield assets retain real-scale geometry and working controls[2m > [22m[2m'aircraft-hangar': default, STEP, scale limits and both palettes
-[22m[39m
+ ✓ tests/integration/catalog/handheldPhMeter.test.ts (6 tests) 15985ms
+     ✓ shows 6.9 and a connected, resolved coil within the existing catalog budget  3337ms
+     ✓ shows the distinct acidic digits without changing the cable  1819ms
+     ✓ shows the distinct alkaline digits without changing the cable  3504ms
+     ✓ preserves the reading and end connections at scale 0.7  1949ms
+     ✓ preserves the reading and end connections at scale 1.3  1679ms
+     ✓ detects the original identical display and collapsed-coil defects in exported geometry  800ms
+ ✓ tests/integration/catalog/beamCouplingFidelity.test.ts (2 tests) 16468ms
+     ✓ builds one valid 18×18×30 mm solid and preserves all three size choices  9321ms
+     ✓ has a material-removing helix and two real radial hub bores  3584ms
+ ✓ tests/integration/catalog/uvChannelInstalledLamps.test.ts (2 tests) 17264ms
+     ✓ installs six lamps in each of the 16 in-flow modules within budget  9289ms
+     ✓ keeps the installed lamps submerged at a different overall scale  3951ms
+stdout | tests/integration/catalog/airfieldAssetFidelity.test.ts > airfield assets retain real-scale geometry and working controls > 'aircraft-hangar': default, STEP, scale limits and both palettes
+
 *******************************************************************
 ******        Statistics on Transfer (Write)                 ******
 
@@ -611,21 +623,8 @@
  Step File Name : kernelcad-assembly.step(12603 ents)  Write  Done
 
 
- [32m✓[39m tests/integration/catalog/handheldPhMeter.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 8581[2mms[22m[39m
-     [33m[2m✓[22m[39m shows 6.9 and a connected, resolved coil within the existing catalog budget [33m 1648[2mms[22m[39m
-     [33m[2m✓[22m[39m shows the distinct acidic digits without changing the cable [33m 1547[2mms[22m[39m
-     [33m[2m✓[22m[39m shows the distinct alkaline digits without changing the cable [33m 1838[2mms[22m[39m
-     [33m[2m✓[22m[39m preserves the reading and end connections at scale 0.7 [33m 1915[2mms[22m[39m
-     [33m[2m✓[22m[39m preserves the reading and end connections at scale 1.3 [33m 789[2mms[22m[39m
-     [33m[2m✓[22m[39m detects the original identical display and collapsed-coil defects in exported geometry [33m 433[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/beamCouplingFidelity.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 9059[2mms[22m[39m
-     [33m[2m✓[22m[39m builds one valid 18×18×30 mm solid and preserves all three size choices [33m 6373[2mms[22m[39m
-     [33m[2m✓[22m[39m has a material-removing helix and two real radial hub bores [33m 2070[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/uvChannelInstalledLamps.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 9151[2mms[22m[39m
-     [33m[2m✓[22m[39m installs six lamps in each of the 16 in-flow modules within budget [33m 5700[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the installed lamps submerged at a different overall scale [33m 3050[2mms[22m[39m
-[90mstdout[2m | tests/integration/catalog/airfieldAssetFidelity.test.ts[2m > [22m[2mairfield assets retain real-scale geometry and working controls[2m > [22m[2m'aircraft-maintenance-lift': default, STEP, scale limits and both palettes
-[22m[39m
+stdout | tests/integration/catalog/airfieldAssetFidelity.test.ts > airfield assets retain real-scale geometry and working controls > 'aircraft-maintenance-lift': default, STEP, scale limits and both palettes
+
 *******************************************************************
 ******        Statistics on Transfer (Write)                 ******
 
@@ -936,550 +935,629 @@
  Step File Name : kernelcad-assembly.step(9425 ents)  Write  Done
 
 
- [32m✓[39m tests/integration/catalog/airfieldAssetFidelity.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 12785[2mms[22m[39m
-     [33m[2m✓[22m[39m 'aircraft-fuel-truck': default, STEP, scale limits and both palettes [33m 6323[2mms[22m[39m
-     [33m[2m✓[22m[39m 'aircraft-hangar': default, STEP, scale limits and both palettes [33m 2440[2mms[22m[39m
-     [33m[2m✓[22m[39m 'aircraft-maintenance-lift': default, STEP, scale limits and both palettes [33m 3350[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/plateHeatExchangerPorts.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 3933[2mms[22m[39m
-     [33m[2m✓[22m[39m retains four seated, open ports at scale 0.65 [33m 1546[2mms[22m[39m
-     [33m[2m✓[22m[39m retains four seated, open ports at scale 1 [33m 411[2mms[22m[39m
-     [33m[2m✓[22m[39m retains four seated, open ports at scale 1.35 [33m 370[2mms[22m[39m
-     [33m[2m✓[22m[39m rebuilds useful plate count and height controls while preserving the four connections [33m 684[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/lowPolyTriangleBudget.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 4606[2mms[22m[39m
-     [33m[2m✓[22m[39m exports the listed kits inside their declared triangle budgets [33m 4151[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/standardComponentInterfaces.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 6063[2mms[22m[39m
-     [33m[2m✓[22m[39m caster-wheel: connected supports and open interfaces at default and both size limits [33m 1519[2mms[22m[39m
-     [33m[2m✓[22m[39m pillow-block-housing: connected supports and open interfaces at default and both size limits [33m 1029[2mms[22m[39m
-     [33m[2m✓[22m[39m piano-hinge: connected supports and open interfaces at default and both size limits [33m 2873[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/palletizerRobotCellFloorMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 15869[2mms[22m[39m
-     [33m[2m✓[22m[39m shows a guarded work cell with a robot, roller infeed and loaded pallet [33m 15307[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/pipeSaddleClampFidelity.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 5266[2mms[22m[39m
-     [33m[2m✓[22m[39m standard: open horizontal pipe bore, separate cap/liners, four foot holes and real bolt passages [33m 1591[2mms[22m[39m
-     [33m[2m✓[22m[39m compact: open horizontal pipe bore, separate cap/liners, four foot holes and real bolt passages [33m 1440[2mms[22m[39m
-     [33m[2m✓[22m[39m large: open horizontal pipe bore, separate cap/liners, four foot holes and real bolt passages [33m 1579[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/doorHingeFidelity.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 6278[2mms[22m[39m
-     [33m[2m✓[22m[39m standard: open pivot and mounting bores, connected leaves, separate pin [33m 2524[2mms[22m[39m
-     [33m[2m✓[22m[39m compact: open pivot and mounting bores, connected leaves, separate pin [33m 879[2mms[22m[39m
-     [33m[2m✓[22m[39m large: open pivot and mounting bores, connected leaves, separate pin [33m 2471[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/shaftHeadframeSkipMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 5391[2mms[22m[39m
-     [33m[2m✓[22m[39m paints the ore skip as steel, not as winder-house cladding [33m 4832[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/assetSupportContinuity.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 5189[2mms[22m[39m
-     [33m[2m✓[22m[39m seats all five bottles within the rack and connects every valve to the manifold [33m 752[2mms[22m[39m
-     [33m[2m✓[22m[39m rejects the original unsupported bottles and floating manifold valves [33m 834[2mms[22m[39m
-     [33m[2m✓[22m[39m supports the lift cradle over a grounded caster triangle [33m 806[2mms[22m[39m
-     [33m[2m✓[22m[39m rejects a missing caster bridge even when all three wheels remain grounded [33m 371[2mms[22m[39m
-     [33m[2m✓[22m[39m changes to three connected bottles at both scale limits without changing the rack [33m 357[2mms[22m[39m
-     [33m[2m✓[22m[39m preserves support contacts at both declared scale limits [33m 1411[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/curvedTrackSleepers.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 5351[2mms[22m[39m
-     [33m[2m✓[22m[39m lays radial sleepers across two concentric rails at a 180 mm gauge, on the ballast [33m 4800[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/miningTailingsCrawlerTrackMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 5994[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps steel track bodies and grousers on the crawler-steel palette [33m 5529[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/portableHvDividerTripod.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 25417[2mms[22m[39m
-     [33m[2m✓[22m[39m has three splayed ground contacts and supports the column at scale 0.65 [33m 7496[2mms[22m[39m
-     [33m[2m✓[22m[39m has three splayed ground contacts and supports the column at scale 1 [33m 4020[2mms[22m[39m
-     [33m[2m✓[22m[39m has three splayed ground contacts and supports the column at scale 1.35 [33m 7143[2mms[22m[39m
-     [33m[2m✓[22m[39m rejects a two-legged negative control even if its export succeeds [33m 6243[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/storageArrayFidelity.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 6323[2mms[22m[39m
-     [33m[2m✓[22m[39m is visibly distinct from the 8-bay compute chassis and includes 24 front carriers [33m 3051[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the drive and service-module identities at both supported scale limits [33m 2194[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/assaySampleDividerContainerMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 3085[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps rotary sample buckets on the stainless-steel palette [33m 2470[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/hoseBarbFidelity.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 27993[2mms[22m[39m
-     [33m[2m✓[22m[39m committed source-backed 4:3 preview matches the native CAD publishing preset [33m 26617[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/dinRailEndStopFidelity.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 29405[2mms[22m[39m
-     [33m[2m✓[22m[39m committed source-backed 4:3 preview matches the native CAD publishing preset [33m 26531[2mms[22m[39m
-     [33m[2m✓[22m[39m has under-lip geometry, actual open channel, transverse stop and separate slotted screw [33m 745[2mms[22m[39m
-     [33m[2m✓[22m[39m rejects a solid foot presented as a clip [33m 428[2mms[22m[39m
-     [33m[2m✓[22m[39m rejects missing opposite retaining hooks [33m 391[2mms[22m[39m
-     [33m[2m✓[22m[39m preserves rail envelope features across both scale presets [33m 569[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/crusherDischargeConveyorIdlerMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 3366[2mms[22m[39m
-     [33m[2m✓[22m[39m uses frame steel for troughing and return rollers while keeping drive paint on equipment [33m 2889[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/hpgrPressCylinderMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 3760[2mms[22m[39m
-     [33m[2m✓[22m[39m paints the press-cylinder barrels and keeps only the piston rods chrome [33m 3368[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/dinRailFidelity.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 4074[2mms[22m[39m
-     [33m[2m✓[22m[39m has one connected top-hat section, 35 x 7.5 mm cross-section, 3 actual oblong slots [33m 1053[2mms[22m[39m
-     [33m[2m✓[22m[39m detects solid rather than drilled crown [33m 732[2mms[22m[39m
-     [33m[2m✓[22m[39m detects underside filled by a solid bar [33m 723[2mms[22m[39m
-     [33m[2m✓[22m[39m preserves slots and open hat profile at both size variants [33m 1130[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/longwallShearerPickMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 3688[2mms[22m[39m
-     [33m[2m✓[22m[39m assigns all cutter picks to the existing drum-and-pick steel control [33m 2783[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/jawCrusherEccentricShaftMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 3483[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the eccentric shaft steel and reserves manganese for the jaw liners [33m 2913[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/glassBreakerFlailsMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 2776[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps all chain flails on the editable wear-steel control [33m 2304[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/turnoutTrackRoutes.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 2832[2mms[22m[39m
-     [33m[2m✓[22m[39m gives both routes two running rails at one gauge, with blades, a frog, check rails and support [33m 2399[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/recyclingFrictionWasherSprayHeaderMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 2305[2mms[22m[39m
-     [33m[2m✓[22m[39m makes the spray-water header pipe stainless like the washer tube [33m 1659[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/catalogStudioLink.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 35875[2mms[22m[39m
-     [33m[2m✓[22m[39m nature/pine-tree opens with its five knobs at their defaults [33m 987[2mms[22m[39m
-     [33m[2m✓[22m[39m characters/block-figure opens with its own knobs, not the first asset in the index [33m 706[2mms[22m[39m
-     [33m[2m✓[22m[39m a kit-representative sample opens with exactly the knobs its index row lists [33m 31870[2mms[22m[39m
-     [33m[2m✓[22m[39m refuses refs that do not name a catalog row, and sources that no longer match the index [33m 1255[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/substationCenterBreakDisconnectorFidelity.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 3235[2mms[22m[39m
-     [33m[2m✓[22m[39m seats paired aluminum arms on porcelain supports and exposes a real open/closed center gap [33m 2663[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/miningGrizzlySpringMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 2700[2mms[22m[39m
-     [33m[2m✓[22m[39m renders the coil springs as support steel and keeps the vibrator covers safety yellow [33m 2093[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/recyclingTransferTowerRoofMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 3930[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the sheet roof on cladding and the access steel on structure [33m 3245[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/glassScreeningDeckMotorCapMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 3051[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps motor end caps with the motor enamel, separate from polyurethane panels [33m 2241[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/transitMixerWheelMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 2553[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the six steel wheel rims on the structural-steel control [33m 2017[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/glassCrusherMotorMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 2186[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the motor on the painted-steel finish, separate from the mill enamel [33m 1795[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/trommelSprayPipeMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 2283[2mms[22m[39m
-     [33m[2m✓[22m[39m makes the spray bar, nozzles and supply one galvanized pipe run fed from a valved riser [33m 1899[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/rebarCageFidelity.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 2057[2mms[22m[39m
-     [33m[2m✓[22m[39m exports unique upper/lower bars, eight closed ties and seated supports [33m 842[2mms[22m[39m
-     [33m[2m✓[22m[39m preserves cage topology at both scale limits [33m 804[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/reverseOsmosisSkidMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 2268[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps FRP vessel shells distinct from stainless process piping [33m 1703[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/hydroponicGrowRackLowPoly.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 41355[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the published six controls and four presets, named heads, extents and positive volumes [33m 7689[2mms[22m[39m
-     [33m[2m✓[22m[39m preserves 'lettuce' geometry and the triangle budget at scale 0.7 [33m 4945[2mms[22m[39m
-     [33m[2m✓[22m[39m preserves 'lettuce' geometry and the triangle budget at scale 1 [33m 4646[2mms[22m[39m
-     [33m[2m✓[22m[39m preserves 'lettuce' geometry and the triangle budget at scale 1.3 [33m 8579[2mms[22m[39m
-     [33m[2m✓[22m[39m preserves 'empty' geometry and the triangle budget at scale 0.7 [33m 3264[2mms[22m[39m
-     [33m[2m✓[22m[39m preserves 'empty' geometry and the triangle budget at scale 1 [33m 2398[2mms[22m[39m
-     [33m[2m✓[22m[39m preserves 'empty' geometry and the triangle budget at scale 1.3 [33m 2976[2mms[22m[39m
-     [33m[2m✓[22m[39m preserves 'microgreens' geometry and the triangle budget at scale 0.7 [33m 2677[2mms[22m[39m
-     [33m[2m✓[22m[39m preserves 'microgreens' geometry and the triangle budget at scale 1 [33m 1860[2mms[22m[39m
-     [33m[2m✓[22m[39m preserves 'microgreens' geometry and the triangle budget at scale 1.3 [33m 1879[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/freightBoxcarRunningGear.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 2769[2mms[22m[39m
-     [33m[2m✓[22m[39m rides on wheels on both rails, couples at sill height and keeps ladders above the sills [33m 2153[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/pipeRollerStandSupport.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 2581[2mms[22m[39m
-     [33m[2m✓[22m[39m carries two parallel rollers on bored supports at scale 0.7 [33m 879[2mms[22m[39m
-     [33m[2m✓[22m[39m carries two parallel rollers on bored supports at scale 1 [33m 502[2mms[22m[39m
-     [33m[2m✓[22m[39m carries two parallel rollers on bored supports at scale 1.3 [33m 382[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/rollerConveyorGeometry.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 2057[2mms[22m[39m
-     [33m[2m✓[22m[39m exports transverse separated rollers on connected supports [33m 929[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps roller orientation and support contact at both scale limits [33m 648[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/twoRamBalerMotorMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 2462[2mms[22m[39m
-     [33m[2m✓[22m[39m paints the power-pack motors separately from the hydraulic cylinder steel [33m 2077[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/verticalCageLadderPassage.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 2521[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps a clear climbing corridor through four real cage hoops [33m 515[2mms[22m[39m
-     [33m[2m✓[22m[39m detects the original solid cylinders blocking the same corridor [33m 305[2mms[22m[39m
-     [33m[2m✓[22m[39m moves rungs and all cage straps when section height changes to either limit [33m 671[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the opening and surrounding guard geometry at both scale limits [33m 391[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/fiveConnectionsGeometry.test.ts [2m([22m[2m33 tests[22m[2m)[22m[33m 42667[2mms[22m[39m
-     [33m[2m✓[22m[39m belt-magnet-separator.selfCleaning.scale-0.7 [33m 3434[2mms[22m[39m
-     [33m[2m✓[22m[39m belt-magnet-separator.default [33m 2828[2mms[22m[39m
-     [33m[2m✓[22m[39m belt-magnet-separator.selfCleaning.scale-1.3 [33m 1692[2mms[22m[39m
-     [33m[2m✓[22m[39m belt-magnet-separator.plateMagnet.scale-0.7 [33m 1263[2mms[22m[39m
-     [33m[2m✓[22m[39m belt-magnet-separator.plateMagnet.scale-1 [33m 887[2mms[22m[39m
-     [33m[2m✓[22m[39m belt-magnet-separator.plateMagnet.scale-1.3 [33m 1272[2mms[22m[39m
-     [33m[2m✓[22m[39m belt-magnet-separator.original [33m 2531[2mms[22m[39m
-     [33m[2m✓[22m[39m inline-skate.base.scale-0.65 [33m 1554[2mms[22m[39m
-     [33m[2m✓[22m[39m inline-skate.default [33m 842[2mms[22m[39m
-     [33m[2m✓[22m[39m inline-skate.base.scale-1.35 [33m 741[2mms[22m[39m
-     [33m[2m✓[22m[39m inline-skate.original [33m 1150[2mms[22m[39m
-     [33m[2m✓[22m[39m strip-light-battens.base.scale-0.7 [33m 467[2mms[22m[39m
-     [33m[2m✓[22m[39m strip-light-battens.default [33m 394[2mms[22m[39m
-     [33m[2m✓[22m[39m strip-light-battens.base.scale-1.3 [33m 578[2mms[22m[39m
-     [33m[2m✓[22m[39m strip-light-battens.original [33m 564[2mms[22m[39m
-     [33m[2m✓[22m[39m blackout-curtain-drive.half.scale-0.7 [33m 1208[2mms[22m[39m
-     [33m[2m✓[22m[39m blackout-curtain-drive.default [33m 2060[2mms[22m[39m
-     [33m[2m✓[22m[39m blackout-curtain-drive.half.scale-1.3 [33m 1764[2mms[22m[39m
-     [33m[2m✓[22m[39m blackout-curtain-drive.open.scale-0.7 [33m 1204[2mms[22m[39m
-     [33m[2m✓[22m[39m blackout-curtain-drive.open.scale-1 [33m 892[2mms[22m[39m
-     [33m[2m✓[22m[39m blackout-curtain-drive.open.scale-1.3 [33m 1647[2mms[22m[39m
-     [33m[2m✓[22m[39m blackout-curtain-drive.closed.scale-0.7 [33m 1464[2mms[22m[39m
-     [33m[2m✓[22m[39m blackout-curtain-drive.closed.scale-1 [33m 1010[2mms[22m[39m
-     [33m[2m✓[22m[39m blackout-curtain-drive.closed.scale-1.3 [33m 1002[2mms[22m[39m
-     [33m[2m✓[22m[39m blackout-curtain-drive.original [33m 1751[2mms[22m[39m
-     [33m[2m✓[22m[39m blackout-curtain-drive.original-closed [33m 1063[2mms[22m[39m
-     [33m[2m✓[22m[39m roll-cage-trolley.shelf.scale-0.7 [33m 972[2mms[22m[39m
-     [33m[2m✓[22m[39m roll-cage-trolley.default [33m 939[2mms[22m[39m
-     [33m[2m✓[22m[39m roll-cage-trolley.shelf.scale-1.3 [33m 1183[2mms[22m[39m
-     [33m[2m✓[22m[39m roll-cage-trolley.none.scale-0.7 [33m 967[2mms[22m[39m
-     [33m[2m✓[22m[39m roll-cage-trolley.none.scale-1 [33m 1009[2mms[22m[39m
-     [33m[2m✓[22m[39m roll-cage-trolley.none.scale-1.3 [33m 937[2mms[22m[39m
-     [33m[2m✓[22m[39m roll-cage-trolley.original [33m 886[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/cableClampFidelity.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1653[2mms[22m[39m
-     [33m[2m✓[22m[39m has two real mounting bores, connected frame, separate liner and clear cable bore [33m 576[2mms[22m[39m
-     [33m[2m✓[22m[39m preserves mount, steel arch and liner across compact and large variants [33m 314[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/coolingTowerAccessDoorMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1518[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the molded FRP door with the casing finish, separate from the fan stack [33m 1096[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/linearGuideCarriageFidelity.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 2420[2mms[22m[39m
-     [33m[2m✓[22m[39m standard: open end-to-end rail channel with connected body and retained walls [33m 697[2mms[22m[39m
-     [33m[2m✓[22m[39m compact: open end-to-end rail channel with connected body and retained walls [33m 495[2mms[22m[39m
-     [33m[2m✓[22m[39m large: open end-to-end rail channel with connected body and retained walls [33m 395[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/bridgeCraneHoistMotorMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 2107[2mms[22m[39m
-     [33m[2m✓[22m[39m uses the hoist machinery control for the hoist motor [33m 1658[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/verticalTurbinePumpMotorFinishMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 2730[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the motor cooling ribs on the motor finish control [33m 2316[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/linearGuideRailFidelity.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 2198[2mms[22m[39m
-     [33m[2m✓[22m[39m standard: four through passages, preserved continuous rail and foot [33m 771[2mms[22m[39m
-     [33m[2m✓[22m[39m compact: four through passages, preserved continuous rail and foot [33m 568[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/tankWagonBogieSpringMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1969[2mms[22m[39m
-     [33m[2m✓[22m[39m gives the freight-bogie springs the running-gear steel, not the stainless fittings finish [33m 1402[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/pelletizerAirKnifeMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 2349[2mms[22m[39m
-     [33m[2m✓[22m[39m gives the strand air knife bath steel, not the safety trim [33m 1888[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/airCompressorPumpFinMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 2155[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the finned pump cylinders and heads on the cast-iron palette [33m 1441[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/mineSkipCappelMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 2746[2mms[22m[39m
-     [33m[2m✓[22m[39m assigns the steel rope termination to the structural-steel control [33m 2133[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/eddyCurrentSeparatorShellMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1770[2mms[22m[39m
-     [33m[2m✓[22m[39m assigns the nonconductive composite finish to the outer head shell [33m 1123[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/pineTreeCatalogReal.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 3728[2mms[22m[39m
-     [33m[2m✓[22m[39m has no interpenetration with 2 foliage tiers [33m 604[2mms[22m[39m
-     [33m[2m✓[22m[39m has no interpenetration with 3 foliage tiers [33m 407[2mms[22m[39m
-     [33m[2m✓[22m[39m has no interpenetration with 4 foliage tiers [33m 1051[2mms[22m[39m
-     [33m[2m✓[22m[39m has no interpenetration with 5 foliage tiers [33m 1169[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/retainingRingFidelity.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 2583[2mms[22m[39m
-     [33m[2m✓[22m[39m standard: one continuous ring, both plier holes through, clear gap [33m 984[2mms[22m[39m
-     [33m[2m✓[22m[39m compact: one continuous ring, both plier holes through, clear gap [33m 478[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/diningCarRunningGear.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1598[2mms[22m[39m
-     [33m[2m✓[22m[39m rides on two bogies with wheels on both rails and has windows and doors on both sides [33m 1171[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/solarCarportChargerCableMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 2152[2mms[22m[39m
-     [33m[2m✓[22m[39m draws the EV charging cable as a polymer jacket, not galvanized steel [33m 1685[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/catalogFreshShapes.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 51807[2mms[22m[39m
-   [33m[2m✓[22m[39m no catalogue model derives several copies from one shape handle [33m 51806[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/splitShaftCollarFidelity.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 1774[2mms[22m[39m
-     [33m[2m✓[22m[39m has an open bore, split radial notch, two clamp lugs and a separate screw body [33m 769[2mms[22m[39m
-     [33m[2m✓[22m[39m retains the bore, split and screw over all size presets [33m 520[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/forkliftSeatVinylMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1798[2mms[22m[39m
-     [33m[2m✓[22m[39m separates vinyl upholstery from rubber and retains silver metal fittings [33m 1372[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/floorGrinderFidelity.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 1685[2mms[22m[39m
-     [33m[2m✓[22m[39m exports a circular open-bottom shroud, floor-contact disc and two rear wheels [33m 578[2mms[22m[39m
-     [33m[2m✓[22m[39m retains floor contact, cavity, handle and wheel clearance at both scale limits [33m 518[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/maintenanceRailcarRunningGear.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 2722[2mms[22m[39m
-     [33m[2m✓[22m[39m runs on two axles with wheels on both rails and has a glazed cab and a railed deck [33m 2187[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/jawCouplingFidelity.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 2563[2mms[22m[39m
-     [33m[2m✓[22m[39m retains 6 metal jaws and 6 spider lobes without any material overlap [33m 725[2mms[22m[39m
-     [33m[2m✓[22m[39m detects all 6 collisions when the former co-rotated spider layout is restored [33m 443[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the cleared interfaces in both scaled variants [33m 795[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/hopperWagonRunningGear.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1968[2mms[22m[39m
-     [33m[2m✓[22m[39m rides on wheels on both rails and hangs two discharge pockets between the bogies [33m 1470[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/cityStreetAssetGeometry.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 2213[2mms[22m[39m
-     [33m[2m✓[22m[39m shows the default 10:10 clockwise on both clock faces [33m 661[2mms[22m[39m
-     [33m[2m✓[22m[39m brings each scaffold brace into the post plane and each toe board into its deck [33m 604[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/fireHoseNozzleFidelity.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 2038[2mms[22m[39m
-     [33m[2m✓[22m[39m committed thumbnail is rendered from current CAD source with exact canonical caption [33m 659[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/rockBreakerBoomFidelity.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 2771[2mms[22m[39m
-     [33m[2m✓[22m[39m bolts both warning posts onto the top face of the grizzly wall [33m 1983[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/windOilCoolerHeaderMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1802[2mms[22m[39m
-     [33m[2m✓[22m[39m makes the oil headers aluminium like the brazed core, not the copper pipework [33m 1327[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/dutchBucketRow.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 52741[2mms[22m[39m
-     [33m[2m✓[22m[39m seats all six buckets and siphons while keeping the cavities open [33m 10883[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the named parts and crop geometry for pepper [33m 11805[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the named parts and crop geometry for cucumber [33m 8389[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the named parts and crop geometry for scale-min [33m 6193[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the named parts and crop geometry for scale-max [33m 8193[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the named parts and crop geometry for default-recovery [33m 6202[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/substationHvTerminationClampMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1857[2mms[22m[39m
-     [33m[2m✓[22m[39m makes the cable clamp galvanized steel hardware, not cable jacket [33m 1369[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/pipeUnionFidelity.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 1872[2mms[22m[39m
-     [33m[2m✓[22m[39m has four actual separate bodies, open bore and a six-sided coupling nut [33m 739[2mms[22m[39m
-     [33m[2m✓[22m[39m retains distinct interfaces for both size limits [33m 719[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/miningSeparatorWashHeaderMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1897[2mms[22m[39m
-     [33m[2m✓[22m[39m makes the wash-water riser the same frame steel as the spray pipe it feeds [33m 1403[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/plasmaCuttingGantryHeadSemantics.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1970[2mms[22m[39m
-     [33m[2m✓[22m[39m exports the torch head on a short bridge segment, not a complete cutting machine [33m 1409[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/examinationLightConnectivity.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1755[2mms[22m[39m
-     [33m[2m✓[22m[39m connects column, arm and head at scale 0.65 [33m 463[2mms[22m[39m
-     [33m[2m✓[22m[39m preserves both authored palettes without changing connections [33m 388[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/sanitaryLobePumpFidelity.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 1989[2mms[22m[39m
-     [33m[2m✓[22m[39m has four actual cap-nut bodies on the visible removable cover [33m 822[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps all four fasteners on the cover when port orientation changes [33m 523[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/handwheelFidelity.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1567[2mms[22m[39m
-     [33m[2m✓[22m[39m large: exactly three radial spokes join the hub and rim [33m 305[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/pipeTeeFidelity.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 1567[2mms[22m[39m
-     [33m[2m✓[22m[39m has two run ports, one side port and a closed back wall in actual exported geometry [33m 453[2mms[22m[39m
-     [33m[2m✓[22m[39m preserves all three openings and closed fourth side at both size limits [33m 649[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/panelClampFidelity.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1536[2mms[22m[39m
-     [33m[2m✓[22m[39m exports three separate functional bodies, a bored bridge and a real open throat [33m 620[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/batteryQuarantineDrumMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1365[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the vermiculite sack kraft beige and separate from the alarm paint [33m 906[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/substationCableLadderFidelity.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 1974[2mms[22m[39m
-     [33m[2m✓[22m[39m preserves every rung and its rail envelope at both supported scale limits [33m 619[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/capElevatorSemantic.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1690[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps its belt flights visible in the generated catalog preview [33m 1198[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/bucketElevatorSemantic.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1735[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the bucket loop inside the casing and exposes distinct material controls [33m 1029[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/backdropFrameConnectivity.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 952[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/remotePowerShelfMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1122[2mms[22m[39m
-     [33m[2m✓[22m[39m makes the shelf one powder-coated 19-inch chassis with rack ears and aluminium rectifier faces [33m 759[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/recyclingVehicleBarrierGatePhotoEyePlacement.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1257[2mms[22m[39m
-     [33m[2m✓[22m[39m stands the photo-eye pair either side of the lane with the beam across it [33m 791[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/gritClassifierFidelity.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1415[2mms[22m[39m
-     [33m[2m✓[22m[39m renders the inclined extraction screw between the trough and raised outlet [33m 905[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/shaftCollarFidelity.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1520[2mms[22m[39m
-     [33m[2m✓[22m[39m exports a drilled, open shaft collar and separate contacting screw [33m 502[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the passage, screw and intact walls for both scaled props [33m 410[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/sleeveShrinkTunnelPassage.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1310[2mms[22m[39m
-     [33m[2m✓[22m[39m opens a bottle passage through the shell and carries sleeved bottles on the bed [33m 788[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/slidingShoeSorterRailMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1129[2mms[22m[39m
-     [33m[2m✓[22m[39m finishes the shoe guide rail as stainless steel, not the safety-amber marking [33m 537[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/maintenancePlatformFidelity.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1215[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the platform guarded and connects its three-riser stair to the deck [33m 547[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/solarPadMountTransformerRadiatorMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1384[2mms[22m[39m
-     [33m[2m✓[22m[39m paints the radiator fins with the tank powder coat and keeps stainless steel on the bushing hardware [33m 884[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/conduitRiserFrameMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1264[2mms[22m[39m
-     [33m[2m✓[22m[39m makes both strut bridges galvanized and clamps each conduit to them with stainless pipe clamps [33m 609[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/flangeBearingHousingFidelity.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1632[2mms[22m[39m
-     [33m[2m✓[22m[39m has a through-shaft path, clear fastener bores and separate plain sleeve at all sizes [33m 880[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/evaporativeCoolingTowerFidelity.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1256[2mms[22m[39m
-     [33m[2m✓[22m[39m exports eight broad, separately named fan blades around the two top-deck hubs [33m 643[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/diverterBeltMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1488[2mms[22m[39m
-     [33m[2m✓[22m[39m draws the diverter belt as dark belt rubber, not painted steel [33m 790[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/postalCrossbeltSorterMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1087[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps rubber belt surfaces separate from the molded-polymer carriers [33m 479[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/barcodeTunnelScannerBeltMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 857[2mms[22m[39m
-     [33m[2m✓[22m[39m renders the carrying belt in rubber and keeps the arch in painted steel [33m 458[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/knifeGateValveStemMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 827[2mms[22m[39m
-     [33m[2m✓[22m[39m draws a stainless rising stem and horizontal pipe stubs on a seated body [33m 407[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/uBracketPinEngagement.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1226[2mms[22m[39m
-     [33m[2m✓[22m[39m has an X-axis GLB pin engaging both perforated ears [33m 445[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/pipeElbow45Fidelity.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1350[2mms[22m[39m
-     [33m[2m✓[22m[39m has a continuous hollow centerline, actual annular walls and open terminal ports [33m 952[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/inductionConveyorBeltMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1272[2mms[22m[39m
-     [33m[2m✓[22m[39m draws the induction belt as dark belt rubber, not painted steel [33m 748[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/postageMeterPaperMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1282[2mms[22m[39m
-     [33m[2m✓[22m[39m draws the label tape roll as paper, not painted steel [33m 847[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/processWaterSiloNozzleMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1445[2mms[22m[39m
-     [33m[2m✓[22m[39m uses the steel finish on visible wetted parts and keeps safety paint on the shell band [33m 799[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/perforatedFloorTileMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1305[2mms[22m[39m
-     [33m[2m✓[22m[39m builds a painted-steel tile panel with polymer edge trim that sits on its pedestals [33m 577[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/rotaryCapperHeadMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1115[2mms[22m[39m
-     [33m[2m✓[22m[39m renders the torque capping heads as stainless steel, not food-grade polymer [33m 579[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/gussetBracketFidelity.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 1580[2mms[22m[39m
-     [33m[2m✓[22m[39m exports a connected-looking right-angle assembly with 4 real bores at the default size [33m 644[2mms[22m[39m
-     [33m[2m✓[22m[39m preserves bores and touching plate envelope at both declared size extremes [33m 312[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/microwaveDishElevationNutMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1650[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the elevation nut with the galvanized mount, not the radio-unit powder coat [33m 804[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/pedestalFiberTerminalMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1022[2mms[22m[39m
-     [33m[2m✓[22m[39m makes the pedestal one powder-coated body and cover on a concrete pad with the door on the body front [33m 466[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/asphaltDistributorSprayBarMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1973[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the rear spray bar and nozzles in bare steel, separate from the enamel tank and cab [33m 943[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/plcControlRackStatusLedsMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1096[2mms[22m[39m
-     [33m[2m✓[22m[39m uses separate channel, RUN, and ERROR lens colors and steel module housings [33m 471[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/highPowerChargeDispenserBezelMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 655[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/vBeltPulleyFidelity.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 899[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/packedScrubberWettedPartsMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 906[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the sump and process nozzles in the vessel finish while retaining safety paint on access parts [33m 456[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/dataCenterOverheadCableLadderHangerCapMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 852[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps both hanger caps on the shared engineering polymer [33m 400[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/hullPanelTurnoverCradleMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1040[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the matching end frames on the same yard-finish control [33m 596[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/positiveDisplacementPumpFidelity.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1122[2mms[22m[39m
-     [33m[2m✓[22m[39m exports a recognizable gear-pump package with both ports, service cover and relief bypass [33m 718[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/dataCenterEmergencyPowerOffActuatorMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 835[2mms[22m[39m
-     [33m[2m✓[22m[39m draws a red actuator that faces the operator on a yellow collar [33m 331[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/shipyardPanelLineStrongbackRailMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1106[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps both longitudinal rails on the shared yard finish [33m 612[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/liftPumpCableMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1128[2mms[22m[39m
-     [33m[2m✓[22m[39m draws the power cable tail as a rubber jacket, not coated steel [33m 607[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/cartonRollerConveyorFrameMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1019[2mms[22m[39m
-     [33m[2m✓[22m[39m runs the rollers across the frame and paints the crossbars with the frame [33m 510[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/electricChainHoistMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1052[2mms[22m[39m
-     [33m[2m✓[22m[39m gives linked chain its own nickel color control and keeps a recognizable hook [33m 613[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/horizontalPressureVesselMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1335[2mms[22m[39m
-     [33m[2m✓[22m[39m uses steel for the heads and carbon-steel nozzle necks [33m 747[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/pressureReducingValveStemMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1048[2mms[22m[39m
-     [33m[2m✓[22m[39m draws a stainless adjusting stem on a body that lies on the pipe axis [33m 472[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/sludgeThickenerDriveMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 818[2mms[22m[39m
-     [33m[2m✓[22m[39m exposes the cast-iron center drive above the well and uses steel for the scraper arm [33m 366[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/shipyardGasTrolleyValveMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 872[2mms[22m[39m
-     [33m[2m✓[22m[39m makes the cylinder valves brass, not the trolley frame steel [33m 467[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/processReactorVesselRingsMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1047[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the welded shell rings on the steel finish [33m 594[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/compactDcFastChargerPlugMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 906[2mms[22m[39m
-     [33m[2m✓[22m[39m moulds both charging plugs in polymer, not in the cabinet powder coat [33m 461[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/surfacePrepDryingRackMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1015[2mms[22m[39m
-     [33m[2m✓[22m[39m gives all four floor pads the yard finish and keeps the rack steel [33m 418[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/steamHeaderManifoldBranchMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1126[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps branch pipe bodies steel while retaining safety-painted handles and skid [33m 564[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/hotAisleDoorGlazingMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1161[2mms[22m[39m
-     [33m[2m✓[22m[39m builds each door leaf as a painted-steel frame around a clear panel [33m 714[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/fiberDropTerminalMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1241[2mms[22m[39m
-     [33m[2m✓[22m[39m makes the drop terminal a moulded polymer housing with capped ports on a stainless pole bracket [33m 783[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/mobileFastChargeCartTyreMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 889[2mms[22m[39m
-     [33m[2m✓[22m[39m rolls on four rubber-tyred wheels with painted hubs and carries the enclosure on the chassis [33m 407[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/hullBlockFabricationJigBaseRailMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1300[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the equivalent base rails on the same yard finish [33m 474[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/assetModule.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1087[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/windFarmPadMountTransformerMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 736[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/roadReclaimerCuttingToothMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1113[2mms[22m[39m
-     [33m[2m✓[22m[39m uses structural steel for the cutter teeth while keeping the machine paint separate [33m 575[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/blastDustCollectorFilterMediaMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 858[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps exposed filter media separate from the painted steel collector [33m 386[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/hullBlockSpreaderContactPadMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 829[2mms[22m[39m
-     [33m[2m✓[22m[39m exports all four soft-contact shoes with their editable elastomer finish [33m 352[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/utilityInverterStationPlinthMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 936[2mms[22m[39m
-     [33m[2m✓[22m[39m renders the cable plinth as concrete, not stainless steel [33m 340[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/fleetDepotDcDispenserBezelMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 730[2mms[22m[39m
-     [33m[2m✓[22m[39m frames the status screen in a black polymer bezel, not in display glass [33m 388[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/corrugatedCaseStackMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 795[2mms[22m[39m
-     [33m[2m✓[22m[39m renders the corrugated cases as board, not stainless steel [33m 368[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/motorControlCenterBayMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 756[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps all cabinet bays on steel and the plinth and operator panels on safety paint [33m 367[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/plateRollerConveyorSideFrameMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1004[2mms[22m[39m
-     [33m[2m✓[22m[39m uses one painted-steel finish for both mirrored side frames [33m 541[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/ferricDosingTankPolymerMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 889[2mms[22m[39m
-     [33m[2m✓[22m[39m draws a polyethylene tank and bund with PVC pipework and a seated sight tube [33m 488[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/bottleDateCoderScreenMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 929[2mms[22m[39m
-     [33m[2m✓[22m[39m renders the touchscreen as display glass, not stainless steel [33m 412[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/wallMastBracketMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1046[2mms[22m[39m
-     [33m[2m✓[22m[39m makes the welded bracket one galvanized finish that clamps a mast with stainless U-bolts [33m 440[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/parkingCableProtectionRampMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 741[2mms[22m[39m
-     [33m[2m✓[22m[39m draws a moulded rubber ramp with polymer lids and visible steel anchors [33m 323[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/substationTransformerRadiatorBankManifoldMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1016[2mms[22m[39m
-     [33m[2m✓[22m[39m uses the radiator steel finish for both oil manifolds and keeps the source controls live [33m 341[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/shipyardHullProfileTemplateRackDividerMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 823[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the five identical bay dividers on the shared structural steel finish [33m 398[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/baghouseDustCollectorFidelity.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1126[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps filter media inside the plenum and tapers the dust hopper to its outlet [33m 479[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/mobileHullAccessPlatformDescription.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1208[2mms[22m[39m
-     [33m[2m✓[22m[39m describes the fixed support posts without claiming a height adjustment [33m 711[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/pressureSandFilterVesselFidelity.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1219[2mms[22m[39m
-     [33m[2m✓[22m[39m exports two stainless side nozzles entering the vessel at separate heights [33m 582[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/abrasiveBlastPotMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1124[2mms[22m[39m
-     [33m[2m✓[22m[39m uses structural steel for the rigid hose outlet and elastomer for both wheels [33m 601[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/weldInspectionLightLensMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 840[2mms[22m[39m
-     [33m[2m✓[22m[39m gives the lamp lenses their own lens finish, distinct from the yellow lamp housings [33m 421[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/rearDoorHeatExchangerCopperMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 786[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the copper coil runs separate from the painted frame and polymer outlet [33m 396[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/weldingCurtainVinylMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 987[2mms[22m[39m
-     [33m[2m✓[22m[39m draws the curtain panels as tinted welding vinyl, not a yard paint finish [33m 496[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/airRinseExhaustMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1192[2mms[22m[39m
-     [33m[2m✓[22m[39m renders the extraction stack as stainless ducting, not corrugated board [33m 530[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/shipLiftCradleRailMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 978[2mms[22m[39m
-     [33m[2m✓[22m[39m uses the same yard finish on both paired guide rails [33m 498[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/wallCabinetDoorGlassMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 979[2mms[22m[39m
-     [33m[2m✓[22m[39m builds the front door as a painted-steel frame around a tempered glass panel [33m 530[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/compressedAirReceiverGaugeMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1440[2mms[22m[39m
-     [33m[2m✓[22m[39m renders the pressure gauge as a steel case with a glass lens, not a solid glass body [33m 768[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/chlorineDosingSkidTankMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 969[2mms[22m[39m
-     [33m[2m✓[22m[39m assigns the chemical day tank to polyethylene without changing geometry [33m 417[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/cartridgeFilterNozzleMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 879[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the inlet and outlet nozzles in the same steel as the shell and flange [33m 379[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/emptyBottleDividerTrayMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1125[2mms[22m[39m
-     [33m[2m✓[22m[39m renders the moulded tray shell as food-grade polymer, not stainless or powder-coated steel [33m 418[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/cleanroomFanFilterMedia.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 988[2mms[22m[39m
-     [33m[2m✓[22m[39m shows a HEPA media face inside the steel flange instead of a solid steel plate [33m 410[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/sanitaryFilterHousingMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 716[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/portableSiteWaterTankMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 806[2mms[22m[39m
-     [33m[2m✓[22m[39m renders the shell in polyethylene, the cap in polypropylene and the skid in steel [33m 321[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/platformCanopyStructure.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 879[2mms[22m[39m
-     [33m[2m✓[22m[39m carries a ridge beam along the platform on the posts, a roof pitched both ways, two gutters and a sheltered bench [33m 331[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/rooftopAirHandlerCabinetFinish.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 850[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps service casing and access doors on the steel finish [33m 423[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/caseCheckweigherBeltMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 876[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the three polymer belts separate from the stainless support beds [33m 447[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/valveManifoldFlangeFinish.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 946[2mms[22m[39m
-     [33m[2m✓[22m[39m uses the steel finish on branch flanges and retains safety paint on the support frame [33m 475[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/raisedFloorTileMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 871[2mms[22m[39m
-     [33m[2m✓[22m[39m builds a painted-steel tile panel with polymer edge trim that sits on stringers above its pedestals [33m 373[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/petBlowMolderEnclosureMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 911[2mms[22m[39m
-     [33m[2m✓[22m[39m separates the light enclosure finish from stainless tooling and the powder-coated base [33m 415[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/panelboardBreakerMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 754[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/caseLayerPalletizerPalletTimberMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 715[2mms[22m[39m
-     [33m[2m✓[22m[39m uses a pallet-timber control for the pallet deck and preserves the model envelope [33m 341[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/dualPortAcPedestalCableMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1039[2mms[22m[39m
-     [33m[2m✓[22m[39m gives the hanging cable leads a cable-elastomer finish, distinct from the powder-coated enclosure [33m 503[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/equalizationBasinFloorMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 971[2mms[22m[39m
-     [33m[2m✓[22m[39m uses concrete for the basin structure and stainless steel for the mixer [33m 354[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/coolantHeaderHangerMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 777[2mms[22m[39m
-     [33m[2m✓[22m[39m builds both hanger brackets in painted steel and the valve lever grips in polymer [33m 308[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/siteEnergyControllerAntennaMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 777[2mms[22m[39m
-     [33m[2m✓[22m[39m draws polymer antennas on steel connectors, a rear wall plate and a seated status button [33m 317[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/cableTrayBridgeMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 891[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps both tray rails on the same steel finish as its rungs [33m 400[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/beverageBlendTankJacketMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 726[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the sanitary vessel and jacket stainless while the legs stay powder-coated [33m 309[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/splitCableDuctMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1014[2mms[22m[39m
-     [33m[2m✓[22m[39m makes the split duct two HDPE half shells around the cables, not painted steel slabs [33m 452[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/hullSurveyGridFrameMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 663[2mms[22m[39m
-     [33m[2m✓[22m[39m gives both mirrored sill rails the yard finish and keeps the frame steel [33m 327[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/guyWireMastAnchorMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 730[2mms[22m[39m
-     [33m[2m✓[22m[39m sets the guys in concrete deadman blocks on a concrete pier, not on steel slabs [33m 390[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/pressureSensitiveLabelerRollMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 880[2mms[22m[39m
-     [33m[2m✓[22m[39m renders the label rolls as paper label stock, not stainless steel [33m 393[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/grainCartAugerMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 740[2mms[22m[39m
-     [33m[2m✓[22m[39m paints the unloading auger with the cart, not the exposed-steel hub finish [33m 371[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/gnssTimingAntennaRadome.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 977[2mms[22m[39m
-     [33m[2m✓[22m[39m covers the antenna element with one polymer radome and no metal cap [33m 448[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/antennaSectorFrameFinish.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 887[2mms[22m[39m
-     [33m[2m✓[22m[39m builds a galvanized triangular frame whose top and bottom braces share one finish [33m 423[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/compressedAirReceiverMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1008[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the vessel heads and nozzle necks on the pressure-shell steel palette [33m 379[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/radomeCylinderMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 917[2mms[22m[39m
-     [33m[2m✓[22m[39m makes the radome shell fibreglass, with no steel over the antenna [33m 357[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/groundingBusbarCopper.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 804[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/boatFenderGround.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 885[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the bottom pole at ground level after mesh cleanup [33m 352[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/labGasManifoldHeaderMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 954[2mms[22m[39m
-     [33m[2m✓[22m[39m makes the gas header pipe stainless like the valve risers [33m 423[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/liquidCoolingManifoldSupportMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 841[2mms[22m[39m
-     [33m[2m✓[22m[39m paints both support saddles steel and puts the polymer control on the valve levers [33m 336[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/scissorLiftTableMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 685[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/cipValveManifoldDrainLegMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 751[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the wetted drain leg stainless and the mounting feet powder-coated [33m 306[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/windTowerSectionShellMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 599[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/pushbackTugMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 646[2mms[22m[39m
-     [33m[2m✓[22m[39m uses steel for the rigid nose-wheel cradle and rubber only for the four tyres [33m 303[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/windTowerBaseFlangeAnchorMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 850[2mms[22m[39m
-     [33m[2m✓[22m[39m draws galvanized anchor studs and nuts that stand on the flange around the shell [33m 394[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/cycloneSeparatorMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 737[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/bulkLoadingSpoutDustSkirtMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 847[2mms[22m[39m
-     [33m[2m✓[22m[39m uses a rubber control for the flexible skirt and keeps it on the outlet tube [33m 326[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/caseLabelerLabelRollMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 710[2mms[22m[39m
-     [33m[2m✓[22m[39m renders the label supply roll as paper label stock, not food-grade polymer [33m 304[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/caseTaperTapeRollMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 828[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the packing tape roll and metal tape head in their material roles [33m 398[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/kvmDisplayHousingMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 960[2mms[22m[39m
-     [33m[2m✓[22m[39m builds the display housing in painted steel with a glass screen [33m 372[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/windConverterCabinetMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 861[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the doors powder-coated and limits safety paint to warning labels [33m 333[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/labelReelStandReelMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 764[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/capDeliveryChuteMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 678[2mms[22m[39m
-     [33m[2m✓[22m[39m renders the clear side slot as polycarbonate between stainless wall strips [33m 301[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/coldAisleRoofPanelMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 666[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/chargerStatusDisplayPostBezelMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 823[2mms[22m[39m
-     [33m[2m✓[22m[39m frames the status screen in a polymer bezel on a display head at wayfinding height [33m 353[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/pipeRackBayCrossbeamMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 701[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/dataCenterCondenserPumpSkidMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 590[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/orchardSprayerTankMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 745[2mms[22m[39m
-     [33m[2m✓[22m[39m gives the polyethylene tank its own material control without changing geometry [33m 358[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/dataCenterDayFuelTankMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 893[2mms[22m[39m
-     [33m[2m✓[22m[39m renders the tank support skid as steel, not engineering polymer [33m 367[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/cartonBottomSealerTapeHeadMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1018[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps the steel taping head separate from the polymer tape roll [33m 491[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/wraparoundLabelerRollMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 802[2mms[22m[39m
-     [33m[2m✓[22m[39m renders the label roll as paper label stock, not food-grade polymer [33m 401[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/electricalControlCabinetMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 842[2mms[22m[39m
-     [33m[2m✓[22m[39m uses the same steel finish on both cabinet doors [33m 431[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/railBogieWheelMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1024[2mms[22m[39m
-     [33m[2m✓[22m[39m runs the transformer bogie on steel rail wheels, not rubber tyres [33m 537[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/gridSubstationYardBarrierFootMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 988[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps both end feet on the shared concrete finish [33m 478[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/portableCoreDrillStandMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 882[2mms[22m[39m
-     [33m[2m✓[22m[39m uses exposed structural steel for the core-bit barrel while keeping the stand painted [33m 354[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/substationConservatorNozzleMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 785[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/processBlowerMotorMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 939[2mms[22m[39m
-     [33m[2m✓[22m[39m keeps motor enamel distinct from safety paint on the base and outlet [33m 344[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/substationCvtInsulationMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 885[2mms[22m[39m
-     [33m[2m✓[22m[39m colors the divider stack as porcelain and keeps the steel zones separate [33m 341[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/dataCenterOverheadPowerBuswayMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 839[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/fiberSpliceClosureShellMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 517[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/evChargingRfidAccessReaderStatusLampMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 552[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/windSiteBollardReflectorBandMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 592[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/fillLevelInspectionLampDiffuserMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 673[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/shellAndTubeExchangerMaterials.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 713[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/overheadPantographContactCopper.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 702[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/inlineFlowMeterFlangeMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 706[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/leakDetectionPuckMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 631[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/fiberDomeClosureShellMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 582[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/labCleanroomSingleDoorPushPlateMaterial.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 631[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/assetCatalogTools.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 342[2mms[22m[39m
- [32m✓[39m tests/integration/catalog/catalogIndex.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 696736[2mms[22m[39m
-     [33m[2m✓[22m[39m every catalog source builds, exports inside its triangle budget on one material, and the committed index is fresh [33m 696067[2mms[22m[39m
+ ✓ tests/integration/catalog/airfieldAssetFidelity.test.ts (3 tests) 25627ms
+     ✓ 'aircraft-fuel-truck': default, STEP, scale limits and both palettes  12893ms
+     ✓ 'aircraft-hangar': default, STEP, scale limits and both palettes  4908ms
+     ✓ 'aircraft-maintenance-lift': default, STEP, scale limits and both palettes  6249ms
+ ✓ tests/integration/catalog/palletizerRobotCellFloorMaterial.test.ts (1 test) 31203ms
+     ✓ shows a guarded work cell with a robot, roller infeed and loaded pallet  27631ms
+ ✓ tests/integration/catalog/portableHvDividerTripod.test.ts (4 tests) 34156ms
+     ✓ has three splayed ground contacts and supports the column at scale 0.65  11857ms
+     ✓ has three splayed ground contacts and supports the column at scale 1  4631ms
+     ✓ has three splayed ground contacts and supports the column at scale 1.35  5775ms
+     ✓ rejects a two-legged negative control even if its export succeeds  7873ms
+ ✓ tests/integration/catalog/verticalTurbinePumpTerminalGland.test.ts (3 tests) 10062ms
+     ✓ seats the cable gland on the terminal box underside  2558ms
+     ✓ rejects the original gland that floated beside the terminal cover  2037ms
+     ✓ keeps the gland seated at both scale limits  4785ms
+ ✓ tests/integration/catalog/catalogStudioLink.test.ts (4 tests) 51010ms
+     ✓ nature/pine-tree opens with its five knobs at their defaults  948ms
+     ✓ characters/block-figure opens with its own knobs, not the first asset in the index  706ms
+     ✓ a kit-representative sample opens with exactly the knobs its index row lists  44031ms
+     ✓ refuses refs that do not name a catalog row, and sources that no longer match the index  1254ms
+ ✓ tests/integration/catalog/hydroponicGrowRackLowPoly.test.ts (10 tests) 67089ms
+     ✓ keeps the published six controls and four presets, named heads, extents and positive volumes  10309ms
+     ✓ preserves 'lettuce' geometry and the triangle budget at scale 0.7  7967ms
+     ✓ preserves 'lettuce' geometry and the triangle budget at scale 1  9613ms
+     ✓ preserves 'lettuce' geometry and the triangle budget at scale 1.3  5918ms
+     ✓ preserves 'empty' geometry and the triangle budget at scale 0.7  4495ms
+     ✓ preserves 'empty' geometry and the triangle budget at scale 1  4023ms
+     ✓ preserves 'empty' geometry and the triangle budget at scale 1.3  3613ms
+     ✓ preserves 'microgreens' geometry and the triangle budget at scale 0.7  2959ms
+     ✓ preserves 'microgreens' geometry and the triangle budget at scale 1  5860ms
+     ✓ preserves 'microgreens' geometry and the triangle budget at scale 1.3  8830ms
+ ❯ tests/integration/catalog/hoseBarbFidelity.test.ts (5 tests | 1 failed) 64218ms
+     × committed source-backed 4:3 preview matches the native CAD publishing preset 60043ms
+     ✓ standard: three tapered retention lips, one through-bored connected body and hex wrench  560ms
+     ✓ compact: three tapered retention lips, one through-bored connected body and hex wrench  1040ms
+     ✓ large: three tapered retention lips, one through-bored connected body and hex wrench  750ms
+     ✓ original source has three separate cylindrical collars, not tapered connected barbs  777ms
+ ❯ tests/integration/catalog/dinRailEndStopFidelity.test.ts (5 tests | 1 failed) 68939ms
+     × committed source-backed 4:3 preview matches the native CAD publishing preset 60016ms
+     ✓ has under-lip geometry, actual open channel, transverse stop and separate slotted screw  1667ms
+     ✓ rejects a solid foot presented as a clip  2169ms
+     ✓ rejects missing opposite retaining hooks  1523ms
+     ✓ preserves rail envelope features across both scale presets  2157ms
+ ✓ tests/integration/catalog/curvedTrackSleepers.test.ts (1 test) 9221ms
+     ✓ lays radial sleepers across two concentric rails at a 180 mm gauge, on the ballast  6368ms
+ ✓ tests/integration/catalog/assetSupportContinuity.test.ts (7 tests) 9940ms
+     ✓ seats all five bottles within the rack and connects every valve to the manifold  1084ms
+     ✓ rejects the original unsupported bottles and floating manifold valves  632ms
+     ✓ supports the lift cradle over a grounded caster triangle  1008ms
+     ✓ rejects the original floating lift head and two-wheel base  357ms
+     ✓ rejects a missing caster bridge even when all three wheels remain grounded  772ms
+     ✓ changes to three connected bottles at both scale limits without changing the rack  1635ms
+     ✓ preserves support contacts at both declared scale limits  3069ms
+ ✓ tests/integration/catalog/shaftHeadframeSkipMaterial.test.ts (1 test) 10704ms
+     ✓ paints the ore skip as steel, not as winder-house cladding  8845ms
+ ✓ tests/integration/catalog/miningTailingsCrawlerTrackMaterial.test.ts (1 test) 11014ms
+     ✓ keeps steel track bodies and grousers on the crawler-steel palette  9137ms
+ ✓ tests/integration/catalog/storageArrayFidelity.test.ts (2 tests) 10718ms
+     ✓ is visibly distinct from the 8-bay compute chassis and includes 24 front carriers  4424ms
+     ✓ keeps the drive and service-module identities at both supported scale limits  5017ms
+ ✓ tests/integration/catalog/pipeSaddleClampFidelity.test.ts (4 tests) 11833ms
+     ✓ standard: open horizontal pipe bore, separate cap/liners, four foot holes and real bolt passages  2968ms
+     ✓ compact: open horizontal pipe bore, separate cap/liners, four foot holes and real bolt passages  3306ms
+     ✓ large: open horizontal pipe bore, separate cap/liners, four foot holes and real bolt passages  3664ms
+ ✓ tests/integration/catalog/doorHingeFidelity.test.ts (3 tests) 12858ms
+     ✓ standard: open pivot and mounting bores, connected leaves, separate pin  4916ms
+     ✓ compact: open pivot and mounting bores, connected leaves, separate pin  1998ms
+     ✓ large: open pivot and mounting bores, connected leaves, separate pin  3328ms
+ ✓ tests/integration/catalog/fiveConnectionsGeometry.test.ts (33 tests) 79062ms
+     ✓ belt-magnet-separator.selfCleaning.scale-0.7  7675ms
+     ✓ belt-magnet-separator.default  2684ms
+     ✓ belt-magnet-separator.selfCleaning.scale-1.3  4792ms
+     ✓ belt-magnet-separator.plateMagnet.scale-0.7  1418ms
+     ✓ belt-magnet-separator.plateMagnet.scale-1  1049ms
+     ✓ belt-magnet-separator.plateMagnet.scale-1.3  911ms
+     ✓ belt-magnet-separator.original  1772ms
+     ✓ inline-skate.base.scale-0.65  2739ms
+     ✓ inline-skate.default  1269ms
+     ✓ inline-skate.base.scale-1.35  570ms
+     ✓ inline-skate.original  1106ms
+     ✓ strip-light-battens.base.scale-0.7  908ms
+     ✓ strip-light-battens.default  1125ms
+     ✓ strip-light-battens.base.scale-1.3  1363ms
+     ✓ strip-light-battens.original  1215ms
+     ✓ blackout-curtain-drive.half.scale-0.7  1378ms
+     ✓ blackout-curtain-drive.default  1855ms
+     ✓ blackout-curtain-drive.half.scale-1.3  1830ms
+     ✓ blackout-curtain-drive.open.scale-0.7  2553ms
+     ✓ blackout-curtain-drive.open.scale-1  1923ms
+     ✓ blackout-curtain-drive.open.scale-1.3  2237ms
+     ✓ blackout-curtain-drive.closed.scale-0.7  1784ms
+     ✓ blackout-curtain-drive.closed.scale-1  1354ms
+     ✓ blackout-curtain-drive.closed.scale-1.3  1094ms
+     ✓ blackout-curtain-drive.original  1735ms
+     ✓ blackout-curtain-drive.original-closed  3623ms
+     ✓ roll-cage-trolley.shelf.scale-0.7  4336ms
+     ✓ roll-cage-trolley.default  5490ms
+     ✓ roll-cage-trolley.shelf.scale-1.3  3868ms
+     ✓ roll-cage-trolley.none.scale-0.7  5249ms
+     ✓ roll-cage-trolley.none.scale-1  2484ms
+     ✓ roll-cage-trolley.none.scale-1.3  1308ms
+     ✓ roll-cage-trolley.original  1436ms
+ ✓ tests/integration/catalog/dinRailFidelity.test.ts (4 tests) 4047ms
+     ✓ has one connected top-hat section, 35 x 7.5 mm cross-section, 3 actual oblong slots  937ms
+     ✓ detects solid rather than drilled crown  331ms
+     ✓ detects underside filled by a solid bar  693ms
+     ✓ preserves slots and open hat profile at both size variants  1243ms
+ ✓ tests/integration/catalog/standardComponentInterfaces.test.ts (4 tests) 16464ms
+     ✓ caster-wheel: connected supports and open interfaces at default and both size limits  5376ms
+     ✓ pillow-block-housing: connected supports and open interfaces at default and both size limits  2072ms
+     ✓ piano-hinge: connected supports and open interfaces at default and both size limits  6177ms
+     ✓ t-slot-angle-bracket: connected supports and open interfaces at default and both size limits  935ms
+ ✓ tests/integration/catalog/lowPolyTriangleBudget.test.ts (1 test) 8729ms
+     ✓ exports the listed kits inside their declared triangle budgets  7833ms
+ ✓ tests/integration/catalog/dutchBucketRow.test.ts (7 tests) 83083ms
+     ✓ seats all six buckets and siphons while keeping the cavities open  15468ms
+     ✓ keeps the named parts and crop geometry for pepper  10217ms
+     ✓ keeps the named parts and crop geometry for cucumber  10095ms
+     ✓ keeps the named parts and crop geometry for scale-min  9832ms
+     ✓ keeps the named parts and crop geometry for scale-max  16116ms
+     ✓ keeps the named parts and crop geometry for default-recovery  18858ms
+ ✓ tests/integration/catalog/recyclingTransferTowerRoofMaterial.test.ts (1 test) 5507ms
+     ✓ keeps the sheet roof on cladding and the access steel on structure  4637ms
+ ✓ tests/integration/catalog/plateHeatExchangerPorts.test.ts (6 tests) 9180ms
+     ✓ retains four seated, open ports at scale 0.65  2877ms
+     ✓ retains four seated, open ports at scale 1  1412ms
+     ✓ retains four seated, open ports at scale 1.35  744ms
+     ✓ rebuilds useful plate count and height controls while preserving the four connections  2301ms
+     ✓ rejects a two-port regression even when the geometry exports  566ms
+     ✓ rejects capped fittings even when four named parts exist  349ms
+ ✓ tests/integration/catalog/jawCrusherEccentricShaftMaterial.test.ts (1 test) 6984ms
+     ✓ keeps the eccentric shaft steel and reserves manganese for the jaw liners  5999ms
+ ✓ tests/integration/catalog/crusherDischargeConveyorIdlerMaterial.test.ts (1 test) 6905ms
+     ✓ uses frame steel for troughing and return rollers while keeping drive paint on equipment  5936ms
+ ✓ tests/integration/catalog/longwallShearerPickMaterials.test.ts (1 test) 5624ms
+     ✓ assigns all cutter picks to the existing drum-and-pick steel control  4846ms
+ ✓ tests/integration/catalog/hpgrPressCylinderMaterials.test.ts (1 test) 7294ms
+     ✓ paints the press-cylinder barrels and keeps only the piston rods chrome  6387ms
+ ✓ tests/integration/catalog/substationCenterBreakDisconnectorFidelity.test.ts (1 test) 5408ms
+     ✓ seats paired aluminum arms on porcelain supports and exposes a real open/closed center gap  4157ms
+ ✓ tests/integration/catalog/turnoutTrackRoutes.test.ts (1 test) 4085ms
+     ✓ gives both routes two running rails at one gauge, with blades, a frog, check rails and support  3292ms
+ ✓ tests/integration/catalog/rockBreakerBoomFidelity.test.ts (1 test) 2841ms
+     ✓ bolts both warning posts onto the top face of the grizzly wall  2086ms
+ ✓ tests/integration/catalog/glassBreakerFlailsMaterial.test.ts (1 test) 4421ms
+     ✓ keeps all chain flails on the editable wear-steel control  3687ms
+ ✓ tests/integration/catalog/glassScreeningDeckMotorCapMaterial.test.ts (1 test) 5503ms
+     ✓ keeps motor end caps with the motor enamel, separate from polyurethane panels  4243ms
+ ✓ tests/integration/catalog/assaySampleDividerContainerMaterial.test.ts (1 test) 7132ms
+     ✓ keeps rotary sample buckets on the stainless-steel palette  5980ms
+ ✓ tests/integration/catalog/mineSkipCappelMaterials.test.ts (1 test) 2037ms
+     ✓ assigns the steel rope termination to the structural-steel control  1556ms
+ ✓ tests/integration/catalog/freightBoxcarRunningGear.test.ts (1 test) 3469ms
+     ✓ rides on wheels on both rails, couples at sill height and keeps ladders above the sills  2421ms
+ ✓ tests/integration/catalog/maintenanceRailcarRunningGear.test.ts (1 test) 2779ms
+     ✓ runs on two axles with wheels on both rails and has a glazed cab and a railed deck  2062ms
+ ✓ tests/integration/catalog/retainingRingFidelity.test.ts (4 tests) 2954ms
+     ✓ standard: one continuous ring, both plier holes through, clear gap  916ms
+     ✓ compact: one continuous ring, both plier holes through, clear gap  528ms
+     ✓ large: one continuous ring, both plier holes through, clear gap  576ms
+ ✓ tests/integration/catalog/verticalTurbinePumpMotorFinishMaterial.test.ts (1 test) 2954ms
+     ✓ keeps the motor cooling ribs on the motor finish control  2154ms
+ ✓ tests/integration/catalog/jawCouplingFidelity.test.ts (3 tests) 3309ms
+     ✓ retains 6 metal jaws and 6 spider lobes without any material overlap  1182ms
+     ✓ detects all 6 collisions when the former co-rotated spider layout is restored  426ms
+     ✓ keeps the cleared interfaces in both scaled variants  681ms
+ ✓ tests/integration/catalog/miningGrizzlySpringMaterials.test.ts (1 test) 4813ms
+     ✓ renders the coil springs as support steel and keeps the vibrator covers safety yellow  4010ms
+ ✓ tests/integration/catalog/twoRamBalerMotorMaterials.test.ts (1 test) 3732ms
+     ✓ paints the power-pack motors separately from the hydraulic cylinder steel  2999ms
+ ✓ tests/integration/catalog/pipeRollerStandSupport.test.ts (4 tests) 4271ms
+     ✓ carries two parallel rollers on bored supports at scale 0.7  1233ms
+     ✓ carries two parallel rollers on bored supports at scale 1  779ms
+     ✓ carries two parallel rollers on bored supports at scale 1.3  629ms
+     ✓ rejects a detached post even though the scene exports  577ms
+ ✓ tests/integration/catalog/transitMixerWheelMaterial.test.ts (1 test) 5001ms
+     ✓ keeps the six steel wheel rims on the structural-steel control  4277ms
+ ✓ tests/integration/catalog/verticalCageLadderPassage.test.ts (4 tests) 4052ms
+     ✓ keeps a clear climbing corridor through four real cage hoops  1123ms
+     ✓ detects the original solid cylinders blocking the same corridor  607ms
+     ✓ moves rungs and all cage straps when section height changes to either limit  811ms
+     ✓ keeps the opening and surrounding guard geometry at both scale limits  828ms
+ ✓ tests/integration/catalog/linearGuideCarriageFidelity.test.ts (4 tests) 3912ms
+     ✓ standard: open end-to-end rail channel with connected body and retained walls  1422ms
+     ✓ compact: open end-to-end rail channel with connected body and retained walls  647ms
+     ✓ large: open end-to-end rail channel with connected body and retained walls  628ms
+ ✓ tests/integration/catalog/pelletizerAirKnifeMaterial.test.ts (1 test) 2715ms
+     ✓ gives the strand air knife bath steel, not the safety trim  1970ms
+ ✓ tests/integration/catalog/cityStreetAssetGeometry.test.ts (3 tests) 2925ms
+     ✓ shows the default 10:10 clockwise on both clock faces  1029ms
+     ✓ angles utility braces upward toward the outer crossarm  572ms
+     ✓ brings each scaffold brace into the post plane and each toe board into its deck  712ms
+ ✓ tests/integration/catalog/reverseOsmosisSkidMaterials.test.ts (1 test) 4133ms
+     ✓ keeps FRP vessel shells distinct from stainless process piping  3186ms
+ ✓ tests/integration/catalog/trommelSprayPipeMaterial.test.ts (1 test) 3741ms
+     ✓ makes the spray bar, nozzles and supply one galvanized pipe run fed from a valved riser  2958ms
+ ✓ tests/integration/catalog/recyclingFrictionWasherSprayHeaderMaterial.test.ts (1 test) 5598ms
+     ✓ makes the spray-water header pipe stainless like the washer tube  4652ms
+ ✓ tests/integration/catalog/linearGuideRailFidelity.test.ts (4 tests) 3011ms
+     ✓ standard: four through passages, preserved continuous rail and foot  568ms
+     ✓ compact: four through passages, preserved continuous rail and foot  713ms
+     ✓ large: four through passages, preserved continuous rail and foot  625ms
+ ✓ tests/integration/catalog/solarCarportChargerCableMaterial.test.ts (1 test) 3249ms
+     ✓ draws the EV charging cable as a polymer jacket, not galvanized steel  2185ms
+ ✓ tests/integration/catalog/airCompressorPumpFinMaterial.test.ts (1 test) 3671ms
+     ✓ keeps the finned pump cylinders and heads on the cast-iron palette  2817ms
+ ✓ tests/integration/catalog/glassCrusherMotorMaterial.test.ts (1 test) 4837ms
+     ✓ keeps the motor on the painted-steel finish, separate from the mill enamel  3819ms
+ ✓ tests/integration/catalog/rebarCageFidelity.test.ts (2 tests) 3927ms
+     ✓ exports unique upper/lower bars, eight closed ties and seated supports  1742ms
+     ✓ preserves cage topology at both scale limits  1421ms
+ ✓ tests/integration/catalog/bridgeCraneHoistMotorMaterial.test.ts (1 test) 3456ms
+     ✓ uses the hoist machinery control for the hoist motor  2577ms
+ ✓ tests/integration/catalog/fireHoseNozzleFidelity.test.ts (5 tests) 3424ms
+     ✓ committed thumbnail is rendered from current CAD source with exact canonical caption  1591ms
+     ✓ scale 0.7 has connected bore, two supported accessory bodies  417ms
+     ✓ scale 1.3 has connected bore, two supported accessory bodies  353ms
+ ✓ tests/integration/catalog/rollerConveyorGeometry.test.ts (2 tests) 2968ms
+     ✓ exports transverse separated rollers on connected supports  1282ms
+     ✓ keeps roller orientation and support contact at both scale limits  765ms
+ ✓ tests/integration/catalog/substationCableLadderFidelity.test.ts (2 tests) 2640ms
+     ✓ preserves every rung and its rail envelope at both supported scale limits  644ms
+ ✓ tests/integration/catalog/asphaltDistributorSprayBarMaterial.test.ts (1 test) 2245ms
+     ✓ keeps the rear spray bar and nozzles in bare steel, separate from the enamel tank and cab  1360ms
+ ✓ tests/integration/catalog/plasmaCuttingGantryHeadSemantics.test.ts (1 test) 1790ms
+     ✓ exports the torch head on a short bridge segment, not a complete cutting machine  1160ms
+ ✓ tests/integration/catalog/sanitaryLobePumpFidelity.test.ts (2 tests) 3162ms
+     ✓ has four actual cap-nut bodies on the visible removable cover  1633ms
+     ✓ keeps all four fasteners on the cover when port orientation changes  544ms
+ ✓ tests/integration/catalog/miningSeparatorWashHeaderMaterial.test.ts (1 test) 1827ms
+     ✓ makes the wash-water riser the same frame steel as the spray pipe it feeds  1139ms
+ ✓ tests/integration/catalog/tankWagonBogieSpringMaterial.test.ts (1 test) 2955ms
+     ✓ gives the freight-bogie springs the running-gear steel, not the stainless fittings finish  2256ms
+ ✓ tests/integration/catalog/hopperWagonRunningGear.test.ts (1 test) 3522ms
+     ✓ rides on wheels on both rails and hangs two discharge pockets between the bogies  2614ms
+ ✓ tests/integration/catalog/windOilCoolerHeaderMaterial.test.ts (1 test) 2887ms
+     ✓ makes the oil headers aluminium like the brazed core, not the copper pipework  2241ms
+ ✓ tests/integration/catalog/pipeUnionFidelity.test.ts (2 tests) 2887ms
+     ✓ has four actual separate bodies, open bore and a six-sided coupling nut  1489ms
+     ✓ retains distinct interfaces for both size limits  666ms
+ ✓ tests/integration/catalog/substationHvTerminationClampMaterial.test.ts (1 test) 2567ms
+     ✓ makes the cable clamp galvanized steel hardware, not cable jacket  1886ms
+ ✓ tests/integration/catalog/forkliftSeatVinylMaterial.test.ts (1 test) 3828ms
+     ✓ separates vinyl upholstery from rubber and retains silver metal fittings  1927ms
+ ✓ tests/integration/catalog/bucketElevatorSemantic.test.ts (1 test) 3779ms
+     ✓ keeps the bucket loop inside the casing and exposes distinct material controls  1795ms
+ ✓ tests/integration/catalog/eddyCurrentSeparatorShellMaterials.test.ts (1 test) 3900ms
+     ✓ assigns the nonconductive composite finish to the outer head shell  2320ms
+ ✓ tests/integration/catalog/splitShaftCollarFidelity.test.ts (2 tests) 4369ms
+     ✓ has an open bore, split radial notch, two clamp lugs and a separate screw body  1666ms
+     ✓ retains the bore, split and screw over all size presets  772ms
+ ✓ tests/integration/catalog/pineTreeCatalogReal.test.ts (4 tests) 3393ms
+     ✓ has no interpenetration with 2 foliage tiers  850ms
+     ✓ has no interpenetration with 3 foliage tiers  371ms
+     ✓ has no interpenetration with 4 foliage tiers  588ms
+     ✓ has no interpenetration with 5 foliage tiers  514ms
+ ✓ tests/integration/catalog/capElevatorSemantic.test.ts (1 test) 5921ms
+     ✓ keeps its belt flights visible in the generated catalog preview  4000ms
+ ✓ tests/integration/catalog/examinationLightConnectivity.test.ts (4 tests) 4805ms
+     ✓ connects column, arm and head at scale 0.65  551ms
+     ✓ connects column, arm and head at scale 1  335ms
+     ✓ preserves both authored palettes without changing connections  2933ms
+ ✓ tests/integration/catalog/catalogFreshShapes.test.ts (1 test) 139420ms
+   ✓ no catalogue model derives several copies from one shape handle  139419ms
+ ✓ tests/integration/catalog/compressedAirReceiverGaugeMaterial.test.ts (1 test) 2995ms
+     ✓ renders the pressure gauge as a steel case with a glass lens, not a solid glass body  1890ms
+ ✓ tests/integration/catalog/diverterBeltMaterial.test.ts (1 test) 3099ms
+     ✓ draws the diverter belt as dark belt rubber, not painted steel  1826ms
+ ✓ tests/integration/catalog/panelClampFidelity.test.ts (4 tests) 3345ms
+     ✓ exports three separate functional bodies, a bored bridge and a real open throat  1516ms
+     ✓ rejects a guide without a drilled passage  450ms
+ ✓ tests/integration/catalog/processWaterSiloNozzleMaterial.test.ts (1 test) 3376ms
+     ✓ uses the steel finish on visible wetted parts and keeps safety paint on the shell band  2032ms
+ ✓ tests/integration/catalog/microwaveDishElevationNutMaterial.test.ts (1 test) 3478ms
+     ✓ keeps the elevation nut with the galvanized mount, not the radio-unit powder coat  2145ms
+ ✓ tests/integration/catalog/gussetBracketFidelity.test.ts (2 tests) 3584ms
+     ✓ exports a connected-looking right-angle assembly with 4 real bores at the default size  1068ms
+     ✓ preserves bores and touching plate envelope at both declared size extremes  1481ms
+ ✓ tests/integration/catalog/shaftCollarFidelity.test.ts (3 tests) 3765ms
+     ✓ exports a drilled, open shaft collar and separate contacting screw  1379ms
+     ✓ keeps the passage, screw and intact walls for both scaled props  1049ms
+ ✓ tests/integration/catalog/flangeBearingHousingFidelity.test.ts (1 test) 3843ms
+     ✓ has a through-shaft path, clear fastener bores and separate plain sleeve at all sizes  2790ms
+ ✓ tests/integration/catalog/handwheelFidelity.test.ts (4 tests) 4016ms
+     ✓ standard: exactly three radial spokes join the hub and rim  1396ms
+     ✓ compact: exactly three radial spokes join the hub and rim  954ms
+     ✓ large: exactly three radial spokes join the hub and rim  423ms
+ ✓ tests/integration/catalog/cableClampFidelity.test.ts (4 tests) 4120ms
+     ✓ has two real mounting bores, connected frame, separate liner and clear cable bore  1967ms
+     ✓ rejects a plate that covers the two mounting holes  591ms
+     ✓ preserves mount, steel arch and liner across compact and large variants  314ms
+ ✓ tests/integration/catalog/pipeTeeFidelity.test.ts (2 tests) 4136ms
+     ✓ has two run ports, one side port and a closed back wall in actual exported geometry  1369ms
+     ✓ preserves all three openings and closed fourth side at both size limits  1735ms
+ ✓ tests/integration/catalog/floorGrinderFidelity.test.ts (2 tests) 4499ms
+     ✓ exports a circular open-bottom shroud, floor-contact disc and two rear wheels  2386ms
+     ✓ retains floor contact, cavity, handle and wheel clearance at both scale limits  863ms
+ ✓ tests/integration/catalog/diningCarRunningGear.test.ts (1 test) 4546ms
+     ✓ rides on two bogies with wheels on both rails and has windows and doors on both sides  3173ms
+ ✓ tests/integration/catalog/coolingTowerAccessDoorMaterial.test.ts (1 test) 4724ms
+     ✓ keeps the molded FRP door with the casing finish, separate from the fan stack  3409ms
+ ✓ tests/integration/catalog/pipeElbow45Fidelity.test.ts (1 test) 1635ms
+     ✓ has a continuous hollow centerline, actual annular walls and open terminal ports  894ms
+ ✓ tests/integration/catalog/solarPadMountTransformerRadiatorMaterial.test.ts (1 test) 1973ms
+     ✓ paints the radiator fins with the tank powder coat and keeps stainless steel on the bushing hardware  957ms
+ ✓ tests/integration/catalog/hullBlockFabricationJigBaseRailMaterial.test.ts (1 test) 1573ms
+     ✓ keeps the equivalent base rails on the same yard finish  724ms
+ ✓ tests/integration/catalog/fiberDropTerminalMaterial.test.ts (1 test) 2655ms
+     ✓ makes the drop terminal a moulded polymer housing with capped ports on a stainless pole bracket  1693ms
+ ✓ tests/integration/catalog/sleeveShrinkTunnelPassage.test.ts (1 test) 2690ms
+     ✓ opens a bottle passage through the shell and carries sleeved bottles on the bed  1802ms
+ ✓ tests/integration/catalog/perforatedFloorTileMaterial.test.ts (1 test) 2930ms
+     ✓ builds a painted-steel tile panel with polymer edge trim that sits on its pedestals  1847ms
+ ✓ tests/integration/catalog/batteryQuarantineDrumMaterials.test.ts (1 test) 3172ms
+     ✓ keeps the vermiculite sack kraft beige and separate from the alarm paint  2122ms
+ ✓ tests/integration/catalog/postageMeterPaperMaterial.test.ts (1 test) 3391ms
+     ✓ draws the label tape roll as paper, not painted steel  2116ms
+ ✓ tests/integration/catalog/gritClassifierFidelity.test.ts (1 test) 3360ms
+     ✓ renders the inclined extraction screw between the trough and raised outlet  2264ms
+ ✓ tests/integration/catalog/horizontalPressureVesselMaterials.test.ts (1 test) 3295ms
+     ✓ uses steel for the heads and carbon-steel nozzle necks  1393ms
+ ✓ tests/integration/catalog/evaporativeCoolingTowerFidelity.test.ts (1 test) 3370ms
+     ✓ exports eight broad, separately named fan blades around the two top-deck hubs  1943ms
+ ✓ tests/integration/catalog/conduitRiserFrameMaterial.test.ts (1 test) 4081ms
+     ✓ makes both strut bridges galvanized and clamps each conduit to them with stainless pipe clamps  2799ms
+ ✓ tests/integration/catalog/recyclingVehicleBarrierGatePhotoEyePlacement.test.ts (1 test) 3417ms
+     ✓ stands the photo-eye pair either side of the lane with the beam across it  1713ms
+ ✓ tests/integration/catalog/inductionConveyorBeltMaterial.test.ts (1 test) 4065ms
+     ✓ draws the induction belt as dark belt rubber, not painted steel  2584ms
+ ✓ tests/integration/catalog/pressureSandFilterVesselFidelity.test.ts (1 test) 1863ms
+     ✓ exports two stainless side nozzles entering the vessel at separate heights  945ms
+ ✓ tests/integration/catalog/emptyBottleDividerTrayMaterial.test.ts (1 test) 1487ms
+     ✓ renders the moulded tray shell as food-grade polymer, not stainless or powder-coated steel  841ms
+ ✓ tests/integration/catalog/mobileHullAccessPlatformDescription.test.ts (1 test) 2878ms
+     ✓ describes the fixed support posts without claiming a height adjustment  1760ms
+ ✓ tests/integration/catalog/slidingShoeSorterRailMaterial.test.ts (1 test) 2959ms
+     ✓ finishes the shoe guide rail as stainless steel, not the safety-amber marking  2135ms
+ ✓ tests/integration/catalog/steamHeaderManifoldBranchMaterial.test.ts (1 test) 2627ms
+     ✓ keeps branch pipe bodies steel while retaining safety-painted handles and skid  1359ms
+ ✓ tests/integration/catalog/baghouseDustCollectorFidelity.test.ts (1 test) 2051ms
+     ✓ keeps filter media inside the plenum and tapers the dust hopper to its outlet  1213ms
+ ✓ tests/integration/catalog/liftPumpCableMaterial.test.ts (1 test) 2437ms
+     ✓ draws the power cable tail as a rubber jacket, not coated steel  1539ms
+ ✓ tests/integration/catalog/maintenancePlatformFidelity.test.ts (1 test) 3214ms
+     ✓ keeps the platform guarded and connects its three-riser stair to the deck  2203ms
+ ✓ tests/integration/catalog/uBracketPinEngagement.test.ts (3 tests) 3163ms
+     ✓ has an X-axis GLB pin engaging both perforated ears  1453ms
+ ✓ tests/integration/catalog/airRinseExhaustMaterial.test.ts (1 test) 2237ms
+     ✓ renders the extraction stack as stainless ducting, not corrugated board  769ms
+ ✓ tests/integration/catalog/hotAisleDoorGlazingMaterial.test.ts (1 test) 1911ms
+     ✓ builds each door leaf as a painted-steel frame around a clear panel  727ms
+ ✓ tests/integration/catalog/remotePowerShelfMaterial.test.ts (1 test) 2242ms
+     ✓ makes the shelf one powder-coated 19-inch chassis with rack ears and aluminium rectifier faces  1169ms
+ ✓ tests/integration/catalog/abrasiveBlastPotMaterials.test.ts (1 test) 2560ms
+     ✓ uses structural steel for the rigid hose outlet and elastomer for both wheels  1199ms
+ ✓ tests/integration/catalog/positiveDisplacementPumpFidelity.test.ts (1 test) 2340ms
+     ✓ exports a recognizable gear-pump package with both ports, service cover and relief bypass  925ms
+ ✓ tests/integration/catalog/roadReclaimerCuttingToothMaterial.test.ts (1 test) 1076ms
+     ✓ uses structural steel for the cutter teeth while keeping the machine paint separate  497ms
+ ✓ tests/integration/catalog/electricChainHoistMaterials.test.ts (1 test) 1945ms
+     ✓ gives linked chain its own nickel color control and keeps a recognizable hook  989ms
+ ✓ tests/integration/catalog/rotaryCapperHeadMaterial.test.ts (1 test) 2463ms
+     ✓ renders the torque capping heads as stainless steel, not food-grade polymer  1376ms
+ ✓ tests/integration/catalog/shipyardPanelLineStrongbackRailMaterial.test.ts (1 test) 2143ms
+     ✓ keeps both longitudinal rails on the shared yard finish  1427ms
+ ✓ tests/integration/catalog/postalCrossbeltSorterMaterial.test.ts (1 test) 2243ms
+     ✓ keeps rubber belt surfaces separate from the molded-polymer carriers  955ms
+ ✓ tests/integration/catalog/pressureReducingValveStemMaterial.test.ts (1 test) 2644ms
+     ✓ draws a stainless adjusting stem on a body that lies on the pipe axis  2009ms
+ ✓ tests/integration/catalog/assetModule.test.ts (4 tests) 3395ms
+ ✓ tests/integration/catalog/wallMastBracketMaterial.test.ts (1 test) 2935ms
+     ✓ makes the welded bracket one galvanized finish that clamps a mast with stainless U-bolts  1925ms
+ ✓ tests/integration/catalog/plcControlRackStatusLedsMaterial.test.ts (1 test) 3212ms
+     ✓ uses separate channel, RUN, and ERROR lens colors and steel module housings  1927ms
+ ✓ tests/integration/catalog/processReactorVesselRingsMaterial.test.ts (1 test) 3247ms
+     ✓ keeps the welded shell rings on the steel finish  1916ms
+ ✓ tests/integration/catalog/hullPanelTurnoverCradleMaterials.test.ts (1 test) 2642ms
+     ✓ keeps the matching end frames on the same yard-finish control  1280ms
+ ✓ tests/integration/catalog/pedestalFiberTerminalMaterial.test.ts (1 test) 1945ms
+     ✓ makes the pedestal one powder-coated body and cover on a concrete pad with the door on the body front  998ms
+ ✓ tests/integration/catalog/railBogieWheelMaterial.test.ts (1 test) 2241ms
+     ✓ runs the transformer bogie on steel rail wheels, not rubber tyres  778ms
+ ✓ tests/integration/catalog/dualPortAcPedestalCableMaterial.test.ts (1 test) 2682ms
+     ✓ gives the hanging cable leads a cable-elastomer finish, distinct from the powder-coated enclosure  1210ms
+ ✓ tests/integration/catalog/gnssTimingAntennaRadome.test.ts (1 test) 1738ms
+     ✓ covers the antenna element with one polymer radome and no metal cap  676ms
+ ✓ tests/integration/catalog/shipLiftCradleRailMaterial.test.ts (1 test) 2334ms
+     ✓ uses the same yard finish on both paired guide rails  820ms
+ ✓ tests/integration/catalog/equalizationBasinFloorMaterial.test.ts (1 test) 2282ms
+     ✓ uses concrete for the basin structure and stainless steel for the mixer  938ms
+ ✓ tests/integration/catalog/gridSubstationYardBarrierFootMaterial.test.ts (1 test) 2832ms
+     ✓ keeps both end feet on the shared concrete finish  1345ms
+ ✓ tests/integration/catalog/compressedAirReceiverMaterials.test.ts (1 test) 2833ms
+     ✓ keeps the vessel heads and nozzle necks on the pressure-shell steel palette  1723ms
+ ✓ tests/integration/catalog/substationTransformerRadiatorBankManifoldMaterial.test.ts (1 test) 2985ms
+     ✓ uses the radiator steel finish for both oil manifolds and keeps the source controls live  991ms
+ ✓ tests/integration/catalog/surfacePrepDryingRackMaterial.test.ts (1 test) 3099ms
+     ✓ gives all four floor pads the yard finish and keeps the rack steel  1521ms
+ ✓ tests/integration/catalog/weldingCurtainVinylMaterial.test.ts (1 test) 3126ms
+     ✓ draws the curtain panels as tinted welding vinyl, not a yard paint finish  1431ms
+ ✓ tests/integration/catalog/cartonBottomSealerTapeHeadMaterial.test.ts (1 test) 3500ms
+     ✓ keeps the steel taping head separate from the polymer tape roll  1207ms
+ ✓ tests/integration/catalog/cartonRollerConveyorFrameMaterial.test.ts (1 test) 3512ms
+     ✓ runs the rollers across the frame and paints the crossbars with the frame  1809ms
+ ✓ tests/integration/catalog/splitCableDuctMaterial.test.ts (1 test) 3510ms
+     ✓ makes the split duct two HDPE half shells around the cables, not painted steel slabs  1531ms
+ ✓ tests/integration/catalog/plateRollerConveyorSideFrameMaterials.test.ts (1 test) 3590ms
+     ✓ uses one painted-steel finish for both mirrored side frames  2591ms
+ ✓ tests/integration/catalog/cleanroomFanFilterMedia.test.ts (1 test) 3722ms
+     ✓ shows a HEPA media face inside the steel flange instead of a solid steel plate  2411ms
+ ✓ tests/integration/catalog/wallCabinetDoorGlassMaterial.test.ts (1 test) 3834ms
+     ✓ builds the front door as a painted-steel frame around a tempered glass panel  2356ms
+ ✓ tests/integration/catalog/petBlowMolderEnclosureMaterial.test.ts (1 test) 1210ms
+     ✓ separates the light enclosure finish from stainless tooling and the powder-coated base  429ms
+ ✓ tests/integration/catalog/dataCenterDayFuelTankMaterials.test.ts (1 test) 1635ms
+     ✓ renders the tank support skid as steel, not engineering polymer  739ms
+ ✓ tests/integration/catalog/valveManifoldFlangeFinish.test.ts (1 test) 1898ms
+     ✓ uses the steel finish on branch flanges and retains safety paint on the support frame  898ms
+ ✓ tests/integration/catalog/labGasManifoldHeaderMaterial.test.ts (1 test) 1899ms
+     ✓ makes the gas header pipe stainless like the valve risers  1074ms
+ ✓ tests/integration/catalog/vBeltPulleyFidelity.test.ts (4 tests) 2343ms
+     ✓ standard: two genuine tapered V grooves and coaxial open bore  471ms
+     ✓ original production source is a flat single-step silhouette, not a double-V sheave  546ms
+ ✓ tests/integration/catalog/radomeCylinderMaterial.test.ts (1 test) 1966ms
+     ✓ makes the radome shell fibreglass, with no steel over the antenna  931ms
+ ✓ tests/integration/catalog/utilityInverterStationPlinthMaterial.test.ts (1 test) 1595ms
+     ✓ renders the cable plinth as concrete, not stainless steel  736ms
+ ✓ tests/integration/catalog/bottleDateCoderScreenMaterial.test.ts (1 test) 2361ms
+     ✓ renders the touchscreen as display glass, not stainless steel  1081ms
+ ✓ tests/integration/catalog/processBlowerMotorMaterial.test.ts (1 test) 2522ms
+     ✓ keeps motor enamel distinct from safety paint on the base and outlet  1314ms
+ ✓ tests/integration/catalog/kvmDisplayHousingMaterial.test.ts (1 test) 2139ms
+     ✓ builds the display housing in painted steel with a glass screen  854ms
+ ✓ tests/integration/catalog/compactDcFastChargerPlugMaterial.test.ts (1 test) 2211ms
+     ✓ moulds both charging plugs in polymer, not in the cabinet powder coat  982ms
+ ✓ tests/integration/catalog/chlorineDosingSkidTankMaterials.test.ts (1 test) 1714ms
+     ✓ assigns the chemical day tank to polyethylene without changing geometry  502ms
+ ✓ tests/integration/catalog/packedScrubberWettedPartsMaterial.test.ts (1 test) 2855ms
+     ✓ keeps the sump and process nozzles in the vessel finish while retaining safety paint on access parts  1614ms
+ ✓ tests/integration/catalog/backdropFrameConnectivity.test.ts (4 tests) 4409ms
+     ✓ connects both uprights and fabric to crossbar at scale 0.65  439ms
+     ✓ preserves both authored palettes without changing connections  3171ms
+ ✓ tests/integration/catalog/substationCvtInsulationMaterials.test.ts (1 test) 1611ms
+     ✓ colors the divider stack as porcelain and keeps the steel zones separate  727ms
+ ✓ tests/integration/catalog/mobileFastChargeCartTyreMaterial.test.ts (1 test) 1891ms
+     ✓ rolls on four rubber-tyred wheels with painted hubs and carries the enclosure on the chassis  1121ms
+ ✓ tests/integration/catalog/cableTrayBridgeMaterial.test.ts (1 test) 1782ms
+     ✓ keeps both tray rails on the same steel finish as its rungs  986ms
+ ✓ tests/integration/catalog/portableCoreDrillStandMaterial.test.ts (1 test) 1426ms
+     ✓ uses exposed structural steel for the core-bit barrel while keeping the stand painted  566ms
+ ✓ tests/integration/catalog/ferricDosingTankPolymerMaterial.test.ts (1 test) 2164ms
+     ✓ draws a polyethylene tank and bund with PVC pipework and a seated sight tube  1359ms
+ ✓ tests/integration/catalog/boatFenderGround.test.ts (1 test) 1926ms
+     ✓ keeps the bottom pole at ground level after mesh cleanup  1018ms
+ ✓ tests/integration/catalog/platformCanopyStructure.test.ts (1 test) 1619ms
+     ✓ carries a ridge beam along the platform on the posts, a roof pitched both ways, two gutters and a sheltered bench  955ms
+ ✓ tests/integration/catalog/antennaSectorFrameFinish.test.ts (1 test) 1844ms
+     ✓ builds a galvanized triangular frame whose top and bottom braces share one finish  740ms
+ ✓ tests/integration/catalog/cartridgeFilterNozzleMaterials.test.ts (1 test) 2025ms
+     ✓ keeps the inlet and outlet nozzles in the same steel as the shell and flange  1074ms
+ ✓ tests/integration/catalog/pressureSensitiveLabelerRollMaterial.test.ts (1 test) 1940ms
+     ✓ renders the label rolls as paper label stock, not stainless steel  870ms
+ ✓ tests/integration/catalog/caseCheckweigherBeltMaterial.test.ts (1 test) 1970ms
+     ✓ keeps the three polymer belts separate from the stainless support beds  896ms
+ ✓ tests/integration/catalog/raisedFloorTileMaterial.test.ts (1 test) 1885ms
+     ✓ builds a painted-steel tile panel with polymer edge trim that sits on stringers above its pedestals  770ms
+ ✓ tests/integration/catalog/shipyardGasTrolleyValveMaterial.test.ts (1 test) 2989ms
+     ✓ makes the cylinder valves brass, not the trolley frame steel  1859ms
+ ✓ tests/integration/catalog/electricalControlCabinetMaterials.test.ts (1 test) 1616ms
+     ✓ uses the same steel finish on both cabinet doors  779ms
+ ✓ tests/integration/catalog/windConverterCabinetMaterials.test.ts (1 test) 1463ms
+     ✓ keeps the doors powder-coated and limits safety paint to warning labels  836ms
+ ✓ tests/integration/catalog/dataCenterOverheadPowerBuswayMaterial.test.ts (1 test) 1127ms
+     ✓ gives all four repeated sheet-steel joint covers the same finish  490ms
+ ✓ tests/integration/catalog/blastDustCollectorFilterMediaMaterial.test.ts (1 test) 1801ms
+     ✓ keeps exposed filter media separate from the painted steel collector  1259ms
+ ✓ tests/integration/catalog/dataCenterEmergencyPowerOffActuatorMaterial.test.ts (1 test) 1350ms
+     ✓ draws a red actuator that faces the operator on a yellow collar  561ms
+ ✓ tests/integration/catalog/rooftopAirHandlerCabinetFinish.test.ts (1 test) 1904ms
+     ✓ keeps service casing and access doors on the steel finish  1104ms
+ ✓ tests/integration/catalog/weldInspectionLightLensMaterial.test.ts (1 test) 1619ms
+     ✓ gives the lamp lenses their own lens finish, distinct from the yellow lamp housings  862ms
+ ✓ tests/integration/catalog/windTowerBaseFlangeAnchorMaterial.test.ts (1 test) 1928ms
+     ✓ draws galvanized anchor studs and nuts that stand on the flange around the shell  1053ms
+ ✓ tests/integration/catalog/caseTaperTapeRollMaterial.test.ts (1 test) 1886ms
+     ✓ keeps the packing tape roll and metal tape head in their material roles  713ms
+ ✓ tests/integration/catalog/hullBlockSpreaderContactPadMaterial.test.ts (1 test) 2176ms
+     ✓ exports all four soft-contact shoes with their editable elastomer finish  1021ms
+ ✓ tests/integration/catalog/dataCenterOverheadCableLadderHangerCapMaterial.test.ts (1 test) 2127ms
+     ✓ keeps both hanger caps on the shared engineering polymer  1313ms
+ ✓ tests/integration/catalog/barcodeTunnelScannerBeltMaterial.test.ts (1 test) 2357ms
+     ✓ renders the carrying belt in rubber and keeps the arch in painted steel  1293ms
+ ✓ tests/integration/catalog/liquidCoolingManifoldSupportMaterial.test.ts (1 test) 2310ms
+     ✓ paints both support saddles steel and puts the polymer control on the valve levers  1048ms
+ ✓ tests/integration/catalog/knifeGateValveStemMaterial.test.ts (1 test) 1593ms
+     ✓ draws a stainless rising stem and horizontal pipe stubs on a seated body  734ms
+ ✓ tests/integration/catalog/portableSiteWaterTankMaterials.test.ts (1 test) 1305ms
+     ✓ renders the shell in polyethylene, the cap in polypropylene and the skid in steel  506ms
+ ✓ tests/integration/catalog/substationConservatorNozzleMaterials.test.ts (1 test) 972ms
+     ✓ uses the vessel finish and meets the shell roof  491ms
+ ✓ tests/integration/catalog/wraparoundLabelerRollMaterial.test.ts (1 test) 1974ms
+     ✓ renders the label roll as paper label stock, not food-grade polymer  1228ms
+ ✓ tests/integration/catalog/shipyardHullProfileTemplateRackDividerMaterial.test.ts (1 test) 2534ms
+     ✓ keeps the five identical bay dividers on the shared structural steel finish  1512ms
+ ✓ tests/integration/catalog/chargerStatusDisplayPostBezelMaterial.test.ts (1 test) 2234ms
+     ✓ frames the status screen in a polymer bezel on a display head at wayfinding height  1238ms
+ ✓ tests/integration/catalog/groundingBusbarCopper.test.ts (1 test) 1715ms
+     ✓ colours the busbar as copper and the terminal studs as stainless steel  639ms
+ ✓ tests/integration/catalog/labelReelStandReelMaterial.test.ts (1 test) 1922ms
+     ✓ renders the unwind and rewind reels as paper label stock, not stainless steel  863ms
+ ✓ tests/integration/catalog/sludgeThickenerDriveMaterials.test.ts (1 test) 2740ms
+     ✓ exposes the cast-iron center drive above the well and uses steel for the scraper arm  1742ms
+ ✓ tests/integration/catalog/coolantHeaderHangerMaterial.test.ts (1 test) 1956ms
+     ✓ builds both hanger brackets in painted steel and the valve lever grips in polymer  1025ms
+ ✓ tests/integration/catalog/rearDoorHeatExchangerCopperMaterial.test.ts (1 test) 2611ms
+     ✓ keeps the copper coil runs separate from the painted frame and polymer outlet  931ms
+ ✓ tests/integration/catalog/siteEnergyControllerAntennaMaterial.test.ts (1 test) 1724ms
+     ✓ draws polymer antennas on steel connectors, a rear wall plate and a seated status button  606ms
+ ✓ tests/integration/catalog/corrugatedCaseStackMaterial.test.ts (1 test) 1700ms
+     ✓ renders the corrugated cases as board, not stainless steel  875ms
+ ✓ tests/integration/catalog/motorControlCenterBayMaterials.test.ts (1 test) 1479ms
+     ✓ keeps all cabinet bays on steel and the plinth and operator panels on safety paint  732ms
+ ✓ tests/integration/catalog/panelboardBreakerMaterial.test.ts (1 test) 1121ms
+     ✓ moulds the breaker rows in polymer, not painted steel  360ms
+ ✓ tests/integration/catalog/cipValveManifoldDrainLegMaterial.test.ts (1 test) 1508ms
+     ✓ keeps the wetted drain leg stainless and the mounting feet powder-coated  537ms
+ ✓ tests/integration/catalog/parkingCableProtectionRampMaterial.test.ts (1 test) 1093ms
+     ✓ draws a moulded rubber ramp with polymer lids and visible steel anchors  378ms
+ ✓ tests/integration/catalog/orchardSprayerTankMaterial.test.ts (1 test) 1233ms
+     ✓ gives the polyethylene tank its own material control without changing geometry  384ms
+ ✓ tests/integration/catalog/cycloneSeparatorMaterials.test.ts (1 test) 1190ms
+     ✓ uses steel for the whole process shell and preserves the current size and mesh budget  349ms
+ ✓ tests/integration/catalog/grainCartAugerMaterial.test.ts (1 test) 1531ms
+     ✓ paints the unloading auger with the cart, not the exposed-steel hub finish  703ms
+ ✓ tests/integration/catalog/sanitaryFilterHousingMaterials.test.ts (1 test) 1529ms
+     ✓ keeps the sanitary cartridge housings in stainless steel, not skid powder coat  678ms
+ ✓ tests/integration/catalog/windFarmPadMountTransformerMaterials.test.ts (1 test) 2009ms
+     ✓ uses the coated-steel control for all radiator fins and keeps ceramic bushings separate  1021ms
+ ✓ tests/integration/catalog/beverageBlendTankJacketMaterial.test.ts (1 test) 1580ms
+     ✓ keeps the sanitary vessel and jacket stainless while the legs stay powder-coated  668ms
+ ✓ tests/integration/catalog/fleetDepotDcDispenserBezelMaterial.test.ts (1 test) 1527ms
+     ✓ frames the status screen in a black polymer bezel, not in display glass  570ms
+ ✓ tests/integration/catalog/caseLayerPalletizerPalletTimberMaterials.test.ts (1 test) 1334ms
+     ✓ uses a pallet-timber control for the pallet deck and preserves the model envelope  707ms
+ ✓ tests/integration/catalog/guyWireMastAnchorMaterial.test.ts (1 test) 1720ms
+     ✓ sets the guys in concrete deadman blocks on a concrete pier, not on steel slabs  510ms
+ ✓ tests/integration/catalog/shellAndTubeExchangerMaterials.test.ts (1 test) 1331ms
+     ✓ keeps exposed tube sheets, nozzles and supports on a metal palette  627ms
+ ✓ tests/integration/catalog/caseLabelerLabelRollMaterial.test.ts (1 test) 1335ms
+     ✓ renders the label supply roll as paper label stock, not food-grade polymer  677ms
+ ✓ tests/integration/catalog/inlineFlowMeterFlangeMaterial.test.ts (1 test) 1624ms
+     ✓ keeps both process flanges on the same steel finish as the pipe run  639ms
+ ✓ tests/integration/catalog/overheadPantographContactCopper.test.ts (1 test) 1161ms
+     ✓ colours the current-carrying contact rail as copper, not engineering polymer  472ms
+ ✓ tests/integration/catalog/scissorLiftTableMaterial.test.ts (1 test) 1029ms
+     ✓ uses the structural-steel finish for all four scissor arms  471ms
+ ✓ tests/integration/catalog/pipeRackBayCrossbeamMaterial.test.ts (1 test) 1008ms
+     ✓ keeps the structural frame steel while retaining safety paint on the marked utility line  383ms
+ ✓ tests/integration/catalog/fillLevelInspectionLampDiffuserMaterial.test.ts (1 test) 838ms
+     ✓ renders the backlit diffuser as opal acrylic, not stainless steel  394ms
+ ✓ tests/integration/catalog/capDeliveryChuteMaterial.test.ts (1 test) 754ms
+     ✓ renders the clear side slot as polycarbonate between stainless wall strips  389ms
+ ✓ tests/integration/catalog/coldAisleRoofPanelMaterial.test.ts (1 test) 756ms
+ ✓ tests/integration/catalog/hullSurveyGridFrameMaterial.test.ts (1 test) 960ms
+     ✓ gives both mirrored sill rails the yard finish and keeps the frame steel  545ms
+ ✓ tests/integration/catalog/highPowerChargeDispenserBezelMaterial.test.ts (1 test) 1092ms
+     ✓ frames the status screen in a black polymer bezel, not in display glass  486ms
+ ✓ tests/integration/catalog/labCleanroomSingleDoorPushPlateMaterial.test.ts (1 test) 687ms
+ ✓ tests/integration/catalog/leakDetectionPuckMaterial.test.ts (1 test) 730ms
+ ✓ tests/integration/catalog/pushbackTugMaterials.test.ts (1 test) 805ms
+     ✓ uses steel for the rigid nose-wheel cradle and rubber only for the four tyres  335ms
+ ✓ tests/integration/catalog/windSiteBollardReflectorBandMaterial.test.ts (1 test) 580ms
+ ✓ tests/integration/catalog/windTowerSectionShellMaterial.test.ts (1 test) 670ms
+ ✓ tests/integration/catalog/fiberDomeClosureShellMaterial.test.ts (1 test) 476ms
+ ✓ tests/integration/catalog/dataCenterCondenserPumpSkidMaterials.test.ts (1 test) 528ms
+ ✓ tests/integration/catalog/fiberSpliceClosureShellMaterial.test.ts (1 test) 552ms
+ ✓ tests/integration/catalog/evChargingRfidAccessReaderStatusLampMaterial.test.ts (1 test) 494ms
+ ✓ tests/integration/catalog/assetCatalogTools.test.ts (5 tests) 408ms
+ ✓ tests/integration/catalog/catalogIndex.test.ts (2 tests) 905845ms
+     ✓ every catalog source builds, exports inside its triangle budget on one material, and the committed index is fresh  902056ms
 
-[2m Test Files [22m [1m[32m237 passed[39m[22m[90m (237)[39m
-[2m      Tests [22m [1m[32m397 passed[39m[22m[90m (397)[39m
-[2m   Start at [22m 14:15:04
-[2m   Duration [22m 705.95s[2m (transform 98.32s, setup 8.14s, import 613.71s, tests 1409.67s, environment 47ms)[22m
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
 
-exit=0
+ FAIL  tests/integration/catalog/dinRailEndStopFidelity.test.ts > illustrative TH35 DIN rail end stop geometry > committed source-backed 4:3 preview matches the native CAD publishing preset
+Error: Test timed out in 60000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/integration/catalog/dinRailEndStopFidelity.test.ts:64:2
+     62| beforeAll(async()=>{await initOcct();},30000);
+     63| describe('illustrative TH35 DIN rail end stop geometry',()=>{
+     64|  it('committed source-backed 4:3 preview matches the native CAD publis…
+       |  ^
+     65|   const rendered=await renderManufacturingCatalogPreview(resolve(root,…
+     66|   const published=readFileSync(resolve(root,'catalog/kits/standard-com…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/integration/catalog/hoseBarbFidelity.test.ts > illustrative hose barb adapter real tapered lips and bore > committed source-backed 4:3 preview matches the native CAD publishing preset
+Error: Test timed out in 60000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/integration/catalog/hoseBarbFidelity.test.ts:92:3
+     90| beforeAll(async()=>{await initOcct();},30000);
+     91| describe('illustrative hose barb adapter real tapered lips and bore',(…
+     92|   it('committed source-backed 4:3 preview matches the native CAD publi…
+       |   ^
+     93|     const rendered=await renderManufacturingCatalogPreview(resolve(roo…
+     94|     const preview=readFileSync(resolve(root,'catalog/kits/standard-com…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 235 passed (237)
+      Tests  2 failed | 395 passed (397)
+   Start at  17:09:47
+   Duration  920.63s (transform 199.26s, setup 23.11s, import 2358.83s, tests 2285.83s, environment 58ms)
+
+Exit code: 1
+
+The two failures above were 60 s preview timeouts under concurrent load in files this change does not touch. Rerun alone:
+Command: npx vitest run tests/integration/catalog/dinRailEndStopFidelity.test.ts tests/integration/catalog/hoseBarbFidelity.test.ts
+
+ Test Files  2 passed (2)
+      Tests  10 passed (10)
+   Start at  17:25:18
+   Duration  39.12s (transform 22.63s, setup 623ms, import 26.68s, tests 49.52s, environment 0ms)
+
+Exit code: 0

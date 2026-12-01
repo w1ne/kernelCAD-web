@@ -1,33 +1,4 @@
-
-[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/data/worktrees/legacy-migrated/kernelcad-catalog-2000[39m
-
- [31m❯[39m tests/integration/catalog/_blsBefore.tmp.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 441[2mms[22m[39m
-[31m     [31m×[31m uses a rubber control for the flexible skirt and keeps it on the outlet tube[39m[32m 164[2mms[22m[39m
-
-[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
-
-[41m[1m FAIL [22m[49m tests/integration/catalog/_blsBefore.tmp.test.ts[2m > [22mindustrial-plant/bulk-loading-spout dust skirt material[2m > [22muses a rubber control for the flexible skirt and keeps it on the outlet tube
-[31m[1mAssertionError[22m: expected 224 to be 564 // Object.is equality[39m
-
-[32m- Expected[39m
-[31m+ Received[39m
-
-[32m- 564[39m
-[31m+ 224[39m
-
-[36m [2m❯[22m tests/integration/catalog/_blsBefore.tmp.test.ts:[2m56:35[22m[39m
-    [90m 54| [39m    const { asset, glb } = await buildCatalogAssetWithGlb(repoRoot, so…
-    [90m 55| [39m
-    [90m 56| [39m    [34mexpect[39m(asset[33m.[39mstats[33m.[39mtriangles)[33m.[39m[34mtoBe[39m([34m564[39m)[33m;[39m
-    [90m   | [39m                                  [31m^[39m
-    [90m 57| [39m    expect(asset.stats.triangles).toBeLessThanOrEqual(asset.triangleBu…
-    [90m 58| [39m    [[34m0.612[39m[33m,[39m [34m0.8342[39m[33m,[39m [34m0.279[39m][33m.[39m[34mforEach[39m((expected[33m,[39m axis) [33m=>[39m {
-
-[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
-
-
-[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
-[2m      Tests [22m [1m[31m1 failed[39m[22m[90m (1)[39m
-[2m   Start at [22m 14:07:52
-[2m   Duration [22m 6.10s[2m (transform 4.42s, setup 130ms, import 5.39s, tests 441ms, environment 0ms)[22m
-
+Before source (origin/develop) under the updated test:
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 224 to be 612 // Object.is equality
+      Tests  1 failed (1)

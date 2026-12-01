@@ -1,2 +1,2 @@
 Command: npx tsx scripts/renderCatalogPreviews.ts bulk-loading-spout
-Result: regenerated catalog/kits/industrial-plant/previews/bulk-loading-spout.png from the edited source.
+Result: regenerated catalog/kits/industrial-plant/previews/bulk-loading-spout.png from the edited source (label: 612 tris).
