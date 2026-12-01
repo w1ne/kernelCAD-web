@@ -68,7 +68,7 @@ def before_after() -> None:
     header(draw, 'Dust skirt: painted steel to flexible rubber', 'Before and after · default render')
     for index, (folder, label, note) in enumerate([
         ('before', 'Before', 'Solid yellow cylinder on the safety-paint control; the tube stopped above it.'),
-        ('after', 'After', 'Hollow black rubber cuff, steel clamp band, and the tube reaches the skirt.'),
+        ('after', 'After', 'Hollow black rubber cuff, steel clamp band, and the collar grips the tube.'),
     ]):
         x = 52 + index * 604
         preview = Image.open(ROOT / folder / 'bulk-loading-spout.png').convert('RGB')

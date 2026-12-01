@@ -39,10 +39,27 @@ const readNodeZRange = (document: Awaited<ReturnType<NodeIO['readBinary']>>, nam
   const ranges = (positions ?? []).filter((position) => position !== null).map((position) => {
     const min = position!.getMin([]);
     const max = position!.getMax([]);
-    return [min[2]! * 1000, max[2]! * 1000] as const;
+    return [min[2]!, max[2]!] as const;
   });
   expect(ranges.length, `${name} positions`).toBeGreaterThan(0);
   return [Math.min(...ranges.map((range) => range[0])), Math.max(...ranges.map((range) => range[1]))] as const;
+};
+
+// Smallest and largest horizontal distance from the Z axis over a node's
+// vertices, in millimetres. The spout parts are all coaxial with Z.
+const readNodeRadialRange = (document: Awaited<ReturnType<NodeIO['readBinary']>>, name: string) => {
+  const node = document.getRoot().listNodes().find((candidate) => candidate.getName() === name);
+  expect(node, name).toBeDefined();
+  const radii = (node?.getMesh()?.listPrimitives() ?? []).flatMap((primitive) => {
+    const position = primitive.getAttribute('POSITION');
+    if (position === null) return [];
+    return Array.from({ length: position.getCount() }, (_, index) => {
+      const [x, y] = position.getElement(index, []);
+      return Math.hypot(x!, y!);
+    });
+  });
+  expect(radii.length, `${name} positions`).toBeGreaterThan(0);
+  return [Math.min(...radii), Math.max(...radii)] as const;
 };
 
 beforeAll(async () => {
@@ -53,7 +70,7 @@ describe('industrial-plant/bulk-loading-spout dust skirt material', () => {
   it('uses a rubber control for the flexible skirt and keeps it on the outlet tube', async () => {
     const { asset, glb } = await buildCatalogAssetWithGlb(repoRoot, source);
 
-    expect(asset.stats.triangles).toBe(564);
+    expect(asset.stats.triangles).toBe(612);
     expect(asset.stats.triangles).toBeLessThanOrEqual(asset.triangleBudget);
     [0.612, 0.8342, 0.279].forEach((expected, axis) => {
       expect(asset.stats.sizeM[axis]).toBeCloseTo(expected, 3);
@@ -92,5 +109,14 @@ describe('industrial-plant/bulk-loading-spout dust skirt material', () => {
     const tubeZ = readNodeZRange(document, 'telescoping-tube');
     expect(skirtZ[1], 'skirt top should meet the outlet tube').toBeGreaterThan(tubeZ[0] + 5);
     expect(skirtZ[0], 'skirt should stay above the floor').toBeGreaterThanOrEqual(0);
+
+    // Contact, not just height overlap: the skirt collar grips the tube and
+    // the clamp band sits on the collar.
+    const tubeR = readNodeRadialRange(document, 'telescoping-tube');
+    const skirtR = readNodeRadialRange(document, 'dust-skirt');
+    const clampR = readNodeRadialRange(document, 'dust-skirt-clamp');
+    expect(Math.abs(skirtR[0] - tubeR[1]), 'skirt inner radius should meet the tube wall').toBeLessThan(0.5);
+    expect(clampR[0], 'clamp should bear on the skirt collar').toBeLessThanOrEqual(52.5);
+    expect(clampR[0], 'clamp should sit outside the tube').toBeGreaterThan(tubeR[1]);
   }, 120_000);
 });

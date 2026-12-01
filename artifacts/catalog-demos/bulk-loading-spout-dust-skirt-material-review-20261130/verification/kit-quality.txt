@@ -1,4 +1,4 @@
-Command: python3 - (checkCatalogQuality.score for the edited asset)
+Command: python3 - (checkCatalogQuality.score for the edited asset, min_colours=2)
 Asset(path='catalog/kits/industrial-plant/bulk-loading-spout.kcad.ts', kit='industrial-plant', name='bulk-loading-spout.kcad', colours=3, presets=1, geometry=1)
 passes: True
 Exit code: 0

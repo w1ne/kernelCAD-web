@@ -1,7 +1,7 @@
 Command: npx tsx scripts/buildAssetCatalog.ts
-Exit code: 0; regenerated catalog/index.json from current catalog sources and previews.
+Exit code: 0; regenerated catalog/index.json from current catalog sources and previews (2026-12-01 review follow-up).
 Catalog: 2,402 assets across 50 kits.
-Source SHA256: 9c669be2186a480b52381ade7a3357f6c823c20d30afa6f72d5712ae122d1035
+Source SHA256: 035167bbe97b0cf4607d6e5fe2fa5be230962f751394f2d52fd3a5f276db8e31
 Preview path: /assets/industrial-plant-bulk-loading-spout.png
-Geometry: 564 triangles / 1,400 budget.
-Index diff: only the bulk-loading-spout row changed.
+Geometry: 612 triangles / 1,400 budget.
+Index diff: only the bulk-loading-spout row changed (sourceSha256, triangles).

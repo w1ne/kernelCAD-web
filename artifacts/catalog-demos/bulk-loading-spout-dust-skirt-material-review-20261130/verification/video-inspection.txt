@@ -1,1 +1,1 @@
-Contact sheet built from decoded frames at 1.5, 4.5, 7.5, 10.5 and 13.5 seconds: video-review/contact-sheet.png.
+Inspected frames 330 (after card, new render and caption) and 400 (verification card) of the regenerated MP4 on 2026-12-01.
