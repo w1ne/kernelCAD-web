@@ -1,0 +1,2 @@
+Command: python3 artifacts/catalog-demos/bulk-loading-spout-dust-skirt-material-review-20261130/make_review_assets.py
+Result: preview-review-five-assets.png and before-after.png.

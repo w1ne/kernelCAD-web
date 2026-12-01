@@ -1,0 +1,2 @@
+Command: python3 artifacts/catalog-demos/bulk-loading-spout-dust-skirt-material-review-20261130/make_demo.py
+Result: 15-second H.264 MP4 at 1280x720, 30 fps, 450 frames.

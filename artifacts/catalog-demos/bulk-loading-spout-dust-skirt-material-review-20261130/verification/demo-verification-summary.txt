@@ -1,0 +1,42 @@
+Bulk loading spout dust-skirt review — verification summary (2026-11-30)
+
+Source edit
+  catalog/kits/industrial-plant/bulk-loading-spout.kcad.ts
+  - added dustSkirt rubber color control (#2b3032)
+  - weathered and highVisibility presets set dustSkirt
+  - replaced solid yellow dust-skirt cylinder with a hollow revolved rubber cuff
+  - added steel dust-skirt-clamp band
+  - extended telescoping tube from z 137.6..430 to z 70..430 so it meets the skirt
+  - triangles 224 -> 564, budget 1,400
+
+Focused regression
+  npx vitest run tests/integration/catalog/bulkLoadingSpoutDustSkirtMaterial.test.ts
+  1 passed. The same test fails on the original source at "expected 224 to be 564".
+
+Lint
+  npx eslint catalog/kits/industrial-plant tests/integration/catalog/bulkLoadingSpoutDustSkirtMaterial.test.ts
+  exit 0.
+
+Catalog quality gate
+  bulk-loading-spout: 3 material-named colors, 1 preset, 1 geometry signal: passes.
+  industrial-plant kit: 59/60; the remaining outlier is roller-conveyor-line,
+  outside this five-preview selection.
+
+Index
+  npx tsx scripts/buildAssetCatalog.ts
+  exit 0; only the bulk-loading-spout row changed.
+  sourceSha256 9c669be2186a480b52381ade7a3357f6c823c20d30afa6f72d5712ae122d1035.
+
+Catalog integration
+  npx vitest run tests/integration/catalog/
+  237 files / 397 tests passed, exit 0.
+  catalogIndex.test.ts rebuilt every source and checked the committed index:
+  passed in 696 s.
+
+Preview
+  npx tsx scripts/renderCatalogPreviews.ts bulk-loading-spout
+  catalog/kits/industrial-plant/previews/bulk-loading-spout.png regenerated.
+
+Demo
+  15-second H.264 MP4 at 1280x720, 30 fps, 450 frames.
+  Decoded frames and contact sheet inspected in video-review/.
