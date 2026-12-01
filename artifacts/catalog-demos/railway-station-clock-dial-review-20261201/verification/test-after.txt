@@ -1,0 +1,3 @@
+ ✓ tests/integration/catalog/stationClockDial.test.ts (1 test) 1246ms
+     ✓ shows the time on two recessed dials with pivoted hands, and seats the case on the post and cap  655ms
+      Tests  1 passed (1)
