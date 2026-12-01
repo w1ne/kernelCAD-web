@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
 import type { FeatureId, Vec3, Vec3Param, EditableVec3 } from '../../shared/intent/types';
-import type { FabProcess } from '../../shared/fab';
+import type { PartProcess } from '../../shared/fab';
 import type { StockSpec } from '../../shared/stock';
 import type { Connector, ConnectorOriginInput, ConnectorType, FluidPort } from '../mates/connector';
 import type { WrapGeomOptions, WrapGeomRecord } from '../mates/tendon';
@@ -235,8 +235,10 @@ export interface AssemblyPartOpts {
    *  fallback to water density or a default finish. */
   material?: string;
   /** Declared manufacturing process; the order pack and BOM group by it.
-   *  Omitted = inferred by the existing capture-graph heuristic. */
-  process?: FabProcess;
+   *  `'purchased'` marks an off-the-shelf (COTS) part: a BOM row with
+   *  `kind: 'purchased'` and no fabrication process. Omitted = inferred by
+   *  the existing capture-graph heuristic. */
+  process?: PartProcess;
   /** Declared blank the part is made from. Dimensions are millimetres.
    *  Omitted when the blank size is unknown. Read by the BOM. */
   stock?: StockSpec;
@@ -444,7 +446,7 @@ export interface AssemblyPartStored extends AssemblyPartRef {
    *  provenance. Undefined when no material name was given. */
   readonly material?: string;
   /** Declared process, copied from `AssemblyPartOpts.process`. */
-  readonly process?: FabProcess;
+  readonly process?: PartProcess;
   /** Declared blank, copied from `AssemblyPartOpts.stock`. */
   readonly stock?: StockSpec;
   /** Declared part mass in kg, copied from `AssemblyPartOpts.massKg`. */

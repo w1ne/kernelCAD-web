@@ -89,4 +89,19 @@ describe('estimate_cost', () => {
     expect(estimate.notes.join(' ')).toMatch(/declared stock/i);
     expect(estimate.confidence).toBe('high');
   });
+
+  it("skips a part declared process: 'purchased' instead of pricing it as cnc or 3d-print", async () => {
+    const result = ok(await estimateCostTool({
+      process: 'cnc',
+      code: `
+        const arm = assembly('job');
+        arm.part('block', box(20, 20, 20), { material: 'aluminum-6061', process: 'cnc' });
+        arm.part('motor', cylinder(20, 12), { at: [40, 0, 0], process: 'purchased' });
+        return arm.model();
+      `,
+    }));
+
+    expect(result.parts.map(part => part.name)).toEqual(['block']);
+    expect(result.skippedPurchased).toEqual(['motor']);
+  });
 });

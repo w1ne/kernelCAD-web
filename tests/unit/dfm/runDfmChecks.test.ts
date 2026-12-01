@@ -12,6 +12,7 @@
 //   - mated pair derived via __mates() → status 'mated', no violation,
 //   - exclude glob: excluded part skips min-wall + void but STILL
 //     participates in clearance,
+//   - a part declared process: 'purchased' skips min-wall + void the same way,
 //   - unknown part names in channels/ignore/exclude → feature.invalid-args
 //     listing the valid names (the W2 unknown-part convention),
 //   - single-shape script → min-wall + void against pseudo-part 'shape',
@@ -266,6 +267,22 @@ describe('runDfmChecksOnModel', () => {
     const violated = report.diagnostics.filter(d => d.code === 'dfm.clearance.violated');
     expect(violated).toHaveLength(1);
     expect(violated[0].message).toMatch(/'vendor-bracket'/);
+  }, 60000);
+
+  it("skips min-wall + void for a part declared process: 'purchased' but keeps it in clearance", async () => {
+    const { report } = await run(`
+      dfmSpec({ minWall: 1.5, minClearance: 0.45 });
+      const asm = assembly('dfm-purchased');
+      asm.part('printed', box(20, 20, 20), { at: [0, 0, 0] });
+      asm.part('pcb', box(20, 20, 0.5), { at: [20.2, 0, 0], process: 'purchased' });
+      return asm.solvedModel({}, { validate: 'off' });
+    `);
+    expect(report.diagnostics.filter(d => d.code === 'dfm.wall.too-thin')).toEqual([]);
+    expect(report.walls.map(w => w.part)).toEqual(['printed']);
+    expect(report.voids.map(v => v.part)).toEqual(['printed']);
+    const violated = report.diagnostics.filter(d => d.code === 'dfm.clearance.violated');
+    expect(violated).toHaveLength(1);
+    expect(violated[0].message).toMatch(/'pcb'/);
   }, 60000);
 
   it('flags unknown part names in channels / ignore / exclude with the valid names listed', async () => {

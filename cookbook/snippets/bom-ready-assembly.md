@@ -9,7 +9,8 @@ keywords:
   - purchased vs fabricated parts
   - material density mass
   - stock blank bar plate
-when_to_use: Before calling inspect({ of 'bom' }) or export({ format 'bom-csv' | 'bom-json' }), declare material, process, and stock on asm.part(name, shape, { material, process, stock }) so mass rows are real numbers and the blank size is on the row; instances placed in a loop with distinct names group into one BOM row by real quantity.
+  - off-the-shelf cots part process purchased
+when_to_use: Before calling inspect({ of 'bom' }) or export({ format 'bom-csv' | 'bom-json' }), declare material, process, and stock on asm.part(name, shape, { material, process, stock }) so mass rows are real numbers and the blank size is on the row; instances placed in a loop with distinct names group into one BOM row by real quantity. Declare process 'purchased' on an off-the-shelf part (motor, bearing, PCB, display, LED) that has no catalog record, so its row is kind 'purchased' with no assumed cnc or 3d-print process.
 ---
 
 ```typescript
@@ -28,6 +29,10 @@ for (let i = 0; i < 3; i++) {
     stock: { kind: 'plate', lengthMm: 20, widthMm: 10, thicknessMm: 4 },
   });
 }
+
+// An off-the-shelf part with no catalog record: process 'purchased' makes the
+// BOM row kind 'purchased' with process null. dfm_review and estimate_cost skip it.
+arm.part('motor', cylinder(20, 12), { at: [0, 30, 0], process: 'purchased' });
 
 return arm.model();
 ```
