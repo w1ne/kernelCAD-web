@@ -43,7 +43,8 @@ gap before repair, and a seated flange with visible bolt heads after repair.
 The [mesh regression](../../../tests/integration/catalog/vacuumDiscFilterDrive.test.ts)
 failed on the original model and passed on the repair in three configurations
 spanning both disc counts, both cloth settings and scales 0.7, 1 and 1.3.
-It checks the two mating planes, flange alignment and four bolt positions.
+It checks the gearbox, flange, motor and fan-cowl mating planes. A ray
+through each bolt head verifies that its mounting point reaches the flange face.
 The default preview is 5,320 triangles under the 7,000-triangle budget and
 matched a fresh render pixel for pixel. The eight-disc clean export uses
 6,008 triangles.
