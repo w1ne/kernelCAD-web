@@ -31,6 +31,12 @@ profile in world XY. The outer boundary and its holes move together, so one
 [negative-Z HATCH demo](../demos/dxf-hatch-negative-z/README.md) includes an
 asymmetric plate with an outward arc and two through-holes.
 
+A partial elliptical HATCH edge can end between the ellipse axes. When
+only one angle interpretation closes its boundary path, KernelCAD uses it
+to retain the exact elliptical arc in the sketch. The
+[elliptical segment demo](../demos/dxf-hatch-elliptic-segment/README.md)
+imports a closed opening with an elliptical arc and a straight chord.
+
 The [binary plate example](../../examples/interoperability/dxf-binary/README.md)
 includes a 30 × 20 mm profile with a 6 mm through-hole and a reproducible
 binary fixture generator. Its [demo bundle](../demos/binary-dxf-import/README.md)

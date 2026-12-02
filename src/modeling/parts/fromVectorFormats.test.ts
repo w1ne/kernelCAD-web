@@ -385,6 +385,32 @@ describe('lib.fromDXF — round trip to a solid', () => {
     expect(types.filter(type => type === 'PLANE')).toHaveLength(3 + 1 + 2);
   });
 
+  it('extrudes an off-axis elliptic HATCH opening with its exact chord and arc', async () => {
+    const session = new CaptureSession();
+    const api = createModelingApi({ session, scriptDir: process.cwd() });
+    const profiles = await api.lib.fromDXF('examples/interoperability/dxf-hatch/hatch-elliptic-segment-plate.dxf');
+    expect(profiles).toHaveLength(1);
+
+    const backend = await lower(session, profiles[0].extrude(3).id);
+    const shape = backend.getReplicadShape();
+    expect(backend.solidComponents()).toHaveLength(1);
+    expect(isValidShape(getOC(), shape.wrapped)).toBe(true);
+    // Semi-axes 15 and 10 mm, with a chord between parameters 30° and 150°.
+    const openingArea = 75 * (2 * Math.PI / 3 - Math.sqrt(3) / 2);
+    expect(backend.volume()).toBeCloseTo((44 * 24 - openingArea) * 3, 3);
+    const caps = shape.faces.filter(face => face.geomType === 'PLANE' && Math.abs(face.normalAt().z) > 0.99);
+    expect(caps).toHaveLength(2);
+    for (const cap of caps) {
+      const openings = cap.innerWires();
+      expect(openings).toHaveLength(1);
+      expect(openings[0].edges.map(edge => edge.geomType).sort()).toEqual(['BSPLINE_CURVE', 'BSPLINE_CURVE', 'LINE']);
+      expect(openings[0].boundingBox.bounds).toEqual([
+        [expect.closeTo(22 - 15 * Math.sqrt(3) / 2, 4), expect.closeTo(14, 4), expect.any(Number)],
+        [expect.closeTo(22 + 15 * Math.sqrt(3) / 2, 4), expect.closeTo(19, 4), expect.any(Number)],
+      ]);
+    }
+  });
+
   it('imports a negative-Z HATCH in world XY with its bulge and both holes', async () => {
     const session = new CaptureSession();
     const api = createModelingApi({ session, scriptDir: process.cwd() });

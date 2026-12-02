@@ -27,10 +27,9 @@
 //                   SPLINE; R2010 fit data and end tangents are skipped
 // A clockwise arc or elliptic-arc edge (group code 73 = 0) stores its angles
 // as complementary angles (360 - angle), so it runs clockwise from -50 to
-// -51. For an elliptic-arc edge, ezdxf and netDxf read 50/51 as angles from
-// the major axis, but libdxfrw reads them as ellipse parameters. The two
-// readings agree only for a circle or at multiples of 90 degrees, so other
-// elliptic-arc edges are refused instead of guessed.
+// -51. Elliptic-arc endpoints can be stored as geometric angles or ellipse
+// parameters in degrees. If they differ, the closed path must resolve which
+// convention was used.
 // Writers do not all emit each edge in the direction of travel, so an edge
 // whose end, not its start, meets the previous edge is reversed. Edges that
 // do not join, fit-point-only spline edges and out-of-plane hatches are
@@ -156,18 +155,19 @@ function edgeReader(b: EntityBlock, start: number) {
 }
 
 type EdgeReader = ReturnType<typeof edgeReader>;
+type EdgeVariants = { parametric: ImportSegment[]; angular?: ImportSegment[] };
 
 /** One boundary edge as segments in millimetres. */
-function hatchEdge(b: EntityBlock, read: EdgeReader, scale: number): ImportSegment[] {
+function hatchEdge(b: EntityBlock, read: EdgeReader, scale: number): EdgeVariants {
   const type = read.take(72);
   const source = `HATCH (line ${b.line})`;
   if (type === 1) {
     const [x0, y0, x1, y1] = [read.take(10), read.take(20), read.take(11), read.take(21)].map(v => v * scale);
-    return [{ x0, y0, x1, y1, source }];
+    return { parametric: [{ x0, y0, x1, y1, source }] };
   }
-  if (type === 2) return arcEdge(b, read, scale, source);
+  if (type === 2) return { parametric: arcEdge(b, read, scale, source) };
   if (type === 3) return ellipseEdge(b, read, scale, source);
-  if (type === 4) return splineEdge(b, read, scale, source);
+  if (type === 4) return { parametric: splineEdge(b, read, scale, source) };
   throw new DxfParseError(
     'malformed-entity',
     `HATCH at line ${b.line}: boundary edge type (group code 72) must be 1, 2, 3 or 4, found ${type}.`,
@@ -208,7 +208,7 @@ function arcEdge(b: EntityBlock, read: EdgeReader, scale: number, source: string
   });
 }
 
-function ellipseEdge(b: EntityBlock, read: EdgeReader, scale: number, source: string): ImportSegment[] {
+function ellipseEdge(b: EntityBlock, read: EdgeReader, scale: number, source: string): EdgeVariants {
   const center = [read.take(10), read.take(20)] as const;
   const majorAxis = [read.take(11), read.take(21)] as const;
   const ratio = read.take(40), startAngle = read.take(50), endAngle = read.take(51), ccw = read.take(73);
@@ -219,29 +219,24 @@ function ellipseEdge(b: EntityBlock, read: EdgeReader, scale: number, source: st
         'a minor/major ratio (40) in (0, 1] and a direction flag (73) of 0 or 1.',
     );
   }
-  const onAxis = (deg: number) => Math.abs(deg / 90 - Math.round(deg / 90)) <= 1e-9;
-  if (Math.abs(ratio - 1) > 1e-12 && !(onAxis(startAngle) && onAxis(endAngle))) {
-    throw new DxfParseError(
-      'unsupported-entity',
-      `HATCH at line ${b.line}: elliptic-arc boundary edge from ${startAngle} to ${endAngle} degrees is ambiguous: ` +
-        'DXF readers disagree whether these are angles or ellipse parameters, and only multiples of 90 degrees ' +
-        'give the same curve. Re-export the boundary as a closed polyline or with ELLIPSE entities.',
-    );
-  }
   const span = edgeSpan(b, startAngle, endAngle, 'elliptic-arc');
   // Clockwise: the same complementary angles as an arc edge, traversed back.
-  const from = ccw === 1 ? startAngle : -endAngle;
-  const segments = ellipseArcSegments({
-    center,
-    majorAxis,
-    axisRatio: ratio,
-    startParameter: (from * Math.PI) / 180,
-    endParameter: ((from + span) * Math.PI) / 180,
-    normalZ: 1,
-    scale,
-    source,
-  });
-  return ccw === 1 ? segments : reversed(segments);
+  const from = ((ccw === 1 ? startAngle : -endAngle) * Math.PI) / 180;
+  const to = from + (span * Math.PI) / 180;
+  const segments = (startParameter: number, endParameter: number) => {
+    const edge = ellipseArcSegments({ center, majorAxis, axisRatio: ratio, startParameter, endParameter, normalZ: 1, scale, source });
+    return ccw === 1 ? edge : reversed(edge);
+  };
+  const parametric = segments(from, to);
+  const onAxis = (deg: number) => Math.abs(deg / 90 - Math.round(deg / 90)) <= 1e-9;
+  if (span === 360 || Math.abs(ratio - 1) <= 1e-12 || (onAxis(startAngle) && onAxis(endAngle))) {
+    return { parametric };
+  }
+  // For (a cos(t), b sin(t)), the ray angle is atan2(b sin(t), a cos(t)).
+  const angleToParameter = (angle: number) => Math.atan2(Math.sin(angle), ratio * Math.cos(angle));
+  const startParameter = angleToParameter(from);
+  const endParameter = angleToParameter(to);
+  return { parametric, angular: segments(startParameter, endParameter >= startParameter ? endParameter : endParameter + 2 * Math.PI) };
 }
 
 function splineEdge(b: EntityBlock, read: EdgeReader, scale: number, source: string): ImportSegment[] {
@@ -316,24 +311,52 @@ function hatchEdgePath(b: EntityBlock, start: number, scale: number): { loop: Im
   if (!Number.isInteger(edgeCount) || edgeCount < 1) {
     throw new DxfParseError('malformed-entity', `HATCH at line ${b.line}: group code 93 must declare at least 1 boundary edge.`);
   }
-  const edges: ImportSegment[][] = [];
-  for (let e = 0; e < edgeCount; e++) edges.push(hatchEdge(b, read, scale));
+  const variants: EdgeVariants[] = [];
+  for (let e = 0; e < edgeCount; e++) variants.push(hatchEdge(b, read, scale));
+  const edges = selectEdgePath(b, variants);
   for (let e = 1; e < edges.length; e++) {
-    const end = edges[e - 1][edges[e - 1].length - 1];
-    if (!meets(end, edges[e][0]) && meets(end, reversed(edges[e])[0])) edges[e] = reversed(edges[e]);
-    // The first edge has no predecessor to fix its direction; the second edge decides it.
-    if (e === 1 && !meets(end, edges[1][0])) {
-      const flipped = reversed(edges[0]);
-      const flippedEnd = flipped[flipped.length - 1];
-      if (meets(flippedEnd, edges[1][0])) edges[0] = flipped;
-      else if (meets(flippedEnd, reversed(edges[1])[0])) [edges[0], edges[1]] = [flipped, reversed(edges[1])];
-    }
     joinEdges(b, edges[e - 1][edges[e - 1].length - 1], edges[e][0], e + 1, e);
   }
   const loop = edges.flat();
   joinEdges(b, loop[loop.length - 1], loop[0], 1, edgeCount);
   read.take(97);
   return { loop, nextIndex: skipSourceHandles(b, read.index - 1) };
+}
+
+function selectEdgePath(b: EntityBlock, variants: readonly EdgeVariants[]): ImportSegment[][] {
+  const parametric = variants.map(edge => edge.parametric);
+  const parametricCloses = orientEdges(parametric);
+  if (!variants.some(edge => edge.angular)) return parametric;
+
+  const angular = variants.map(edge => edge.angular ?? edge.parametric);
+  if (!orientEdges(angular)) return parametric;
+  if (!parametricCloses) return angular;
+  throw new DxfParseError(
+    'unsupported-entity',
+    `HATCH at line ${b.line}: both angle conventions close this elliptic-arc boundary path. ` +
+      'Re-export the boundary as a closed polyline or with ELLIPSE entities.',
+  );
+}
+
+/** Orient the edges for a closure check without snapping their endpoints. */
+function orientEdges(edges: ImportSegment[][]): boolean {
+  for (let e = 1; e < edges.length; e++) {
+    const end = edges[e - 1][edges[e - 1].length - 1];
+    if (meets(end, edges[e][0])) continue;
+    if (meets(end, reversed(edges[e])[0])) {
+      edges[e] = reversed(edges[e]);
+      continue;
+    }
+    // The first edge has no predecessor to fix its direction; the second edge decides it.
+    if (e !== 1) return false;
+    const flipped = reversed(edges[0]);
+    const flippedEnd = flipped[flipped.length - 1];
+    if (meets(flippedEnd, edges[1][0])) edges[0] = flipped;
+    else if (meets(flippedEnd, reversed(edges[1])[0])) [edges[0], edges[1]] = [flipped, reversed(edges[1])];
+    else return false;
+  }
+  const last = edges[edges.length - 1];
+  return meets(last[last.length - 1], edges[0][0]);
 }
 
 function meets(previous: ImportSegment, next: ImportSegment): boolean {

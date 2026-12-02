@@ -1,0 +1,98 @@
+{
+  "scope": "Deterministic local model replay and B-rep validation",
+  "invocation": "node --import tsx docs/demos/dxf-hatch-elliptic-segment/capture.mts",
+  "sourceSha256": {
+    "fixture": "9a2acb1767a0c10d708ff8d0d2e843349ee17ad7e0bba7ef3a13d5bf28b41bbe",
+    "model": "ce9713b081ab07c7969a4964f56afa996ba024409ca97757be0cdba06b0b3cb6",
+    "capture": "d105251ddab5bb6c56e594ffcde857ea6fe411e69f5a0a80c03240f51d715f49"
+  },
+  "measurements": {
+    "validBrep": true,
+    "solids": 1,
+    "boundsMm": {
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        44,
+        24,
+        3
+      ]
+    },
+    "openings": [
+      [
+        {
+          "boundsMm": [
+            [
+              9.009618843233417,
+              13.999999899999997,
+              -1e-7
+            ],
+            [
+              34.99038115676658,
+              19.000000100000005,
+              1e-7
+            ]
+          ],
+          "edgeTypes": [
+            "BSPLINE_CURVE",
+            "BSPLINE_CURVE",
+            "LINE"
+          ]
+        }
+      ],
+      [
+        {
+          "boundsMm": [
+            [
+              9.009618843233417,
+              13.999999899999997,
+              2.9999999
+            ],
+            [
+              34.99038115676658,
+              19.000000100000005,
+              3.0000001
+            ]
+          ],
+          "edgeTypes": [
+            "BSPLINE_CURVE",
+            "BSPLINE_CURVE",
+            "LINE"
+          ]
+        }
+      ]
+    ],
+    "volumeMm3": 2891.6168178127677,
+    "analyticVolumeMm3": 2891.6168178130297
+  },
+  "meshSettings": {
+    "tolerance": 0.02,
+    "angularTolerance": 0.15
+  },
+  "videoSettings": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "secondsPerCard": 5,
+    "crf": 21
+  },
+  "videoSha256": "4eb0629ca86ba884296689a7c9bffcb45cd4737d8de89d648d690c544ed5f14f",
+  "probe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1"
+      }
+    ],
+    "format": {
+      "duration": "10.000000"
+    }
+  }
+}
