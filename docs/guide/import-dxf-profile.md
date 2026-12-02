@@ -24,6 +24,13 @@ placements as exact sketch geometry. Unsupported or non-planar geometry is
 refused with a diagnostic rather than silently omitted. Binary encoding does
 not expand the supported DXF entity subset.
 
+Zero-elevation `HATCH` boundaries may have a `+Z` or `-Z` extrusion
+direction. For `-Z`, KernelCAD negates the stored X coordinate to place the
+profile in world XY. The outer boundary and its holes move together, so one
+`.extrude()` on the imported sketch preserves the openings. The
+[negative-Z HATCH demo](../demos/dxf-hatch-negative-z/README.md) includes an
+asymmetric plate with an outward arc and two through-holes.
+
 The [binary plate example](../../examples/interoperability/dxf-binary/README.md)
 includes a 30 × 20 mm profile with a 6 mm through-hole and a reproducible
 binary fixture generator. Its [demo bundle](../demos/binary-dxf-import/README.md)

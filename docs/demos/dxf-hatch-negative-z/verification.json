@@ -1,0 +1,80 @@
+{
+  "scope": "Deterministic local model replay and B-rep validation",
+  "invocation": "node --import tsx docs/demos/dxf-hatch-negative-z/capture.mts",
+  "sourceSha256": {
+    "fixture": "61e9cb21356d875bc7865e927c1c31c7d0cb9596b838d1aede5318fb6d0f7c29",
+    "model": "2ce0341bc766593a934fb5a21384dc15e7403d6477b82c529cde53242fd146b6",
+    "capture": "bef834991483ccfd16c6edcde71202b02c5fa90a3a2edb5a1bd994dcc74dee7d"
+  },
+  "measurements": {
+    "validBrep": true,
+    "solids": 1,
+    "boundsMm": {
+      "min": [
+        -59.99999999999999,
+        1.9999999999999982,
+        0
+      ],
+      "max": [
+        -10,
+        22,
+        3
+      ]
+    },
+    "openingsByCap": [
+      [
+        [
+          -18,
+          9,
+          0
+        ],
+        [
+          -37,
+          14,
+          0
+        ]
+      ],
+      [
+        [
+          -18,
+          9,
+          3
+        ],
+        [
+          -37,
+          14,
+          3
+        ]
+      ]
+    ],
+    "volumeMm3": 2692.1681167841425,
+    "analyticVolumeMm3": 2692.1681167838506
+  },
+  "meshSettings": {
+    "tolerance": 0.02,
+    "angularTolerance": 0.15
+  },
+  "videoSettings": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "secondsPerCard": 5,
+    "crf": 21
+  },
+  "videoSha256": "5618abf8d9111d3794a70db8fbb70470bab484222040b2eb0ec185c3b31e9807",
+  "probe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1"
+      }
+    ],
+    "format": {
+      "duration": "10.000000"
+    }
+  }
+}

@@ -385,6 +385,35 @@ describe('lib.fromDXF — round trip to a solid', () => {
     expect(types.filter(type => type === 'PLANE')).toHaveLength(3 + 1 + 2);
   });
 
+  it('imports a negative-Z HATCH in world XY with its bulge and both holes', async () => {
+    const session = new CaptureSession();
+    const api = createModelingApi({ session, scriptDir: process.cwd() });
+    const profiles = await api.lib.fromDXF('examples/interoperability/dxf-hatch/hatch-negative-z-plate.dxf');
+    expect(profiles).toHaveLength(1);
+
+    const backend = await lower(session, profiles[0].extrude(3).id);
+    const shape = backend.getReplicadShape();
+    expect(backend.solidComponents()).toHaveLength(1);
+    expect(isValidShape(getOC(), shape.wrapped)).toBe(true);
+    // Rectangle and r10 semicircle, less an r3 circle and a 5 × 2 mm semi-axis ellipse.
+    const expected = (800 + 31 * Math.PI) * 3;
+    expect(backend.volume()).toBeCloseTo(expected, 4);
+    expect(backend.boundingBox()).toMatchObject({
+      min: [expect.closeTo(-60, 5), expect.closeTo(2, 5), expect.closeTo(0, 5)],
+      max: [expect.closeTo(-10, 5), expect.closeTo(22, 5), expect.closeTo(3, 5)],
+    });
+    const caps = shape.faces.filter(face => face.geomType === 'PLANE' && Math.abs(face.normalAt().z) > 0.99);
+    expect(caps).toHaveLength(2);
+    for (const cap of caps) {
+      const openings = cap.innerWires().map(wire => wire.boundingBox.center);
+      expect(openings).toHaveLength(2);
+      expect(openings).toEqual(expect.arrayContaining([
+        [expect.closeTo(-37, 5), expect.closeTo(14, 5), expect.any(Number)],
+        [expect.closeTo(-18, 5), expect.closeTo(9, 5), expect.any(Number)],
+      ]));
+    }
+  });
+
   it('imports a plate and extrudes it to the hand-computed volume', async () => {
     const session = new CaptureSession();
     const api = createModelingApi({ session, scriptDir: tmpDir });

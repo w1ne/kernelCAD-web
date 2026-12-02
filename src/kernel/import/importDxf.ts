@@ -29,7 +29,7 @@
 //               placed by an exact affine map (dxfInsert.ts); arcs under a
 //               non-uniform scale become exact rational elliptical arcs
 //
-// ARC, CIRCLE, LWPOLYLINE and POLYLINE coordinates are in the Object
+// ARC, CIRCLE, LWPOLYLINE, POLYLINE and HATCH coordinates are in the Object
 // Coordinate System of their extrusion direction: -Z is mirrored into world
 // X, and a direction off the Z axis is refused (dxfOcs.ts).
 //
