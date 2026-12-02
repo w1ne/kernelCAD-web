@@ -1,0 +1,50 @@
+{
+  "archive": {
+    "sha256": "a3e2df4bee50ba39600535d3210e17028178c639707b335f24f50efe44566be9",
+    "unitAttribute": "unit = 'centimeter'",
+    "modelNote": "example:note=\"A > B\"",
+    "guideAttributes": "name=\"Guide &amp; Seat > id='999'\" id=\"1\""
+  },
+  "sectionZ": 15,
+  "parts": [
+    {
+      "sourceName": "Guide & Seat > id='999'",
+      "name": "guide_Seat_id_999",
+      "dimensionsMm": [
+        40,
+        36,
+        30
+      ]
+    },
+    {
+      "sourceName": "Pin's Tip <6 mm>",
+      "name": "pin_s_Tip_6_mm",
+      "dimensionsMm": [
+        16,
+        5.8,
+        5.8
+      ]
+    }
+  ],
+  "fidelity": {
+    "verdict": "faithful",
+    "volumeIoU": 0.9977027438761501,
+    "maxDeviationMm": 0.005397575161192835,
+    "rmsMm": 0.0026530436876124894,
+    "worstPart": "pin_s_Tip_6_mm",
+    "worstDeviationPart": "pin_s_Tip_6_mm",
+    "parametricParts": 2,
+    "meshFallbackParts": 0,
+    "measuredParts": 2
+  },
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "seconds": 8,
+    "crf": 24,
+    "codec": "H.264",
+    "pixelFormat": "yuv420p",
+    "sha256": "487d2a5b312ff360dfb9055e343ea1e27046dc9727e06892997354a1e8d0f021"
+  }
+}

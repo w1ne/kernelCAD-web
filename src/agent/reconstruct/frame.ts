@@ -10,7 +10,8 @@
 // (normal ⊥ axis, or a cylinder coaxial with it), with fully-round concave
 // cylinders across the axis credited at 0.9 (they become side-drilled holes,
 // a slightly less direct reading than a profile), minus a penalty per extra
-// band the axis would slice the part into. Ties go to the larger cap area, so
+// band the axis would slice the part into and per full convex cylinder (boss)
+// lying across it. Ties go to the larger cap area, so
 // a plain plate extrudes through its thickness.
 
 import { cross3, dot3, normalize3, type V3 } from './geom';
@@ -143,6 +144,7 @@ export function scoreAxis(seg: Segmentation, axis: V3, levelTolMm: number, mesh?
   let cap = 0;
   let wall = 0;
   let cross = 0;
+  let crossBosses = 0;
   const levels: number[] = [];
   for (const p of seg.planes) {
     const d = Math.abs(dot3(p.normal, axis));
@@ -163,7 +165,10 @@ export function scoreAxis(seg: Segmentation, axis: V3, levelTolMm: number, mesh?
   for (const c of seg.cylinders) {
     const d = Math.abs(dot3(c.axis, axis));
     if (d >= CAP_COS) wall += c.area;
-    else if (d <= WALL_SIN && c.concave && c.coverageRad >= (300 * Math.PI) / 180) cross += c.area;
+    else if (d <= WALL_SIN && c.coverageRad >= (300 * Math.PI) / 180) {
+      if (c.concave) cross += c.area;
+      else crossBosses++;
+    }
   }
   levels.sort((a, b) => a - b);
   let distinct = 0;
@@ -174,7 +179,10 @@ export function scoreAxis(seg: Segmentation, axis: V3, levelTolMm: number, mesh?
   }
   const bands = Math.max(1, distinct - 1);
   const explainedFraction = seg.totalArea > 0 ? (cap + wall + 0.9 * cross) / seg.totalArea : 0;
-  return { axis, explainedFraction, capArea: cap, bands, score: explainedFraction - 0.03 * (bands - 1) };
+  // Each extra band is one more feature; so is every round boss standing
+  // across the axis, which an extrusion along it cannot build.
+  const extraFeatures = bands - 1 + crossBosses;
+  return { axis, explainedFraction, capArea: cap, bands, score: explainedFraction - 0.03 * extraFeatures };
 }
 
 /** Map input-frame points into the canonical frame: q = (p·e1, p·e2, p·axis). */

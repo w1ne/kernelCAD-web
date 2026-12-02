@@ -23,9 +23,9 @@ export interface EmitContext {
   /**
    * Place each bore by a point from the profile origin (`hole(face, { at })`)
    * instead of `{ u, v }` from the entry-face centroid, with the entry-face
-   * level written as the param that drives it. An outer-dimension edit then
-   * keeps every bore where it was in the source frame. Assembly mode uses it
-   * so bores stay on the axes they share with other parts.
+   * level written as the param that drives it. An outer-dimension edit
+   * preserves the bore axis and adjusts depth to keep an interior blind
+   * floor at its original level. Floors on driven faces follow those faces.
    */
   anchorHoles?: boolean;
 }
@@ -279,19 +279,20 @@ function emitHolesOp(op: HolesOp): string {
 
 /**
  * One `hole(face, { at })` per bore. `at` is measured from the profile origin,
- * and the frame transform after it is literal, so the bore keeps its place in
+ * and the frame transform after it is literal, so the bore keeps its axis in
  * the source frame when an outer dimension changes. The face query names only
  * the normal: `at` picks the nearest face with that normal.
  */
 function emitAnchoredHolesOp(op: HolesOp, levelOf: LevelOf): string {
-  const depth = anchoredDepth(op, levelOf);
   const cb = op.counterbore ? `,\n    counterbore: { diameter: ${op.counterbore.diameterParam}, depth: ${op.counterbore.depthParam} }` : '';
   const k = op.axis === 'X' ? 0 : op.axis === 'Y' ? 1 : 2;
   const where = op.positions.map((p) => `(${p.at.map(num).join(', ')})`).join(' ');
   const what = op.positions.length === 1 ? 'bore' : `${op.positions.length} bores`;
-  const lines = [`  // ${op.name}: ${op.axis === 'Z' ? 'axial' : `cross (${op.axis})`} ${what} at ${where}; \`at\` is from the profile origin, so outer-dimension edits keep the bore in place.`];
+  const lines = [`  // ${op.name}: ${op.axis === 'Z' ? 'axial' : `cross (${op.axis})`} ${what} at ${where}; \`at\` keeps the bore axis in the profile frame.`];
   op.positions.forEach((p, i) => {
-    const at = p.at.map((c, j) => (j === k ? levelOf(op.face, p.at) ?? num(op.face.level) : num(c)));
+    const entry = levelOf(op.face, p.at);
+    const at = p.at.map((c, j) => (j === k ? entry ?? num(op.face.level) : num(c)));
+    const depth = anchoredDepth(op, p.at, entry, levelOf);
     lines.push(
       `  .hole({ byNormal: '${op.face.byNormal}' }, {`,
       `    at: [${at.join(', ')}],`,
@@ -305,19 +306,21 @@ function emitAnchoredHolesOp(op: HolesOp, levelOf: LevelOf): string {
 }
 
 /**
- * Depth of an anchored bore. A blind bore that ends on a face a param places
- * (a cross bore drilled to the far side of a clevis) runs from face to face:
- * the measured depth plus however far each of the two faces moved. Any other
- * blind bore keeps its depth from the entry face.
+ * Adjust a blind depth for the motion of its entry and any driven floor.
+ * An interior floor has no driving face and stays at its measured level.
  */
-function anchoredDepth(op: HolesOp, levelOf: LevelOf): string {
+function anchoredDepth(op: HolesOp, at: V3, entry: string | undefined, levelOf: LevelOf): string {
   if (op.depth === 'through') return `'through'`;
-  const ends = boreEnds(op.face, op.positions[0].at, op.depth, levelOf);
-  if (!ends) return op.depthParam ?? num(op.depth);
+  const down = op.face.byNormal.startsWith('-') ? 1 : -1;
+  const level = op.face.level;
+  const bottom = level + down * op.depth;
+  const floor = levelOf({ byNormal: op.face.byNormal, level: bottom }, at);
+  const ends: BoreEnds = { down, level, bottom, entry: moving(entry), floor: moving(floor) };
+  if (!ends.entry && !ends.floor) return op.depthParam ?? num(op.depth);
   return op.depthParam === undefined ? faceToFaceDepth(ends) : shiftedDepth(op.depthParam, ends);
 }
 
-/** Entry and floor of a blind bore that ends on a param-placed face; `entry` / `floor` only for a face a param moves. */
+/** The original bore levels and expressions for faces that move with params. */
 interface BoreEnds {
   /** Drilling direction along the axis: an entry face with outward normal +X drills towards -X. */
   down: 1 | -1;
@@ -328,15 +331,6 @@ interface BoreEnds {
 }
 
 const moving = (e: string | undefined): string | undefined => (e !== undefined && !/^-?\d/.test(e) ? e : undefined);
-
-function boreEnds(face: FaceRef, at: V3, depth: number, levelOf: LevelOf): BoreEnds | undefined {
-  const down = face.byNormal.startsWith('-') ? 1 : -1;
-  const bottom = face.level + down * depth;
-  const floor = levelOf({ byNormal: face.byNormal, level: bottom }, at);
-  if (floor === undefined) return undefined;
-  const ends: BoreEnds = { down, level: face.level, bottom, entry: moving(levelOf(face, at)), floor: moving(floor) };
-  return ends.entry || ends.floor ? ends : undefined;
-}
 
 /** `+ (expr - measured)` along `sign`, as a param chain. */
 const shiftBy = (expr: string, measured: number, sign: number) => (sign > 0 ? `.add(${expr}).subtract(${num(measured)})` : `.subtract(${expr}).add(${num(measured)})`);

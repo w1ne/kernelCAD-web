@@ -429,9 +429,9 @@ describe('emitScript anchorHoles', () => {
   })`);
   });
 
-  it('keeps the depth of a blind bore that ends inside the material, and the default emit keeps u/v', () => {
+  it('keeps the floor of a blind bore at its measured level, and the default emit keeps u/v', () => {
     const anchored = emitScript(blockPlan([crossBore(12)]), { frame: FRAME, sourceName: 'test.stl', anchorHoles: true });
-    expect(anchored).toContain('    at: [length, 10, 15],\n    diameter: crossHole1Diameter,\n    depth: crossHole1Depth,');
+    expect(anchored).toContain('    at: [length, 10, 15],\n    diameter: crossHole1Diameter,\n    depth: crossHole1Depth.add(length).subtract(40),');
     const plain = emitScript(blockPlan([crossBore(12)]), { frame: FRAME, sourceName: 'test.stl' });
     expect(plain).toContain(`.hole({ byNormal: 'X', atX: 40 }, {\n    u: -8,\n    v: 0,`);
     expect(plain).not.toContain('at: [');

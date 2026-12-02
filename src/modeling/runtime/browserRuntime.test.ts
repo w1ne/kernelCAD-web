@@ -285,6 +285,14 @@ describe('browser transpiler', () => {
     );
   });
 
+  it('refuses a script that closes its wrapper, with script provenance (#1888)', () => {
+    for (const src of ['return 1; } function zz() {', 'return 1; })(); evil(); (async function () {']) {
+      expect(() => transpileBrowser(src, 'part.kcad.js')).toThrow(
+        expect.objectContaining({ code: 'cli.script-exception', message: expect.stringMatching(/^SyntaxError: .+ \(part\.kcad\.js\)$/) }),
+      );
+    }
+  });
+
   it('does not mistake JavaScript for TypeScript', () => {
     // Object literals, ternaries, labelled-looking keys and prose in comments
     // all contain colons; none of them is a type annotation.

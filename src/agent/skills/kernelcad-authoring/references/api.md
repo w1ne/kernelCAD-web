@@ -798,6 +798,8 @@ A `Sketch` is produced by `path()...close()`. All Sketch methods return a `Shape
 .revolve(opts?: { angleDeg?: Editable<number>; faceLabels?: Record<string, CanonicalFace | FaceQuery>; symmetric?: boolean }): Shape
 
 // Sweep this profile along a 3D rail.
+// For polyline and smooth spines, a single connected section can have enclosed
+// openings. For a hollow elbow, await outer.subtract(bore) before sweeping.
 // spine: 'polyline' (default) keeps real corners — pipe runs, L-bends;
 //   transitionMode ('right' | 'transformed' | 'round') picks how those corners are bridged.
 // spine: 'smooth' builds ONE B-spline spine through the rail points and places the

@@ -10,9 +10,10 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { strToU8, zipSync } from 'fflate';
+import { strToU8, unzipSync, zipSync } from 'fflate';
 import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
 import { OcctBackend } from '../../../src/kernel/backends/occt/occtBackend';
+import { OBJ_ZIP_ENTRY } from '../../../src/kernel/export/meshFormats';
 import { runAndExport } from '../../../src/agent/script-runtime/export';
 import { runScript } from '../../../src/composition/runScript';
 import { lowerScriptScene } from '../../../src/agent/script-runtime/checkInterference';
@@ -23,6 +24,7 @@ import { detectCylindricalHoles } from '../../../src/kernel/backends/occt/holeDe
 import { MAX_ASSEMBLY_OBJECTS, meshToFeaturesAssembly } from '../../../src/agent/mcp/tools/meshToFeaturesAssembly';
 import { occtReconstructionEvaluator } from '../../../src/agent/mcp/tools/meshToFeatures';
 import { soupToBinaryStl } from '../../../src/agent/reconstruct/meshObjects';
+import { exportNamed3mfFixture, withMixedAttributeQuotes } from '../../../docs/demos/mesh-assembly-reconstruct/3mf-names-fixture.mts';
 
 const init = initOcct();
 
@@ -108,6 +110,66 @@ const coaxialOf = (r: Result) => r.relationships!.find((x) => x.kind === 'coaxia
 const clearanceOf = (r: Result) => r.relationships!.find((x) => x.kind === 'clearance');
 
 describe('mesh_to_features assembly mode', () => {
+  it('preserves labels and dimensions when a centimetre 3MF mixes attribute quotes', async () => {
+    const bytes = withMixedAttributeQuotes(await exportNamed3mfFixture());
+    const rebuilt = await call({ data: b64(bytes), format: '3mf', assembly: true });
+    expect(rebuilt.ok, rebuilt.error).toBe(true);
+    expect(rebuilt.parts!.map(({ sourceName, name, status }) => [sourceName, name, status])).toEqual([
+      ["Guide & Seat > id='999'", 'guide_Seat_id_999', 'parametric'],
+      ["Pin's Tip <6 mm>", 'pin_s_Tip_6_mm', 'parametric'],
+    ]);
+
+    const run = await runScript({ code: rebuilt.script!, fileName: 'assembly.kcad.ts' });
+    const { scene, diagnostics } = await lowerScriptScene(run);
+    expect(diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
+    const guide = scene!.parts.find((part) => part.name === 'guide_Seat_id_999')!;
+    const { min, max } = (guide.shape as OcctBackend).boundingBox();
+    expect(max.map((value, axis) => Math.round((value - min[axis]) * 1000) / 1000)).toEqual([40, 36, 30]);
+  });
+
+  it('round-trips 3MF object labels and emits an editable part ID from each decoded label', async () => {
+    const bytes = await exportNamed3mfFixture();
+    const rebuilt = await call({ data: b64(bytes), format: '3mf', assembly: true });
+    expect(rebuilt.ok, rebuilt.error).toBe(true);
+    expect(rebuilt.fidelity?.verdict).toBe('faithful');
+    expect(rebuilt.parts!.map(({ name, sourceName }) => [name, sourceName])).toEqual([
+      ['guide_Seat', 'Guide & Seat'],
+      ['pin_s_Tip_6_mm', "Pin's Tip <6 mm>"],
+    ]);
+    const volumes = await partVolumes(rebuilt.script!);
+    expect(volumes.guide_Seat).toBeCloseTo(40 * 36 * 30 - Math.PI * 3 ** 2 * 10, 2);
+    expect(volumes.pin_s_Tip_6_mm).toBeCloseTo(Math.PI * 2.9 ** 2 * 16, 2);
+  });
+
+  it('keeps a blind bore seated against its pin when the entry face moves (#1887)', async () => {
+    await init;
+    const fileName = 'blind-bore-fixture.kcad.ts';
+    const code = await readFile(join(__dirname, '../../../docs/demos/mesh-assembly-reconstruct', fileName), 'utf8');
+    const exported = await runAndExport({ code, fileName, format: 'obj' });
+    expect(exported.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
+    const obj = unzipSync(exported.bytes)[OBJ_ZIP_ENTRY];
+    const rebuilt = await call({ data: b64(obj), format: 'obj', assembly: true });
+    expect(rebuilt.ok, rebuilt.error).toBe(true);
+    expect(rebuilt.fidelity?.verdict).toBe('faithful');
+    expect(rebuilt.parts!.map((p) => [p.name, p.status])).toEqual([['block', 'parametric'], ['pin', 'parametric']]);
+
+    const { callMcpTool } = await import('../../../src/agent/mcp/toolRegistry');
+    const edited = (await callMcpTool('set_param', {
+      code: rebuilt.script!, param_name: 'block_length', new_value: 45,
+    })) as { new_code?: string; error?: string };
+    expect(edited.new_code, edited.error).toBeDefined();
+    for (const [script, mouthX] of [[rebuilt.script!, 40], [edited.new_code!, 45]] as const) {
+      const { scene, diagnostics } = await lowerScriptScene(await runScript({ code: script, fileName }));
+      expect(diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
+      expect(detectInterferences(scene!, 0.01, new Set(), []).pairs).toEqual([]);
+      const block = scene!.parts.find((part) => part.name === 'block')!;
+      const [bore] = detectCylindricalHoles((block.shape as OcctBackend).located(block.worldTransform));
+      expect(bore.kind).toBe('blind');
+      expect(bore.axisOrigin[0]).toBeCloseTo(mouthX, 2);
+      expect(bore.axisOrigin[0] + bore.axisDirection[0] * bore.depthMm).toBeCloseTo(30, 2);
+    }
+  });
+
   it('rebuilds a drilled block and a pin with 0.1 mm clearance as two parametric parts, and a hole-diameter edit moves the pin', async () => {
     const obj = objText([['Plate', await scriptSoup(PLATE)], ['Pin', await scriptSoup(pin(3.9))]]);
     const r = await call({ data: b64(obj), format: 'obj', assembly: true });
@@ -184,6 +246,27 @@ describe('mesh_to_features assembly mode', () => {
     const after = await partVolumes(edited.new_code!);
     // Only the Ø9 boss (bore Ø4) grows 4 mm: π (4.5² − 2²) 4 ≈ 204 mm³.
     expect(after.plate - before.plate).toBeCloseTo(Math.PI * (4.5 ** 2 - 2 ** 2) * 4, -1);
+  });
+
+  // 90 x 56 x 3 base, five bosses (x, y, r, h, bore r) in four profiles: a boss top that sits below a taller
+  // neighbour must stay a cap level, with or without a bore through it (#1000).
+  const FIVE = [[10, 10, 3.5, 7, 1.6], [80, 10, 3.5, 7, 1.6], [45, 28, 4.5, 11, 2], [10, 46, 5.5, 5, 2.5], [78, 44, 2.75, 14, 1.1]];
+  it.each([
+    ['every boss bored', FIVE],
+    ['the middle boss solid', FIVE.map((b, i) => (i === 2 ? [...b.slice(0, 4), 0] : b))],
+  ])('rebuilds a plate with five bosses in four profiles, %s, as one param set per profile (#1000)', async (_label, bosses) => {
+    const plate = `return box(90, 56, 3)${bosses.map(([x, y, r, h]) => `\n  .union(cylinder(${h}, ${r}).translate(${x}, ${y}, 3))`).join('')}${bosses
+      .filter(([, , , , b]) => b > 0)
+      .map(([x, y, , , b]) => `\n  .subtract(cylinder(40, ${b}).translate(${x}, ${y}, -5))`)
+      .join('')};`;
+    const obj = objText([['Plate', await scriptSoup(plate)], ['Pin', translated(await scriptSoup(pin(3)), [150, 0, 0])]]);
+    const r = await call({ data: b64(obj), format: 'obj', assembly: true });
+    expect(r.ok, r.error).toBe(true);
+    expect(r.parts!.map((p) => [p.name, p.status, p.reason])).toEqual([['plate', 'parametric', undefined], ['pin', 'parametric', undefined]]);
+    expect(r.fidelity!.verdict).toBe('faithful');
+    expect(r.script).not.toMatch(/base64/);
+    const profiles = [...r.script!.matchAll(/param\("plate_boss\d+Radius", ([\d.]+)/g)].map((m) => Number(m[1])).sort((a, b) => a - b);
+    expect(profiles).toEqual([2.75, 3.5, 4.5, 5.5]);
   });
 
   it('NEGATIVE CONTROL: a pin larger than its hole reports interference with overlap volume and a negative coaxial clearance', async () => {

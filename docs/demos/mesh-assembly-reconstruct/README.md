@@ -34,3 +34,43 @@ the MP4 and checked by eye after generation.
 
 This is a local tool and OCCT recompute replay. It does not show a solver
 simulation, deployed behavior or hardware acceptance.
+
+## Editing a block with a blind bore
+
+[Watch the blind-bore replay](./blind-bore.mp4). Assembly reconstruction keeps
+an interior blind-bore floor at its measured position when an outer-dimension
+edit moves the entry face. The emitted depth parameter still lets you adjust
+the floor directly. A bore that terminates at a driven face follows that face.
+
+In the replay, `set_param` lengthens the reconstructed block from 40 to 45 mm.
+The bore depth grows from 10 to 15 mm, its floor stays at X = 30 mm, and the
+seated pin has zero solid overlap. Before the fix, the same edit moved the
+floor to X = 35 mm and produced 132.104 mm³ of overlap.
+
+- [Fixture source](./blind-bore-fixture.kcad.ts) and [measured evidence](./blind-bore-evidence.json).
+- Replay with Node.js 24 and FFmpeg using `node --import tsx docs/demos/mesh-assembly-reconstruct/make-blind-bore-demo.mts`.
+- Both frames show OCCT cross-sections at Z = 15 mm from the locally rebuilt solids.
+
+## Recovering 3MF object labels
+
+[Watch the 3MF round trip](./3mf-names.mp4). Assembly reconstruction returns
+the decoded 3MF object label as `sourceName`. It derives a unique script
+identifier from that label. In the replay, `Guide &amp; Seat` in the archive
+returns as `Guide & Seat` and becomes `guide_Seat` in the rebuilt script.
+
+- [Fixture source](./3mf-names-fixture.mts) and [measured evidence](./3mf-names-evidence.json).
+- Replay with Node.js 24 and FFmpeg using `node --import tsx docs/demos/mesh-assembly-reconstruct/make-3mf-names-demo.mts`.
+- Both frames show actual values from the local 3MF export and OCCT reconstruction.
+
+## Preserving 3MF dimensions
+
+[Watch the 3MF scale replay](./3mf-units.mp4). Export the guide and pin in
+centimetres. Put an optional XML attribute containing `A > B` before
+`unit = 'centimeter'`, and put the guide label `Guide & Seat > id='999'`
+before its real object ID. Pass the archive to `mesh_to_features` with
+`assembly: true`. The guide keeps its full label and the two rebuilt
+editable solids measure 40 × 36 × 30 mm and 16 × 5.8 × 5.8 mm.
+
+- [Fixture generator](./3mf-names-fixture.mts) and [measured evidence](./3mf-units-evidence.json).
+- Replay with Node.js 24 and FFmpeg using `node --import tsx docs/demos/mesh-assembly-reconstruct/make-3mf-units-demo.mts`.
+- The frame shows an OCCT cross-section at Z = 15 mm from the locally rebuilt solids.

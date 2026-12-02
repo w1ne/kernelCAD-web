@@ -1,0 +1,2 @@
+The locally generated catalog detail includes the changed description, jar height control, the preview and the Studio link.
+On 2026-12-02 the public detail at https://kernelcad.com/catalog/apiary/bottling-stand/ returned the previous description.

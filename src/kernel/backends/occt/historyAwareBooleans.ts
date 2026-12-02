@@ -574,8 +574,7 @@ function attemptBoolean(
   const toolList = new o.TopTools_ListOfShape_1();
   const builder = newBuilder(o, op);
   try {
-    if (op === 'intersect') args.Append_1(inputs[0]);
-    else appendSolidArguments(oc, args, inputs[0]);
+    appendSolidArguments(oc, args, inputs[0]);
     for (const t of inputs.slice(1)) appendSolidArguments(oc, toolList, t);
     builder.SetArguments(args);
     builder.SetTools(toolList);

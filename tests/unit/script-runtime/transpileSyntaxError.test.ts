@@ -37,10 +37,30 @@ describe('transpileTs refuses source that does not parse (#982)', () => {
   });
 });
 
+// #1888: a stray `}` closes the runtime's wrapper function, and the wrapper's
+// own `}` then closes a function the script opens, so the file parses.
+const ESCAPE = "const a = assembly('x');\nreturn 1; } function zz() {";
+
+describe('transpileTs refuses a script that closes its wrapper (#1888)', () => {
+  it('reports the escaping brace on the fast path and with enum syntax', () => {
+    for (const code of [ESCAPE, `enum Side { Left }\n${ESCAPE}`]) {
+      const e = thrown(() => transpileTs(code, 'test.kcad.ts'));
+      const line = code.split('\n').length;
+      expect(e.message).toBe(
+        `SyntaxError: Unexpected '}': it closes the script before the end of the file. (test.kcad.ts:${line}:11)`,
+      );
+    }
+  });
+
+  it('still accepts braces inside strings, comments and templates', () => {
+    expect(() => transpileTs('const s = "}"; /* } */ return `${s}}`;', 'test.kcad.ts')).not.toThrow();
+  });
+});
+
 describe('runScript surfaces the SyntaxError instead of a recovered model (#982)', () => {
   beforeAll(async () => { await initOcct(); });
 
-  it.each([['unclosed paren', UNCLOSED], ['garbage tail', GARBAGE_TAIL]])('%s', async (_label, code) => {
+  it.each([['unclosed paren', UNCLOSED], ['garbage tail', GARBAGE_TAIL], ['wrapper escape (#1888)', ESCAPE]])('%s', async (_label, code) => {
     await expect(runScript({ code, fileName: 'test.kcad.ts' })).rejects.toMatchObject({
       code: 'cli.script-exception',
       message: expect.stringMatching(/^SyntaxError: /),

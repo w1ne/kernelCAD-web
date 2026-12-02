@@ -14,9 +14,13 @@ The beekeeper veil hood, jacket, gloves, bee smoker and hive tool were later
 rebuilt from lofted, hooped and profiled geometry with shape choices; see the
 [silhouette rebuild handoff](../../../artifacts/catalog-demos/apiary-silhouette-20261106/README.md).
 
+The honey bottling stand has a lidded gravity pail on its upper platform and an
+open jar on the lower shelf, centred under the downward honey gate. The
+`jarHeight` control resizes the jar without shifting it off the outlet. See the
+[bottling stand demo and geometry checks](../../../artifacts/catalog-demos/apiary-bottling-stand-20261202/README.md).
+
 These are generic scene assets rather than manufacturing drawings or beekeeping
 guidance. The [quality promotion handoff](../../../artifacts/catalog-demos/apiary-quality-promotion-20261105/README.md)
 records source, preview, index, quality, test, local-page and demo evidence. The
 [original wave demo and local verification bundle](../../../artifacts/catalog-demos/apiary-wave-20261103/README.md)
-shows the kit's initial source-to-preview workflow. The branch has not been
-deployed, so the promoted previews are not yet live on the public site.
+shows the kit's initial source-to-preview workflow.

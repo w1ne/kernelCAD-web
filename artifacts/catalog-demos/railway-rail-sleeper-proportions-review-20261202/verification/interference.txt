@@ -1,0 +1,4 @@
+## before (artifacts/catalog-demos/railway-rail-sleeper-proportions-review-20261202/before/rail-sleeper.kcad.ts)
+No interferences detected (9 parts, 8 comparisons, ε=0.01mm³).
+## after (catalog/kits/railway/rail-sleeper.kcad.ts)
+No interferences detected (15 parts, 14 comparisons, ε=0.01mm³).

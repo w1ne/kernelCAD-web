@@ -86,7 +86,7 @@ export function detectTypeScriptSyntax(source: string): string | null {
  * The browser's default `ScriptTranspiler`: pass JavaScript through untouched,
  * refuse TypeScript with a diagnostic that names the construct and the fix.
  */
-export function transpileBrowser(source: string): TranspileOutput {
+export function transpileBrowser(source: string, fileName = 'script'): TranspileOutput {
   const ts = detectTypeScriptSyntax(source);
   if (ts !== null) {
     throw new KernelError(
@@ -97,5 +97,33 @@ export function transpileBrowser(source: string): TranspileOutput {
         `the kernelCAD CLI or MCP server, which use the full TypeScript compiler.`,
     );
   }
+  const syntax = functionBodySyntaxError(source);
+  if (syntax !== undefined) {
+    throw new KernelError(
+      'cli.script-exception',
+      `SyntaxError: ${syntax} (${fileName})`,
+      undefined,
+      'The script does not parse as one script body, so nothing was run. Check for an extra closing brace or bracket.',
+    );
+  }
   return { code: source };
+}
+
+const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor as new (body: string) => unknown;
+
+/**
+ * The engine's SyntaxError message when `code` is not, on its own, a valid
+ * async function body; undefined when it is. The runners paste the script
+ * into a wrapper, where `return 1; } function f() {` closes the wrapper early
+ * and still parses (#1888). The Function constructor parses the body alone,
+ * and only compiles it here: nothing runs.
+ */
+export function functionBodySyntaxError(code: string): string | undefined {
+  try {
+    void new AsyncFunction(code);
+    return undefined;
+  } catch (e) {
+    if (e instanceof SyntaxError) return e.message;
+    throw e;
+  }
 }

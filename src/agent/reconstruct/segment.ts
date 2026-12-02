@@ -201,8 +201,12 @@ function adoptFragments(
   tol: number,
   totalArea: number,
 ): CylinderRegion[] {
+  // A fragment joins a cylinder only when its facets lie on the surface and
+  // face sideways: a cap disc triangulated rim-to-rim has every vertex on the
+  // circle yet is a plane across the axis, not part of the wall.
   const onSurface = (c: CylinderRegion, tris: number[]): boolean => {
     for (const t of tris) {
+      if (Math.abs(dot3(triNormal(mesh, t), c.axis)) > 0.5) return false;
       for (let k = 0; k < 3; k++) {
         const v = vertex(mesh, mesh.triangles[t * 3 + k]);
         const along = dot3([v[0] - c.origin[0], v[1] - c.origin[1], v[2] - c.origin[2]], c.axis);
