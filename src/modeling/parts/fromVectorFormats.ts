@@ -108,7 +108,8 @@ function registerRegions(
 /**
  * `lib.fromDXF(path, opts?)` — import an ASCII or binary 2D DXF as closed sketches.
  *
- * Reads LINE, ARC, CIRCLE, planar ELLIPSE, LWPOLYLINE, POLYLINE, closed
+ * Reads model-space entities and skips paper-space layouts. Supported
+ * entities include LINE, ARC, CIRCLE, planar ELLIPSE, LWPOLYLINE, POLYLINE, closed
  * planar HATCH boundaries (polyline paths, or edge paths of line,
  * circular-arc, elliptic-arc and spline edges), and clamped continuous planar
  * SPLINE entities. Polyline and HATCH bulges and HATCH arc edges keep their

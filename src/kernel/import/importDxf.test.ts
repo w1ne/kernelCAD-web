@@ -225,6 +225,35 @@ function periodicSquareSpline(weights?: readonly number[]): Array<[number, strin
 }
 
 describe('importDxfText — entities', () => {
+  it('skips paper-space entities before interpreting their geometry', () => {
+    const result = importDxfText(entities(
+      [0, 'INSERT'], [67, 1], [66, 1], [2, 'LAYOUT_TITLE'],
+      [0, 'ATTRIB'], [0, 'SEQEND'],
+      [0, '3DFACE'], [67, 1],
+      [0, 'CIRCLE'], [67, 0], [10, 4], [20, 6], [40, 2],
+    ));
+    expect(result.regions.map(region => region.areaMm2)).toEqual([expect.closeTo(4 * Math.PI, 7)]);
+    expect(result.ignoredEntities).toEqual([
+      expect.stringMatching(/^INSERT .* in paper space$/),
+      expect.stringMatching(/^ATTRIB .* in paper space$/),
+      expect.stringMatching(/^3DFACE .* in paper space$/),
+    ]);
+  });
+
+  it('directs a paper-space-only drawing back to model space', () => {
+    expect(() => importDxfText(entities(
+      [0, 'CIRCLE'], [67, 1], [10, 4], [20, 6], [40, 2],
+    ))).toThrow(/no usable 2D model-space geometry.*Move the desired profile to model space/);
+  });
+
+  it('distinguishes the entity space flag from application-defined data', () => {
+    const result = importDxfText(entities(
+      [0, 'CIRCLE'], [102, '{CUSTOM'], [67, 1], [102, '}'], [10, 4], [20, 6], [40, 2],
+    ));
+    expect(result.regions).toHaveLength(1);
+    expect(result.ignoredEntities).toEqual([]);
+  });
+
   it('keeps rational clamped DXF SPLINE geometry in the exact NURBS sketch command', () => {
     const r = importDxfText(entities(
       ...RATIONAL_QUARTER_CIRCLE,
