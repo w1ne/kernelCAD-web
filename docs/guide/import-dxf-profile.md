@@ -37,6 +37,11 @@ to retain the exact elliptical arc in the sketch. The
 [elliptical segment demo](../demos/dxf-hatch-elliptic-segment/README.md)
 imports a closed opening with an elliptical arc and a straight chord.
 
+A rational HATCH spline uses a weight of 1 for any control point whose
+weight is omitted and keeps each weight the file supplies. The
+[spline weight demo](../demos/dxf-hatch-spline-weight-defaults/README.md)
+uses this to import and extrude a plate with an exact quarter-circle opening.
+
 The [binary plate example](../../examples/interoperability/dxf-binary/README.md)
 includes a 30 × 20 mm profile with a 6 mm through-hole and a reproducible
 binary fixture generator. Its [demo bundle](../demos/binary-dxf-import/README.md)

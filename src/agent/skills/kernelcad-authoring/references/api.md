@@ -293,6 +293,7 @@ lib.fromPLY(path: string, opts?: {
 // planar DXF HATCH boundaries (polyline paths, or edge paths of line,
 // circular-arc, elliptic-arc and spline edges) are supported. A multi-path
 // HATCH returns each filled area as one sketch with its inner paths as holes.
+// An omitted HATCH spline control-point weight defaults to 1.
 // Partial elliptic HATCH arcs with off-axis endpoints are resolved by
 // boundary closure. Ambiguous arcs, fit-point-only spline edges, crossing
 // and out-of-plane hatches are refused. Pattern styling is ignored.
