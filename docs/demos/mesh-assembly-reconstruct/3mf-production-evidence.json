@@ -1,0 +1,93 @@
+{
+  "archive": {
+    "sha256": "e3537a6e5fdf7028828c3255c3d27bae4967e78520ecd90f3e8f58fa2b534df6",
+    "models": [
+      "3D/3dmodel.model",
+      "3D/Objects/guide.model",
+      "3D/Objects/pin.model"
+    ],
+    "unit": "centimeter"
+  },
+  "args": [
+    "reconstruct",
+    "production.3mf",
+    "--assembly",
+    "--strict",
+    "--json",
+    "-o",
+    "rebuilt.kcad.ts"
+  ],
+  "mcp": {
+    "tool": "mesh_to_features",
+    "args": {
+      "file": "production.3mf",
+      "out": "rebuilt.kcad.ts",
+      "format": "3mf",
+      "assembly": true
+    },
+    "matchesCliScriptAndFidelity": true
+  },
+  "sectionZ": 25,
+  "scriptSha256": "f2bb30a874748cc6c235bf6f1d1d0d632f8ab781ef72caa65fddef9ef926667f",
+  "parts": [
+    {
+      "name": "guide_Seat",
+      "sourceName": "Guide & Seat",
+      "minMm": [
+        44,
+        30,
+        10
+      ],
+      "maxMm": [
+        80,
+        70,
+        40
+      ],
+      "sizeMm": [
+        36,
+        40,
+        30
+      ]
+    },
+    {
+      "name": "pin_s_Tip_6_mm",
+      "sourceName": "Pin's Tip <6 mm>",
+      "minMm": [
+        10,
+        27.1,
+        22.1
+      ],
+      "maxMm": [
+        26,
+        32.9,
+        27.9
+      ],
+      "sizeMm": [
+        16,
+        5.8,
+        5.8
+      ]
+    }
+  ],
+  "fidelity": {
+    "verdict": "faithful",
+    "volumeIoU": 0.9997812792279762,
+    "maxDeviationMm": 0.0005566207262371894,
+    "rmsMm": 0.0002614624682247035,
+    "worstPart": "pin_s_Tip_6_mm",
+    "worstDeviationPart": "pin_s_Tip_6_mm",
+    "parametricParts": 2,
+    "meshFallbackParts": 0,
+    "measuredParts": 2
+  },
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "secondsPerFrame": 5,
+    "crf": 24,
+    "codec": "H.264",
+    "pixelFormat": "yuv420p",
+    "sha256": "1ce3f548047ffb446711eeb84786c387831523da93d4bdbd3cbeae5f1861b0ee"
+  }
+}

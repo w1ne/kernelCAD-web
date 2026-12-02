@@ -236,7 +236,7 @@ async function loadObjects(opts: AssemblyRunOptions): Promise<Loaded> {
   if (isStep) return loadStepObjects(opts.bytes, opts.maxTriangles);
   try {
     const format = (opts.format ?? detectMeshFormat(opts.fileName, opts.bytes)) as MeshFormat;
-    return { objects: splitMeshObjects(opts.bytes, format) };
+    return { objects: splitMeshObjects(opts.bytes, format, opts.maxTriangles) };
   } catch (e) {
     if (e instanceof MeshParseError) return { failure: failure(`mesh_to_features: ${e.message}`, 'cli.invalid-args', 'Pass an OBJ with one `o <name>` per part, a 3MF with one build item per part, or a multi-solid STEP.') };
     throw e;

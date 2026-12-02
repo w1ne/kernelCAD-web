@@ -8,8 +8,7 @@
 // NOT go through `lib.fromSTL` (which sews facets into a B-rep and costs
 // ~0.45 ms/triangle). Pure TypeScript: callers pass bytes they already read.
 
-import { parse3mfMesh } from '../../kernel/backends/occt/import3mf';
-import { read3mfPackage, ThreeMfImportError } from '../../kernel/backends/occt/import3mfPackage';
+import { parse3mfMesh, ThreeMfImportError } from '../../kernel/backends/occt/import3mf';
 
 export type MeshFormat = 'stl' | 'obj' | '3mf';
 
@@ -138,11 +137,9 @@ export function parseObj(text: string): TriangleSoup {
   return { positions, format: 'obj', unitDeclared: false };
 }
 
-/** Resolve the package's primary model for named-object reconstruction. */
-export function read3mfRootModel(bytes: Uint8Array): string {
+export function read3mfMesh(bytes: Uint8Array, maxTriangles?: number, mode: 'soup' | 'assembly' = 'soup') {
   try {
-    const pkg = read3mfPackage(bytes);
-    return pkg.modelXml(pkg.rootPath)!;
+    return parse3mfMesh(bytes, maxTriangles, mode);
   } catch (error) {
     if (error instanceof ThreeMfImportError) throw new MeshParseError(error.message);
     throw error;
@@ -150,11 +147,6 @@ export function read3mfRootModel(bytes: Uint8Array): string {
 }
 
 export function parse3mf(bytes: Uint8Array, maxTriangles?: number): TriangleSoup {
-  try {
-    const { positions, unit } = parse3mfMesh(bytes, maxTriangles, 'soup');
-    return { positions, format: '3mf', unitDeclared: true, unit };
-  } catch (error) {
-    if (error instanceof ThreeMfImportError) throw new MeshParseError(error.message);
-    throw error;
-  }
+  const { positions, unit } = read3mfMesh(bytes, maxTriangles);
+  return { positions, format: '3mf', unitDeclared: true, unit };
 }

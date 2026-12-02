@@ -11,6 +11,8 @@ import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { strToU8, unzipSync, zipSync } from 'fflate';
+import { getOC } from 'replicad';
+import { isValidShape } from '../../../src/kernel/backends/occt/booleanRecovery';
 import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
 import { OcctBackend } from '../../../src/kernel/backends/occt/occtBackend';
 import { OBJ_ZIP_ENTRY } from '../../../src/kernel/export/meshFormats';
@@ -26,7 +28,7 @@ import { detectCylindricalHoles } from '../../../src/kernel/backends/occt/holeDe
 import { MAX_ASSEMBLY_OBJECTS, meshToFeaturesAssembly } from '../../../src/agent/mcp/tools/meshToFeaturesAssembly';
 import { occtReconstructionEvaluator } from '../../../src/agent/mcp/tools/meshToFeatures';
 import { soupToBinaryStl } from '../../../src/agent/reconstruct/meshObjects';
-import { exportNamed3mfFixture, placedGuideTriangleBudget, withAlternate3mfPayload, withMixedAttributeQuotes, withPlacedGuideBuild } from '../../../docs/demos/mesh-assembly-reconstruct/3mf-names-fixture.mts';
+import { exportNamed3mfFixture, placedGuideTriangleBudget, withAlternate3mfPayload, withMixedAttributeQuotes, withPlacedGuideBuild, withProductionBuild } from '../../../docs/demos/mesh-assembly-reconstruct/3mf-names-fixture.mts';
 
 const init = initOcct();
 
@@ -112,6 +114,34 @@ const coaxialOf = (r: Result) => r.relationships!.find((x) => x.kind === 'coaxia
 const clearanceOf = (r: Result) => r.relationships!.find((x) => x.kind === 'clearance');
 
 describe('mesh_to_features assembly mode', () => {
+  it('rebuilds named Production 3MF build items in world coordinates', async () => {
+    const bytes = withProductionBuild(await exportNamed3mfFixture());
+    const rebuilt = await call({ data: b64(bytes), format: '3mf', assembly: true });
+    expect(rebuilt.ok, rebuilt.error).toBe(true);
+    expect(rebuilt.fidelity).toMatchObject({ verdict: 'faithful', parametricParts: 2 });
+    expect(rebuilt.parts!.map(({ name, sourceName }) => [name, sourceName])).toEqual([
+      ['guide_Seat', 'Guide & Seat'], ['pin_s_Tip_6_mm', "Pin's Tip <6 mm>"],
+    ]);
+    const run = await runScript({ code: rebuilt.script!, fileName: 'reconstructed.kcad.ts' });
+    const { scene, diagnostics } = await lowerScriptScene(run);
+    expect(diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
+    const round = (value: number) => Number(value.toFixed(3));
+    const bounds = Object.fromEntries(scene!.parts.map((part) => {
+      const body = (part.shape as OcctBackend).located(part.worldTransform);
+      try {
+        expect(isValidShape(getOC(), body.getReplicadShape().wrapped)).toBe(true);
+        const { min, max } = body.boundingBox();
+        return [part.name, [min.map(round), max.map(round)]];
+      } finally {
+        body.dispose();
+      }
+    }));
+    expect(bounds).toEqual({
+      guide_Seat: [[44, 30, 10], [80, 70, 40]],
+      pin_s_Tip_6_mm: [[10, 27.1, 22.1], [26, 32.9, 27.9]],
+    });
+  });
+
   it('rebuilds the 3MF StartPart even when another build is stored at the canonical path first', async () => {
     const bytes = withAlternate3mfPayload(await exportNamed3mfFixture());
     const rebuilt = await call({ data: b64(bytes), format: '3mf', assembly: true });
