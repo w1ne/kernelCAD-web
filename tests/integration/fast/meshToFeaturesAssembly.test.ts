@@ -186,6 +186,27 @@ describe('mesh_to_features assembly mode', () => {
     expect(after.plate - before.plate).toBeCloseTo(Math.PI * (4.5 ** 2 - 2 ** 2) * 4, -1);
   });
 
+  // 90 x 56 x 3 base, five bosses (x, y, r, h, bore r) in four profiles: a boss top that sits below a taller
+  // neighbour must stay a cap level, with or without a bore through it (#1000).
+  const FIVE = [[10, 10, 3.5, 7, 1.6], [80, 10, 3.5, 7, 1.6], [45, 28, 4.5, 11, 2], [10, 46, 5.5, 5, 2.5], [78, 44, 2.75, 14, 1.1]];
+  it.each([
+    ['every boss bored', FIVE],
+    ['the middle boss solid', FIVE.map((b, i) => (i === 2 ? [...b.slice(0, 4), 0] : b))],
+  ])('rebuilds a plate with five bosses in four profiles, %s, as one param set per profile (#1000)', async (_label, bosses) => {
+    const plate = `return box(90, 56, 3)${bosses.map(([x, y, r, h]) => `\n  .union(cylinder(${h}, ${r}).translate(${x}, ${y}, 3))`).join('')}${bosses
+      .filter(([, , , , b]) => b > 0)
+      .map(([x, y, , , b]) => `\n  .subtract(cylinder(40, ${b}).translate(${x}, ${y}, -5))`)
+      .join('')};`;
+    const obj = objText([['Plate', await scriptSoup(plate)], ['Pin', translated(await scriptSoup(pin(3)), [150, 0, 0])]]);
+    const r = await call({ data: b64(obj), format: 'obj', assembly: true });
+    expect(r.ok, r.error).toBe(true);
+    expect(r.parts!.map((p) => [p.name, p.status, p.reason])).toEqual([['plate', 'parametric', undefined], ['pin', 'parametric', undefined]]);
+    expect(r.fidelity!.verdict).toBe('faithful');
+    expect(r.script).not.toMatch(/base64/);
+    const profiles = [...r.script!.matchAll(/param\("plate_boss\d+Radius", ([\d.]+)/g)].map((m) => Number(m[1])).sort((a, b) => a - b);
+    expect(profiles).toEqual([2.75, 3.5, 4.5, 5.5]);
+  });
+
   it('NEGATIVE CONTROL: a pin larger than its hole reports interference with overlap volume and a negative coaxial clearance', async () => {
     const obj = objText([['Plate', await scriptSoup(PLATE)], ['Pin', await scriptSoup(pin(4.2))]]);
     const r = await call({ data: b64(obj), format: 'obj', assembly: true });
