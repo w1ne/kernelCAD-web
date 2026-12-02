@@ -41,9 +41,9 @@ export type LoopOut = { kind: 'circle'; cx: number; cy: number; r: number } | { 
 /** How a block's outline is written: param-driven corners, a param circle, or literal coordinates. */
 export type ProfileOut =
   | { kind: 'corners'; corners: CornerExpr[] }
-  | { kind: 'circle'; cx: string; cy: string; r: string };
+  | { kind: 'circles'; centers: Array<{ cx: string; cy: string }>; r: string };
 
-export type OutlineKind = 'rectangle' | 'rectilinear' | 'circle' | 'literal';
+export type OutlineKind = 'rectangle' | 'rectilinear' | 'circle' | 'circles' | 'literal';
 
 /** How a block's corner rounds are written: edge fillets, tangent arcs in the profile, or none. */
 export type RoundsKind = 'fillet' | 'arcs' | 'none';

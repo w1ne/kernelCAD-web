@@ -116,15 +116,16 @@ function cornersChain(corners: CornerExpr[], indent: string): string {
   return lines.join('\n');
 }
 
-function profileChain(p: ProfileOut, indent: string): string {
-  if (p.kind === 'corners') return cornersChain(p.corners, indent);
-  return [
+/** One chain per closed outline of the profile (several for equal bosses). */
+function profileChains(p: ProfileOut, indent: string): string[] {
+  if (p.kind === 'corners') return [cornersChain(p.corners, indent)];
+  return p.centers.map(({ cx, cy }) => [
     'path()',
-    `${indent}.moveTo(${shift(p.cx, p.r, 1)}, ${p.cy})`,
-    `${indent}.threePointsArc(${shift(p.cx, p.r, -1)}, ${p.cy}, ${p.cx}, ${shift(p.cy, p.r, 1)})`,
-    `${indent}.threePointsArc(${shift(p.cx, p.r, 1)}, ${p.cy}, ${p.cx}, ${shift(p.cy, p.r, -1)})`,
+    `${indent}.moveTo(${shift(cx, p.r, 1)}, ${cy})`,
+    `${indent}.threePointsArc(${shift(cx, p.r, -1)}, ${cy}, ${cx}, ${shift(cy, p.r, 1)})`,
+    `${indent}.threePointsArc(${shift(cx, p.r, 1)}, ${cy}, ${cx}, ${shift(cy, p.r, -1)})`,
     `${indent}.close()`,
-  ].join('\n');
+  ].join('\n'));
 }
 
 function paramRange(v: number): string {
@@ -184,7 +185,7 @@ export function emitScript(plan: FeaturePlan, ctx: EmitContext): string {
       }
       const varName = body.blocks.length === 1 ? 'body' : `block${k + 1}`;
       const solids = blk.profile
-        ? [`${profileChain(blk.profile, '  ')}\n  .extrude(${blk.hParam})`]
+        ? profileChains(blk.profile, '  ').map((c) => `${c}\n  .extrude(${blk.hParam})`)
         : blk.loops.map((loop) => `${loopChain(loop, '  ')}\n  .extrude(${blk.hParam})`);
       const placed = solids.map((s) => (k === 0 ? s : `${s}\n  .translate(0, 0, ${zExpr[k]})`));
       const rounds = blk.rounds === 'arcs' ? ' with tangent corner rounds' : blk.rounds === 'fillet' ? ' (corner rounds are the fillet below)' : '';

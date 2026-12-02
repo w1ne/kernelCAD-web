@@ -398,6 +398,7 @@ async function buildReconstructSuccess(
   const reason = dishonestImportReason({
     body: plan.body.kind,
     extrudeBlocks: plan.body.kind === 'extrude' ? plan.body.blocks.length : 1,
+    literalBlocks: plan.body.kind === 'extrude' ? plan.body.blocks.filter((b) => b.outline === 'literal').length : 0,
     booleanRemainders: built.features.booleanRemainders,
     unmatched: unmatched.length,
   });

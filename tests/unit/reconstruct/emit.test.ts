@@ -34,7 +34,7 @@ function planWith(ops: Op[]): FeaturePlan {
           hParam: 'height',
           outline: 'circle',
           rounds: 'none',
-          profile: { kind: 'circle', cx: '0', cy: '0', r: 'radius' },
+          profile: { kind: 'circles', centers: [{ cx: '0', cy: '0' }], r: 'radius' },
         },
       ],
     },

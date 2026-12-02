@@ -325,14 +325,24 @@ function blockProfile(
     const pp = paramProfile(k + 1, corners, ctx.coords, addDim, measured.coordinate, (r) => ctx.radiusExpr(r, measured.radius(corners, r)));
     profile = { kind: 'corners', corners: pp.corners };
     outline = pp.kind;
-  } else if (loops.length === 1 && loops[0].kind === 'circle') {
-    const c = loops[0];
+  } else if (sameRadiusCircles(loops, ctx.tol)) {
+    // One round profile, or several equal ones (bosses): one radius param.
+    const circles = loops as Array<Extract<LoopOut, { kind: 'circle' }>>;
     const rawC = blk.raw[0].kind === 'circle' ? blk.raw[0] : undefined;
-    const rName = addDim(ctx.single ? 'radius' : `block${k + 1}Radius`, c.r, rawC ? rawC.r : c.r, `Radius of the round profile${ctx.single ? '' : ` of block ${k + 1}`}.`);
-    profile = { kind: 'circle', cx: ctx.coords.lookup('x', c.cx) ?? num3(c.cx), cy: ctx.coords.lookup('y', c.cy) ?? num3(c.cy), r: rName };
-    outline = 'circle';
+    const many = circles.length > 1;
+    const what = many ? `the ${circles.length} round profiles` : 'the round profile';
+    const rName = addDim(ctx.single ? 'radius' : `block${k + 1}Radius`, circles[0].r, rawC ? rawC.r : circles[0].r, `Radius of ${what}${ctx.single ? '' : ` of block ${k + 1}`}.`);
+    const centers = circles.map((c) => ({ cx: ctx.coords.lookup('x', c.cx) ?? num3(c.cx), cy: ctx.coords.lookup('y', c.cy) ?? num3(c.cy) }));
+    profile = { kind: 'circles', centers, r: rName };
+    outline = many ? 'circles' : 'circle';
   }
   return { profile, outline };
+}
+
+function sameRadiusCircles(loops: LoopOut[], tol: number): boolean {
+  const first = loops[0];
+  if (!first || first.kind !== 'circle') return false;
+  return loops.every((l) => l.kind === 'circle' && Math.abs(l.r - first.r) <= tol);
 }
 
 function blockHasArcs(profile: ProfileOut | undefined, loops: LoopOut[]): boolean {

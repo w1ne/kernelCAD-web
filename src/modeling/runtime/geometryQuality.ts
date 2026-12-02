@@ -4,6 +4,7 @@ import { cast, getOC, measureArea, type AnyShape } from 'replicad';
 import { OcctBackend, meshShapeForExport } from '../../kernel/backends/occt/occtBackend';
 import type { ShapeBackend } from '../../kernel/backends/backend';
 import type { Vec3 } from '../../shared/intent/types';
+import { invalidArgs } from '../../shared/intent/invalidArgs';
 import { checkMeshSymmetry } from './geometrySymmetry';
 import { resolveGeometryQualityOptions, type GeometryQualityOptions, type GeometryQualityReport, type ResolvedGeometryQualityOptions } from './geometryQualityTypes';
 
@@ -179,7 +180,15 @@ export function screenBodyTopology(shape: ShapeBackend, options: ResolvedGeometr
 /** Read-only quality screen of one solid using existing BREP/meshing APIs. */
 export function checkGeometryQuality(shape: ShapeBackend, featureId: string, input: GeometryQualityOptions = {}): GeometryQualityReport {
   const options = resolveGeometryQualityOptions(input);
-  if (!(shape instanceof OcctBackend)) throw new Error('Geometry quality requires one OCCT body; select a body feature_id for assemblies.');
+  if (!(shape instanceof OcctBackend)) {
+    invalidArgs({
+      api: "verify({ check: 'geometry-quality', feature_id })",
+      path: 'feature_id',
+      gotText: 'an assembly',
+      requires: 'one OCCT body; select a body feature_id for assemblies',
+      example: "verify({ check: 'geometry-quality', feature_id: 'bracket' })",
+    });
+  }
   const brep = shape.getReplicadShape();
   assertSingleSolid(brep);
   const topology = checkSolidTopology(brep, options);
