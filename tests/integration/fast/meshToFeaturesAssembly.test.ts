@@ -10,9 +10,10 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { strToU8, zipSync } from 'fflate';
+import { strToU8, unzipSync, zipSync } from 'fflate';
 import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
 import { OcctBackend } from '../../../src/kernel/backends/occt/occtBackend';
+import { OBJ_ZIP_ENTRY } from '../../../src/kernel/export/meshFormats';
 import { runAndExport } from '../../../src/agent/script-runtime/export';
 import { runScript } from '../../../src/composition/runScript';
 import { lowerScriptScene } from '../../../src/agent/script-runtime/checkInterference';
@@ -108,6 +109,35 @@ const coaxialOf = (r: Result) => r.relationships!.find((x) => x.kind === 'coaxia
 const clearanceOf = (r: Result) => r.relationships!.find((x) => x.kind === 'clearance');
 
 describe('mesh_to_features assembly mode', () => {
+  it('keeps a blind bore seated against its pin when the entry face moves (#1887)', async () => {
+    await init;
+    const fileName = 'blind-bore-fixture.kcad.ts';
+    const code = await readFile(join(__dirname, '../../../docs/demos/mesh-assembly-reconstruct', fileName), 'utf8');
+    const exported = await runAndExport({ code, fileName, format: 'obj' });
+    expect(exported.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
+    const obj = unzipSync(exported.bytes)[OBJ_ZIP_ENTRY];
+    const rebuilt = await call({ data: b64(obj), format: 'obj', assembly: true });
+    expect(rebuilt.ok, rebuilt.error).toBe(true);
+    expect(rebuilt.fidelity?.verdict).toBe('faithful');
+    expect(rebuilt.parts!.map((p) => [p.name, p.status])).toEqual([['block', 'parametric'], ['pin', 'parametric']]);
+
+    const { callMcpTool } = await import('../../../src/agent/mcp/toolRegistry');
+    const edited = (await callMcpTool('set_param', {
+      code: rebuilt.script!, param_name: 'block_length', new_value: 45,
+    })) as { new_code?: string; error?: string };
+    expect(edited.new_code, edited.error).toBeDefined();
+    for (const [script, mouthX] of [[rebuilt.script!, 40], [edited.new_code!, 45]] as const) {
+      const { scene, diagnostics } = await lowerScriptScene(await runScript({ code: script, fileName }));
+      expect(diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
+      expect(detectInterferences(scene!, 0.01, new Set(), []).pairs).toEqual([]);
+      const block = scene!.parts.find((part) => part.name === 'block')!;
+      const [bore] = detectCylindricalHoles((block.shape as OcctBackend).located(block.worldTransform));
+      expect(bore.kind).toBe('blind');
+      expect(bore.axisOrigin[0]).toBeCloseTo(mouthX, 2);
+      expect(bore.axisOrigin[0] + bore.axisDirection[0] * bore.depthMm).toBeCloseTo(30, 2);
+    }
+  });
+
   it('rebuilds a drilled block and a pin with 0.1 mm clearance as two parametric parts, and a hole-diameter edit moves the pin', async () => {
     const obj = objText([['Plate', await scriptSoup(PLATE)], ['Pin', await scriptSoup(pin(3.9))]]);
     const r = await call({ data: b64(obj), format: 'obj', assembly: true });

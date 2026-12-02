@@ -1,0 +1,39 @@
+{
+  "fixtureSha256": "216f1f7f913eae816d1efb538d80a416ed99281b2083cb97c269cc8ffd9325b1",
+  "objSha256": "40b53643705d30bd435ea01037be8ade4cdd099f2d53ebd90c6ed6fe09884876",
+  "fidelity": "faithful",
+  "parametricParts": [
+    {
+      "name": "block",
+      "status": "parametric"
+    },
+    {
+      "name": "pin",
+      "status": "parametric"
+    }
+  ],
+  "before": {
+    "mouthX": 40,
+    "floorX": 30,
+    "depthMm": 10,
+    "pinStartX": 30,
+    "overlapMm3": 0
+  },
+  "after": {
+    "mouthX": 45,
+    "floorX": 30,
+    "depthMm": 15,
+    "pinStartX": 30,
+    "overlapMm3": 0
+  },
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "secondsPerFrame": 5,
+    "crf": 24,
+    "codec": "H.264",
+    "pixelFormat": "yuv420p",
+    "sha256": "3c15118b9d652fc03520204fd8d4380056806471396f83923ce082c95131f9d0"
+  }
+}
