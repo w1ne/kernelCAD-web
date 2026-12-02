@@ -33,10 +33,18 @@ export const RECONSTRUCT_CODES = {
   },
   'reconstruct.assembly.fallback-not-written': {
     hintTemplate:
-      'The assembly has mesh-fallback parts, and no `out` path was given, so their STL files lived only in a scratch directory for the evaluation and are deleted. The returned script loads files that do not exist. Run again with `out` to write the script, the ledger and the part STLs together.',
+      'The assembly has mesh-fallback parts, no `out` path was given, and the meshes are too large to embed in the script, so their STL files lived only in a scratch directory for the evaluation and are deleted. The returned script loads files that do not exist. Locally, run again with `out` to write the script, the ledger and the part STLs together. On the hosted server, upload each part mesh (request_upload -> asset:<id>) and replace its lib.fromSTL literal with that asset:<id>.',
     nextAction: { kind: 'fix-arg', field: 'out' },
     defaultSeverity: 'warn',
     group: 'reconstruct',
-    description: 'mesh_to_features assembly mode returned a script whose lib.fromSTL parts were not written, because no out path was given.',
+    description: 'mesh_to_features assembly mode returned a script whose lib.fromSTL parts were not written, because no out path was given and the meshes were too large to embed.',
+  },
+  'reconstruct.assembly.fallback-embedded': {
+    hintTemplate:
+      'No `out` path was given, so each mesh-fallback part is embedded in the returned script as a data:model/stl;base64 literal and the script evaluates with no files beside it. Nothing to fix. Pass `out` to write the meshes as STL files beside the script instead.',
+    nextAction: { kind: 'inspect-message' },
+    defaultSeverity: 'info',
+    group: 'reconstruct',
+    description: 'mesh_to_features assembly mode embedded the mesh-fallback parts in the returned script as base64 data: URIs, because no out path was given.',
   },
 } as const satisfies Record<`reconstruct.${string}`, DiagnosticCodeSpec>;

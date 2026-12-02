@@ -85,3 +85,25 @@ describe('lib.fromSTL error reporting', () => {
       .rejects.toMatchObject({ hint: expect.stringContaining('fromSTL.parse') });
   });
 });
+
+describe('lib.fromSTL data: URI', () => {
+  // A closed tetrahedron as ASCII STL: four outward facets.
+  const TETRA = ['solid t',
+    ...[[[0, 0, 0], [0, 1, 0], [1, 0, 0]], [[0, 0, 0], [1, 0, 0], [0, 0, 1]], [[0, 0, 0], [0, 0, 1], [0, 1, 0]], [[1, 0, 0], [0, 1, 0], [0, 0, 1]]]
+      .map((f) => `facet normal 0 0 0\nouter loop\n${f.map((v) => `vertex ${v.join(' ')}`).join('\n')}\nendloop\nendfacet`),
+    'endsolid t'].join('\n');
+
+  it('imports the decoded bytes of a base64 data URI like a file', async () => {
+    const session = new CaptureSession();
+    const uri = `data:model/stl;base64,${Buffer.from(TETRA).toString('base64')}`;
+    const shape = await fromSTL({ session, scriptDir: tmpDir }, uri);
+    const meta = session.getRecords().find(record => record.id === shape.id)?.metadata;
+    expect(meta).toMatchObject({ triangleCount: 4, isSolid: true });
+    expect(String(meta?.sourcePath)).toMatch(/^data:model\/stl;base64 \(\d+ bytes\)$/);
+  });
+
+  it('refuses a data URI that is not base64 with feature.invalid-args', async () => {
+    await expect(fromSTL({ session: new CaptureSession(), scriptDir: tmpDir }, `data:model/stl,${encodeURIComponent(TETRA)}`))
+      .rejects.toMatchObject({ code: 'feature.invalid-args', hint: expect.stringContaining('invalid-args.lib.fromSTL.data-uri') });
+  });
+});

@@ -40,8 +40,9 @@ const meshToFeaturesToolEntry: ToolRegistryEntry = {
       '(OBJ o/g objects, 3MF build items with their transforms, every STEP solid): each object is ' +
       'rebuilt on its own and the result is ONE assembly() script with one named part per object at ' +
       'its source placement. A faithful part keeps its features with params prefixed by the part name ' +
-      '(plate_hole1Diameter); any other part is loaded from <out-stem>.parts/<name>.stl with ' +
-      'lib.fromSTL and flagged reconstruct.assembly.part-unsupported — no features are invented. ' +
+      '(plate_hole1Diameter); any other part is loaded with lib.fromSTL from <out-stem>.parts/<name>.stl ' +
+      '(with out) or from an embedded data:model/stl;base64 literal (without out), and flagged ' +
+      'reconstruct.assembly.part-unsupported — no features are invented. ' +
       'Returns parts [{ name, status: parametric | mesh-fallback, fidelity, features, reason }], ' +
       'relationships (coaxial, with radial clearance only between a round body and the hole it sits in; planar-contact; clearance with min distance, ' +
       'interference flag and overlap volume) — measured, never turned into mates — and fidelity ' +
