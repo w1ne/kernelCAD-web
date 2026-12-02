@@ -236,7 +236,7 @@ function modelSpaceEntities(blocks: readonly EntityBlock[]) {
   const ignored: string[] = [];
   for (let i = 0; i < blocks.length; i++) {
     const b = blocks[i];
-    if (Number(get(b.body, 67)?.value) !== 1) {
+    if (!isPaperSpaceEntity(b)) {
       entities.push(b);
       continue;
     }
@@ -250,6 +250,18 @@ function modelSpaceEntities(blocks: readonly EntityBlock[]) {
     if (b.type === 'INSERT') i = skipAttributes(blocks, i, ignored, ' in paper space');
   }
   return { entities, ignored };
+}
+
+function isPaperSpaceEntity(b: EntityBlock): boolean {
+  let applicationDepth = 0;
+  for (const pair of b.body) {
+    if (pair.code === 67 && applicationDepth === 0) return Number(pair.value) === 1;
+    if (pair.code !== 102) continue;
+    const marker = pair.value.trim();
+    if (marker.startsWith('{')) applicationDepth++;
+    else if (marker === '}' && applicationDepth > 0) applicationDepth--;
+  }
+  return false;
 }
 
 interface SplineDefinition {

@@ -246,6 +246,14 @@ describe('importDxfText — entities', () => {
     ))).toThrow(/no usable 2D model-space geometry.*Move the desired profile to model space/);
   });
 
+  it('distinguishes the entity space flag from application-defined data', () => {
+    const result = importDxfText(entities(
+      [0, 'CIRCLE'], [102, '{CUSTOM'], [67, 1], [102, '}'], [10, 4], [20, 6], [40, 2],
+    ));
+    expect(result.regions).toHaveLength(1);
+    expect(result.ignoredEntities).toEqual([]);
+  });
+
   it('keeps rational clamped DXF SPLINE geometry in the exact NURBS sketch command', () => {
     const r = importDxfText(entities(
       ...RATIONAL_QUARTER_CIRCLE,
