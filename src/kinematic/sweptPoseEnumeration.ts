@@ -106,11 +106,25 @@ export function enumeratePoses(
     }
     const [lo, hi, step] = opts?.range ?? defaultRange(joint);
     if (isSparse(joint.kind, [lo, hi, step])) sparseJoints.push(jointName);
-    const count = Math.floor((hi - lo) / step) + 1;
-    walks.push(Array.from({ length: count }, (_, i) => ({ [jointName]: lo + i * step })));
+    walks.push(sampleJointRange(jointName, lo, hi, step));
   }
 
   return { poses: walks.flat(), sparseJoints, walks };
+}
+
+function sampleJointRange(jointName: string, lo: number, hi: number, step: number): NumericPoses[] {
+  const intervals = (hi - lo) / step;
+  const count = Math.floor(intervals) + 1;
+  const walk = Array.from({ length: count }, (_, i) => ({ [jointName]: lo + i * step }));
+  if (hi > lo && step > 0) {
+    const last = walk.length - 1;
+    const endpoint = { [jointName]: hi };
+    // Use the exact upper limit even when rounding put a grid sample
+    // just short of it. Otherwise measure the shorter final interval.
+    if (last > 0 && intervals - last <= Number.EPSILON * intervals) walk[last] = endpoint;
+    else walk.push(endpoint);
+  }
+  return walk;
 }
 
 /**
