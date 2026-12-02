@@ -124,6 +124,7 @@ export type InspectAssemblyOutput =
       ok: false;
       featureCount: number;
       error: string;
+      errorCode?: string;
       suggestedRepairPrompt: string;
     };
 
@@ -140,6 +141,7 @@ export async function inspectAssemblyTool(
       ok: false,
       featureCount: evaluation.featureCount,
       error: evaluation.diagnostics[0]?.message ?? 'Script evaluation failed.',
+      errorCode: evaluation.diagnostics[0]?.code ?? 'cli.script-exception',
       suggestedRepairPrompt: 'Fix script diagnostics, then rerun inspect_assembly so the agent can inventory physical parts before design_loop.',
     };
   }
@@ -148,10 +150,12 @@ export async function inspectAssemblyTool(
   if (arm === undefined && unionGuardOnly) {
     // No assembly to inventory and the solid failed the union guard: surface
     // that failure, not "no assembly captured".
+    const unionError = evaluation.diagnostics.find((d) => d.severity === 'error');
     return {
       ok: false,
       featureCount: evaluation.featureCount,
-      error: evaluation.diagnostics.find((d) => d.severity === 'error')?.message ?? 'Script evaluation failed.',
+      error: unionError?.message ?? 'Script evaluation failed.',
+      errorCode: unionError?.code,
       suggestedRepairPrompt: 'Fix the union.* diagnostics from evaluate_script (connect floating operands; fuse same-material pieces and finish once), then rerun inspect_assembly.',
     };
   }
@@ -162,6 +166,7 @@ export async function inspectAssemblyTool(
       error: input.assembly
         ? `inspect_assembly: assembly '${input.assembly}' not found.`
         : 'inspect_assembly: no assembly captured by the script.',
+      errorCode: 'feature.invalid-args',
       suggestedRepairPrompt: 'Return arm.model() or arm.solvedModel(...) from a script that calls assembly(...), then rerun inspect_assembly.',
     };
   }
