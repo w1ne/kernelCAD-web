@@ -43,7 +43,8 @@ const meshToFeaturesToolEntry: ToolRegistryEntry = {
       '(plate_hole1Diameter); any other part is loaded with lib.fromSTL from <out-stem>.parts/<name>.stl ' +
       '(with out) or from an embedded data:model/stl;base64 literal (without out), and flagged ' +
       'reconstruct.assembly.part-unsupported — no features are invented. ' +
-      'Returns parts [{ name, status: parametric | mesh-fallback, fidelity, features, reason }], ' +
+      'Returns parts [{ name, sourceName, status: parametric | mesh-fallback, fidelity, features, reason }], ' +
+      'where sourceName is the object label (decoded for 3MF) and name is its unique script identifier; ' +
       'relationships (coaxial, with radial clearance only between a round body and the hole it sits in; planar-contact; clearance with min distance, ' +
       'interference flag and overlap volume) — measured, never turned into mates — and fidelity ' +
       '{ verdict: faithful only when every part is parametric and faithful, else partial; worst-part ' +

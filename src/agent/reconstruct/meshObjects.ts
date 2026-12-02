@@ -13,7 +13,7 @@ import { unzipSync } from 'fflate';
 import { MeshParseError, type MeshFormat, type TriangleSoup } from './meshIO';
 
 export interface NamedSoup {
-  /** Name as written in the source file. */
+  /** Object label from the source file. */
   sourceName: string;
   /** Identifier-safe, unique name used for the part and its param prefix. */
   name: string;
@@ -152,6 +152,20 @@ function attrOf(attr: string, key: string): string | undefined {
   return new RegExp(`(?:^|\\s)${key}="([^"]*)"`).exec(attr)?.[1];
 }
 
+const XML_ENTITIES: Record<string, string> = { amp: '&', apos: "'", gt: '>', lt: '<', quot: '"' };
+const XML_CHAR = /^[\t\n\r -\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]$/u;
+
+/** Decode the label once so an escaped literal such as `&amp;lt;` stays `&lt;`. */
+function decode3mfName(value: string): string {
+  return value.replace(/&(amp|apos|gt|lt|quot|#\d+|#x[\da-fA-F]+);/g, (reference, entity: string) => {
+    if (!entity.startsWith('#')) return XML_ENTITIES[entity];
+    const code = entity.startsWith('#x') ? parseInt(entity.slice(2), 16) : parseInt(entity.slice(1), 10);
+    if (code > 0x10ffff) return reference;
+    const char = String.fromCodePoint(code);
+    return XML_CHAR.test(char) ? char : reference;
+  });
+}
+
 function parseObjects(xml: string): Map<string, ObjectDef> {
   const defs = new Map<string, ObjectDef>();
   const objectRe = /<object\b([^>]*)>([\s\S]*?)<\/object>/g;
@@ -175,7 +189,7 @@ function parseObjects(xml: string): Map<string, ObjectDef> {
       if (ref !== undefined) components.push({ id: ref, transform: parseAffine(c[1]) });
     }
     const name = attrOf(obj[1], 'name');
-    defs.set(id, { ...(name ? { name } : {}), verts, tris, components });
+    defs.set(id, { ...(name ? { name: decode3mfName(name) } : {}), verts, tris, components });
   }
   return defs;
 }

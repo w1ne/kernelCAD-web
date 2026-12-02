@@ -24,6 +24,7 @@ import { detectCylindricalHoles } from '../../../src/kernel/backends/occt/holeDe
 import { MAX_ASSEMBLY_OBJECTS, meshToFeaturesAssembly } from '../../../src/agent/mcp/tools/meshToFeaturesAssembly';
 import { occtReconstructionEvaluator } from '../../../src/agent/mcp/tools/meshToFeatures';
 import { soupToBinaryStl } from '../../../src/agent/reconstruct/meshObjects';
+import { exportNamed3mfFixture } from '../../../docs/demos/mesh-assembly-reconstruct/3mf-names-fixture.mts';
 
 const init = initOcct();
 
@@ -109,6 +110,20 @@ const coaxialOf = (r: Result) => r.relationships!.find((x) => x.kind === 'coaxia
 const clearanceOf = (r: Result) => r.relationships!.find((x) => x.kind === 'clearance');
 
 describe('mesh_to_features assembly mode', () => {
+  it('round-trips 3MF object labels and emits an editable part ID from each decoded label', async () => {
+    const bytes = await exportNamed3mfFixture();
+    const rebuilt = await call({ data: b64(bytes), format: '3mf', assembly: true });
+    expect(rebuilt.ok, rebuilt.error).toBe(true);
+    expect(rebuilt.fidelity?.verdict).toBe('faithful');
+    expect(rebuilt.parts!.map(({ name, sourceName }) => [name, sourceName])).toEqual([
+      ['guide_Seat', 'Guide & Seat'],
+      ['pin_s_Tip_6_mm', "Pin's Tip <6 mm>"],
+    ]);
+    const volumes = await partVolumes(rebuilt.script!);
+    expect(volumes.guide_Seat).toBeCloseTo(40 * 36 * 30 - Math.PI * 3 ** 2 * 10, 2);
+    expect(volumes.pin_s_Tip_6_mm).toBeCloseTo(Math.PI * 2.9 ** 2 * 16, 2);
+  });
+
   it('keeps a blind bore seated against its pin when the entry face moves (#1887)', async () => {
     await init;
     const fileName = 'blind-bore-fixture.kcad.ts';

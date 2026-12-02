@@ -50,3 +50,14 @@ floor to X = 35 mm and produced 132.104 mm³ of overlap.
 - [Fixture source](./blind-bore-fixture.kcad.ts) and [measured evidence](./blind-bore-evidence.json).
 - Replay with Node.js 24 and FFmpeg using `node --import tsx docs/demos/mesh-assembly-reconstruct/make-blind-bore-demo.mts`.
 - Both frames show OCCT cross-sections at Z = 15 mm from the locally rebuilt solids.
+
+## Recovering 3MF object labels
+
+[Watch the 3MF round trip](./3mf-names.mp4). Assembly reconstruction returns
+the decoded 3MF object label as `sourceName`. It derives a unique script
+identifier from that label. In the replay, `Guide &amp; Seat` in the archive
+returns as `Guide & Seat` and becomes `guide_Seat` in the rebuilt script.
+
+- [Fixture source](./3mf-names-fixture.mts) and [measured evidence](./3mf-names-evidence.json).
+- Replay with Node.js 24 and FFmpeg using `node --import tsx docs/demos/mesh-assembly-reconstruct/make-3mf-names-demo.mts`.
+- Both frames show actual values from the local 3MF export and OCCT reconstruction.
