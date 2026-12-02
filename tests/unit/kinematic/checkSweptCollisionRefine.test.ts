@@ -165,6 +165,24 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     expect(z).toBeLessThanOrEqual(14 + 1e-6);
   }, 60_000);
 
+  it('finds a slider collision at the upper limit of a partial final step', async () => {
+    const swept = await checkSweptCollision(pinSliderThroughBlock(), { joint: 'slide', range: [0, 35, 20] });
+
+    expect(swept.ok).toBe(false);
+    expect(swept.posesSampled).toBe(3);
+    expect(swept.collidingPoses).toMatchObject([
+      { pose: { slide: 35 }, contacts: [{ partA: 'base', partB: 'slider' }] },
+    ]);
+    const walk = swept.walks![0];
+    expect(walk).toMatchObject({ from: 0, to: 35, step: 20, unknown: [] });
+    const [pair] = walk.overlaps;
+    expect(pair.worstPose).toEqual({ slide: 35 });
+    expect(pair.worstVolumeMm3).toBeCloseTo(96, 6);
+    const [stretch] = pair.stretches;
+    expect(stretch).toMatchObject({ end: 35, endsAtLastSample: true, endResolution: 0 });
+    expect(stretch.startResolution).toBeCloseTo(15 / 64, 9);
+  }, 60_000);
+
   it('returns a witness inside a non-convex shared overlap', async () => {
     const swept = await checkSweptCollision(plungingSquareAcrossLShapedOverlap(), {
       joint: 'plunge',

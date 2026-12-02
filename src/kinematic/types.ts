@@ -102,7 +102,8 @@ export interface SweptCollisionOpts {
    *  string only; the type position is widened in a follow-up slice once
    *  the Query DSL ships — see workstream notes.) */
   readonly joint?: string;
-  /** Inclusive [lo, hi, step] in joint-native units (deg or mm). */
+  /** Inclusive [lo, hi, step] in joint-native units (deg or mm).
+   *  The final sample is hi even when the last interval is shorter than step. */
   readonly range?: readonly [number, number, number];
   /** Explicit pose enumeration that overrides joint/range. */
   readonly samples?: ReadonlyArray<NumericPoses>;
@@ -111,7 +112,7 @@ export interface SweptCollisionOpts {
   /** Pairs to skip during interference detection. */
   readonly ignored?: ReadonlySet<string>;
   /** Bisection rounds where a pair changes state between two samples
-   *  (default 6, i.e. step / 64). 0 reports unrefined stretches. */
+   *  (default 6, i.e. interval width / 64). 0 reports unrefined stretches. */
   readonly refineRounds?: number;
 }
 
