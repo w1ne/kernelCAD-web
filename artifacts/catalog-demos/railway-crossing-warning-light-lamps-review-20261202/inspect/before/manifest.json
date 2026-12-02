@@ -1,0 +1,56 @@
+{
+  "bundleVersion": 1,
+  "scriptPath": "/tmp/aud1202c/before.kcad.ts",
+  "generatedAt": "2026-12-02T01:11:02.952Z",
+  "requestedChannels": [
+    "rgb"
+  ],
+  "emittedChannels": [
+    "rgb"
+  ],
+  "viewport": {
+    "width": 1024,
+    "height": 1024
+  },
+  "views": [
+    "front",
+    "right",
+    "top",
+    "iso"
+  ],
+  "bounds": {
+    "min": [
+      -126.9508285522461,
+      -116,
+      0
+    ],
+    "max": [
+      127,
+      67.95010375976562,
+      800
+    ]
+  },
+  "command": {
+    "name": "kernelcad render inspect",
+    "channels": [
+      "rgb"
+    ],
+    "views": [
+      "front",
+      "right",
+      "top",
+      "iso"
+    ]
+  },
+  "caveats": [
+    "Channels are view-dependent and reflect the same camera, visibility filter, tail-feature filtering, and reference-image visibility used for RGB."
+  ],
+  "channels": {
+    "rgb": {
+      "front": "channels/rgb/front.png",
+      "right": "channels/rgb/right.png",
+      "top": "channels/rgb/top.png",
+      "iso": "channels/rgb/iso.png"
+    }
+  }
+}

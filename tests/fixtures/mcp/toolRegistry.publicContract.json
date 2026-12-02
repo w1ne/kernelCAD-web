@@ -9747,7 +9747,7 @@
   },
   {
     "name": "mesh_to_features",
-    "description": "Use this when you are handed an STL, OBJ or 3MF of a mostly prismatic mechanical part (plate, bracket, spacer, flange, housing block) and need an EDITABLE kernelCAD model of it rather than a faceted lib.fromSTL import — or a STEP file whose solid you need as an editable feature tree rather than a dumb lib.fromSTEP body (one solid; pass solid for a multi-solid file; the exact B-rep is tessellated finely and `source` reports the deflection the fidelity is measured to). Deterministic, measured, self-verifying: it welds and checks the mesh, segments planes and cylinders, picks the extrusion axis, slices each band and fits exact lines / arcs / circles, snaps near-round values (each snap recorded), then emits a readable .kcad.ts with named param()s — a revolve for concentric round stacks, extruded profiles otherwise, .hole()/.holes() for through, blind and counterbored bores (axial and side-drilled), .cutout() for pockets, .fillet() for constant-radius edge blends (radius measured on the sharp edge, edges grouped by radius and picked with the shortest exact edge query), boolean subtractions for what no drilling feature can reach. It then EVALUATES that script and compares it with the mesh: volume IoU (column ray casting) and symmetric surface deviation (max + RMS), over up to 4 refinement passes. Returns { script, ledger, fidelity: { maxDeviationMm, rmsMm, volumeIoU, verdict: faithful | approximate | failed, thresholds }, unmatchedRegions, features, passes }. A fillet or sharp reading is kept by which measures better; variable-radius blends and chamfers are reported, not forced. The verdict is computed from the numbers — faithful needs IoU >= min_iou AND max deviation <= max_deviation_mm AND a watertight mesh AND no unmatched region. Freeform surfaces, tilted planes and side bosses are listed in unmatchedRegions (reference.mesh.freeform-region-unmatched), never silently dropped. The ledger uses fact ids equal to param names, so resolve_assumptions on the written <out>.ledger.json yields paramOverrides for set_param. Pass { out } to write the script and ledger; the mesh itself is never modified.",
+    "description": "Use this when you are handed an STL, OBJ or 3MF of a mostly prismatic mechanical part (plate, bracket, spacer, flange, housing block) and need an EDITABLE kernelCAD model of it rather than a faceted lib.fromSTL import — or a STEP file whose solid you need as an editable feature tree rather than a dumb lib.fromSTEP body (one solid; pass solid for a multi-solid file; the exact B-rep is tessellated finely and `source` reports the deflection the fidelity is measured to). Deterministic, measured, self-verifying: it welds and checks the mesh, segments planes and cylinders, picks the extrusion axis, slices each band and fits exact lines / arcs / circles, snaps near-round values (each snap recorded), then emits a readable .kcad.ts with named param()s — a revolve for concentric round stacks, extruded profiles otherwise, .hole()/.holes() for through, blind and counterbored bores (axial and side-drilled), .cutout() for pockets, .fillet() for constant-radius edge blends (radius measured on the sharp edge, edges grouped by radius and picked with the shortest exact edge query), boolean subtractions for what no drilling feature can reach. It then EVALUATES that script and compares it with the mesh: volume IoU (column ray casting) and symmetric surface deviation (max + RMS), over up to 4 refinement passes. Returns { script, ledger, fidelity: { maxDeviationMm, rmsMm, volumeIoU, verdict: faithful | approximate | failed, thresholds }, unmatchedRegions, features, passes }. A fillet or sharp reading is kept by which measures better; variable-radius blends and chamfers are reported, not forced. The verdict is computed from the numbers — faithful needs IoU >= min_iou AND max deviation <= max_deviation_mm AND a watertight mesh AND no unmatched region. Freeform surfaces, tilted planes and side bosses are listed in unmatchedRegions (reference.mesh.freeform-region-unmatched), never silently dropped. The ledger uses fact ids equal to param names, so resolve_assumptions on the written <out>.ledger.json yields paramOverrides for set_param. Pass { out } to write the script and ledger; the mesh itself is never modified. Pass { assembly: true } for a multi-object export (OBJ o/g objects, 3MF build items with their transforms, every STEP solid): each object is rebuilt on its own and the result is ONE assembly() script with one named part per object at its source placement. A faithful part keeps its features with params prefixed by the part name (plate_hole1Diameter); any other part is loaded with lib.fromSTL from <out-stem>.parts/<name>.stl (with out) or from an embedded data:model/stl;base64 literal (without out), and flagged reconstruct.assembly.part-unsupported — no features are invented. Returns parts [{ name, status: parametric | mesh-fallback, fidelity, features, reason }], relationships (coaxial, with radial clearance only between a round body and the hole it sits in; planar-contact; clearance with min distance, interference flag and overlap volume) — measured, never turned into mates — and fidelity { verdict: faithful only when every part is parametric and faithful, else partial; worst-part IoU and deviation }. A coaxial hole/round fit with positive clearance between two parametric parts gets a shared fitNClearance param so editing the hole diameter regenerates the round part. A single-object input with assembly is refused with reconstruct.assembly.single-object, and an input with more than 64 objects with reconstruct.assembly.too-many-objects.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -9797,6 +9797,10 @@
         "max_triangles": {
           "type": "number",
           "description": "Refuse meshes above this triangle count instead of stalling. Default 300000."
+        },
+        "assembly": {
+          "type": "boolean",
+          "description": "Split a multi-object OBJ / 3MF / STEP into named parts and emit one assembly script (parametric parts plus lib.fromSTL fallbacks, measured relationships). Needs at least two and at most 64 objects. Default false."
         }
       }
     },
@@ -9843,9 +9847,10 @@
               "enum": [
                 "faithful",
                 "approximate",
-                "failed"
+                "failed",
+                "partial"
               ],
-              "description": "faithful = IoU and deviation within thresholds, watertight mesh, nothing unmatched; approximate = IoU >= 0.85."
+              "description": "faithful = IoU and deviation within thresholds, watertight mesh, nothing unmatched; approximate = IoU >= 0.85. Assembly mode: faithful when every part is parametric and faithful, else partial."
             },
             "thresholds": {
               "type": "object",
@@ -9864,7 +9869,38 @@
             "verdict"
           ],
           "additionalProperties": true,
-          "description": "Measured fidelity of the returned script (success)."
+          "description": "Measured fidelity of the returned script (success). Assembly mode: the worst part (lowest IoU, largest deviation) plus parametricParts / meshFallbackParts / measuredParts; with measuredParts 0 the three numbers are 0 placeholders."
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "assembly"
+          ],
+          "description": "Present (assembly) when the call ran with assembly: true."
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "description": "Assembly mode: { name, sourceName, status: parametric | mesh-fallback, triangles, fidelity?, features?, reason?, stl?, diagnostics } per object."
+        },
+        "relationships": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "description": "Assembly mode: measured coaxial (radialClearanceMm, negative = interference fit), planar-contact (gapMm, footprintOverlapMm2) and clearance (minDistanceMm, interference, overlapVolumeMm3) between part pairs. Not mates."
+        },
+        "fits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "description": "Assembly mode: shared clearance params linking a hole diameter param to a round part radius param."
         },
         "unmatchedRegions": {
           "type": "array",

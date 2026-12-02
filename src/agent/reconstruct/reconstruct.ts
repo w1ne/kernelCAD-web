@@ -60,6 +60,8 @@ export interface ReconstructOptions {
   maxPasses?: number;
   /** Vertex weld distance (mm). */
   weldToleranceMm?: number;
+  /** Place bores from the profile origin so outer-dimension edits keep them in place (see `EmitContext.anchorHoles`). */
+  anchorHoles?: boolean;
 }
 
 export interface FidelityReport {
@@ -152,6 +154,7 @@ interface ReconstructContext {
   meshTri: TriMesh;
   sourceName: string;
   outcomes: PassOutcome[];
+  anchorHoles?: boolean;
 }
 
 async function measurePlan(
@@ -162,7 +165,7 @@ async function measurePlan(
 ): Promise<{ outcome: PassOutcome; edges?: SharpEdge[]; mesh?: TriMesh }> {
   const { analysis, evaluate, thresholds, meshTri, sourceName } = ctx;
   const pass = plan.pass;
-  const script = emitScript(plan, { frame: analysis.frame, sourceName });
+  const script = emitScript(plan, { frame: analysis.frame, sourceName, anchorHoles: ctx.anchorHoles });
   const evaluated = await evaluate(script, { withEdges });
   if (!evaluated.ok) {
     return {
@@ -345,6 +348,7 @@ async function buildReconstructSuccess(
   const script = emitScript(winner.plan, {
     frame: analysis.frame,
     sourceName,
+    anchorHoles: ctx.anchorHoles,
     headerNotes: [
       `Measured fidelity vs the mesh: volume IoU ${m.volumeIoU.toFixed(4)}, max deviation ${m.maxDeviationMm.toFixed(3)} mm,`,
       `RMS ${m.rmsMm.toFixed(3)} mm — verdict ${verdict} (thresholds: IoU >= ${thresholds.minIoU}, max dev <= ${num(thresholds.maxDeviationMm)} mm).`,
@@ -394,6 +398,7 @@ async function buildReconstructSuccess(
   const reason = dishonestImportReason({
     body: plan.body.kind,
     extrudeBlocks: plan.body.kind === 'extrude' ? plan.body.blocks.length : 1,
+    literalBlocks: plan.body.kind === 'extrude' ? plan.body.blocks.filter((b) => b.outline === 'literal').length : 0,
     booleanRemainders: built.features.booleanRemainders,
     unmatched: unmatched.length,
   });
@@ -434,7 +439,7 @@ export async function reconstructFromSoup(
   const sourceName = opts.sourceName ?? `a ${soup.format.toUpperCase()} mesh`;
   const meshTri: TriMesh = { positions: analysis.mesh.positions, indices: analysis.mesh.triangles };
   const outcomes: PassOutcome[] = [];
-  const ctx: ReconstructContext = { analysis, evaluate, thresholds, meshTri, sourceName, outcomes };
+  const ctx: ReconstructContext = { analysis, evaluate, thresholds, meshTri, sourceName, outcomes, anchorHoles: opts.anchorHoles };
   let winner = await runFirstAcceptablePass(ctx, schedule);
   if (!winner) {
     winner = selectBestOutcome(outcomes);

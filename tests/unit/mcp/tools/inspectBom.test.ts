@@ -374,4 +374,19 @@ describe("inspect({ of: 'bom' })", () => {
       expect(byName.get('guessed')).toMatchObject({ kind: 'fabricated', process: '3d-print', processSource: 'inferred' });
     }, 60000);
   });
+
+  it('input errors carry feature.invalid-args, never an internal failure (#994)', async () => {
+    const outOfRange = await inspectBomTool({
+      code: "const c = param('clearance', -0.1, { min: 0, max: 1 }); const a = assembly('a'); a.part('p', box(10, 10, c.add(4))); return a.model();",
+    });
+    expect(outOfRange.ok).toBe(false);
+    if (!outOfRange.ok) expect(outOfRange.errorCode).toBe('feature.invalid-args');
+    const missing = await inspectBomTool({ code: ASSEMBLY_CODE, assembly: 'nope' });
+    expect(missing.ok).toBe(false);
+    if (!missing.ok) expect(missing.errorCode).toBe('feature.invalid-args');
+    const { checkGeometryQualityTool } = await import('../../../../src/agent/mcp/tools/checkGeometryQuality');
+    const gq = await checkGeometryQualityTool({ code: "const a = assembly('a'); a.part('p', box(10, 10, 4)); a.part('q', box(5, 5, 5), { at: [20, 0, 0] }); return a.model();" });
+    expect(gq.ok).toBe(false);
+    expect((gq as { errorCode?: string }).errorCode).toBe('feature.invalid-args');
+  }, 60000);
 });

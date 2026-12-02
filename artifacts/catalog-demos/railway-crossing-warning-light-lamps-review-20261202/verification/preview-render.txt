@@ -1,0 +1,1 @@
+railway/crossing-warning-light: 224 tris

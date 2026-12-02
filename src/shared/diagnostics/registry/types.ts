@@ -37,7 +37,9 @@ export type DiagnosticGroup =
 
   | 'cfd'
 
-  | 'flight';
+  | 'flight'
+
+  | 'reconstruct';
 
 export type DiagnosticSeverityLevel = 'info' | 'warn' | 'error';
 

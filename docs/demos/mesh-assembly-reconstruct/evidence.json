@@ -1,0 +1,107 @@
+{
+  "scope": "Local mesh_to_features({ assembly: true }) and OCCT recompute on Blender 4.0.2 OBJ exports; no simulation, deployment or hardware acceptance.",
+  "revoluteJoint": {
+    "input": "examples/reconstruct/blender-assembly/revolute_joint.obj",
+    "sourceObjects": [
+      {
+        "name": "ClevisBracket",
+        "triangles": 1076
+      },
+      {
+        "name": "Link",
+        "triangles": 272
+      },
+      {
+        "name": "Pin",
+        "triangles": 252
+      }
+    ],
+    "verdict": "faithful",
+    "parts": [
+      {
+        "name": "clevisBracket",
+        "status": "parametric",
+        "volumeIoU": 1,
+        "maxDeviationMm": 0.004
+      },
+      {
+        "name": "link",
+        "status": "parametric",
+        "volumeIoU": 1,
+        "maxDeviationMm": 0.004
+      },
+      {
+        "name": "pin",
+        "status": "parametric",
+        "volumeIoU": 0.999,
+        "maxDeviationMm": 0.004
+      }
+    ],
+    "coaxialClearancesMm": [
+      {
+        "a": "clevisBracket",
+        "b": "pin",
+        "radialClearanceMm": 0.101199
+      },
+      {
+        "a": "link",
+        "b": "pin",
+        "radialClearanceMm": 0.101199
+      }
+    ],
+    "fits": [
+      {
+        "name": "fit1Clearance",
+        "value": 0.1,
+        "roundPart": "pin",
+        "roundParam": "radius",
+        "holePart": "clevisBracket",
+        "holeParam": "crossHole1Diameter"
+      }
+    ],
+    "volumesMm3": {
+      "clevisBracket": 17402.092,
+      "link": 21648.851,
+      "pin": 1413.717
+    },
+    "paramEdit": {
+      "param": "clevisBracke_crossHole1Diameter",
+      "from": 6.2,
+      "to": 8,
+      "volumesMm3": {
+        "clevisBracket": 17161.195,
+        "link": 21648.851,
+        "pin": 2389.181
+      }
+    }
+  },
+  "gripHousing": {
+    "input": "examples/reconstruct/blender-assembly/grip_housing.obj",
+    "verdict": "partial",
+    "parts": [
+      {
+        "name": "housing",
+        "status": "mesh-fallback",
+        "reason": "the rebuilt feature tree is approximate: volume IoU 0.9985 (needs >= 0.98), max deviation 0.434 mm (needs <= 0.250 mm)"
+      },
+      {
+        "name": "knob",
+        "status": "parametric"
+      },
+      {
+        "name": "grip",
+        "status": "mesh-fallback",
+        "reason": "no editable feature tree: part of the solid has no feature (best pass: failed, volume IoU 0.6482, max deviation 7.197 mm)"
+      }
+    ],
+    "diagnostics": [
+      "reconstruct.assembly.part-unsupported",
+      "reconstruct.assembly.part-unsupported"
+    ],
+    "interference": {
+      "a": "housing",
+      "b": "grip",
+      "overlapVolumeMm3": 72.0696
+    }
+  }
+}

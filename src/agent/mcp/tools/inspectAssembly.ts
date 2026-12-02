@@ -141,7 +141,7 @@ export async function inspectAssemblyTool(
       ok: false,
       featureCount: evaluation.featureCount,
       error: evaluation.diagnostics[0]?.message ?? 'Script evaluation failed.',
-      errorCode: evaluation.diagnostics[0]?.code,
+      errorCode: evaluation.diagnostics[0]?.code ?? 'cli.script-exception',
       suggestedRepairPrompt: 'Fix script diagnostics, then rerun inspect_assembly so the agent can inventory physical parts before design_loop.',
     };
   }

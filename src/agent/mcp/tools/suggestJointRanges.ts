@@ -41,7 +41,7 @@ export async function suggestJointRangesTool(
       ok: false,
       source: 'local',
       error: evaluation.diagnostics[0]?.message ?? 'Script evaluation failed.',
-      errorCode: evaluation.diagnostics[0]?.code,
+      errorCode: evaluation.diagnostics[0]?.code ?? 'cli.script-exception',
       joints: [],
     };
   }

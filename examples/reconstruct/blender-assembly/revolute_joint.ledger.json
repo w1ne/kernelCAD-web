@@ -1,0 +1,568 @@
+{
+  "facts": [
+    {
+      "id": "clevisBracket.units",
+      "statement": "[clevisBracket] OBJ carries no unit; coordinates were read as millimetres (bbox 40 x 30 x 36).",
+      "kind": "assumed",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": "mm",
+      "confidence": 0.5,
+      "resolution": "open"
+    },
+    {
+      "id": "clevisBracket.mesh.watertight",
+      "statement": "[clevisBracket] The mesh is closed and consistently oriented (1076 triangles).",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "watertight": true,
+        "openEdges": 0,
+        "nonManifoldEdges": 0
+      },
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "clevisBracket.frame.axis",
+      "statement": "[clevisBracket] Extrusion axis inferred as [0, 1, 0]: it explains 99.5 % of the surface as caps, walls or cross bores in 1 band(s).",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": [
+        0,
+        1,
+        0
+      ],
+      "confidence": 0.9945772031168381,
+      "resolution": "open"
+    },
+    {
+      "id": "clevisBracke_length",
+      "statement": "[clevisBracket] Profile size along X. Measured 40 mm, used as measured.",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 40,
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "clevisBracke_profileX1",
+      "statement": "[clevisBracket] Profile corner coordinate along X. Measured 6 mm, used as measured.",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 6,
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "clevisBracke_profileX2",
+      "statement": "[clevisBracket] Profile corner coordinate along X. Measured 34 mm, used as measured.",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 34,
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "clevisBracke_width",
+      "statement": "[clevisBracket] Profile size along Y. Measured 36 mm, used as measured.",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 36,
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "clevisBracke_profileY1",
+      "statement": "[clevisBracket] Profile corner coordinate along Y. Measured 30 mm, used as measured.",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 30,
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "clevisBracke_height",
+      "statement": "[clevisBracket] Extrusion length of the profile. Measured 30 mm, used as measured.",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 30,
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "clevisBracke_crossHole1Diameter",
+      "statement": "[clevisBracket] Bore diameter of crossHole1. Measured 6.2 mm, snapped to 6.2 mm (grid 0.1).",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 6.2,
+      "confidence": 0.999978141912127,
+      "resolution": "open"
+    },
+    {
+      "id": "clevisBracke_crossHole1Depth",
+      "statement": "[clevisBracket] Wall thickness crossHole1 passes through. Measured 40 mm, used as measured.",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 40,
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "clevisBracke_crossHoles2Diameter",
+      "statement": "[clevisBracket] Bore diameter of crossHoles2. Measured 5 mm, snapped to 5 mm (grid 1).",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 5,
+      "confidence": 0.9999866847816499,
+      "resolution": "open"
+    },
+    {
+      "id": "clevisBracket.crossHole1.kind",
+      "statement": "[clevisBracket] crossHole1: 1 through hole(s), Ø6.2 mm — classified from which bore ends open to air.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": "through",
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "clevisBracket.crossHoles2.kind",
+      "statement": "[clevisBracket] crossHoles2: 2 through hole(s), Ø5 mm — classified from which bore ends open to air.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": "through",
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "clevisBracket.entry.1",
+      "statement": "[clevisBracket] cross bore along X at (10, 15): both ends are open and equal in size, so the drilling side is not recoverable from geometry; drilled from the +X face.",
+      "kind": "assumed",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": "cross bore along X at (10, 15)",
+      "confidence": 0.5,
+      "resolution": "open"
+    },
+    {
+      "id": "clevisBracket.entry.2",
+      "statement": "[clevisBracket] cross bore along Y at (20, 7): both ends are open and equal in size, so the drilling side is not recoverable from geometry; drilled from the +Y face.",
+      "kind": "assumed",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": "cross bore along Y at (20, 7)",
+      "confidence": 0.5,
+      "resolution": "open"
+    },
+    {
+      "id": "clevisBracket.entry.3",
+      "statement": "[clevisBracket] cross bore along Y at (20, 23): both ends are open and equal in size, so the drilling side is not recoverable from geometry; drilled from the +Y face.",
+      "kind": "assumed",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": "cross bore along Y at (20, 23)",
+      "confidence": 0.5,
+      "resolution": "open"
+    },
+    {
+      "id": "link.units",
+      "statement": "[link] OBJ carries no unit; coordinates were read as millimetres (bbox 27 x 16 x 52).",
+      "kind": "assumed",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": "mm",
+      "confidence": 0.5,
+      "resolution": "open"
+    },
+    {
+      "id": "link.mesh.watertight",
+      "statement": "[link] The mesh is closed and consistently oriented (272 triangles).",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "watertight": true,
+        "openEdges": 0,
+        "nonManifoldEdges": 0
+      },
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "link.frame.axis",
+      "statement": "[link] Extrusion axis inferred as [0, 1, 0]: it explains 99.1 % of the surface as caps, walls or cross bores in 1 band(s).",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": [
+        0,
+        1,
+        0
+      ],
+      "confidence": 0.9909385528779293,
+      "resolution": "open"
+    },
+    {
+      "id": "link_length",
+      "statement": "[link] Profile size along X. Measured 27 mm, used as measured.",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 27,
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "link_width",
+      "statement": "[link] Profile size along Y. Measured 52 mm, used as measured.",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 52,
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "link_height",
+      "statement": "[link] Extrusion length of the profile. Measured 16 mm, used as measured.",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 16,
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "link.crossHole1Diameter",
+      "statement": "[link] Bore diameter of crossHole1. Measured 6.2 mm, snapped to 6.2 mm (grid 0.1). Driven by fit2Clearance in the assembly; it has no param of its own.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 6.2,
+      "confidence": 0.9999867896649519,
+      "resolution": "open"
+    },
+    {
+      "id": "link.crossHole1.kind",
+      "statement": "[link] crossHole1: 1 through hole(s), Ø6.2 mm — classified from which bore ends open to air.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": "through",
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "link.entry.1",
+      "statement": "[link] cross bore along X at (44, 8): both ends are open and equal in size, so the drilling side is not recoverable from geometry; drilled from the +X face.",
+      "kind": "assumed",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": "cross bore along X at (44, 8)",
+      "confidence": 0.5,
+      "resolution": "open"
+    },
+    {
+      "id": "pin.units",
+      "statement": "[pin] OBJ carries no unit; coordinates were read as millimetres (bbox 50 x 6 x 6).",
+      "kind": "assumed",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": "mm",
+      "confidence": 0.5,
+      "resolution": "open"
+    },
+    {
+      "id": "pin.mesh.watertight",
+      "statement": "[pin] The mesh is closed and consistently oriented (252 triangles).",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "watertight": true,
+        "openEdges": 0,
+        "nonManifoldEdges": 0
+      },
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "pin.frame.axis",
+      "statement": "[pin] Extrusion axis inferred as [1, 0, 0]: it explains 91.2 % of the surface as caps, walls or cross bores in 1 band(s).",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": [
+        1,
+        0,
+        0
+      ],
+      "confidence": 0.9115505417441901,
+      "resolution": "open"
+    },
+    {
+      "id": "pin.radius",
+      "statement": "[pin] Outer radius of the turned body. Measured 2.999 mm, snapped to 3 mm (grid 1). Driven by fit1Clearance in the assembly; it has no param of its own.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 3,
+      "confidence": 0.8801191768064367,
+      "resolution": "open"
+    },
+    {
+      "id": "pin_height",
+      "statement": "[pin] Height of the turned body. Measured 50 mm, used as measured.",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 50,
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "pin.profile.snaps",
+      "statement": "[pin] 3 literal coordinate(s) (profile corners, arc centres, bore positions, origin) were snapped to a round grid within 0.01 mm.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": [
+        {
+          "what": "band0.loop0.diameter",
+          "measured": 5.997602,
+          "value": 6
+        },
+        {
+          "what": "band0.loop0.cx",
+          "measured": -0.000223,
+          "value": 0
+        },
+        {
+          "what": "band0.loop0.cy",
+          "measured": -0.000223,
+          "value": 0
+        }
+      ],
+      "confidence": 0.7602383536128734,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.1.coaxial",
+      "statement": "clevisBracket (hole Ø6.2) and link (hole Ø6.2) share an axis: angle 0.000003°, offset 0 mm, axial overlap 27 mm. Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "coaxial",
+        "a": "clevisBracket",
+        "b": "link",
+        "diameterAMm": 6.2,
+        "diameterBMm": 6.2,
+        "surfaceA": "hole",
+        "surfaceB": "hole",
+        "axisAngleDeg": 0.000003,
+        "axisOffsetMm": 0,
+        "axialOverlapMm": 27,
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "point": [
+          0.000003,
+          0,
+          26
+        ]
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.2.coaxial",
+      "statement": "clevisBracket (hole Ø6.2) and pin (round Ø5.997602) share an axis: angle 0.000006°, offset 0 mm, axial overlap 40.000001 mm, radial clearance 0.101199 mm. Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "coaxial",
+        "a": "clevisBracket",
+        "b": "pin",
+        "diameterAMm": 6.2,
+        "diameterBMm": 5.997602,
+        "surfaceA": "hole",
+        "surfaceB": "round",
+        "axisAngleDeg": 0.000006,
+        "axisOffsetMm": 0,
+        "axialOverlapMm": 40.000001,
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "point": [
+          0.000003,
+          0,
+          26
+        ],
+        "radialClearanceMm": 0.101199
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.3.coaxial",
+      "statement": "link (hole Ø6.2) and pin (round Ø5.997602) share an axis: angle 0.000004°, offset 0 mm, axial overlap 27 mm, radial clearance 0.101199 mm. Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "coaxial",
+        "a": "link",
+        "b": "pin",
+        "diameterAMm": 6.2,
+        "diameterBMm": 5.997602,
+        "surfaceA": "hole",
+        "surfaceB": "round",
+        "axisAngleDeg": 0.000004,
+        "axisOffsetMm": 0,
+        "axialOverlapMm": 27,
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "point": [
+          0.000002,
+          0,
+          26
+        ],
+        "radialClearanceMm": 0.101199
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.4.clearance",
+      "statement": "clevisBracket and link are 0.5 mm apart at the closest point in the evaluated assembly.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "clearance",
+        "a": "clevisBracket",
+        "b": "link",
+        "interference": false,
+        "minDistanceMm": 0.5
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.5.clearance",
+      "statement": "clevisBracket and pin are 0.099679 mm apart at the closest point in the evaluated assembly.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "clearance",
+        "a": "clevisBracket",
+        "b": "pin",
+        "interference": false,
+        "minDistanceMm": 0.099679
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.6.clearance",
+      "statement": "link and pin are 0.09968 mm apart at the closest point in the evaluated assembly.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "clearance",
+        "a": "link",
+        "b": "pin",
+        "interference": false,
+        "minDistanceMm": 0.09968
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "fit1Clearance",
+      "statement": "Derived relationship: pin.radius = clevisBracket.crossHole1Diameter / 2 - fit1Clearance. Param values give 0.1 mm; the mesh cylinders measure 0.101199 mm radial clearance. Editing the hole diameter regenerates pin.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 0.1,
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "fit2Clearance",
+      "statement": "Derived relationship: link.crossHole1Diameter = 2 * (pin.radius + fit2Clearance). Param values give 0.1 mm; the mesh cylinders measure 0.101199 mm radial clearance. link.crossHole1Diameter has no param of its own: editing clevisBracket.crossHole1Diameter (which pin.radius follows through fit1Clearance) regenerates the link bore.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 0.1,
+      "confidence": 1,
+      "resolution": "open"
+    }
+  ],
+  "unresolvedCount": 26
+}

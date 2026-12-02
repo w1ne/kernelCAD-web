@@ -2,22 +2,24 @@
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
 // src/kernel/backends/occt/booleanArguments.ts
 //
-// Boolean argument list for a cut body.
+// Boolean argument lists for a compound body.
 //
 // OCCT requires one boolean argument to be free of self-interference. A
 // compound whose solids touch or overlap (an imported 3MF plate with
 // standoffs on its top face, a multi-body mesh import) is self-interfering:
 // the exact cut then raises a warning, keeps valid topology, and silently
 // leaves some members uncut. Members of the same argument group may
-// interfere, so a compound body goes in as one argument per solid.
+// interfere, so a compound body goes in as one argument per solid. A fuse
+// has the same fault: the touching solids stay unmerged, and the fuzzy-glue
+// retry can then drop members of the compound.
 
 import type { getOC } from 'replicad';
 
-/** Append `body` to `args` for a cut: one entry per solid of a compound
+/** Append `body` to a boolean argument or tool list: one entry per solid of a compound
  *  made of two or more solids and nothing else, the shape itself otherwise
  *  (a plain solid, or a compound that also holds free shells, faces, edges
  *  or vertices). */
-export function appendCutBodyArguments(oc: ReturnType<typeof getOC>, args: unknown, body: unknown): void {
+export function appendSolidArguments(oc: ReturnType<typeof getOC>, args: unknown, body: unknown): void {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const o = oc as any;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

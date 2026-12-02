@@ -1,0 +1,1802 @@
+{
+  "facts": [
+    {
+      "id": "base.mesh-fallback",
+      "statement": "Part 'base' is its source facets (lib.fromSTL): the rebuilt feature tree is approximate: volume IoU 0.9975 (needs >= 0.98), max deviation 4.585 mm (needs <= 0.250 mm).",
+      "kind": "missing",
+      "evidence": {
+        "source": "mesh"
+      },
+      "confidence": 0,
+      "resolution": "open"
+    },
+    {
+      "id": "lid.units",
+      "statement": "[lid] OBJ carries no unit; coordinates were read as millimetres (bbox 80 x 60 x 4).",
+      "kind": "assumed",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": "mm",
+      "confidence": 0.5,
+      "resolution": "open"
+    },
+    {
+      "id": "lid.mesh.watertight",
+      "statement": "[lid] The mesh is closed and consistently oriented (1052 triangles).",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "watertight": true,
+        "openEdges": 0,
+        "nonManifoldEdges": 0
+      },
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "lid.frame.axis",
+      "statement": "[lid] Extrusion axis inferred as [0, 0, 1]: it explains 100.0 % of the surface as caps, walls or cross bores in 1 band(s).",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": [
+        0,
+        0,
+        1
+      ],
+      "confidence": 0.9999999999999968,
+      "resolution": "open"
+    },
+    {
+      "id": "lid_length",
+      "statement": "[lid] Profile size along X. Measured 80 mm, used as measured.",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 80,
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "lid_width",
+      "statement": "[lid] Profile size along Y. Measured 60 mm, used as measured.",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 60,
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "lid_thickness",
+      "statement": "[lid] Extrusion length of the profile. Measured 4 mm, used as measured.",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 4,
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "lid_holes1Diameter",
+      "statement": "[lid] Bore diameter of holes1. Measured 3.399 mm, snapped to 3.4 mm (grid 0.1).",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 3.4,
+      "confidence": 0.8642144853520985,
+      "resolution": "open"
+    },
+    {
+      "id": "lid.profile.snaps",
+      "statement": "[lid] 12 literal coordinate(s) (profile corners, arc centres, bore positions, origin) were snapped to a round grid within 0.01 mm.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": [
+        {
+          "what": "band0.loop1.diameter",
+          "measured": 3.398642,
+          "value": 3.4
+        },
+        {
+          "what": "band0.loop1.cx",
+          "measured": 5.000009,
+          "value": 5
+        },
+        {
+          "what": "band0.loop1.cy",
+          "measured": 5.000009,
+          "value": 5
+        },
+        {
+          "what": "band0.loop2.diameter",
+          "measured": 3.398642,
+          "value": 3.4
+        },
+        {
+          "what": "band0.loop2.cx",
+          "measured": 5.000009,
+          "value": 5
+        },
+        {
+          "what": "band0.loop2.cy",
+          "measured": 55.000009,
+          "value": 55
+        },
+        {
+          "what": "band0.loop3.diameter",
+          "measured": 3.398642,
+          "value": 3.4
+        },
+        {
+          "what": "band0.loop3.cx",
+          "measured": 75.000009,
+          "value": 75
+        },
+        {
+          "what": "band0.loop3.cy",
+          "measured": 5.000009,
+          "value": 5
+        },
+        {
+          "what": "band0.loop4.diameter",
+          "measured": 3.398642,
+          "value": 3.4
+        },
+        {
+          "what": "band0.loop4.cx",
+          "measured": 75.000009,
+          "value": 75
+        },
+        {
+          "what": "band0.loop4.cy",
+          "measured": 55.000009,
+          "value": 55
+        }
+      ],
+      "confidence": 0.8642144853520985,
+      "resolution": "open"
+    },
+    {
+      "id": "lid.holes1.kind",
+      "statement": "[lid] holes1: 4 through hole(s), Ø3.4 mm — classified from which bore ends open to air.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": "through",
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "lid.entry.1",
+      "statement": "[lid] hole at (5, 5): both ends are open and equal in size, so the drilling side is not recoverable from geometry; drilled from the +Z (top) face.",
+      "kind": "assumed",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": "hole at (5, 5)",
+      "confidence": 0.5,
+      "resolution": "open"
+    },
+    {
+      "id": "lid.entry.2",
+      "statement": "[lid] hole at (75, 5): both ends are open and equal in size, so the drilling side is not recoverable from geometry; drilled from the +Z (top) face.",
+      "kind": "assumed",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": "hole at (75, 5)",
+      "confidence": 0.5,
+      "resolution": "open"
+    },
+    {
+      "id": "lid.entry.3",
+      "statement": "[lid] hole at (5, 55): both ends are open and equal in size, so the drilling side is not recoverable from geometry; drilled from the +Z (top) face.",
+      "kind": "assumed",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": "hole at (5, 55)",
+      "confidence": 0.5,
+      "resolution": "open"
+    },
+    {
+      "id": "lid.entry.4",
+      "statement": "[lid] hole at (75, 55): both ends are open and equal in size, so the drilling side is not recoverable from geometry; drilled from the +Z (top) face.",
+      "kind": "assumed",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": "hole at (75, 55)",
+      "confidence": 0.5,
+      "resolution": "open"
+    },
+    {
+      "id": "screw1.units",
+      "statement": "[screw1] OBJ carries no unit; coordinates were read as millimetres (bbox 6 x 6 x 22).",
+      "kind": "assumed",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": "mm",
+      "confidence": 0.5,
+      "resolution": "open"
+    },
+    {
+      "id": "screw1.mesh.watertight",
+      "statement": "[screw1] The mesh is closed and consistently oriented (508 triangles).",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "watertight": true,
+        "openEdges": 0,
+        "nonManifoldEdges": 0
+      },
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "screw1.frame.axis",
+      "statement": "[screw1] Extrusion axis inferred as [0, 0, 1]: it explains 97.9 % of the surface as caps, walls or cross bores in 2 band(s).",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": [
+        0,
+        0,
+        1
+      ],
+      "confidence": 0.9791616279930662,
+      "resolution": "open"
+    },
+    {
+      "id": "screw1.step1Radius",
+      "statement": "[screw1] Outer radius of turned step 1 (from the base). Measured 1.499 mm, snapped to 1.5 mm (grid 0.5). Driven by fit3Clearance in the assembly; it has no param of its own.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 1.5,
+      "confidence": 0.9157555179745804,
+      "resolution": "open"
+    },
+    {
+      "id": "screw1_step1Height",
+      "statement": "[screw1] Axial height of turned step 1. Measured 20 mm, used as measured.",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 20,
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "screw1_step2Radius",
+      "statement": "[screw1] Outer radius of turned step 2 (from the base). Measured 2.998 mm, snapped to 3 mm (grid 1).",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 3,
+      "confidence": 0.8314904753769383,
+      "resolution": "open"
+    },
+    {
+      "id": "screw1_step2Height",
+      "statement": "[screw1] Axial height of turned step 2. Measured 2 mm, used as measured.",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 2,
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "screw1.profile.snaps",
+      "statement": "[screw1] 7 literal coordinate(s) (profile corners, arc centres, bore positions, origin) were snapped to a round grid within 0.01 mm.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": [
+        {
+          "what": "origin.y",
+          "measured": -39.700497,
+          "value": -39.7
+        },
+        {
+          "what": "band0.loop0.diameter",
+          "measured": 2.998315,
+          "value": 3
+        },
+        {
+          "what": "band0.loop0.cx",
+          "measured": -0.000033,
+          "value": 0
+        },
+        {
+          "what": "band0.loop0.cy",
+          "measured": -0.000497,
+          "value": 0
+        },
+        {
+          "what": "band1.loop0.diameter",
+          "measured": 5.99663,
+          "value": 6
+        },
+        {
+          "what": "band1.loop0.cx",
+          "measured": -0.000033,
+          "value": 0
+        },
+        {
+          "what": "band1.loop0.cy",
+          "measured": -0.000497,
+          "value": 0
+        }
+      ],
+      "confidence": 0.6629809507538766,
+      "resolution": "open"
+    },
+    {
+      "id": "screw2.units",
+      "statement": "[screw2] OBJ carries no unit; coordinates were read as millimetres (bbox 6 x 6 x 22).",
+      "kind": "assumed",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": "mm",
+      "confidence": 0.5,
+      "resolution": "open"
+    },
+    {
+      "id": "screw2.mesh.watertight",
+      "statement": "[screw2] The mesh is closed and consistently oriented (508 triangles).",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "watertight": true,
+        "openEdges": 0,
+        "nonManifoldEdges": 0
+      },
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "screw2.frame.axis",
+      "statement": "[screw2] Extrusion axis inferred as [0, 0, 1]: it explains 97.9 % of the surface as caps, walls or cross bores in 2 band(s).",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": [
+        0,
+        0,
+        1
+      ],
+      "confidence": 0.9791616279930662,
+      "resolution": "open"
+    },
+    {
+      "id": "screw2.step1Radius",
+      "statement": "[screw2] Outer radius of turned step 1 (from the base). Measured 1.499 mm, snapped to 1.5 mm (grid 0.5). Driven by fit1Clearance in the assembly; it has no param of its own.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 1.5,
+      "confidence": 0.9400478411411664,
+      "resolution": "open"
+    },
+    {
+      "id": "screw2_step1Height",
+      "statement": "[screw2] Axial height of turned step 1. Measured 20 mm, used as measured.",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 20,
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "screw2_step2Radius",
+      "statement": "[screw2] Outer radius of turned step 2 (from the base). Measured 2.999 mm, snapped to 3 mm (grid 1).",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 3,
+      "confidence": 0.8800751183773095,
+      "resolution": "open"
+    },
+    {
+      "id": "screw2_step2Height",
+      "statement": "[screw2] Axial height of turned step 2. Measured 2 mm, used as measured.",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 2,
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "screw2.profile.snaps",
+      "statement": "[screw2] 6 literal coordinate(s) (profile corners, arc centres, bore positions, origin) were snapped to a round grid within 0.01 mm.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": [
+        {
+          "what": "band0.loop0.diameter",
+          "measured": 2.998801,
+          "value": 3
+        },
+        {
+          "what": "band0.loop0.cx",
+          "measured": 0.000221,
+          "value": 0
+        },
+        {
+          "what": "band0.loop0.cy",
+          "measured": -0.000346,
+          "value": 0
+        },
+        {
+          "what": "band1.loop0.diameter",
+          "measured": 5.997602,
+          "value": 6
+        },
+        {
+          "what": "band1.loop0.cx",
+          "measured": 0.000221,
+          "value": 0
+        },
+        {
+          "what": "band1.loop0.cy",
+          "measured": -0.000346,
+          "value": 0
+        }
+      ],
+      "confidence": 0.7601502367546189,
+      "resolution": "open"
+    },
+    {
+      "id": "screw3.units",
+      "statement": "[screw3] OBJ carries no unit; coordinates were read as millimetres (bbox 6 x 6 x 22).",
+      "kind": "assumed",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": "mm",
+      "confidence": 0.5,
+      "resolution": "open"
+    },
+    {
+      "id": "screw3.mesh.watertight",
+      "statement": "[screw3] The mesh is closed and consistently oriented (508 triangles).",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "watertight": true,
+        "openEdges": 0,
+        "nonManifoldEdges": 0
+      },
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "screw3.frame.axis",
+      "statement": "[screw3] Extrusion axis inferred as [0, 0, 1]: it explains 97.9 % of the surface as caps, walls or cross bores in 2 band(s).",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": [
+        0,
+        0,
+        1
+      ],
+      "confidence": 0.9791616279930662,
+      "resolution": "open"
+    },
+    {
+      "id": "screw3.step1Radius",
+      "statement": "[screw3] Outer radius of turned step 1 (from the base). Measured 1.499 mm, snapped to 1.5 mm (grid 0.5). Driven by fit2Clearance in the assembly; it has no param of its own.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 1.5,
+      "confidence": 0.9400478411411664,
+      "resolution": "open"
+    },
+    {
+      "id": "screw3_step1Height",
+      "statement": "[screw3] Axial height of turned step 1. Measured 20 mm, used as measured.",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 20,
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "screw3_step2Radius",
+      "statement": "[screw3] Outer radius of turned step 2 (from the base). Measured 2.999 mm, snapped to 3 mm (grid 1).",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 3,
+      "confidence": 0.8800751183773095,
+      "resolution": "open"
+    },
+    {
+      "id": "screw3_step2Height",
+      "statement": "[screw3] Axial height of turned step 2. Measured 2 mm, used as measured.",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 2,
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "screw3.profile.snaps",
+      "statement": "[screw3] 6 literal coordinate(s) (profile corners, arc centres, bore positions, origin) were snapped to a round grid within 0.01 mm.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": [
+        {
+          "what": "band0.loop0.diameter",
+          "measured": 2.998801,
+          "value": 3
+        },
+        {
+          "what": "band0.loop0.cx",
+          "measured": -0.000221,
+          "value": 0
+        },
+        {
+          "what": "band0.loop0.cy",
+          "measured": 0.000346,
+          "value": 0
+        },
+        {
+          "what": "band1.loop0.diameter",
+          "measured": 5.997602,
+          "value": 6
+        },
+        {
+          "what": "band1.loop0.cx",
+          "measured": -0.000221,
+          "value": 0
+        },
+        {
+          "what": "band1.loop0.cy",
+          "measured": 0.000346,
+          "value": 0
+        }
+      ],
+      "confidence": 0.7601502367546189,
+      "resolution": "open"
+    },
+    {
+      "id": "screw4.units",
+      "statement": "[screw4] OBJ carries no unit; coordinates were read as millimetres (bbox 6 x 6 x 22).",
+      "kind": "assumed",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": "mm",
+      "confidence": 0.5,
+      "resolution": "open"
+    },
+    {
+      "id": "screw4.mesh.watertight",
+      "statement": "[screw4] The mesh is closed and consistently oriented (508 triangles).",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "watertight": true,
+        "openEdges": 0,
+        "nonManifoldEdges": 0
+      },
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "screw4.frame.axis",
+      "statement": "[screw4] Extrusion axis inferred as [0, 0, 1]: it explains 97.9 % of the surface as caps, walls or cross bores in 2 band(s).",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": [
+        0,
+        0,
+        1
+      ],
+      "confidence": 0.9791616279930662,
+      "resolution": "open"
+    },
+    {
+      "id": "screw4.step1Radius",
+      "statement": "[screw4] Outer radius of turned step 1 (from the base). Measured 1.499 mm, snapped to 1.5 mm (grid 0.5). Driven by fit4Clearance in the assembly; it has no param of its own.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 1.5,
+      "confidence": 0.9157555179745804,
+      "resolution": "open"
+    },
+    {
+      "id": "screw4_step1Height",
+      "statement": "[screw4] Axial height of turned step 1. Measured 20 mm, used as measured.",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 20,
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "screw4_step2Radius",
+      "statement": "[screw4] Outer radius of turned step 2 (from the base). Measured 2.998 mm, snapped to 3 mm (grid 1).",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 3,
+      "confidence": 0.8314904753769827,
+      "resolution": "open"
+    },
+    {
+      "id": "screw4_step2Height",
+      "statement": "[screw4] Axial height of turned step 2. Measured 2 mm, used as measured.",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 2,
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "screw4.profile.snaps",
+      "statement": "[screw4] 7 literal coordinate(s) (profile corners, arc centres, bore positions, origin) were snapped to a round grid within 0.01 mm.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": [
+        {
+          "what": "origin.y",
+          "measured": 39.700497,
+          "value": 39.7
+        },
+        {
+          "what": "band0.loop0.diameter",
+          "measured": 2.998315,
+          "value": 3
+        },
+        {
+          "what": "band0.loop0.cx",
+          "measured": 0.000033,
+          "value": 0
+        },
+        {
+          "what": "band0.loop0.cy",
+          "measured": 0.000497,
+          "value": 0
+        },
+        {
+          "what": "band1.loop0.diameter",
+          "measured": 5.99663,
+          "value": 6
+        },
+        {
+          "what": "band1.loop0.cx",
+          "measured": 0.000033,
+          "value": 0
+        },
+        {
+          "what": "band1.loop0.cy",
+          "measured": 0.000497,
+          "value": 0
+        }
+      ],
+      "confidence": 0.6629809507539655,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.1.coaxial",
+      "statement": "base (hole Ø3.400001) and lid (hole Ø3.400001) share an axis: angle 0°, offset 0 mm, axial overlap 0 mm. Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "coaxial",
+        "a": "base",
+        "b": "lid",
+        "diameterAMm": 3.400001,
+        "diameterBMm": 3.400001,
+        "surfaceA": "hole",
+        "surfaceB": "hole",
+        "axisAngleDeg": 0,
+        "axisOffsetMm": 0,
+        "axialOverlapMm": 0,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "point": [
+          35,
+          25,
+          0
+        ]
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.2.coaxial",
+      "statement": "base (hole Ø3.400001) and lid (hole Ø3.400001) share an axis: angle 0°, offset 0 mm, axial overlap 0 mm. Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "coaxial",
+        "a": "base",
+        "b": "lid",
+        "diameterAMm": 3.400001,
+        "diameterBMm": 3.400001,
+        "surfaceA": "hole",
+        "surfaceB": "hole",
+        "axisAngleDeg": 0,
+        "axisOffsetMm": 0,
+        "axialOverlapMm": 0,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "point": [
+          -35,
+          25,
+          0
+        ]
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.3.coaxial",
+      "statement": "base (hole Ø3.400001) and lid (hole Ø3.400001) share an axis: angle 0°, offset 0 mm, axial overlap 0 mm. Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "coaxial",
+        "a": "base",
+        "b": "lid",
+        "diameterAMm": 3.400001,
+        "diameterBMm": 3.400001,
+        "surfaceA": "hole",
+        "surfaceB": "hole",
+        "axisAngleDeg": 0,
+        "axisOffsetMm": 0,
+        "axialOverlapMm": 0,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "point": [
+          -35,
+          -25,
+          0
+        ]
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.4.coaxial",
+      "statement": "base (hole Ø3.4) and lid (hole Ø3.400001) share an axis: angle 0°, offset 0 mm, axial overlap 0 mm. Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "coaxial",
+        "a": "base",
+        "b": "lid",
+        "diameterAMm": 3.4,
+        "diameterBMm": 3.400001,
+        "surfaceA": "hole",
+        "surfaceB": "hole",
+        "axisAngleDeg": 0,
+        "axisOffsetMm": 0,
+        "axialOverlapMm": 0,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "point": [
+          35,
+          -25,
+          0
+        ]
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.5.planar-contact",
+      "statement": "base and lid have opposite-facing planar faces 0 mm apart (normal [0, 0, 1]), footprint overlap 4800 mm². Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "planar-contact",
+        "a": "base",
+        "b": "lid",
+        "normalA": [
+          0,
+          0,
+          1
+        ],
+        "gapMm": 0,
+        "footprintOverlapMm2": 4800
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.6.coaxial",
+      "statement": "base (hole Ø3.400001) and screw1 (round Ø5.999999) share an axis: angle 0°, offset 0 mm, axial overlap 0 mm. Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "coaxial",
+        "a": "base",
+        "b": "screw1",
+        "diameterAMm": 3.400001,
+        "diameterBMm": 5.999999,
+        "surfaceA": "hole",
+        "surfaceB": "round",
+        "axisAngleDeg": 0,
+        "axisOffsetMm": 0,
+        "axialOverlapMm": 0,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "point": [
+          -35,
+          -25,
+          0
+        ]
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.7.coaxial",
+      "statement": "base (hole Ø3.400001) and screw1 (round Ø2.998316) share an axis: angle 0°, offset 0 mm, axial overlap 16 mm, radial clearance 0.200842 mm. Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "coaxial",
+        "a": "base",
+        "b": "screw1",
+        "diameterAMm": 3.400001,
+        "diameterBMm": 2.998316,
+        "surfaceA": "hole",
+        "surfaceB": "round",
+        "axisAngleDeg": 0,
+        "axisOffsetMm": 0,
+        "axialOverlapMm": 16,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "point": [
+          -35,
+          -25,
+          0
+        ],
+        "radialClearanceMm": 0.200842
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.8.coaxial",
+      "statement": "base (hole Ø3.400001) and screw2 (round Ø5.999999) share an axis: angle 0°, offset 0 mm, axial overlap 0 mm. Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "coaxial",
+        "a": "base",
+        "b": "screw2",
+        "diameterAMm": 3.400001,
+        "diameterBMm": 5.999999,
+        "surfaceA": "hole",
+        "surfaceB": "round",
+        "axisAngleDeg": 0,
+        "axisOffsetMm": 0,
+        "axialOverlapMm": 0,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "point": [
+          -35,
+          25,
+          0
+        ]
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.9.coaxial",
+      "statement": "base (hole Ø3.400001) and screw2 (round Ø2.9988) share an axis: angle 0°, offset 0 mm, axial overlap 16 mm, radial clearance 0.2006 mm. Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "coaxial",
+        "a": "base",
+        "b": "screw2",
+        "diameterAMm": 3.400001,
+        "diameterBMm": 2.9988,
+        "surfaceA": "hole",
+        "surfaceB": "round",
+        "axisAngleDeg": 0,
+        "axisOffsetMm": 0,
+        "axialOverlapMm": 16,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "point": [
+          -35,
+          25,
+          0
+        ],
+        "radialClearanceMm": 0.2006
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.10.coaxial",
+      "statement": "base (hole Ø3.4) and screw3 (round Ø5.999999) share an axis: angle 0°, offset 0 mm, axial overlap 0 mm. Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "coaxial",
+        "a": "base",
+        "b": "screw3",
+        "diameterAMm": 3.4,
+        "diameterBMm": 5.999999,
+        "surfaceA": "hole",
+        "surfaceB": "round",
+        "axisAngleDeg": 0,
+        "axisOffsetMm": 0,
+        "axialOverlapMm": 0,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "point": [
+          35,
+          -25,
+          0
+        ]
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.11.coaxial",
+      "statement": "base (hole Ø3.4) and screw3 (round Ø2.9988) share an axis: angle 0°, offset 0 mm, axial overlap 16 mm, radial clearance 0.2006 mm. Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "coaxial",
+        "a": "base",
+        "b": "screw3",
+        "diameterAMm": 3.4,
+        "diameterBMm": 2.9988,
+        "surfaceA": "hole",
+        "surfaceB": "round",
+        "axisAngleDeg": 0,
+        "axisOffsetMm": 0,
+        "axialOverlapMm": 16,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "point": [
+          35,
+          -25,
+          0
+        ],
+        "radialClearanceMm": 0.2006
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.12.coaxial",
+      "statement": "base (hole Ø3.400001) and screw4 (round Ø5.999999) share an axis: angle 0°, offset 0 mm, axial overlap 0 mm. Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "coaxial",
+        "a": "base",
+        "b": "screw4",
+        "diameterAMm": 3.400001,
+        "diameterBMm": 5.999999,
+        "surfaceA": "hole",
+        "surfaceB": "round",
+        "axisAngleDeg": 0,
+        "axisOffsetMm": 0,
+        "axialOverlapMm": 0,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "point": [
+          35,
+          25,
+          0
+        ]
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.13.coaxial",
+      "statement": "base (hole Ø3.400001) and screw4 (round Ø2.998316) share an axis: angle 0°, offset 0 mm, axial overlap 16 mm, radial clearance 0.200842 mm. Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "coaxial",
+        "a": "base",
+        "b": "screw4",
+        "diameterAMm": 3.400001,
+        "diameterBMm": 2.998316,
+        "surfaceA": "hole",
+        "surfaceB": "round",
+        "axisAngleDeg": 0,
+        "axisOffsetMm": 0,
+        "axialOverlapMm": 16,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "point": [
+          35,
+          25,
+          0
+        ],
+        "radialClearanceMm": 0.200842
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.14.coaxial",
+      "statement": "lid (hole Ø3.400001) and screw1 (round Ø5.999999) share an axis: angle 0°, offset 0 mm, axial overlap 0 mm. Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "coaxial",
+        "a": "lid",
+        "b": "screw1",
+        "diameterAMm": 3.400001,
+        "diameterBMm": 5.999999,
+        "surfaceA": "hole",
+        "surfaceB": "round",
+        "axisAngleDeg": 0,
+        "axisOffsetMm": 0,
+        "axialOverlapMm": 0,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "point": [
+          -35,
+          -25,
+          0
+        ]
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.15.coaxial",
+      "statement": "lid (hole Ø3.400001) and screw1 (round Ø2.998316) share an axis: angle 0°, offset 0 mm, axial overlap 4 mm, radial clearance 0.200842 mm. Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "coaxial",
+        "a": "lid",
+        "b": "screw1",
+        "diameterAMm": 3.400001,
+        "diameterBMm": 2.998316,
+        "surfaceA": "hole",
+        "surfaceB": "round",
+        "axisAngleDeg": 0,
+        "axisOffsetMm": 0,
+        "axialOverlapMm": 4,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "point": [
+          -35,
+          -25,
+          0
+        ],
+        "radialClearanceMm": 0.200842
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.16.planar-contact",
+      "statement": "lid and screw1 have opposite-facing planar faces 0 mm apart (normal [0, 0, 1]), footprint overlap 36 mm². Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "planar-contact",
+        "a": "lid",
+        "b": "screw1",
+        "normalA": [
+          0,
+          0,
+          1
+        ],
+        "gapMm": 0,
+        "footprintOverlapMm2": 36
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.17.coaxial",
+      "statement": "lid (hole Ø3.400001) and screw2 (round Ø5.999999) share an axis: angle 0°, offset 0 mm, axial overlap 0 mm. Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "coaxial",
+        "a": "lid",
+        "b": "screw2",
+        "diameterAMm": 3.400001,
+        "diameterBMm": 5.999999,
+        "surfaceA": "hole",
+        "surfaceB": "round",
+        "axisAngleDeg": 0,
+        "axisOffsetMm": 0,
+        "axialOverlapMm": 0,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "point": [
+          -35,
+          25,
+          0
+        ]
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.18.coaxial",
+      "statement": "lid (hole Ø3.400001) and screw2 (round Ø2.9988) share an axis: angle 0°, offset 0 mm, axial overlap 4 mm, radial clearance 0.2006 mm. Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "coaxial",
+        "a": "lid",
+        "b": "screw2",
+        "diameterAMm": 3.400001,
+        "diameterBMm": 2.9988,
+        "surfaceA": "hole",
+        "surfaceB": "round",
+        "axisAngleDeg": 0,
+        "axisOffsetMm": 0,
+        "axialOverlapMm": 4,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "point": [
+          -35,
+          25,
+          0
+        ],
+        "radialClearanceMm": 0.2006
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.19.planar-contact",
+      "statement": "lid and screw2 have opposite-facing planar faces 0 mm apart (normal [0, 0, 1]), footprint overlap 36 mm². Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "planar-contact",
+        "a": "lid",
+        "b": "screw2",
+        "normalA": [
+          0,
+          0,
+          1
+        ],
+        "gapMm": 0,
+        "footprintOverlapMm2": 36
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.20.coaxial",
+      "statement": "lid (hole Ø3.400001) and screw3 (round Ø5.999999) share an axis: angle 0°, offset 0 mm, axial overlap 0 mm. Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "coaxial",
+        "a": "lid",
+        "b": "screw3",
+        "diameterAMm": 3.400001,
+        "diameterBMm": 5.999999,
+        "surfaceA": "hole",
+        "surfaceB": "round",
+        "axisAngleDeg": 0,
+        "axisOffsetMm": 0,
+        "axialOverlapMm": 0,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "point": [
+          35,
+          -25,
+          0
+        ]
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.21.coaxial",
+      "statement": "lid (hole Ø3.400001) and screw3 (round Ø2.9988) share an axis: angle 0°, offset 0 mm, axial overlap 4 mm, radial clearance 0.2006 mm. Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "coaxial",
+        "a": "lid",
+        "b": "screw3",
+        "diameterAMm": 3.400001,
+        "diameterBMm": 2.9988,
+        "surfaceA": "hole",
+        "surfaceB": "round",
+        "axisAngleDeg": 0,
+        "axisOffsetMm": 0,
+        "axialOverlapMm": 4,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "point": [
+          35,
+          -25,
+          0
+        ],
+        "radialClearanceMm": 0.2006
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.22.planar-contact",
+      "statement": "lid and screw3 have opposite-facing planar faces 0 mm apart (normal [0, 0, 1]), footprint overlap 36 mm². Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "planar-contact",
+        "a": "lid",
+        "b": "screw3",
+        "normalA": [
+          0,
+          0,
+          1
+        ],
+        "gapMm": 0,
+        "footprintOverlapMm2": 36
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.23.coaxial",
+      "statement": "lid (hole Ø3.400001) and screw4 (round Ø5.999999) share an axis: angle 0°, offset 0 mm, axial overlap 0 mm. Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "coaxial",
+        "a": "lid",
+        "b": "screw4",
+        "diameterAMm": 3.400001,
+        "diameterBMm": 5.999999,
+        "surfaceA": "hole",
+        "surfaceB": "round",
+        "axisAngleDeg": 0,
+        "axisOffsetMm": 0,
+        "axialOverlapMm": 0,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "point": [
+          35,
+          25,
+          0
+        ]
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.24.coaxial",
+      "statement": "lid (hole Ø3.400001) and screw4 (round Ø2.998316) share an axis: angle 0°, offset 0 mm, axial overlap 4 mm, radial clearance 0.200842 mm. Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "coaxial",
+        "a": "lid",
+        "b": "screw4",
+        "diameterAMm": 3.400001,
+        "diameterBMm": 2.998316,
+        "surfaceA": "hole",
+        "surfaceB": "round",
+        "axisAngleDeg": 0,
+        "axisOffsetMm": 0,
+        "axialOverlapMm": 4,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "point": [
+          35,
+          25,
+          0
+        ],
+        "radialClearanceMm": 0.200842
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.25.planar-contact",
+      "statement": "lid and screw4 have opposite-facing planar faces 0 mm apart (normal [0, 0, 1]), footprint overlap 36 mm². Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "planar-contact",
+        "a": "lid",
+        "b": "screw4",
+        "normalA": [
+          0,
+          0,
+          1
+        ],
+        "gapMm": 0,
+        "footprintOverlapMm2": 36
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.26.clearance",
+      "statement": "base and lid are 0 mm apart at the closest point in the evaluated assembly.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "clearance",
+        "a": "base",
+        "b": "lid",
+        "interference": false,
+        "minDistanceMm": 0
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.27.clearance",
+      "statement": "base and screw1 are 0.197453 mm apart at the closest point in the evaluated assembly.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "clearance",
+        "a": "base",
+        "b": "screw1",
+        "interference": false,
+        "minDistanceMm": 0.197453
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.28.clearance",
+      "statement": "base and screw2 are 0.197542 mm apart at the closest point in the evaluated assembly.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "clearance",
+        "a": "base",
+        "b": "screw2",
+        "interference": false,
+        "minDistanceMm": 0.197542
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.29.clearance",
+      "statement": "base and screw3 are 0.197542 mm apart at the closest point in the evaluated assembly.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "clearance",
+        "a": "base",
+        "b": "screw3",
+        "interference": false,
+        "minDistanceMm": 0.197542
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.30.clearance",
+      "statement": "base and screw4 are 0.197453 mm apart at the closest point in the evaluated assembly.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "clearance",
+        "a": "base",
+        "b": "screw4",
+        "interference": false,
+        "minDistanceMm": 0.197453
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.31.clearance",
+      "statement": "lid and screw1 are 0 mm apart at the closest point in the evaluated assembly.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "clearance",
+        "a": "lid",
+        "b": "screw1",
+        "interference": false,
+        "minDistanceMm": 0
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.32.clearance",
+      "statement": "lid and screw2 are 0 mm apart at the closest point in the evaluated assembly.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "clearance",
+        "a": "lid",
+        "b": "screw2",
+        "interference": false,
+        "minDistanceMm": 0
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.33.clearance",
+      "statement": "lid and screw3 are 0 mm apart at the closest point in the evaluated assembly.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "clearance",
+        "a": "lid",
+        "b": "screw3",
+        "interference": false,
+        "minDistanceMm": 0
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.34.clearance",
+      "statement": "lid and screw4 are 0 mm apart at the closest point in the evaluated assembly.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "clearance",
+        "a": "lid",
+        "b": "screw4",
+        "interference": false,
+        "minDistanceMm": 0
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.35.clearance",
+      "statement": "screw1 and screw2 are 44.000006 mm apart at the closest point in the evaluated assembly.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "clearance",
+        "a": "screw1",
+        "b": "screw2",
+        "interference": false,
+        "minDistanceMm": 44.000006
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.36.clearance",
+      "statement": "screw1 and screw3 are 63.999715 mm apart at the closest point in the evaluated assembly.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "clearance",
+        "a": "screw1",
+        "b": "screw3",
+        "interference": false,
+        "minDistanceMm": 63.999715
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.37.clearance",
+      "statement": "screw1 and screw4 are 80.022309 mm apart at the closest point in the evaluated assembly.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "clearance",
+        "a": "screw1",
+        "b": "screw4",
+        "interference": false,
+        "minDistanceMm": 80.022309
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.38.clearance",
+      "statement": "screw2 and screw3 are 80.023739 mm apart at the closest point in the evaluated assembly.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "clearance",
+        "a": "screw2",
+        "b": "screw3",
+        "interference": false,
+        "minDistanceMm": 80.023739
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.39.clearance",
+      "statement": "screw2 and screw4 are 63.999715 mm apart at the closest point in the evaluated assembly.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "clearance",
+        "a": "screw2",
+        "b": "screw4",
+        "interference": false,
+        "minDistanceMm": 63.999715
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.40.clearance",
+      "statement": "screw3 and screw4 are 44.000006 mm apart at the closest point in the evaluated assembly.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "clearance",
+        "a": "screw3",
+        "b": "screw4",
+        "interference": false,
+        "minDistanceMm": 44.000006
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "fit1Clearance",
+      "statement": "Derived relationship: screw2.step1Radius = lid.holes1Diameter / 2 - fit1Clearance. Param values give 0.2 mm; the mesh cylinders measure 0.2006 mm radial clearance. Editing the hole diameter regenerates screw2.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 0.2,
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "fit2Clearance",
+      "statement": "Derived relationship: screw3.step1Radius = lid.holes1Diameter / 2 - fit2Clearance. Param values give 0.2 mm; the mesh cylinders measure 0.2006 mm radial clearance. Editing the hole diameter regenerates screw3.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 0.2,
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "fit3Clearance",
+      "statement": "Derived relationship: screw1.step1Radius = lid.holes1Diameter / 2 - fit3Clearance. Param values give 0.2 mm; the mesh cylinders measure 0.200842 mm radial clearance. Editing the hole diameter regenerates screw1.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 0.2,
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "fit4Clearance",
+      "statement": "Derived relationship: screw4.step1Radius = lid.holes1Diameter / 2 - fit4Clearance. Param values give 0.2 mm; the mesh cylinders measure 0.200842 mm radial clearance. Editing the hole diameter regenerates screw4.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 0.2,
+      "confidence": 1,
+      "resolution": "open"
+    }
+  ],
+  "unresolvedCount": 74
+}

@@ -1,0 +1,469 @@
+{
+  "facts": [
+    {
+      "id": "housing.units",
+      "statement": "[housing] OBJ carries no unit; coordinates were read as millimetres (bbox 70 x 40 x 25).",
+      "kind": "assumed",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": "mm",
+      "confidence": 0.5,
+      "resolution": "open"
+    },
+    {
+      "id": "housing.mesh.watertight",
+      "statement": "[housing] The mesh is closed and consistently oriented (532 triangles).",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "watertight": true,
+        "openEdges": 0,
+        "nonManifoldEdges": 0
+      },
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "housing.frame.axis",
+      "statement": "[housing] Extrusion axis inferred as [0, 0, 1]: it explains 100.0 % of the surface as caps, walls or cross bores in 1 band(s).",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": [
+        0,
+        0,
+        1
+      ],
+      "confidence": 0.9999999999999991,
+      "resolution": "open"
+    },
+    {
+      "id": "housing_length",
+      "statement": "[housing] Profile size along X. Measured 70 mm, used as measured.",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 70,
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "housing_width",
+      "statement": "[housing] Profile size along Y. Measured 40 mm, used as measured.",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 40,
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "housing_height",
+      "statement": "[housing] Extrusion length of the profile. Measured 25 mm, used as measured.",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 25,
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "housing_hole1Diameter",
+      "statement": "[housing] Bore diameter of hole1. Measured 9.996 mm, snapped to 10 mm (grid 1).",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 10,
+      "confidence": 0.6005143368643431,
+      "resolution": "open"
+    },
+    {
+      "id": "housing_hole2Diameter",
+      "statement": "[housing] Bore diameter of hole2. Measured 4.998 mm, snapped to 5 mm (grid 1).",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 5,
+      "confidence": 0.8002407569004824,
+      "resolution": "open"
+    },
+    {
+      "id": "housing.profile.snaps",
+      "statement": "[housing] 6 literal coordinate(s) (profile corners, arc centres, bore positions, origin) were snapped to a round grid within 0.01 mm.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": [
+        {
+          "what": "band0.loop1.diameter",
+          "measured": 9.996005,
+          "value": 10
+        },
+        {
+          "what": "band0.loop1.cx",
+          "measured": 20.000026,
+          "value": 20
+        },
+        {
+          "what": "band0.loop1.cy",
+          "measured": 20.000026,
+          "value": 20
+        },
+        {
+          "what": "band0.loop2.diameter",
+          "measured": 4.998002,
+          "value": 5
+        },
+        {
+          "what": "band0.loop2.cx",
+          "measured": 50.000013,
+          "value": 50
+        },
+        {
+          "what": "band0.loop2.cy",
+          "measured": 20.000013,
+          "value": 20
+        }
+      ],
+      "confidence": 0.6005143368643431,
+      "resolution": "open"
+    },
+    {
+      "id": "housing.hole1.kind",
+      "statement": "[housing] hole1: 1 through hole(s), Ø10 mm — classified from which bore ends open to air.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": "through",
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "housing.hole2.kind",
+      "statement": "[housing] hole2: 1 through hole(s), Ø5 mm — classified from which bore ends open to air.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": "through",
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "housing.entry.1",
+      "statement": "[housing] hole at (20, 20): both ends are open and equal in size, so the drilling side is not recoverable from geometry; drilled from the +Z (top) face.",
+      "kind": "assumed",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": "hole at (20, 20)",
+      "confidence": 0.5,
+      "resolution": "open"
+    },
+    {
+      "id": "housing.entry.2",
+      "statement": "[housing] hole at (50, 20): both ends are open and equal in size, so the drilling side is not recoverable from geometry; drilled from the +Z (top) face.",
+      "kind": "assumed",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": "hole at (50, 20)",
+      "confidence": 0.5,
+      "resolution": "open"
+    },
+    {
+      "id": "knob.units",
+      "statement": "[knob] OBJ carries no unit; coordinates were read as millimetres (bbox 16 x 16 x 29).",
+      "kind": "assumed",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": "mm",
+      "confidence": 0.5,
+      "resolution": "open"
+    },
+    {
+      "id": "knob.mesh.watertight",
+      "statement": "[knob] The mesh is closed and consistently oriented (508 triangles).",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "watertight": true,
+        "openEdges": 0,
+        "nonManifoldEdges": 0
+      },
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "knob.frame.axis",
+      "statement": "[knob] Extrusion axis inferred as [0, 0, 1]: it explains 100.0 % of the surface as caps, walls or cross bores in 2 band(s).",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": [
+        0,
+        0,
+        1
+      ],
+      "confidence": 0.9999999999999993,
+      "resolution": "open"
+    },
+    {
+      "id": "knob.step1Radius",
+      "statement": "[knob] Outer radius of turned step 1 (from the base). Measured 4.897 mm, snapped to 4.9 mm (grid 0.1). Driven by fit1Clearance in the assembly; it has no param of its own.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 4.9,
+      "confidence": 0.7248478741004085,
+      "resolution": "open"
+    },
+    {
+      "id": "knob_step1Height",
+      "statement": "[knob] Axial height of turned step 1. Measured 25 mm, used as measured.",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 25,
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "knob_step2Radius",
+      "statement": "[knob] Outer radius of turned step 2 (from the base). Measured 7.997 mm, snapped to 8 mm (grid 1).",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 8,
+      "confidence": 0.6803324550913139,
+      "resolution": "open"
+    },
+    {
+      "id": "knob_step2Height",
+      "statement": "[knob] Axial height of turned step 2. Measured 4 mm, used as measured.",
+      "kind": "visible",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 4,
+      "confidence": 1,
+      "resolution": "confirmed"
+    },
+    {
+      "id": "knob.profile.snaps",
+      "statement": "[knob] 5 literal coordinate(s) (profile corners, arc centres, bore positions, origin) were snapped to a round grid within 0.01 mm.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": [
+        {
+          "what": "origin.x",
+          "measured": -15,
+          "value": -15
+        },
+        {
+          "what": "band0.loop0.diameter",
+          "measured": 9.794497,
+          "value": 9.8
+        },
+        {
+          "what": "band0.loop0.cx",
+          "measured": 0,
+          "value": 0
+        },
+        {
+          "what": "band1.loop0.diameter",
+          "measured": 15.993607,
+          "value": 16
+        },
+        {
+          "what": "band1.loop0.cx",
+          "measured": 0,
+          "value": 0
+        }
+      ],
+      "confidence": 0.3606649101826278,
+      "resolution": "open"
+    },
+    {
+      "id": "grip.mesh-fallback",
+      "statement": "Part 'grip' is its source facets (lib.fromSTL): no editable feature tree: part of the solid has no feature (best pass: failed, volume IoU 0.6482, max deviation 7.197 mm).",
+      "kind": "missing",
+      "evidence": {
+        "source": "mesh"
+      },
+      "confidence": 0,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.1.coaxial",
+      "statement": "housing (hole Ø10) and knob (round Ø9.8) share an axis: angle 0°, offset 0 mm, axial overlap 25 mm, radial clearance 0.1 mm. Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "coaxial",
+        "a": "housing",
+        "b": "knob",
+        "diameterAMm": 10,
+        "diameterBMm": 9.8,
+        "surfaceA": "hole",
+        "surfaceB": "round",
+        "axisAngleDeg": 0,
+        "axisOffsetMm": 0,
+        "axialOverlapMm": 25,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "point": [
+          -15,
+          0,
+          0
+        ],
+        "radialClearanceMm": 0.1
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.2.coaxial",
+      "statement": "housing (hole Ø10) and knob (round Ø16) share an axis: angle 0°, offset 0 mm, axial overlap 0 mm. Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "coaxial",
+        "a": "housing",
+        "b": "knob",
+        "diameterAMm": 10,
+        "diameterBMm": 16,
+        "surfaceA": "hole",
+        "surfaceB": "round",
+        "axisAngleDeg": 0,
+        "axisOffsetMm": 0,
+        "axialOverlapMm": 0,
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "point": [
+          -15,
+          0,
+          0
+        ]
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.3.planar-contact",
+      "statement": "housing and knob have opposite-facing planar faces 0 mm apart (normal [0, 0, 1]), footprint overlap 256 mm². Measured from the mesh; not a mate.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "planar-contact",
+        "a": "housing",
+        "b": "knob",
+        "normalA": [
+          0,
+          0,
+          1
+        ],
+        "gapMm": 0,
+        "footprintOverlapMm2": 256
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.4.clearance",
+      "statement": "housing and knob are 0 mm apart at the closest point in the evaluated assembly.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "clearance",
+        "a": "housing",
+        "b": "knob",
+        "interference": false,
+        "minDistanceMm": 0
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.5.clearance",
+      "statement": "housing and grip interfere: common volume 72.0696 mm³ in the evaluated assembly.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "clearance",
+        "a": "housing",
+        "b": "grip",
+        "interference": true,
+        "overlapVolumeMm3": 72.0696,
+        "minDistanceMm": 0
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "relationship.6.clearance",
+      "statement": "knob and grip are 41.758529 mm apart at the closest point in the evaluated assembly.",
+      "kind": "measured",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": {
+        "kind": "clearance",
+        "a": "knob",
+        "b": "grip",
+        "interference": false,
+        "minDistanceMm": 41.758529
+      },
+      "confidence": 1,
+      "resolution": "open"
+    },
+    {
+      "id": "fit1Clearance",
+      "statement": "Derived relationship: knob.step1Radius = housing.hole1Diameter / 2 - fit1Clearance. Param values give 0.1 mm; the mesh cylinders measure 0.1 mm radial clearance. Editing the hole diameter regenerates knob.",
+      "kind": "inferred",
+      "evidence": {
+        "source": "mesh"
+      },
+      "value": 0.1,
+      "confidence": 1,
+      "resolution": "open"
+    }
+  ],
+  "unresolvedCount": 22
+}

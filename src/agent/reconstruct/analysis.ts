@@ -93,11 +93,11 @@ export function analyseMesh(soup: TriangleSoup, weldToleranceMm?: number): MeshA
 
   const { zMin, zMax } = canonicalZRange(canonical);
   const levels = capLevels(seg, frame, zMin, zMax, levelTol);
-  const bands = buildBands(canonical, mesh.triangles, levels, levelTol);
 
   // Cross-axis bores and regions no feature represents.
   const threshold = Math.max(0.5, 0.002 * seg.totalArea);
   const { crossBores, unmatched } = classifyRegions(mesh, seg, frame, threshold);
+  const bands = buildBands(canonical, mesh.triangles, levels, levelTol, crossBores);
 
   return {
     mesh,
@@ -159,6 +159,7 @@ function buildBands(
   triangles: Uint32Array,
   levels: number[],
   levelTol: number,
+  crossBores: CrossBore[],
 ): BandAnalysis[] {
   const bands: BandAnalysis[] = [];
   for (let i = 0; i + 1 < levels.length; i++) {
@@ -167,14 +168,36 @@ function buildBands(
     if (z1 - z0 <= levelTol * 0.5) continue;
     let best: Section | null = null;
     const sampledAreas: number[] = [];
-    for (const f of SAMPLE_FRACTIONS) {
-      const s = sliceAtZ(canonical, triangles, z0 + f * (z1 - z0));
+    const heights = SAMPLE_FRACTIONS.map((f) => z0 + f * (z1 - z0)).concat(boreFreeHeights(z0, z1, crossBores, levelTol));
+    for (const z of heights) {
+      const s = sliceAtZ(canonical, triangles, z);
       sampledAreas.push(s.materialArea);
       if (!best || s.materialArea > best.materialArea) best = s;
     }
     bands.push({ z0, z1, section: best!, sampledAreas });
   }
   return bands;
+}
+
+/**
+ * Mid-heights of the gaps between cross bores inside a band. A cross bore
+ * removes material at some heights only, so the band's profile is read where
+ * no bore crosses it; the bores are drilled back in as side holes.
+ */
+export function boreFreeHeights(z0: number, z1: number, crossBores: CrossBore[], levelTol: number): number[] {
+  const spans = crossBores
+    .map((b) => [b.z - b.radius - levelTol, b.z + b.radius + levelTol] as const)
+    .filter(([lo, hi]) => hi > z0 && lo < z1)
+    .sort((a, b) => a[0] - b[0]);
+  if (spans.length === 0) return [];
+  const heights: number[] = [];
+  let free = z0;
+  for (const [lo, hi] of spans) {
+    if (lo - free > levelTol) heights.push((free + lo) / 2);
+    free = Math.max(free, hi);
+  }
+  if (z1 - free > levelTol) heights.push((free + z1) / 2);
+  return heights;
 }
 
 function classifyCylinderRegion(
