@@ -287,6 +287,17 @@ function makeClosedLoopNode(
 }
 
 function makePivotNode(mate: RigMate, closed: boolean, matrix: readonly number[]): RigNode {
+  // JSON encodes NaN/Infinity as null. Reject unresolved/invalid limits here
+  // so an export cannot silently lose the authored mechanical envelope.
+  for (const field of ['limitsDeg', 'limitsMm'] as const) {
+    const limits = mate[field];
+    if (limits !== undefined && (!Array.isArray(limits) || limits.length !== 2 || !Number.isFinite(limits[0]) || !Number.isFinite(limits[1]))) {
+      throw new Error(`GLB rig mate '${mate.name}' has invalid ${field}; resolve both finite numeric limits before export.`);
+    }
+  }
+  if (mate.pose !== undefined && !Number.isFinite(mate.pose)) {
+    throw new Error(`GLB rig mate '${mate.name}' has a non-finite rest pose.`);
+  }
   const name = `pivot:${mate.name}`;
   const range = mate.type === 'prismatic'
     ? relativeRange(mate.limitsMm, mate.pose, [-1000, 1000])

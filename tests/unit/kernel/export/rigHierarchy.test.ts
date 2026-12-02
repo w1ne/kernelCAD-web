@@ -49,6 +49,19 @@ function multiply(a: readonly number[], b: readonly number[]): number[] {
 }
 
 describe('buildRigTree', () => {
+  it.each([NaN, Infinity, undefined])('rejects a non-finite or unresolved limit (%s) before JSON can turn it into null', (bad) => {
+    const assembly = rigAssembly({
+      mates: [{ name: 'lid', type: 'revolute', a: 'base.hinge', b: 'lid.hinge', limitsDeg: [bad as number, 110] }],
+    });
+    expect(() => buildRigTree(assembly)).toThrow("GLB rig mate 'lid' has invalid limitsDeg");
+  });
+
+  it('rejects a non-finite rest pose before producing a null range', () => {
+    expect(() => buildRigTree(rigAssembly({
+      mates: [{ name: 'lid', type: 'revolute', a: 'base.hinge', b: 'lid.hinge', limitsDeg: [0, 110], pose: NaN }],
+    }))).toThrow("GLB rig mate 'lid' has a non-finite rest pose");
+  });
+
   it('copies a coupleMates coupling onto the driven pivot rig entry only', () => {
     const tree = buildRigTree(rigAssembly({
       parts: [

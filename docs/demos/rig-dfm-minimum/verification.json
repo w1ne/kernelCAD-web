@@ -1,0 +1,64 @@
+{
+  "recordedAt": "2026-12-02T17:14:03.112Z",
+  "source": "return box(20, 20, 1.15);",
+  "defaultInvocation": {
+    "processes": [
+      "fdm"
+    ],
+    "nozzle_mm": 0.4
+  },
+  "strictInvocation": {
+    "processes": [
+      "fdm"
+    ],
+    "nozzle_mm": 0.4,
+    "min_wall_mm": 2
+  },
+  "defaultWall": {
+    "id": "fdm.min-wall",
+    "process": "fdm",
+    "source": "fdm",
+    "part": "shape",
+    "status": "pass",
+    "summary": "Walls are at least 2 × nozzle (0.8 mm).",
+    "value": 1.1499,
+    "limit": 0.8,
+    "unit": "mm",
+    "op": ">="
+  },
+  "strictWall": {
+    "id": "fdm.min-wall",
+    "process": "fdm",
+    "source": "fdm",
+    "part": "shape",
+    "status": "fail",
+    "summary": "Walls as thin as 1.15 mm, below the declared minimum (2 mm).",
+    "value": 1.1499,
+    "limit": 2,
+    "unit": "mm",
+    "op": ">="
+  },
+  "strictVerdict": "fail",
+  "rig": {
+    "lid": {
+      "type": "rotate",
+      "axis": "z",
+      "range": [
+        -35,
+        75
+      ],
+      "node": "pivot:lid"
+    }
+  },
+  "invalidRigRejected": "Error: GLB rig mate 'lid' has invalid limitsDeg; resolve both finite numeric limits before export.",
+  "hashes": {
+    "plate": "11b5b70e4d10fb9c74ef29508a099dc73fad33505c7f73212604c396d4ad1f5d",
+    "hinge": "7ccec8c1bdd3fdae163b3c840f205ec83dc790867da9018142f41096e5d67406"
+  },
+  "scope": {
+    "localExecution": true,
+    "deployed": false,
+    "hardwareAcceptance": false,
+    "strengthAcceptance": false
+  }
+}

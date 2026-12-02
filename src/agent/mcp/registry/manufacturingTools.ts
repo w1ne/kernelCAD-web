@@ -19,7 +19,7 @@ export const manufacturingToolEntries: ToolRegistryEntry[] = [
         'Use this when you need a manufacturability (DFM) report before printing, machining, bending (sheet metal) or injection molding a part: returns a three-state checklist, no dfmSpec(...) needed. ' +
         "Pass { file | code } and optional processes: 'fdm' | 'cnc' | 'sheet-metal' | 'injection-molding'. Without an override, declared part processes select fdm for '3d-print', cnc for 'cnc', and sheet-metal for 'sheet-cut'; parts with no declaration keep the ['fdm', 'cnc'] defaults. An explicit processes list applies to every part. Parts declared process 'purchased' (off-the-shelf) are not reviewed and are listed in skippedPurchased. " +
         'FDM 3D printing checks: fdm.overhangs (unsupported overhang steeper than max_overhang_deg, default 45° from vertical), fdm.bridging (bridges over max_bridge_mm, default 10), ' +
-        'fdm.min-wall (walls under 2 × nozzle_mm, default 0.4 mm nozzle), fdm.min-hole (holes under 5 × nozzle), fdm.min-pin (warn), fdm.bed-fit (printer profile bed, default generic-fdm), fdm.bed-contact (warn). ' +
+        'fdm.min-wall (walls under max(min_wall_mm, 2 × nozzle_mm), default 0.4 mm nozzle), fdm.min-hole (holes under 5 × nozzle), fdm.min-pin (warn), fdm.bed-fit (printer profile bed, default generic-fdm), fdm.bed-contact (warn). ' +
         'CNC 3-axis milling checks: cnc.undercuts (surface unreachable from approach_axes, default [\'+z\']; list several axes for several setups) and ' +
         'cnc.internal-corner-radius (sharp internal corners and fillets smaller than the end-mill radius, tool_diameter_mm default 6). ' +
         'Sheet-metal checks (sheetMetal(...).bend(...) parts; thickness read from the model; a non-sheet part returns sheet.not-sheet-metal as not-checked) on the flat pattern: ' +
@@ -59,7 +59,7 @@ export const manufacturingToolEntries: ToolRegistryEntry[] = [
           min_flange_thicknesses: { type: 'number', description: 'Sheet metal: flange length from the outside of the bend must be ≥ this × thickness. Default 4.' },
           pull_direction: { type: 'string', enum: AXIS_ENUM, description: "Injection molding: part-local mold-opening axis (the two halves separate along ±this). Default '+z'." },
           min_draft_deg: { type: 'number', description: 'Injection molding: minimum draft angle to the pull direction, degrees. Default 1.' },
-          min_wall_mm: { type: 'number', description: 'Injection molding: thinnest allowed wall, mm. Default 1.' },
+          min_wall_mm: { type: 'number', description: 'Minimum wall, mm. FDM uses the larger of this value and 2 × nozzle_mm. Injection molding defaults to 1.' },
           max_wall_mm: { type: 'number', description: 'Injection molding: thickest allowed section, mm. Default 4.' },
           max_wall_ratio: { type: 'number', description: 'Injection molding: thickest / thinnest wall above this warns (non-uniform walls warp and sink). Default 2.5.' },
           min_radius_mm: { type: 'number', description: 'Injection molding: smallest internal corner radius before mold.sharp-internal-corners warns, mm. Default 0.5.' },

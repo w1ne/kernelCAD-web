@@ -59,7 +59,7 @@ Shorten it with a mid-span rib, a pointed or arched top, or by turning the part 
 
 The slicer builds a wall from whole perimeters, each about one nozzle width wide. Design walls as **whole multiples of the nozzle diameter**, and make them **at least twice the nozzle**. For a 0.4 mm nozzle that means 0.8 mm, 1.2 mm or 1.6 mm ([Pollen AM](https://pollen.am/design_guidelines_dimensioning/)). A 0.6 mm wall can vanish from the toolpath entirely. For walls that carry load, 1.5 mm is a common recommendation ([Xometry](https://xometry.pro/en/?p=154421)).
 
-**How kernelCAD helps.** `fdm.min-wall` samples thickness over the whole part against 2 × `nozzle_mm` and returns every thin spot with an XYZ location. The model is a `.kcad.ts` source file, so the fix is usually one number, such as `ribT = 1.2`, and every rib follows.
+**How kernelCAD helps.** `fdm.min-wall` samples thickness over the whole part against 2 × `nozzle_mm` and returns every thin spot with an XYZ location. Pass `min_wall_mm` to require a thicker wall: the check uses the larger of your requirement and the two-nozzle floor. For example, `dfm_review({ code, processes: ['fdm'], nozzle_mm: 0.4, min_wall_mm: 2 })` checks against 2 mm. The returned `limit` records the effective requirement; this geometry check does not establish material strength. The model is a `.kcad.ts` source file, so the fix is usually one number, such as `ribT = 1.2`, and every rib follows.
 
 ## 4. Holes and pins
 
