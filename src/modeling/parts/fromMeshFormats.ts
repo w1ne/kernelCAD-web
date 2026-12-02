@@ -66,6 +66,45 @@ async function readOrThrow(
   }
 }
 
+const DATA_URI = /^data:([^,;]*)((?:;[^,;]*)*),(.*)$/s;
+const BASE64_BODY = /^[A-Za-z0-9+/]*={0,2}$/;
+
+/**
+ * Bytes of an STL given as a file path or as an inline `data:` URI.
+ * `mesh_to_features` returns a self-contained assembly script whose
+ * mesh-fallback parts are `data:model/stl;base64,...` literals; the hosted
+ * server stages such literals itself, and this lets the local runtime read
+ * the same script. Only base64 URIs are accepted; the media type is not
+ * checked, the bytes still have to parse as STL. `label` replaces the
+ * absolute path in messages and metadata, so a multi-megabyte URI is never
+ * echoed back.
+ */
+async function readStlSource(
+  ctx: FromFileContext,
+  path: string,
+  fn: 'fromSTL' | 'meshFromSTL',
+): Promise<{ buf: Buffer; label: string }> {
+  if (!path.startsWith('data:')) {
+    const absPath = resolveScriptRelativePath(ctx.scriptDir, path);
+    return { buf: await readOrThrow(absPath, path, fn), label: absPath };
+  }
+  const uri = DATA_URI.exec(path);
+  const body = uri?.[3].replace(/\s+/g, '') ?? '';
+  const base64 = uri !== null && uri[2].split(';').includes('base64') && body.length % 4 === 0 && BASE64_BODY.test(body);
+  if (uri === null || !base64) {
+    invalidArgs({
+      api: `lib.${fn}(path)`,
+      path: 'path',
+      gotText: `${path.slice(0, 40)}${path.length > 40 ? '…' : ''}`,
+      requires: 'a file path, or a base64 data: URI (data:model/stl;base64,<bytes>)',
+      example: `lib.${fn}('data:model/stl;base64,...')`,
+      hintSlug: `invalid-args.lib.${fn}.data-uri`,
+    });
+  }
+  const buf = Buffer.from(body, 'base64');
+  return { buf, label: `data:${uri[1] || 'application/octet-stream'};base64 (${buf.byteLength} bytes)` };
+}
+
 /**
  * `lib.fromBREP(path)` — import an OCCT native BREP file as a Shape.
  *
@@ -383,8 +422,7 @@ export async function fromPLY(
 /** Fast display-only STL import. Preserves every triangle without building BRep topology. */
 export async function meshFromSTL(ctx: FromFileContext, path: string): Promise<Shape> {
   requirePath(path, 'meshFromSTL', '.stl');
-  const absPath = resolveScriptRelativePath(ctx.scriptDir, path);
-  const buf = await readOrThrow(absPath, path, 'meshFromSTL');
+  const { buf, label: absPath } = await readStlSource(ctx, path, 'meshFromSTL');
   if (buf.byteLength > DISPLAY_STL_MAX_BYTES) {
     invalidArgs({
       api: 'lib.meshFromSTL(path)',
@@ -477,6 +515,8 @@ export async function meshFromGLB(
  *
  * A hollow part's sealed void (an inward-facing shell inside an outward-facing
  * one) is imported as an inner shell of the solid around it.
+ *
+ * `path` may also be a base64 `data:` URI (`data:model/stl;base64,...`).
  */
 export async function fromSTL(
   ctx: FromFileContext,
@@ -484,8 +524,7 @@ export async function fromSTL(
   opts: FromSTLOptions = {},
 ): Promise<Shape> {
   requirePath(path, 'fromSTL', '.stl');
-  const absPath = resolveScriptRelativePath(ctx.scriptDir, path);
-  const buf = await readOrThrow(absPath, path, 'fromSTL');
+  const { buf, label: absPath } = await readStlSource(ctx, path, 'fromSTL');
 
   await initOcct();
   let result: ReturnType<typeof importStlBytes>;

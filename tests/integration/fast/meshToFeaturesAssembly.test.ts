@@ -20,7 +20,9 @@ import { parseStl, type TriangleSoup } from '../../../src/agent/reconstruct/mesh
 import { blobSoup, boxSoup } from '../../unit/reconstruct/testMeshes';
 import { detectInterferences } from '../../../src/modeling/runtime/detectInterferences';
 import { detectCylindricalHoles } from '../../../src/kernel/backends/occt/holeDetection';
-import { MAX_ASSEMBLY_OBJECTS } from '../../../src/agent/mcp/tools/meshToFeaturesAssembly';
+import { MAX_ASSEMBLY_OBJECTS, meshToFeaturesAssembly } from '../../../src/agent/mcp/tools/meshToFeaturesAssembly';
+import { occtReconstructionEvaluator } from '../../../src/agent/mcp/tools/meshToFeatures';
+import { soupToBinaryStl } from '../../../src/agent/reconstruct/meshObjects';
 
 const init = initOcct();
 
@@ -182,6 +184,54 @@ describe('mesh_to_features assembly mode', () => {
     }
   });
 
+  it('without out, embeds each mesh-fallback part as a data: URI so the returned script evaluates on its own', async () => {
+    const gripSoup = translated(blobSoup(24, 12), [120, 20, 10]);
+    const obj = objText([
+      ['Plate', await scriptSoup(PLATE)],
+      ['Pin', await scriptSoup(pin(3.9))],
+      ['Grip', gripSoup],
+    ]);
+    const r = await call({ data: b64(obj), format: 'obj', assembly: true });
+    expect(r.ok, r.error).toBe(true);
+    expect(r.parts!.map((p) => [p.name, p.status])).toEqual([['plate', 'parametric'], ['pin', 'parametric'], ['grip', 'mesh-fallback']]);
+    expect(r.script).toMatch(/asm\.part\("grip", await lib\.fromSTL\("data:model\/stl;base64,[A-Za-z0-9+/=]+"\)\); \/\/ faceted mesh, not editable features/);
+    expect(r.script).not.toMatch(/\.\/[^"]*\.parts\//);
+    expect(r.written).toBeUndefined();
+    // The embedded bytes are the part's own facets.
+    const embedded = /data:model\/stl;base64,([A-Za-z0-9+/=]+)/.exec(r.script!)![1];
+    expect(Buffer.from(embedded, 'base64')).toEqual(Buffer.from(soupToBinaryStl(gripSoup)));
+    // The returned script evaluates with the normal runtime and no files beside it.
+    const volumes = await partVolumes(r.script!);
+    expect(Object.keys(volumes).sort()).toEqual(['grip', 'pin', 'plate']);
+    expect(volumes.grip).toBeGreaterThan(1000);
+    const codes = r.diagnostics!.map((d) => d.code);
+    expect(codes).toContain('reconstruct.assembly.part-unsupported');
+    expect(codes).not.toContain('reconstruct.assembly.fallback-not-written');
+    const info = r.diagnostics!.find((d) => d.code === 'reconstruct.assembly.fallback-embedded');
+    expect(info?.severity).toBe('info');
+    expect(info?.message).toMatch(/grip/);
+    expect(info?.message).toMatch(/\d+ bytes/);
+  });
+
+  it('over the embed limit, keeps relative fallback paths and tells a hosted caller to upload the mesh', async () => {
+    const obj = objText([['Pin', await scriptSoup(pin(3.9))], ['Grip', translated(blobSoup(24, 12), [120, 20, 10])]]);
+    const r = await meshToFeaturesAssembly({
+      bytes: new TextEncoder().encode(obj), fileName: 'big.obj', format: 'obj', maxPasses: 2,
+      maxTriangles: 300_000, evaluate: occtReconstructionEvaluator, maxEmbeddedBase64Bytes: 16,
+    });
+    expect(r.ok, r.ok ? '' : r.error).toBe(true);
+    if (!r.ok) return;
+    expect(r.script).toContain('lib.fromSTL("./big.parts/grip.stl")');
+    expect(r.script).not.toContain('data:');
+    expect(r.diagnostics.some((d) => d.code === 'reconstruct.assembly.fallback-embedded')).toBe(false);
+    const warn = r.diagnostics.find((d) => d.code === 'reconstruct.assembly.fallback-not-written');
+    expect(warn?.severity).toBe('warn');
+    expect(warn?.message).toMatch(/grip/);
+    expect(warn?.hint).toMatch(/`out`/);
+    expect(warn?.hint).toMatch(/request_upload/);
+    expect(warn?.hint).toMatch(/asset:<id>/);
+  });
+
   it('round-trips through STEP: the evaluated assembly exported to STEP comes back with the same parts and volumes', async () => {
     const code = `const asm = assembly('fit');
 asm.part('plate', (() => { ${PLATE} })());
@@ -254,12 +304,11 @@ return asm.model();`;
       expect(written.diagnostics!.some((d) => d.code === 'reconstruct.assembly.fallback-not-written')).toBe(false);
       expect(Object.keys(await partVolumes(await readFile(out, 'utf8'), dir)).sort()).toEqual(['grip', 'pin']);
 
-      // Without out the fallback STL lives only for the evaluation: the result says so.
+      // Without out the fallback mesh is embedded: the returned script evaluates on its own.
       const inline = await call({ data: b64(obj), fileName: "john's bracket.obj", assembly: true, maxPasses: 2 });
       expect(inline.ok, inline.error).toBe(true);
-      const warn = inline.diagnostics!.find((d) => d.code === 'reconstruct.assembly.fallback-not-written');
-      expect(warn?.severity).toBe('warn');
-      expect(warn?.message).toMatch(/grip/);
+      expect(inline.script).toContain('lib.fromSTL("data:model/stl;base64,');
+      expect(Object.keys(await partVolumes(inline.script!)).sort()).toEqual(['grip', 'pin']);
     } finally {
       await rm(dir, { recursive: true, force: true });
     }

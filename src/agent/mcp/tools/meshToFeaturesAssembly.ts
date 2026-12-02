@@ -46,7 +46,16 @@ export interface AssemblyRunOptions {
   weldToleranceMm?: number;
   maxTriangles: number;
   evaluate: ReconstructEvaluator;
+  /** Base64 budget for embedding fallback meshes when `out` is absent; default MAX_EMBEDDED_FALLBACK_BASE64_BYTES. */
+  maxEmbeddedBase64Bytes?: number;
 }
+
+/**
+ * Without `out`, mesh-fallback parts are embedded in the returned script as
+ * `data:model/stl;base64,...` literals, up to this much base64 in total.
+ * Above it the script keeps relative paths and says the files were not written.
+ */
+export const MAX_EMBEDDED_FALLBACK_BASE64_BYTES = 8 * 1024 * 1024;
 
 export interface AssemblyPartFidelity {
   verdict: string;
@@ -68,7 +77,7 @@ export interface AssemblyPartResult {
   features?: ReconstructSuccess['features'];
   /** Why a part fell back to its facets. */
   reason?: string;
-  /** mesh-fallback: the STL the script loads, relative to the script. */
+  /** mesh-fallback: the STL the script loads, relative to the script; absent when the mesh is embedded in the script. */
   stl?: string;
   diagnostics: CompilerDiagnostic[];
 }
@@ -557,17 +566,37 @@ function refuseObjects(objects: NamedSoup[], opts: AssemblyRunOptions): Assembly
   return undefined;
 }
 
-function partSource(w: PartWork): AssemblyPartSource {
+function partSource(w: PartWork, embedded: ReadonlyMap<string, string> | undefined): AssemblyPartSource {
   const { name, sourceName } = w.result;
-  if (!w.recon) return { status: 'mesh-fallback', name, sourceName, stlPath: w.result.stl!, note: `${w.result.reason}.` };
+  if (!w.recon) return { status: 'mesh-fallback', name, sourceName, stlPath: embedded?.get(name) ?? w.result.stl!, note: `${w.result.reason}.` };
   const f = w.recon.fidelity;
   return { status: 'parametric', name, sourceName, script: w.recon.script, note: `${w.recon.features.body} body, volume IoU ${fixed(f.volumeIoU, 4)}, max deviation ${fixed(f.maxDeviationMm, 3)} mm.` };
 }
 
-/** Per-part fallback warnings; without `out`, also that the returned script cannot load the fallback STLs. */
-function assemblyDiagnostics(works: PartWork[], written: boolean): CompilerDiagnostic[] {
+/**
+ * Per-part fallback warnings, plus how the returned script reaches the
+ * fallback meshes: written beside `out` (nothing more), embedded, or not
+ * written at all.
+ */
+function assemblyDiagnostics(works: PartWork[], written: boolean, stls: ReadonlyMap<string, Uint8Array>, embedded: boolean): CompilerDiagnostic[] {
   const parts = works.flatMap((w) => w.result.diagnostics.filter((d) => d.code === 'reconstruct.assembly.part-unsupported'));
-  return withNextActions(written ? parts : [...parts, ...fallbackNotWritten(works)]);
+  if (written) return withNextActions(parts);
+  return withNextActions([...parts, ...(embedded ? fallbackEmbedded(stls) : fallbackNotWritten(works))]);
+}
+
+/** The fallback meshes are inside the returned script: it evaluates with no files beside it. */
+function fallbackEmbedded(stls: ReadonlyMap<string, Uint8Array>): CompilerDiagnostic[] {
+  if (stls.size === 0) return [];
+  const names = [...stls.keys()];
+  const bytes = [...stls.values()].reduce((n, b) => n + base64Length(b.byteLength), 0);
+  return [{
+    target: 'export-occt',
+    code: 'reconstruct.assembly.fallback-embedded',
+    severity: 'info',
+    message: `The returned script embeds ${names.length} mesh-fallback part(s) (${names.join(', ')}) as data:model/stl;base64 literals, ${bytes} bytes of base64 in total: no \`out\` path was given, so the script carries the meshes and evaluates on its own.`,
+    hint: 'Nothing to fix. Pass `out` to write the meshes as STL files beside the script instead, or replace a literal with lib.fromSTEP / a hand-modelled part.',
+    nextAction: NEXT_ACTIONS['reconstruct.assembly.fallback-embedded'],
+  }];
 }
 
 /** The fallback STLs lived only for the evaluation: the returned script cannot load them. */
@@ -578,20 +607,55 @@ function fallbackNotWritten(works: PartWork[]): CompilerDiagnostic[] {
     target: 'export-occt',
     code: 'reconstruct.assembly.fallback-not-written',
     severity: 'warn',
-    message: `The returned script loads ${names.length} mesh-fallback part(s) (${names.join(', ')}) from STL files that were not written: no \`out\` path was given, so they lived only in a scratch directory for the evaluation.`,
-    hint: 'Run again with `out` to write the script, the ledger and the part STLs together.',
+    message: `The returned script loads ${names.length} mesh-fallback part(s) (${names.join(', ')}) from STL files that were not written: no \`out\` path was given, and the meshes are too large to embed in the script, so they lived only in a scratch directory for the evaluation.`,
+    hint: 'Locally, run again with `out` to write the script, the ledger and the part STLs together. On the hosted server, upload each part mesh (request_upload -> asset:<id>) and replace its lib.fromSTL literal with that asset:<id>.',
     nextAction: NEXT_ACTIONS['reconstruct.assembly.fallback-not-written'],
   }];
 }
 
+const base64Length = (bytes: number): number => 4 * Math.ceil(bytes / 3);
+
+/** Binary STL of each mesh-fallback part, by part name: the one source of the bytes written or embedded. */
+function fallbackStls(works: PartWork[]): Map<string, Uint8Array> {
+  return new Map(works.filter((w) => !w.recon).map((w) => [w.result.name, soupToBinaryStl(w.object.soup)]));
+}
+
+/** `data:` URI per fallback part, or undefined when their base64 together exceeds `limit`. */
+function embedStls(stls: ReadonlyMap<string, Uint8Array>, limit: number): Map<string, string> | undefined {
+  const total = [...stls.values()].reduce((n, b) => n + base64Length(b.byteLength), 0);
+  if (total > limit) return undefined;
+  return new Map([...stls].map(([name, b]) => [name, `data:model/stl;base64,${Buffer.from(b).toString('base64')}`]));
+}
+
+interface FallbackMeshes {
+  /** Binary STL per fallback part. */
+  stls: Map<string, Uint8Array>;
+  /** `data:` URI per fallback part, when the meshes are embedded in the script. */
+  embedded?: Map<string, string>;
+  /** The STLs the script loads from disk: all of them, or none when embedded. */
+  onDisk: Map<string, Uint8Array>;
+}
+
+/**
+ * The fallback meshes and, without `out` and within the embed limit, their
+ * `data:` URIs; an embedded part then reports no `stl` path.
+ */
+function fallbackMeshes(works: PartWork[], opts: AssemblyRunOptions): FallbackMeshes {
+  const stls = fallbackStls(works);
+  if (opts.out !== undefined) return { stls, onDisk: stls };
+  const embedded = embedStls(stls, opts.maxEmbeddedBase64Bytes ?? MAX_EMBEDDED_FALLBACK_BASE64_BYTES);
+  if (!embedded) return { stls, onDisk: stls };
+  for (const w of works) delete w.result.stl;
+  return { stls, embedded, onDisk: new Map() };
+}
+
 /** Write each mesh-fallback part's facets to `<dir>/<stem>.parts/<name>.stl`. */
-async function writeFallbackStls(works: PartWork[], dir: string, stem: string): Promise<string[]> {
-  const fallback = works.filter((w) => !w.recon);
-  if (fallback.length > 0) await mkdir(join(dir, `${stem}.parts`), { recursive: true });
+async function writeFallbackStls(stls: ReadonlyMap<string, Uint8Array>, dir: string, stem: string): Promise<string[]> {
+  if (stls.size > 0) await mkdir(join(dir, `${stem}.parts`), { recursive: true });
   const paths: string[] = [];
-  for (const w of fallback) {
-    const p = join(dir, `${stem}.parts`, `${w.result.name}.stl`);
-    await writeFile(p, soupToBinaryStl(w.object.soup));
+  for (const [name, bytes] of stls) {
+    const p = join(dir, `${stem}.parts`, `${name}.stl`);
+    await writeFile(p, bytes);
     paths.push(p);
   }
   return paths;
@@ -625,15 +689,20 @@ export async function meshToFeaturesAssembly(opts: AssemblyRunOptions): Promise<
   const fidelity = aggregateFidelity(parts);
   const verdictLine = `${parts.length} parts: ${fidelity.parametricParts} parametric, ${fidelity.meshFallbackParts} mesh-fallback; assembly verdict ${fidelity.verdict} (lowest volume IoU ${fixed(fidelity.volumeIoU, 4)} on ${fidelity.worstPart ?? 'none'}, largest max deviation ${fixed(fidelity.maxDeviationMm, 3)} mm on ${fidelity.worstDeviationPart ?? 'none'}).`;
   const prefixes = paramPrefixes(works.map((w) => ({ name: w.result.name, params: (w.recon?.features.params ?? []).map((p) => p.name) })));
-  const emitInput = { assemblyName: stem, sourceName: label, verdictLine, parts: works.map(partSource), fits, prefixes };
 
-  // Mesh-fallback parts are files next to the script: written beside `out`,
-  // or into a scratch directory that only lives for the evaluation.
+  // Mesh-fallback parts are STL files written beside `out`. Without `out`
+  // they are embedded as data: URIs so the returned script is
+  // self-contained; over the size limit they go to a scratch directory that
+  // only lives for the evaluation. Either way the script evaluated below is
+  // the script returned (bar the relationship comments), with the same
+  // bytes, so the measured relationships describe the returned geometry.
   const scriptPath = opts.out !== undefined ? resolve(opts.out) : undefined;
+  const { stls, embedded, onDisk } = fallbackMeshes(works, opts);
+  const emitInput = { assemblyName: stem, sourceName: label, verdictLine, parts: works.map((w) => partSource(w, embedded)), fits, prefixes };
   const scratch = scriptPath === undefined ? await mkdtemp(join(tmpdir(), 'kcad-mesh-assembly-')) : undefined;
   try {
     const scriptDir = scriptPath !== undefined ? dirname(scriptPath) : scratch!;
-    const stlPaths = await writeFallbackStls(works, scriptDir, stem);
+    const stlPaths = await writeFallbackStls(onDisk, scriptDir, stem);
     const evaluated = await evaluateAssembly(emitAssemblyScript({ ...emitInput, relationships: measured }), scriptDir, parts.map((p) => p.name));
     if (!evaluated.ok) {
       return failure(`mesh_to_features: the emitted assembly script does not evaluate: ${evaluated.error}`, 'cli.script-exception', 'Report this: every part script evaluated on its own, so the composition is at fault.', parts);
@@ -641,7 +710,7 @@ export async function meshToFeaturesAssembly(opts: AssemblyRunOptions): Promise<
     const relationships: AssemblyRelationship[] = [...measured, ...evaluated.clearances];
     const script = emitAssemblyScript({ ...emitInput, relationships });
     const ledger = buildLedger(works, relationships, fits, prefixes);
-    const diagnostics = assemblyDiagnostics(works, scriptPath !== undefined);
+    const diagnostics = assemblyDiagnostics(works, scriptPath !== undefined, stls, embedded !== undefined);
     const result: AssemblySuccess = { ok: true, mode: 'assembly', script, ledger, fidelity, parts, relationships, fits, diagnostics, ...(source ? { source } : {}) };
     if (scriptPath === undefined) return result;
     const written = await writeScriptAndLedger(scriptPath, script, ledger);
