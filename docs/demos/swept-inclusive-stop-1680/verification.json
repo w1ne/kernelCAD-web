@@ -12,7 +12,7 @@
     ]
   },
   "modelSha256": "0b169d5301a3b22f6c045396e4556bf6611b3da1a7d0e5072c8f604300c5dc1e",
-  "enumerationSourceSha256": "a639b405d68e2752921b78af5b95912d3d12a0905705547da21f13a78d47d129",
+  "enumerationSourceSha256": "44f387f4609860348751705a4a8b2c8162cc27a26cb614bd8530e872c0578c38",
   "result": {
     "ok": false,
     "source": "local",
