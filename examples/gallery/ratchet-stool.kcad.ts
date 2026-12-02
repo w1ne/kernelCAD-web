@@ -333,7 +333,8 @@ fastenAt('return-spring-on-collar', upperCollar, spring, [springX, mm(-8), sleev
 
 const footRing = stool.part(
   'circular-tubular-foot-ring-welded-around-lower-sleeve',
-  torus(mm(54), footRingMinorRadius, 96)
+  // Keep the tube section circular in the B-rep.
+  torus(mm(54), footRingMinorRadius)
     .translate(0, 0, footRingZ)
     .color('#4b545b'),
 );

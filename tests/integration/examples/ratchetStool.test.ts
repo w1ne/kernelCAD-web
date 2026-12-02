@@ -3,6 +3,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { evaluateScript } from '../../../src/agent/cli/commands/evaluate';
 import { runValidateCli } from '../../../src/agent/cli/commands/validate';
 import { evaluateScriptTool } from '../../../src/agent/mcp/tools/evaluateScript';
+import { buildModelFromFile } from '../../../src/composition/buildModel';
+import { checkGeometryQuality } from '../../../src/modeling/runtime/geometryQuality';
 
 describe('ratchet stool gallery example', () => {
   it('evaluates the exposed ratchet stool model cleanly', async () => {
@@ -39,6 +41,19 @@ describe('ratchet stool gallery example', () => {
     const result = await evaluateScriptTool({ code, dryRun: true });
     expect(result.ok).toBe(false);
     expect(result.refuse?.message).toContain('meta.max = 32');
+  });
+
+  it('builds the foot ring without short edges from a faceted tube section', async () => {
+    const model = await buildModelFromFile({ file: 'examples/gallery/ratchet-stool.kcad.ts' });
+    const part = model.records.find(record => record.kind === 'assemblyPart' &&
+      record.metadata?.partName === 'circular-tubular-foot-ring-welded-around-lower-sleeve');
+    const ring = part && model.shapes.get(part.id);
+    if (!part || !ring) throw new Error('The ratchet stool foot ring did not build');
+
+    expect(checkGeometryQuality(ring, part.id)).toMatchObject({
+      ok: true,
+      shortEdges: [],
+    });
   });
 
   // Keep the original default-pose validation with interference enabled.
