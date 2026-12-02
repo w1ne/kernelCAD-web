@@ -411,6 +411,34 @@ describe('lib.fromDXF — round trip to a solid', () => {
     }
   });
 
+  it('extrudes a rational HATCH spline with omitted unit weights', async () => {
+    const session = new CaptureSession();
+    const api = createModelingApi({ session, scriptDir: process.cwd() });
+    const profiles = await api.lib.fromDXF('examples/interoperability/dxf-hatch/hatch-spline-weight-plate.dxf');
+    expect(profiles).toHaveLength(1);
+
+    const backend = await lower(session, profiles[0].extrude(3).id);
+    const shape = backend.getReplicadShape();
+    expect(backend.solidComponents()).toHaveLength(1);
+    expect(isValidShape(getOC(), shape.wrapped)).toBe(true);
+    expect(backend.boundingBox()).toMatchObject({
+      min: [expect.closeTo(0, 6), expect.closeTo(0, 6), expect.closeTo(0, 6)],
+      max: [expect.closeTo(40, 6), expect.closeTo(28, 6), expect.closeTo(3, 6)],
+    });
+    // The opening is a quarter disk of radius 12 mm. Its middle pole is
+    // explicitly weighted at sqrt(1/2), so treating all weights as 1 fails.
+    expect(backend.volume()).toBeCloseTo((40 * 28 - 36 * Math.PI) * 3, 4);
+    const caps = shape.faces.filter(face => face.geomType === 'PLANE' && Math.abs(face.normalAt().z) > 0.99);
+    expect(caps).toHaveLength(2);
+    for (const cap of caps) {
+      const openings = cap.innerWires();
+      expect(openings).toHaveLength(1);
+      const edges = openings[0].edges;
+      expect(edges.map(edge => edge.geomType).sort()).toEqual(['BSPLINE_CURVE', 'LINE', 'LINE']);
+      expect(edges.find(edge => edge.geomType === 'BSPLINE_CURVE')?.length).toBeCloseTo(6 * Math.PI, 5);
+    }
+  });
+
   it('imports a negative-Z HATCH in world XY with its bulge and both holes', async () => {
     const session = new CaptureSession();
     const api = createModelingApi({ session, scriptDir: process.cwd() });
