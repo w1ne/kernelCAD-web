@@ -1,0 +1,38 @@
+== railway/level-crossing
+Detected 8 interferences in 9-part assembly:
+  road  ↔  rail-left    465120.000 mm³
+  road  ↔  rail-right    465120.000 mm³
+  road  ↔  road-panel-left    75000.000 mm³
+  road  ↔  road-panel-right    75000.000 mm³
+  rail-left  ↔  road-panel-left    240000.000 mm³
+  rail-right  ↔  road-panel-right    240000.000 mm³
+  warning-post-left  ↔  crossbar-left    45056.000 mm³
+== railway/rail-sleeper
+No interferences detected (9 parts, 8 comparisons, ε=0.01mm³).
+== apiary/langstroth-hive
+Detected 40 interferences in 41-part assembly:
+  stand-leg--180-260  ↔  stand-brace    48000.000 mm³
+  stand-rail--180  ↔  bottom-board-landing    103050.000 mm³
+  stand-leg-180-260  ↔  stand-brace    48000.000 mm³
+  stand-rail-180  ↔  bottom-board-landing    103050.000 mm³
+  bottom-board-landing  ↔  bee-1-stripe    3.761 mm³
+  bottom-board-landing  ↔  bee-2-stripe    3.761 mm³
+  bottom-board-landing  ↔  bee-3-stripe    3.761 mm³
+== apiary/honey-extractor
+Detected 33 interferences in 35-part assembly:
+  drum  ↔  rim-bead    47966.717 mm³
+  drum  ↔  drum-band    13652.737 mm³
+  drum  ↔  leg-90    5984.973 mm³
+  drum  ↔  leg-210    5985.021 mm³
+  drum  ↔  leg-330    5985.018 mm³
+  drum  ↔  gate-flange    5917.638 mm³
+  rim-bead  ↔  lid-closed    2922.850 mm³
+== apiary/bee-smoker
+Detected 39 interferences in 25-part assembly:
+  foot-ring  ↔  fire-can    15450.850 mm³
+  fire-can  ↔  lid    16498.303 mm³
+  fire-can  ↔  lid-hinge    124.900 mm³
+  fire-can  ↔  air-tube    631.788 mm³
+  lid  ↔  lid-hinge    2000.606 mm³
+  lid  ↔  nozzle    9698.163 mm³
+  nozzle  ↔  nozzle-tip    490.550 mm³

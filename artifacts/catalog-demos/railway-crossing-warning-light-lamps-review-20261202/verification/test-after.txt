@@ -1,0 +1,11 @@
+
+ RUN  v4.0.18 /data/worktrees/legacy-migrated/kernelcad-catalog-2000
+
+ ✓ tests/integration/catalog/crossingWarningLightLamps.test.ts (1 test) 1178ms
+     ✓ sets two separate red lamps over an amber lamp, each hooded, on a backboard clamped to the post  907ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  01:13:34
+   Duration  7.60s (transform 4.98s, setup 107ms, import 6.21s, tests 1.18s, environment 0ms)
+

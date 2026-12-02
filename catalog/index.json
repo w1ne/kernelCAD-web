@@ -228113,7 +228113,7 @@
       "id": "crossing-warning-light",
       "kit": "railway",
       "title": "Rail crossing warning light",
-      "description": "Rail crossing warning signal with paired circular lamps, protective hoods and a mounting bracket. Editable material controls: galvanized steel, red signal glass, amber signal glass, high-visibility paint. Includes weathered and fresh service presets.",
+      "description": "Level-crossing road signal on a round post: twin red flashing lamps side by side and a steady amber lamp below, each under a visor hood, on a black backboard with a high-visibility border, clamped to the post, with a cable junction box. Editable material controls: galvanized steel, red signal glass, amber signal glass, high-visibility paint, backboard paint. Includes weathered and fresh service presets.",
       "category": "prop",
       "origin": "base",
       "tags": [
@@ -228134,7 +228134,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/railway/crossing-warning-light.kcad.ts",
       "preview": "/assets/railway-crossing-warning-light.png",
-      "sourceSha256": "f950ba824a771541cb47975815704056e5d504c07425b4694d72482aa95c4bb2",
+      "sourceSha256": "dbf17a6cbd03c60583fa83daa874616281fda77963d2ca37d726dfc1269b4f5c",
       "triangleBudget": 1800,
       "params": [
         {
@@ -228169,6 +228169,12 @@
           "type": "color",
           "default": "#e7b735",
           "label": "High-visibility paint"
+        },
+        {
+          "name": "backboardPaint",
+          "type": "color",
+          "default": "#1e2022",
+          "label": "Backboard paint"
         }
       ],
       "presets": {
@@ -228176,21 +228182,23 @@
           "galvanizedSteel": "#898e8d",
           "signalRedGlass": "#bc483f",
           "signalAmberGlass": "#d6a53f",
-          "safetyPaint": "#c7a13f"
+          "safetyPaint": "#c7a13f",
+          "backboardPaint": "#34363a"
         },
         "freshService": {
           "galvanizedSteel": "#aab4b4",
           "signalRedGlass": "#e0443a",
           "signalAmberGlass": "#ffc12f",
-          "safetyPaint": "#f5c521"
+          "safetyPaint": "#f5c521",
+          "backboardPaint": "#141517"
         }
       },
       "stats": {
-        "triangles": 224,
+        "triangles": 1666,
         "sizeM": [
-          0.254,
-          0.8,
-          0.184
+          0.35,
+          0.89,
+          0.193
         ],
         "minUpM": 0,
         "materials": 1
@@ -228200,18 +228208,40 @@
           "name": "galvanizedSteel",
           "color": "#929da0",
           "parts": [
+            "base",
             "post",
-            "backplate",
+            "post-cap",
             "mount",
-            "base"
+            "mount-lower",
+            "junction-box"
           ],
           "param": "galvanizedSteel"
+        },
+        {
+          "name": "safetyPaint",
+          "color": "#e7b735",
+          "parts": [
+            "border"
+          ],
+          "param": "safetyPaint"
+        },
+        {
+          "name": "backboardPaint",
+          "color": "#1e2022",
+          "parts": [
+            "backplate",
+            "hood-left",
+            "hood-right",
+            "hood-amber"
+          ],
+          "param": "backboardPaint"
         },
         {
           "name": "signalRedGlass",
           "color": "#cf4039",
           "parts": [
-            "lamp-left"
+            "lamp-left",
+            "lamp-right"
           ],
           "param": "signalRedGlass"
         },
@@ -228219,18 +228249,9 @@
           "name": "signalAmberGlass",
           "color": "#efb438",
           "parts": [
-            "lamp-right"
+            "lamp-amber"
           ],
           "param": "signalAmberGlass"
-        },
-        {
-          "name": "safetyPaint",
-          "color": "#e7b735",
-          "parts": [
-            "hood-left",
-            "hood-right"
-          ],
-          "param": "safetyPaint"
         }
       ]
     },
