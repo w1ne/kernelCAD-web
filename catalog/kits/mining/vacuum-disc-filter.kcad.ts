@@ -8,7 +8,7 @@
 // into chutes between the discs on the falling side and carried away on a
 // cake conveyor. Around it: a filter valve at one end of the shaft with
 // vacuum lines to a vertical vacuum receiver, a shaft-mounted drive at the
-// other end, bearing pedestals, a trough support frame and a service
+// other end with a bolted motor flange, bearing pedestals, a trough support frame and a service
 // platform with handrails along the back.
 // The disc choice sets 6 or 8 discs; the cake choice shows the discs
 // loaded with cake or as clean cloth.
@@ -17,7 +17,7 @@ meta({
   name: "vacuum-disc-filter",
   license: 'CC0-1.0',
   title: "Vacuum disc filter",
-  description: "Vacuum disc filter for concentrate dewatering at about real size: 2.7 m cloth-covered discs built from sectors on one horizontal hollow shaft, dipping into a U-shaped slurry trough with a compartment per disc, filter cake on the rising side, cake discharge chutes between the discs and a cake belt conveyor along the front, filter valve with vacuum lines to a vertical vacuum receiver and filtrate pump, shaft-mounted gearbox and motor, bearing pedestals, trough support frame and a rear service platform with handrails. Disc choice (6, 8) and cake choice (loaded, clean). Material controls: tank steel, filter cloth, filter cake and drive paint. weathered, copperConcentrate and ironOre presets.",
+  description: "Vacuum disc filter for concentrate dewatering at about real size: 2.7 m cloth-covered discs built from sectors on one horizontal hollow shaft, dipping into a U-shaped slurry trough with a compartment per disc, filter cake on the rising side, cake discharge chutes between the discs and a cake belt conveyor along the front, filter valve with vacuum lines to a vertical vacuum receiver and filtrate pump, shaft-mounted gearbox with a flange-mounted motor, bearing pedestals, trough support frame and a rear service platform with handrails. Disc choice (6, 8) and cake choice (loaded, clean). Material controls: tank steel, filter cloth, filter cake and drive paint. weathered, copperConcentrate and ironOre presets.",
   tags: ['mining', 'mineral processing', 'dewatering', 'filter', 'vacuum filter', 'disc filter', 'concentrate'],
   kit: 'mining',
   category: 'prop',
@@ -150,10 +150,17 @@ for (const [k, x] of [X0 - 350, X1 + 230].entries()) {
   add(`bearing-pedestal-${k}`, blk(x - 160, -320, 250, x + 160, 320, ZS - 200).color(tankSteel));
   add(`bearing-housing-${k}`, latheX([[260, x - 140], [260, x + 140]], 0, ZS, 12).color(drivePaint));
 }
-add('gearbox', blk(X1 + 450, -380, ZS - 520, X1 + 900, 420, ZS + 360).color(drivePaint));
+const gearboxFace = X1 + 900;
+const motorFace = gearboxFace + 50;
+const motorZ = ZS - 120;
+add('gearbox', blk(X1 + 450, -380, ZS - 520, gearboxFace, 420, ZS + 360).color(drivePaint));
 add('torque-arm', blk(X1 + 620, -60, 250, X1 + 740, 60, ZS - 520).color(tankSteel));
-add('drive-motor', latheX([[260, X1 + 950], [260, X1 + 1800]], 220, ZS - 120, 12).color(motorBlue));
-add('motor-fan-cowl', latheX([[260, X1 + 1800], [230, X1 + 1950]], 220, ZS - 120, 12).color(motorBlue));
+add('motor-mounting-flange', latheX([[320, gearboxFace], [320, motorFace]], 0, motorZ, 16).color(drivePaint));
+for (const [i, [y, z]] of [[-205, -205], [205, -205], [-205, 205], [205, 205]].entries()) {
+  add(`motor-flange-bolt-${i}`, latheX([[18, motorFace], [18, motorFace + 14]], y, motorZ + z, 6).color(shaftGrey));
+}
+add('drive-motor', latheX([[260, motorFace], [260, X1 + 1800]], 0, motorZ, 12).color(motorBlue));
+add('motor-fan-cowl', latheX([[260, X1 + 1800], [230, X1 + 1950]], 0, motorZ, 12).color(motorBlue));
 
 // ---- Filter valve and vacuum system at -X ----
 const VX = X0 - 700;

@@ -191111,7 +191111,7 @@
       "id": "vacuum-disc-filter",
       "kit": "mining",
       "title": "Vacuum disc filter",
-      "description": "Vacuum disc filter for concentrate dewatering at about real size: 2.7 m cloth-covered discs built from sectors on one horizontal hollow shaft, dipping into a U-shaped slurry trough with a compartment per disc, filter cake on the rising side, cake discharge chutes between the discs and a cake belt conveyor along the front, filter valve with vacuum lines to a vertical vacuum receiver and filtrate pump, shaft-mounted gearbox and motor, bearing pedestals, trough support frame and a rear service platform with handrails. Disc choice (6, 8) and cake choice (loaded, clean). Material controls: tank steel, filter cloth, filter cake and drive paint. weathered, copperConcentrate and ironOre presets.",
+      "description": "Vacuum disc filter for concentrate dewatering at about real size: 2.7 m cloth-covered discs built from sectors on one horizontal hollow shaft, dipping into a U-shaped slurry trough with a compartment per disc, filter cake on the rising side, cake discharge chutes between the discs and a cake belt conveyor along the front, filter valve with vacuum lines to a vertical vacuum receiver and filtrate pump, shaft-mounted gearbox with a flange-mounted motor, bearing pedestals, trough support frame and a rear service platform with handrails. Disc choice (6, 8) and cake choice (loaded, clean). Material controls: tank steel, filter cloth, filter cake and drive paint. weathered, copperConcentrate and ironOre presets.",
       "category": "prop",
       "origin": "base",
       "tags": [
@@ -191132,7 +191132,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/mining/vacuum-disc-filter.kcad.ts",
       "preview": "/assets/mining-vacuum-disc-filter.png",
-      "sourceSha256": "973c7daf3680918723bd88971584cd100ceec9b46a658abd643772509d088980",
+      "sourceSha256": "1b514ddcabe8a5e6d97d753aee5d17cc60dc91c736b8ca90af28d16d2d23aea1",
       "triangleBudget": 7000,
       "params": [
         {
@@ -191210,7 +191210,7 @@
         }
       },
       "stats": {
-        "triangles": 5180,
+        "triangles": 5320,
         "sizeM": [
           9.62,
           4.02,
@@ -191362,6 +191362,10 @@
           "color": "#9aa2a6",
           "parts": [
             "shaft",
+            "motor-flange-bolt-0",
+            "motor-flange-bolt-1",
+            "motor-flange-bolt-2",
+            "motor-flange-bolt-3",
             "valve-spring-0",
             "valve-spring-1"
           ]
@@ -191408,6 +191412,7 @@
             "bearing-housing-0",
             "bearing-housing-1",
             "gearbox",
+            "motor-mounting-flange",
             "filter-valve",
             "valve-cover",
             "vacuum-line-0",
