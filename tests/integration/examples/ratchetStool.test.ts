@@ -1,6 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { readFile } from 'node:fs/promises';
+import { describe, expect, it, vi } from 'vitest';
 import { evaluateScript } from '../../../src/agent/cli/commands/evaluate';
 import { runValidateCli } from '../../../src/agent/cli/commands/validate';
+import { evaluateScriptTool } from '../../../src/agent/mcp/tools/evaluateScript';
 
 describe('ratchet stool gallery example', () => {
   it('evaluates the exposed ratchet stool model cleanly', async () => {
@@ -11,13 +13,35 @@ describe('ratchet stool gallery example', () => {
     expect(result.featureCount).toBeGreaterThanOrEqual(40);
   });
 
-  // The P3 physics-loop sweep (2026-06-01, issue #351) flagged the stool's
-  // overlaps. The model now bores and slots the sleeve and collar for the
-  // sliding post and rack, welds the teeth edge-on to the rack face, keeps
-  // the pawl group beside the rack with its nose in a tooth gap at both ends
-  // of a whole-pitch travel, and seats the legs, struts and foot ring face to
-  // face. Hosted here for the sweep gate (HOSTED_IN_DEDICATED_FILE in
-  // exampleSweepShared.ts).
+  it.each([1, 4, 8, 32])('builds a clear mechanism at a %i mm height adjustment', async (height) => {
+    const source = await readFile('examples/gallery/ratchet-stool.kcad.ts', 'utf8');
+    const code = source.replace("param('heightAdjustMm', 0,", `param('heightAdjustMm', ${height},`);
+    expect(code).not.toBe(source);
+
+    vi.stubEnv('KERNELCAD_MCP_MODE', 'hosted');
+    try {
+      const result = await evaluateScriptTool({ code, kernel: 'occt' });
+      expect(result.sceneSummary.valid).toBe(true);
+      expect(result.parts?.count).toBe(34);
+      expect(result.sceneSummary.size?.[2]).toBeCloseTo((172 - height) * 0.18, 5);
+      expect(result.mechanism, JSON.stringify(result.diagnostics)).toBe('real');
+      expect(result.ok).toBe(true);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  }, 120_000);
+
+  it('rejects height adjustments outside the rack travel', async () => {
+    const source = await readFile('examples/gallery/ratchet-stool.kcad.ts', 'utf8');
+    const code = source.replace("param('heightAdjustMm', 0,", "param('heightAdjustMm', 33,");
+    expect(code).not.toBe(source);
+
+    const result = await evaluateScriptTool({ code, dryRun: true });
+    expect(result.ok).toBe(false);
+    expect(result.refuse?.message).toContain('meta.max = 32');
+  });
+
+  // Keep the original default-pose validation with interference enabled.
   it('examples/gallery/ratchet-stool.kcad.ts passes the physics-grounded loop', async () => {
     const result = await runValidateCli({
       file: 'examples/gallery/ratchet-stool.kcad.ts',
