@@ -1,9 +1,11 @@
 {
   "archive": {
-    "sha256": "5076a37be342796a465913be5aa91a4e771b8099a019076dd2b6d5426a5b5777",
+    "sha256": "87665053d676c8ee6fdebacf81e3fff2d0065a0090187b5abe29c9f936015bbd",
     "unit": "centimeter",
     "componentTransform": "1 0 0 0 1 0 0 0 1 1 0 0",
-    "itemTransform": "0 1 0 -1 0 0 0 0 1 8 2 1"
+    "itemTransform": "0 1 0 -1 0 0 0 0 1 8 2 1",
+    "guideTriangles": 1020,
+    "pinTriangles": 2008
   },
   "args": [
     "reconstruct",
@@ -13,6 +15,14 @@
     "-o",
     "rebuilt.kcad.ts"
   ],
+  "mcp": {
+    "tool": "mesh_to_features",
+    "args": {
+      "file": "placed-guide.3mf",
+      "max_triangles": 1200
+    },
+    "matchesCliScriptAndFidelity": true
+  },
   "sectionZ": 25,
   "recompute": {
     "min": [
@@ -64,6 +74,6 @@
     "crf": 24,
     "codec": "H.264",
     "pixelFormat": "yuv420p",
-    "sha256": "2a8590484784cafc018c94944396b7745baa5eb62830487a4b4a349fb51b0de8"
+    "sha256": "64e28251e2f9a9ab2a3eb49aaf20b3afc8b23c24d163a61862d0971ad0690029"
   }
 }

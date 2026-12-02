@@ -6,7 +6,7 @@ import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
 import { lowerScriptScene } from '../../../src/agent/script-runtime/checkInterference';
 import { runScript } from '../../../src/composition/runScript';
 import { export3mfAsync } from '../../../src/kernel/backends/occt/export3mf';
-import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
+import { initOcct, meshShapeForExport } from '../../../src/kernel/backends/occt/occtBackend';
 import { releaseWorldFrameParts, sceneToWorldFrameParts } from '../../../src/kernel/backends/occt/sceneToWorldFrame';
 
 export function withMixedAttributeQuotes(archive: Uint8Array): Uint8Array {
@@ -45,6 +45,7 @@ export const guideBuild = {
   componentTransform: '1 0 0 0 1 0 0 0 1 1 0 0',
   itemTransform: '0 1 0 -1 0 0 0 0 1 8 2 1',
 };
+export const placedGuideTriangleBudget = 1200;
 
 /** Place the guide via a component and keep the pin as an unused resource. */
 export function withPlacedGuideBuild(archive: Uint8Array): Uint8Array {
@@ -59,19 +60,25 @@ export function withPlacedGuideBuild(archive: Uint8Array): Uint8Array {
   return zipSync(files, { mtime: new Date(2000, 0, 1) });
 }
 
-export async function exportNamed3mfFixture() {
+export async function exportNamed3mfFixture({ finePin = false } = {}) {
   const fileName = 'blind-bore-fixture.kcad.ts';
   const code = await readFile(new URL(fileName, import.meta.url), 'utf8');
   await initOcct();
   const { scene, diagnostics } = await lowerScriptScene(await runScript({ code, fileName }));
   assert(scene, JSON.stringify(diagnostics));
   const labels = { Block: 'Guide & Seat', Pin: "Pin's Tip <6 mm>" };
-  const parts = sceneToWorldFrameParts(scene).map((part) => {
-    assert(part.name === 'Block' || part.name === 'Pin', part.name);
-    return { ...part, name: labels[part.name] };
-  });
+  const parts = sceneToWorldFrameParts(scene);
   try {
-    return await export3mfAsync(parts, { format: '3mf', printUnit: 'cm' });
+    const namedParts = parts.map((part) => {
+      assert(part.name === 'Block' || part.name === 'Pin', part.name);
+      const named = { ...part, name: labels[part.name] };
+      if (!finePin || part.name !== 'Pin') return named;
+      const mesh = meshShapeForExport(part.shape.getReplicadShape(), {
+        linear: 0.01, relative: true, angularRad: 0.025,
+      });
+      return { ...named, mesh };
+    });
+    return await export3mfAsync(namedParts, { format: '3mf', printUnit: 'cm' });
   } finally {
     releaseWorldFrameParts(parts);
   }

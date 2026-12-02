@@ -6,7 +6,9 @@ import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { strFromU8, unzipSync } from 'fflate';
 import sharp from 'sharp';
+import { callMcpTool } from '../../../src/agent/mcp/toolRegistry';
 import type { ReconstructResult } from '../../../src/agent/reconstruct/reconstruct';
 import { lowerScriptRun } from '../../../src/agent/script-runtime/lowerScriptRun';
 import { resolveRootId } from '../../../src/composition/buildModel';
@@ -14,23 +16,34 @@ import { runScript } from '../../../src/composition/runScript';
 import { detectCylindricalHoles } from '../../../src/kernel/backends/occt/holeDetection';
 import { OcctBackend } from '../../../src/kernel/backends/occt/occtBackend';
 import { extractSectionProfile } from '../../../src/kernel/backends/occt/planarProfile';
-import { exportNamed3mfFixture, guideBuild, withPlacedGuideBuild } from './3mf-names-fixture.mts';
+import { exportNamed3mfFixture, guideBuild, placedGuideTriangleBudget, withPlacedGuideBuild } from './3mf-names-fixture.mts';
 
 const video = { width: 1280, height: 720, fps: 24, secondsPerFrame: 5, crf: 24 };
 const sectionZ = 25;
 const round = (n: number) => Number(n.toFixed(3));
 const hash = (bytes: Uint8Array | string) => createHash('sha256').update(bytes).digest('hex');
 const cli = fileURLToPath(new URL('../../../dist/cli/index.js', import.meta.url));
-const archive = withPlacedGuideBuild(await exportNamed3mfFixture());
+const archive = withPlacedGuideBuild(await exportNamed3mfFixture({ finePin: true }));
+const modelXml = strFromU8(unzipSync(archive)['3D/3dmodel.model']);
+const [guideTriangles, pinTriangles] = Array.from(modelXml.matchAll(/<triangles>([\s\S]*?)<\/triangles>/g),
+  ([, triangles]) => [...triangles.matchAll(/<triangle\b/g)].length);
+assert(guideTriangles <= placedGuideTriangleBudget && pinTriangles > placedGuideTriangleBudget);
 const temp = await mkdtemp('dist/3mf-placement-');
 const args = ['reconstruct', 'placed-guide.3mf', '--strict', '--json', '-o', 'rebuilt.kcad.ts'];
+const mcpArgs = { file: 'placed-guide.3mf', max_triangles: placedGuideTriangleBudget };
 const rebuilt = await (async (): Promise<ReconstructResult> => {
   try {
-    await writeFile(join(temp, 'placed-guide.3mf'), archive);
+    const file = join(temp, mcpArgs.file);
+    await writeFile(file, archive);
     const output = execFileSync(process.execPath, [cli, ...args], { cwd: temp, encoding: 'utf8' });
     const result = JSON.parse(output) as ReconstructResult;
     assert(result.ok, JSON.stringify(result));
     assert.equal(await readFile(join(temp, 'rebuilt.kcad.ts'), 'utf8'), result.script);
+    const bounded = await callMcpTool('mesh_to_features', { ...mcpArgs, file }) as ReconstructResult;
+    assert(bounded.ok, JSON.stringify(bounded));
+    assert.equal(bounded.mesh.triangles, guideTriangles);
+    assert.equal(bounded.script, result.script);
+    assert.deepEqual(bounded.fidelity, result.fidelity);
     return result;
   } finally {
     await rm(temp, { recursive: true });
@@ -66,7 +79,7 @@ function frame(title: string, content: string) {
   return sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${video.width}" height="${video.height}">
     <rect width="100%" height="100%" fill="#101b29"/>
     <g font-family="DejaVu Sans" fill="#ecf1f8">
-      <text x="64" y="58" font-size="24" fill="#a5bdd6">kernelCAD · local CLI replay and OCCT recompute</text>
+      <text x="64" y="58" font-size="24" fill="#a5bdd6">kernelCAD · local CLI and MCP replay with OCCT recompute</text>
       <text x="64" y="131" font-size="44" font-weight="bold">${title}</text>
       ${content}
     </g>
@@ -76,11 +89,12 @@ function frame(title: string, content: string) {
 const frames = await Promise.all([
   frame('Rebuild a placed guide from a 3MF', `
     <text x="64" y="200" font-size="24" font-family="DejaVu Sans Mono">$ kernelcad reconstruct placed-guide.3mf --strict -o rebuilt.kcad.ts</text>
-    <rect x="64" y="257" width="1152" height="305" rx="12" fill="#192b3e"/>
-    <text x="96" y="317" font-size="29" fill="#a5bdd6">Centimetre 3MF · one build item</text>
-    <text x="96" y="389" font-size="32">Guide component shifts +1 cm along its local X</text>
-    <text x="96" y="454" font-size="32">Build item turns +90° about Z and moves to (8, 2, 1) cm</text>
-    <text x="96" y="518" font-size="27" fill="#a5bdd6">Pin is stored in the archive and unused by the build</text>`),
+    <text x="64" y="246" font-size="24" font-family="DejaVu Sans Mono">mesh_to_features({ file, max_triangles: ${mcpArgs.max_triangles} })</text>
+    <rect x="64" y="292" width="1152" height="305" rx="12" fill="#192b3e"/>
+    <text x="96" y="352" font-size="29" fill="#a5bdd6">Centimetre 3MF · ${guideTriangles.toLocaleString('en-US')} triangles in the build</text>
+    <text x="96" y="424" font-size="32">Guide component shifts +1 cm along its local X</text>
+    <text x="96" y="489" font-size="32">Build item turns +90° about Z and moves to (8, 2, 1) cm</text>
+    <text x="96" y="553" font-size="27" fill="#a5bdd6">Unused pin resource · ${pinTriangles.toLocaleString('en-US')} triangles</text>`),
   frame('The editable guide keeps its build placement', `
     <path d="${profile}" fill="#35609c" stroke="#9fcbff" stroke-width="3"/>
     <text x="90" y="670" font-size="22" fill="#a5bdd6">OCCT cross-section at Z = ${sectionZ} mm</text>
@@ -98,8 +112,9 @@ execFileSync('ffmpeg', [
   '-pix_fmt', 'yuv420p', '-movflags', '+faststart', output,
 ], { input: Buffer.concat(frames) });
 await writeFile(new URL('3mf-build-placement-evidence.json', import.meta.url), JSON.stringify({
-  archive: { sha256: hash(archive), unit: 'centimeter', ...guideBuild },
+  archive: { sha256: hash(archive), unit: 'centimeter', ...guideBuild, guideTriangles, pinTriangles },
   args,
+  mcp: { tool: 'mesh_to_features', args: mcpArgs, matchesCliScriptAndFidelity: true },
   sectionZ,
   recompute: { min, max, dimensions, hole, scriptSha256: hash(rebuilt.script) },
   fidelity: rebuilt.fidelity,
