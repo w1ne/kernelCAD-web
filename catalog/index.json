@@ -168842,7 +168842,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/marine/boat-trailer.kcad.ts",
       "preview": "/assets/marine-boat-trailer.png",
-      "sourceSha256": "cc6bc0959a0a16b2a0eb2bf647b1903c71924422cc3bf00b2fd2a35a97d966f5",
+      "sourceSha256": "14325fe1c5300092598cddc7862d250e30dd56b21dd37a4d24cb5e0d74182ae2",
       "triangleBudget": 1800,
       "params": [
         {
@@ -168891,7 +168891,7 @@
         }
       },
       "stats": {
-        "triangles": 324,
+        "triangles": 396,
         "sizeM": [
           1.38,
           0.858,
@@ -168918,7 +168918,13 @@
           "name": "galvanizedSteel",
           "color": "#929fa2",
           "parts": [
-            "axle"
+            "axle",
+            "bunk-crossmember--300",
+            "bunk-support--300--1",
+            "bunk-support--300-1",
+            "bunk-crossmember-300",
+            "bunk-support-300--1",
+            "bunk-support-300-1"
           ],
           "param": "galvanizedSteel"
         },
