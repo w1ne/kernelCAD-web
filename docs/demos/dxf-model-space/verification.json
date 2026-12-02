@@ -1,0 +1,87 @@
+{
+  "scope": "Local model replay and B-rep validation",
+  "invocation": "node --import tsx docs/demos/dxf-model-space/capture.mts",
+  "sourceSha256": {
+    "fixture": "4d0b3a108301061edfa93d2ab48facc5d35429394ffec4377f78fbf3ef69b805",
+    "model": "1734ae54be41271c190dae95d6192df986177ce40de3a1997e8ea4cec2c7a4ae",
+    "capture": "819ebade90719744bc81085aa76d40b5e0d263c55e5848ae44b2eb0e87c4262a"
+  },
+  "importedAreasMm2": [
+    2400,
+    78.53981633974485
+  ],
+  "ignoredEntities": [
+    "POLYLINE (line 209) in paper space",
+    "INSERT (line 277) in paper space",
+    "ATTRIB (line 293) in paper space"
+  ],
+  "measurements": {
+    "validBrep": true,
+    "solids": 1,
+    "boundsMm": {
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        60,
+        40,
+        3
+      ]
+    },
+    "borePerimetersMm": [
+      31.41592653589793,
+      31.41592653589793
+    ],
+    "volumeMm3": 6964.380550980764,
+    "analyticVolumeMm3": 6964.380550980765
+  },
+  "render": {
+    "meshSettings": {
+      "tolerance": 0.02,
+      "angularTolerance": 0.15
+    },
+    "renderSettings": {
+      "size": 540,
+      "background": "#20343f"
+    },
+    "views": [
+      {
+        "yawDeg": 0,
+        "pitchDeg": 90
+      },
+      {
+        "yawDeg": 30,
+        "pitchDeg": 43
+      }
+    ]
+  },
+  "viewSha256": {
+    "top": "eccfd3cca5230f88214aeaf1a70818856cd131083b697191a17473c13b6119b7",
+    "angled": "a7fafac5479838aa2dfd845a42ad717012d9f7717f90d90db5b3cdc4d66afdc3"
+  },
+  "settings": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "secondsPerCard": 5,
+    "crf": 21
+  },
+  "videoSha256": "131eb71776472bddc041e46115f78d231551e310e4137c9f6311c55b3d7da586",
+  "probe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1"
+      }
+    ],
+    "format": {
+      "duration": "10.000000"
+    }
+  }
+}

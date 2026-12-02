@@ -6,6 +6,13 @@ closed `Sketch` profiles. Binary files are recognized by the standard
 the same profile importer used for ASCII DXF. Binary parser failures identify
 the source byte offset, while ASCII failures identify the source line.
 
+DXF sketch import reads model space. It skips entities marked as paper
+space (group code `67 = 1`), including sheet borders and title-block
+inserts. Move the desired profile to model space before exporting a
+drawing that contains geometry only in a sheet layout. The
+[mounting-plate replay](../demos/dxf-model-space/README.md) shows a mixed
+drawing imported and extruded into a single part.
+
 The importer returns `Sketch[]`, ordered by enclosed area. A drawing does not
 tell us whether an inner loop is a hole or a separate part, so the script
 chooses how to use each profile:
