@@ -144,6 +144,27 @@ describe('mesh_to_features assembly mode', () => {
     expect(after.pin - before.pin).toBeCloseTo(Math.PI * (4.4 ** 2 - 3.9 ** 2) * 30, -1);
   });
 
+  it('rebuilds a side-drilled L-bracket and a plate with bored standoffs as parametric holes and base + boss extrudes (#994)', async () => {
+    // L-bracket: 5 mm base + 5 mm upright with a Ø12 pilot bore and 2 Ø3 holes drilled through the upright.
+    const bracket = `return box(40, 30, 5)
+  .union(box(40, 5, 30))
+  .subtract(cylinder(20, 6).rotate([1, 0, 0], -90).translate(20, -5, 18))
+  .subtract(cylinder(20, 1.5).rotate([1, 0, 0], -90).translate(8, -5, 18))
+  .subtract(cylinder(20, 1.5).rotate([1, 0, 0], -90).translate(32, -5, 18));`;
+    // Plate: 3 mm base with four Ø6 x 5 mm standoffs, each bored Ø2.5 through.
+    const posts = [[6, 6], [44, 6], [6, 34], [44, 34]];
+    const plate = `return box(50, 40, 3)${posts.map(([x, y]) => `\n  .union(cylinder(5, 3).translate(${x}, ${y}, 3))`).join('')}${posts.map(([x, y]) => `\n  .subtract(cylinder(12, 1.25).translate(${x}, ${y}, -2))`).join('')};`;
+    const obj = objText([['Bracket', await scriptSoup(bracket)], ['Board', translated(await scriptSoup(plate), [80, 0, 0])]]);
+    const r = await call({ data: b64(obj), format: 'obj', assembly: true });
+    expect(r.ok, r.error).toBe(true);
+    expect(r.parts!.map((p) => [p.name, p.status, p.reason])).toEqual([['bracket', 'parametric', undefined], ['board', 'parametric', undefined]]);
+    expect(r.fidelity!.verdict).toBe('faithful');
+    expect(r.script).not.toMatch(/base64/);
+    // Side-drilled bores become side-face holes, not boolean cuts (Param `.subtract(n)` arithmetic is fine).
+    expect(r.script).toMatch(/\.hole\(\{ byNormal: 'X' \}/);
+    expect(r.script).not.toMatch(/\.subtract\((cylinder|box|prism|[a-z]\w*Shape)\(/);
+  });
+
   it('NEGATIVE CONTROL: a pin larger than its hole reports interference with overlap volume and a negative coaxial clearance', async () => {
     const obj = objText([['Plate', await scriptSoup(PLATE)], ['Pin', await scriptSoup(pin(4.2))]]);
     const r = await call({ data: b64(obj), format: 'obj', assembly: true });

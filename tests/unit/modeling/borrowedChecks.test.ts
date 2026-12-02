@@ -60,6 +60,9 @@ describe('honest import', () => {
     expect(dishonestImportReason(one)).toBeNull();
     expect(dishonestImportReason({ ...one, body: 'revolve', extrudeBlocks: 3 })).toBeNull();
     expect(dishonestImportReason({ ...one, extrudeBlocks: 2 })).toMatch(/more than one extruded/);
+    // A base plus bosses is honest when every profile is dimensioned by params.
+    expect(dishonestImportReason({ ...one, extrudeBlocks: 2, literalBlocks: 0 })).toBeNull();
+    expect(dishonestImportReason({ ...one, extrudeBlocks: 2, literalBlocks: 1 })).toMatch(/not every profile/);
     expect(dishonestImportReason({ ...one, booleanRemainders: 1 })).toMatch(/boolean subtract/);
     expect(dishonestImportReason({ ...one, unmatched: 2 })).toMatch(/no feature/);
   });
