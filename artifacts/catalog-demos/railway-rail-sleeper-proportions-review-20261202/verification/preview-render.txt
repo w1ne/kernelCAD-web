@@ -1,0 +1,1 @@
+npx tsx scripts/renderCatalogPreviews.ts rail-sleeper -> catalog/kits/railway/previews/rail-sleeper.png (label 1580 tris)

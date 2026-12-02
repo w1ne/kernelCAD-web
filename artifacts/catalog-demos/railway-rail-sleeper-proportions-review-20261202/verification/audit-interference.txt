@@ -1,0 +1,52 @@
+## apiary/apiary-waterer
+Detected 4 interferences in 8-part assembly:
+  tray  ↔  landing-front    128454.898 mm³
+  tray  ↔  landing-back    128454.898 mm³
+  landing-front  ↔  mount-left    22400.000 mm³
+  landing-front  ↔  mount-right    22400.000 mm³
+## apiary/bee-escape-board
+Detected 8 interferences in 9-part assembly:
+  board  ↔  rim-front    379750.000 mm³
+  board  ↔  rim-back    379750.000 mm³
+  board  ↔  rim-left    172725.000 mm³
+  board  ↔  rim-right    172725.000 mm³
+  rim-front  ↔  rim-left    4375.000 mm³
+  rim-front  ↔  rim-right    4375.000 mm³
+  rim-back  ↔  rim-left    4375.000 mm³
+  rim-back  ↔  rim-right    4375.000 mm³
+## apiary/bottling-stand
+Detected 2 interferences in 7-part assembly:
+  base  ↔  front-feet    850500.000 mm³
+  back-post  ↔  top-rail    54000.000 mm³
+## apiary/comb-section-box
+Detected 4 interferences in 7-part assembly:
+  left  ↔  front    108000.000 mm³
+  left  ↔  back    108000.000 mm³
+  right  ↔  front    108000.000 mm³
+  right  ↔  back    108000.000 mm³
+## apiary/apiary-shade-canopy
+Detected 24 interferences in 18-part assembly:
+  post--400--300  ↔  beam-front    57750.000 mm³
+  post--400--300  ↔  beam-left    57750.000 mm³
+  post--400--300  ↔  corner-bracket-front-left    30250.000 mm³
+  post--400-300  ↔  beam-back    57750.000 mm³
+  post--400-300  ↔  beam-left    57750.000 mm³
+  post--400-300  ↔  corner-bracket-back-left    30250.000 mm³
+  post-400--300  ↔  beam-front    57750.000 mm³
+  post-400--300  ↔  beam-right    57750.000 mm³
+  post-400--300  ↔  corner-bracket-front-right    30250.000 mm³
+  post-400-300  ↔  beam-back    57750.000 mm³
+  post-400-300  ↔  beam-right    57750.000 mm³
+  post-400-300  ↔  corner-bracket-back-right    30250.000 mm³
+  beam-front  ↔  beam-left    196625.000 mm³
+  beam-front  ↔  beam-right    196625.000 mm³
+  beam-front  ↔  corner-bracket-front-left    172260.000 mm³
+  beam-front  ↔  corner-bracket-front-right    172260.000 mm³
+  beam-back  ↔  beam-left    196625.000 mm³
+  beam-back  ↔  beam-right    196625.000 mm³
+  beam-back  ↔  corner-bracket-back-left    172260.000 mm³
+  beam-back  ↔  corner-bracket-back-right    172260.000 mm³
+  beam-left  ↔  corner-bracket-front-left    172260.000 mm³
+  beam-left  ↔  corner-bracket-back-left    172260.000 mm³
+  beam-right  ↔  corner-bracket-front-right    172260.000 mm³
+  beam-right  ↔  corner-bracket-back-right    172260.000 mm³

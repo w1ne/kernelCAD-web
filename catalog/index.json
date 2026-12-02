@@ -231126,14 +231126,17 @@
       "id": "rail-sleeper",
       "kit": "railway",
       "title": "Railway sleeper",
-      "description": "Concrete railway sleeper with two raised rail seats, fastening plates and four bolt heads. Editable material controls: concrete, rail and running gear steel, stainless steel. Includes weathered and fresh service presets.",
+      "description": "Prestressed concrete monobloc railway sleeper at about real size (2,600 mm long, 300 mm wide, 214 mm deep at the rail seats, 175 mm at the waist) with two standard-gauge rail seats, each fitted with a rail pad, two cast-in iron shoulders, insulators and spring clips. Editable material controls: concrete, shoulder iron, clip steel, rail pad. Includes weathered and fresh service presets.",
       "category": "prop",
       "origin": "base",
       "tags": [
         "rail sleeper",
+        "railroad tie",
+        "concrete sleeper",
+        "rail fastening",
         "railway",
         "train",
-        "station",
+        "track",
         "low poly",
         "CC0"
       ],
@@ -231147,7 +231150,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/railway/rail-sleeper.kcad.ts",
       "preview": "/assets/railway-rail-sleeper.png",
-      "sourceSha256": "ab26953c2a818065d448fa393f2f88cab5e728bf0c975a8e11c7b1155866e4c2",
+      "sourceSha256": "2d63721af68605de00c40b85671bc99d251422a6fdaa5516ac651b8313b8923f",
       "triangleBudget": 1800,
       "params": [
         {
@@ -231166,36 +231169,44 @@
           "label": "Concrete"
         },
         {
-          "name": "railSteel",
+          "name": "shoulderIron",
           "type": "color",
-          "default": "#626b70",
-          "label": "Rail and running gear steel"
+          "default": "#4f5559",
+          "label": "Cast-in shoulders (ductile iron)"
         },
         {
-          "name": "stainlessSteel",
+          "name": "clipSteel",
           "type": "color",
-          "default": "#b8c1c2",
-          "label": "Stainless steel"
+          "default": "#7c8a92",
+          "label": "Spring clips (steel)"
+        },
+        {
+          "name": "railPad",
+          "type": "color",
+          "default": "#26292b",
+          "label": "Rail pads and insulators (polymer)"
         }
       ],
       "presets": {
         "weathered": {
           "concrete": "#9a968a",
-          "railSteel": "#666a6a",
-          "stainlessSteel": "#a5a9a6"
+          "shoulderIron": "#6b4f3c",
+          "clipSteel": "#6a625a",
+          "railPad": "#34322f"
         },
         "freshService": {
           "concrete": "#b8b4a8",
-          "railSteel": "#56636a",
-          "stainlessSteel": "#cad2d1"
+          "shoulderIron": "#3f4549",
+          "clipSteel": "#8fa0a8",
+          "railPad": "#1f2224"
         }
       },
       "stats": {
-        "triangles": 236,
+        "triangles": 1580,
         "sizeM": [
-          0.3,
-          0.1,
-          0.28
+          2.6,
+          0.278,
+          0.3
         ],
         "minUpM": 0,
         "materials": 1
@@ -231205,31 +231216,44 @@
           "name": "concrete",
           "color": "#aaa79c",
           "parts": [
-            "beam",
-            "seat-left",
-            "seat-right"
+            "beam"
           ],
           "param": "concrete"
         },
         {
-          "name": "railSteel",
-          "color": "#626b70",
+          "name": "railPad",
+          "color": "#26292b",
           "parts": [
-            "plate-left",
-            "plate-right"
+            "pad-left",
+            "insulator-left-a",
+            "insulator-left-b",
+            "pad-right",
+            "insulator-right-a",
+            "insulator-right-b"
           ],
-          "param": "railSteel"
+          "param": "railPad"
         },
         {
-          "name": "stainlessSteel",
-          "color": "#b8c1c2",
+          "name": "shoulderIron",
+          "color": "#4f5559",
           "parts": [
-            "bolt-1",
-            "bolt-2",
-            "bolt-3",
-            "bolt-4"
+            "shoulder-left-a",
+            "shoulder-left-b",
+            "shoulder-right-a",
+            "shoulder-right-b"
           ],
-          "param": "stainlessSteel"
+          "param": "shoulderIron"
+        },
+        {
+          "name": "clipSteel",
+          "color": "#7c8a92",
+          "parts": [
+            "clip-left-a",
+            "clip-left-b",
+            "clip-right-a",
+            "clip-right-b"
+          ],
+          "param": "clipSteel"
         }
       ]
     },
