@@ -197,6 +197,25 @@ describe('lib.from3MF', () => {
     expect(result.diagnostics.map(diagnostic => diagnostic.code)).not.toContain('feature.boolean.recovered');
   });
 
+  it('cuts every touching solid of an imported compound used as the tool', async () => {
+    const session = new CaptureSession();
+    const api = createModelingApi({ session, scriptDir: dirname(productionFixture) });
+    const imported = await api.lib.from3MF(basename(productionFixture));
+    // The 20 mm cube at the plate corner holds 20 x 20 x 3 of plate and the whole standoff at (10, 20).
+    const cut = api.box(20, 20, 20).translate(0, 10, 0).subtract(imported);
+    const result = await new RecomputeEngine(createOcctLowerer(session)).run(
+      session.getRecords(),
+      { paramTable: session.paramTable },
+    );
+    const standoff = 8 * 12 * 3.464101;
+
+    const cutBackend = result.shapes.get(cut.id)! as OcctBackend;
+    expect(cutBackend.volume()).toBeCloseTo(20 ** 3 - 20 * 20 * 3 - standoff, 3);
+    expect(solidCount(cutBackend)).toBe(1);
+    expect(validBrep(cutBackend)).toBe(true);
+    expect(result.diagnostics.filter(diagnostic => diagnostic.severity !== 'info')).toHaveLength(0);
+  });
+
   it('imports separated positive mesh shells in one 3MF object as a valid compound', async () => {
     const session = new CaptureSession();
     const api = createModelingApi({ session, scriptDir: dirname(disconnectedShellFixture) });

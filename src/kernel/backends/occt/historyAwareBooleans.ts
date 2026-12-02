@@ -576,10 +576,7 @@ function attemptBoolean(
   try {
     if (op === 'intersect') args.Append_1(inputs[0]);
     else appendSolidArguments(oc, args, inputs[0]);
-    for (const t of inputs.slice(1)) {
-      if (op === 'fuse') appendSolidArguments(oc, toolList, t);
-      else toolList.Append_1(t);
-    }
+    for (const t of inputs.slice(1)) appendSolidArguments(oc, toolList, t);
     builder.SetArguments(args);
     builder.SetTools(toolList);
     builder.SetToFillHistory(true);
