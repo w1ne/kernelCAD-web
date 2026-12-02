@@ -1,0 +1,53 @@
+
+ RUN  v4.0.18 /data/worktrees/legacy-migrated/kernelcad-catalog-2000
+
+ ❯ tests/integration/catalog/zzBeforeCwl.test.ts (1 test | 1 failed) 462ms
+     × sets two separate red lamps over an amber lamp, each hooded, on a backboard clamped to the post 178ms
+ ❯ tests/integration/catalog/zzBeforeCwl2.test.ts (1 test | 1 failed) 497ms
+     × sets two separate red lamps over an amber lamp, each hooded, on a backboard clamped to the post 201ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/catalog/zzBeforeCwl.test.ts > railway/crossing-warning-light lamps > sets two separate red lamps over an amber lamp, each hooded, on a backboard clamped to the post
+AssertionError: expected [ 'scale', 'galvanizedSteel', …(3) ] to deeply equal [ 'scale', 'galvanizedSteel', …(4) ]
+
+- Expected
++ Received
+
+@@ -2,7 +2,6 @@
+    "scale",
+    "galvanizedSteel",
+    "signalRedGlass",
+    "signalAmberGlass",
+    "safetyPaint",
+-   "backboardPaint",
+  ]
+
+ ❯ tests/integration/catalog/zzBeforeCwl.test.ts:23:8
+     21|     expect(Object.keys(asset.presets)).toEqual(['weathered', 'freshSer…
+     22|     expect(asset.params.map((param) => param.name))
+     23|       .toEqual(['scale', 'galvanizedSteel', 'signalRedGlass', 'signalA…
+       |        ^
+     24|     expect(asset.stats.minUpM).toBeCloseTo(0, 6);
+     25| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/integration/catalog/zzBeforeCwl2.test.ts > railway/crossing-warning-light lamps > sets two separate red lamps over an amber lamp, each hooded, on a backboard clamped to the post
+AssertionError: gap between the red lenses: expected -34 to be greater than 50
+ ❯ tests/integration/catalog/zzBeforeCwl2.test.ts:58:66
+     56| 
+     57|     // The red pair sit apart on one horizontal line, symmetric about …
+     58|     expect(right.x[0] - left.x[1], 'gap between the red lenses').toBeG…
+       |                                                                  ^
+     59|     expect(centre(left.z)).toBeCloseTo(centre(right.z), 3);
+     60|     expect(centre(left.x)).toBeCloseTo(-centre(right.x), 3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed (2)
+   Start at  01:12:44
+   Duration  7.12s (transform 10.30s, setup 181ms, import 12.68s, tests 959ms, environment 0ms)
+

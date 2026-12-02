@@ -1,0 +1,16 @@
+== before
+Detected 12 interferences in 8-part assembly:
+  post  ↔  backplate    260173.539 mm³
+  post  ↔  mount    61524.951 mm³
+  post  ↔  base    61524.951 mm³
+  backplate  ↔  hood-left    73440.000 mm³
+  backplate  ↔  hood-right    73440.000 mm³
+  backplate  ↔  mount    247520.000 mm³
+  lamp-left  ↔  lamp-right    99441.623 mm³
+  lamp-left  ↔  hood-left    93673.934 mm³
+  lamp-left  ↔  hood-right    1439.936 mm³
+  lamp-right  ↔  hood-left    1439.936 mm³
+  lamp-right  ↔  hood-right    93673.934 mm³
+  hood-left  ↔  hood-right    23800.000 mm³
+== after
+No interferences detected (14 parts, 17 comparisons, ε=0.01mm³).
