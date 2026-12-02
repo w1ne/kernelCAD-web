@@ -241,7 +241,14 @@ describe('lib.fromDXF — round trip to a solid', () => {
     const backend = await lower(session, solid.id);
     const shape = backend.getReplicadShape();
     expect(isValidShape(getOC(), shape.wrapped)).toBe(true);
-    expect(shape.faces).toHaveLength(7);
+    expect(backend.solidComponents()).toHaveLength(1);
+    const caps = shape.faces.filter(face => face.geomType === 'PLANE' && Math.abs(face.normalAt().z) > 0.99);
+    expect(caps).toHaveLength(2);
+    for (const cap of caps) {
+      const openings = cap.innerWires();
+      expect(openings).toHaveLength(1);
+      expect(openings[0].edges.reduce((length, edge) => length + edge.length, 0)).toBeCloseTo(10 * Math.PI, 5);
+    }
     expect(backend.volume()).toBeCloseTo((60 * 40 - 25 * Math.PI) * 3, 5);
     expect(backend.boundingBox()).toMatchObject({
       min: [expect.closeTo(0, 6), expect.closeTo(0, 6), expect.closeTo(0, 6)],

@@ -53,8 +53,8 @@
 // closed SPLINEs whose control net does not wrap, still fail closed rather
 // than being approximated.
 //
-// Only entities that are provably annotation — TEXT, DIMENSION, POINT and
-// friends — are skipped, with the count returned to the caller.
+// The importer reads model space. Paper-space entities and model-space
+// annotations are skipped, with the count returned to the caller.
 
 import {
   assembleRegions,
@@ -94,7 +94,7 @@ export interface DxfImportResult {
   unitScale: number;
   /** How that scale was decided — `$INSUNITS=4 (mm)`, `opts.units=in`, or the assumption. */
   unitSource: string;
-  /** Annotation entities that carried no profile geometry and were skipped. */
+  /** Paper-space and annotation entities skipped during import. */
   ignoredEntities: string[];
   duplicatesDropped: number;
   degeneratesDropped: number;
@@ -228,6 +228,28 @@ function entityBlocks(pairs: readonly Pair[]): EntityBlock[] {
     );
   }
   return blocks;
+}
+
+/** Exclude drawing layouts before expanding blocks or assembling contours. */
+function modelSpaceEntities(blocks: readonly EntityBlock[]) {
+  const entities: EntityBlock[] = [];
+  const ignored: string[] = [];
+  for (let i = 0; i < blocks.length; i++) {
+    const b = blocks[i];
+    if (Number(get(b.body, 67)?.value) !== 1) {
+      entities.push(b);
+      continue;
+    }
+
+    ignored.push(`${b.type} (line ${b.line}) in paper space`);
+    // Legacy VERTEX and ATTRIB entries can omit group 67. Their parent owns the sequence.
+    if (b.type === 'POLYLINE') {
+      while (blocks[i + 1]?.type === 'VERTEX') i++;
+      if (blocks[i + 1]?.type === 'SEQEND') i++;
+    }
+    if (b.type === 'INSERT') i = skipAttributes(blocks, i, ignored, ' in paper space');
+  }
+  return { entities, ignored };
 }
 
 interface SplineDefinition {
@@ -704,7 +726,8 @@ function importDxfPairs(pairs: readonly Pair[], opts: ImportDxfOptions): DxfImpo
     definitions: blockDefinitions(sectionBlocks(pairs, 'BLOCKS')),
     stack: [],
   };
-  const { closed, open, faces, ignoredEntities } = collectEntities(entityBlocks(pairs), ctx, '');
+  const modelSpace = modelSpaceEntities(entityBlocks(pairs));
+  const { closed, open, faces, ignoredEntities } = collectEntities(modelSpace.entities, ctx, '');
 
   let assembled;
   try {
@@ -713,15 +736,18 @@ function importDxfPairs(pairs: readonly Pair[], opts: ImportDxfOptions): DxfImpo
       { tolerance: opts.tolerance ?? DEFAULT_DXF_TOLERANCE },
     );
   } catch (e) {
-    if (e instanceof ContourError) throw new DxfParseError('contour', e.message);
-    throw e;
+    if (!(e instanceof ContourError)) throw e;
+    if (e.reason === 'no-geometry' && modelSpace.ignored.length > 0) {
+      throw new DxfParseError('contour', 'no usable 2D model-space geometry: paper-space layout entities were skipped. Move the desired profile to model space and re-export.');
+    }
+    throw new DxfParseError('contour', e.message);
   }
 
   return {
     regions: assembled.regions,
     unitScale: scale,
     unitSource,
-    ignoredEntities,
+    ignoredEntities: [...modelSpace.ignored, ...ignoredEntities],
     duplicatesDropped: assembled.duplicatesDropped,
     degeneratesDropped: assembled.degeneratesDropped,
     gapsClosed: assembled.gapsClosed,

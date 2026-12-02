@@ -289,6 +289,8 @@ lib.fromPLY(path: string, opts?: {
 
 // ASCII or binary DXF 2D profiles — returns Sketch[] ordered by descending enclosed
 // area so the caller can choose which regions are outlines, holes or parts.
+// Imports model-space profiles and skips paper-space layout entities, including
+// sheet borders and title blocks. Place the desired profile in model space.
 // LINE / ARC / CIRCLE / planar ELLIPSE / LWPOLYLINE / POLYLINE and closed,
 // planar DXF HATCH boundaries (polyline paths, or edge paths of line,
 // circular-arc, elliptic-arc and spline edges) are supported. A multi-path
