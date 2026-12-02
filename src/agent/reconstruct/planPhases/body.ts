@@ -14,6 +14,7 @@ import {
 import { FaceBook, polygonRegion, type AxisLabel, type Region } from '../faces';
 import { CoordinateBook, paramProfile, rectilinearCorners, type Corner } from '../profileParams';
 import type { MeshAnalysis } from '../analysis';
+import { bossColumns } from './bosses';
 import {
   DEG,
   type BandLoops,
@@ -203,6 +204,8 @@ function buildExtrudeBody(
       blocks.push({ z0: levels[bi], z1: levels[bi + 1], i0: bi, i1: bi + 1, bands: [bi], loops: outer, raw: rawOuter });
     }
   });
+  const columns = bossColumns(blocks, tol);
+  if (columns) blocks.splice(1, blocks.length - 1, ...columns);
   let minExtent = Infinity;
   for (const blk of blocks) {
     for (const l of blk.loops) {
@@ -252,13 +255,12 @@ function buildExtrudeBody(
     blocks: blocks.map((blk, k) => buildExtrudeBlock(blk, k, blockCtx)),
   };
   bands.forEach((_, bi) => {
-    const blk = blocks.find((x) => x.bands.includes(bi))!;
-    bandBody[bi] = blk.loops.map(loopRegion);
+    bandBody[bi] = blocks.filter((x) => x.bands.includes(bi)).flatMap((x) => x.loops.map(loopRegion));
   });
   return { body, bandBody };
 }
 
-interface BodyBlock {
+export interface BodyBlock {
   z0: number;
   z1: number;
   i0: number;
@@ -266,6 +268,8 @@ interface BodyBlock {
   bands: number[];
   loops: FittedLoop[];
   raw: FittedLoop[];
+  /** Param-name prefix of a boss column standing on the base block. */
+  boss?: string;
 }
 
 interface ExtrudeBlockContext {
@@ -286,14 +290,16 @@ type ExtrudeBlockOut = Extract<BodyPlan, { kind: 'extrude' }>['blocks'][number];
 function buildExtrudeBlock(blk: BodyBlock, k: number, ctx: ExtrudeBlockContext): ExtrudeBlockOut {
   const h = blk.z1 - blk.z0;
   const rawH = ctx.rawRel[blk.i1] - ctx.rawRel[blk.i0];
-  const hName = blockHeightName(h, ctx.single, k, ctx.minExtent);
+  const hName = blk.boss ? `${blk.boss}Height` : blockHeightName(h, ctx.single, k, ctx.minExtent);
   const loops: LoopOut[] = blockLoops(blk);
   const sharpened = blk.bands.some((bi) => ctx.bands[bi].sharpened > 0);
   const { profile, outline } = blockProfile(blk, k, ctx, loops);
-  ctx.addParam(hName, h, rawH, ctx.single ? 'Extrusion length of the profile.' : `Extrusion length of block ${k + 1} (from the base).`, ctx.snapInfo(h, rawH).grid);
+  const hNote = blk.boss ? `Height of ${blk.boss} above the base block.` : ctx.single ? 'Extrusion length of the profile.' : `Extrusion length of block ${k + 1} (from the base).`;
+  ctx.addParam(hName, h, rawH, hNote, ctx.snapInfo(h, rawH).grid);
   const hasArcs = blockHasArcs(profile, loops);
   const rounds: RoundsKind = blockRounds(sharpened, hasArcs);
-  return { z0: blk.z0, z1: blk.z1, loops, hParam: hName, outline, rounds, ...(profile ? { profile } : {}) };
+  const base = blk.boss ? { base: blockHeightName(0, false, 0, 0) } : {};
+  return { z0: blk.z0, z1: blk.z1, loops, hParam: hName, outline, rounds, ...base, ...(profile ? { profile } : {}) };
 }
 
 function blockHeightName(h: number, single: boolean, k: number, minExtent: number): string {
@@ -331,7 +337,8 @@ function blockProfile(
     const rawC = blk.raw[0].kind === 'circle' ? blk.raw[0] : undefined;
     const many = circles.length > 1;
     const what = many ? `the ${circles.length} round profiles` : 'the round profile';
-    const rName = addDim(ctx.single ? 'radius' : `block${k + 1}Radius`, circles[0].r, rawC ? rawC.r : circles[0].r, `Radius of ${what}${ctx.single ? '' : ` of block ${k + 1}`}.`);
+    const owner = blk.boss ?? `block${k + 1}`;
+    const rName = addDim(ctx.single ? 'radius' : `${owner}Radius`, circles[0].r, rawC ? rawC.r : circles[0].r, `Radius of ${what}${ctx.single ? '' : ` of ${blk.boss ?? `block ${k + 1}`}`}.`);
     const centers = circles.map((c) => ({ cx: ctx.coords.lookup('x', c.cx) ?? num3(c.cx), cy: ctx.coords.lookup('y', c.cy) ?? num3(c.cy) }));
     profile = { kind: 'circles', centers, r: rName };
     outline = many ? 'circles' : 'circle';
