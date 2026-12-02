@@ -36,21 +36,22 @@ const variant = sourceWithParamValues(repaired, { ...palette, scale: 0.85 }, fil
 const variantMesh = await glbTriangles(await exportGlb(variant));
 console.log(`Original: ${baseMesh.length}; corrected: ${defaultMesh.length}; preset: ${variantMesh.length} triangles`);
 
-for (const { name, mesh, yawDeg, pitchDeg, label } of [
-  { name: 'before', mesh: baseMesh, yawDeg: 35, pitchDeg: 22, label: 'Original · solid face plate' },
-  { name: 'after', mesh: defaultMesh, yawDeg: 35, pitchDeg: 22, label: 'Corrected · duct and recessed rotor' },
-  { name: 'front', mesh: defaultMesh, yawDeg: 0, pitchDeg: 0, label: 'Front · open sectors between blades' },
-  { name: 'rear-preset', mesh: variantMesh, yawDeg: 155, pitchDeg: 12, label: 'Rear · fresh-coat preset · scale 0.85' },
+for (const { name, mesh, yawDeg, pitchDeg, label, frameHeightM } of [
+  { name: 'before', mesh: baseMesh, yawDeg: 35, pitchDeg: 22, label: 'Original · solid face plate · 1180 mm wide' },
+  { name: 'after', mesh: defaultMesh, yawDeg: 35, pitchDeg: 22, label: 'Corrected · open duct · 490 mm frame' },
+  { name: 'front', mesh: defaultMesh, yawDeg: 0, pitchDeg: 0, frameHeightM: 0.60, label: 'Front · default finish and scale 1.00' },
+  { name: 'rear', mesh: defaultMesh, yawDeg: 155, pitchDeg: 12, label: 'Rear · motor supported inside the duct' },
+  { name: 'front-preset', mesh: variantMesh, yawDeg: 0, pitchDeg: 0, frameHeightM: 0.60, label: 'Front · fresh-coat preset · scale 0.85' },
 ]) {
-  const png = await renderTrianglesPng(mesh, { yawDeg, pitchDeg, label });
+  const png = await renderTrianglesPng(mesh, { yawDeg, pitchDeg, label, frameHeightM });
   writeFileSync(join(output, `${name}.png`), png);
 }
 
-const inputs = ['before', 'after', 'front', 'rear-preset'].flatMap((name) => [
-  '-loop', '1', '-framerate', '24', '-t', '6', '-i', join(output, `${name}.png`),
+const inputs = ['before', 'after', 'front', 'rear', 'front-preset'].flatMap((name) => [
+  '-loop', '1', '-framerate', '24', '-t', '4', '-i', join(output, `${name}.png`),
 ]);
 execFileSync('ffmpeg', [
   '-y', '-hide_banner', '-loglevel', 'error', ...inputs,
-  '-filter_complex', '[0:v][1:v]hstack[comparison];[2:v][3:v]hstack[detail];[comparison][detail]concat=n=2:v=1:a=0',
+  '-filter_complex', '[2:v]split[front][default];[0:v][1:v]hstack[comparison];[front][3:v]hstack[detail];[default][4:v]hstack[preset];[comparison][detail][preset]concat=n=3:v=1:a=0',
   '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', join(output, 'demo.mp4'),
 ]);

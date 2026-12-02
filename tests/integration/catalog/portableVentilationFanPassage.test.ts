@@ -2,13 +2,12 @@
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
 import { readFileSync } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
-import { getBounds, NodeIO } from '@gltf-transform/core';
 import { Ray, Vector3 } from 'three';
 import { beforeAll, expect, it } from 'vitest';
 import { sourceWithParamValues } from '../../../scripts/buildCatalogDownloads';
-import { glbTriangles } from '../../../scripts/lib/glbSoftwareRender';
 import { runAndExport } from '../../../src/agent/script-runtime/export';
 import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
+import { containsPoint, readConnectionParts } from './fiveConnectionsGeometry';
 
 const file = resolve(import.meta.dirname, '../../../catalog/kits/shipyard/portable-ventilation-fan.kcad.ts');
 const source = readFileSync(file, 'utf8');
@@ -25,44 +24,32 @@ it.each([0.65, 1, 1.35])('leaves axial passages between four enclosed blades at 
   });
   expect(diagnostics.filter(({ severity }) => severity === 'error')).toEqual([]);
 
-  const doc = await new NodeIO().readBinary(bytes);
-  const scene = doc.getRoot().listScenes()[0]!;
-  const bounds = getBounds(scene);
-  const nodes = doc.getRoot().listNodes();
-  const part = (name: string) => {
-    const node = nodes.find((candidate) => candidate.getName() === name);
-    expect(node?.getMesh(), name).toBeDefined();
-    return getBounds(node!);
-  };
-  const hub = part('fan-hub');
-  // GLB is in metres with Y up and the front grille facing +Z.
-  const axisHeight = (hub.min[1] + hub.max[1]) / 2;
-  const triangles = await glbTriangles(bytes);
+  // The mesh reader converts the GLB to the authored millimetres and Z up.
+  const parts = await readConnectionParts(bytes);
+  const hub = parts.get('fan-hub')!;
+  const axisHeight = (hub.min[2] + hub.max[2]) / 2;
+  const triangles = [...parts.values()].flatMap(({ triangles }) => triangles);
   expect(triangles.length).toBeLessThanOrEqual(1800);
-  const faces = triangles.map(({ v: [a, b, c] }) => [new Vector3(...a!), new Vector3(...b!), new Vector3(...c!)] as const);
-  const axialOffsets: [number, number][] = [[0.10, 0.06], [-0.06, 0.10], [-0.10, -0.06], [0.06, -0.10]];
-  const hitsFan = (x: number, y: number) => {
-    const ray = new Ray(new Vector3(x * scale, axisHeight + y * scale, bounds.max[2] + 0.1), new Vector3(0, 0, -1));
-    const hit = new Vector3();
-    return faces.some(([a, b, c]) => ray.intersectTriangle(a, b, c, false, hit) !== null);
-  };
-  for (const [x, y] of axialOffsets) {
-    expect(hitsFan(x, y), `axial passage at ${x}, ${y}`).toBe(false);
+  const faces = triangles.map(([a, b, c]) => [new Vector3(...a), new Vector3(...b), new Vector3(...c)] as const);
+  const inFront = Math.min(...[...parts.values()].map(({ min }) => min[1])) - 100;
+  const hit = new Vector3();
+  for (const [x, z] of [[100, 60], [-60, 100], [-100, -60], [60, -100]] as const) {
+    const ray = new Ray(new Vector3(x * scale, inFront, axisHeight + z * scale), new Vector3(0, 1, 0));
+    expect(faces.some(([a, b, c]) => ray.intersectTriangle(a, b, c, false, hit) !== null), `axial passage at ${x}, ${z}`).toBe(false);
   }
-  expect(hitsFan(0, 0), 'rotor hub').toBe(true);
-  expect(hitsFan(0.223, 0), 'duct wall').toBe(true);
 
-  const shroud = part('fan-shroud');
-  const blades = nodes.filter((node) => /^fan-blade-[0-3]$/.test(node.getName()));
-  expect(blades).toHaveLength(4);
-  expect(bounds.min[1]).toBeCloseTo(0, 5);
-  for (const blade of blades) {
-    const { min, max } = getBounds(blade);
-    expect(min[2]).toBeGreaterThan(shroud.min[2]);
-    expect(max[2]).toBeLessThan(shroud.max[2]);
-    for (const axis of [0, 1, 2] as const) {
-      expect(min[axis]).toBeLessThan(hub.max[axis]);
-      expect(max[axis]).toBeGreaterThan(hub.min[axis]);
-    }
+  const shroud = parts.get('fan-shroud')!;
+  expect(shroud).toBeDefined();
+  expect(Math.min(...[...parts.values()].map(({ min }) => min[2]))).toBeCloseTo(0, 4);
+  const radialDirections = [[1, 0], [0, -1], [-1, 0], [0, 1]] as const;
+  for (const [i, [x, z]] of radialDirections.entries()) {
+    expect(containsPoint(shroud, [223 * x * scale, 0, axisHeight + 223 * z * scale]), `duct wall ${i}`).toBe(true);
+    expect(containsPoint(shroud, [210 * x * scale, 0, axisHeight + 210 * z * scale]), `inside duct ${i}`).toBe(false);
+    const blade = parts.get(`fan-blade-${i}`)!;
+    expect(blade.min[1]).toBeGreaterThan(shroud.min[1]);
+    expect(blade.max[1]).toBeLessThan(shroud.max[1]);
+    const root: [number, number, number] = [52 * x * scale, 0, axisHeight + 52 * z * scale];
+    expect(containsPoint(blade, root), `blade root ${i}`).toBe(true);
+    expect(containsPoint(hub, root), `hub at blade root ${i}`).toBe(true);
   }
 }, 120_000);

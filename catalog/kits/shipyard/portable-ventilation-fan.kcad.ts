@@ -25,13 +25,13 @@ presets({
 });
 
 const p = assembly('portable-ventilation-fan');
-const add = (name, shape) => p.part(name, shape.scale(scale));
+const add = (name: string, shape: Shape) => p.part(name, shape.scale(scale));
 const axisHeight = 270;
 const ductRadius = 216;
 const frameDepth = 102;
 
 // Disks have an axis along +Y and start at the given face station.
-const disk = (radius, length, y, sides = 24) => {
+const disk = (radius: number, length: number, y: number, sides = 24) => {
   const profile = path().moveTo(radius, 0);
   for (let i = 1; i < sides; i++) {
     const angle = 2 * Math.PI * i / sides;
@@ -40,13 +40,13 @@ const disk = (radius, length, y, sides = 24) => {
   return profile.close().extrude(length).rotateX(-90).translate(0, y, axisHeight);
 };
 
-const shroud = disk(230, 198, -99).subtract(disk(ductRadius, 200, -100));
+// Fuse the two end plates to the duct wall, then cut one continuous bore.
+const plate = (y: number) => box(490, 18, 490, true).translate(0, y, axisHeight);
+const shroud = disk(230, 198, -99)
+  .union(plate(-frameDepth), plate(frameDepth))
+  .subtract(disk(ductRadius, 224, -112));
 add('fan-shroud', shroud.color(yardPaint));
-for (const [face, y] of [['front', -frameDepth], ['rear', frameDepth]]) {
-  const facePlate = box(490, 18, 490, true).translate(0, y, axisHeight)
-    .subtract(disk(ductRadius, 20, y - 10));
-  add(`frame-${face}`, facePlate.color(yardPaint));
-
+for (const [face, y] of [['front', -frameDepth], ['rear', frameDepth]] as const) {
   // Sparse concentric grilles preserve the low-poly view of the rotor.
   const grilleY = y + Math.sign(y) * 10;
   for (const radius of [92, 142, 189]) {

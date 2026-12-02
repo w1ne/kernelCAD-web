@@ -4,13 +4,14 @@
 shows a solid square panel behind the hub. The [corrected preview](after.png)
 shows a circular duct with four pitched blades recessed inside. The
 [front view](front.png) shows daylight between the blades and two grilles.
-The [rear view](rear-preset.png) shows the central motor and its steel
-supports after applying `fresh-coat` and setting scale to 0.85.
+The [rear view](rear.png) shows the central motor and its steel supports.
+The [preset view](front-preset.png) applies `fresh-coat` and sets scale to 0.85.
 
 The [editable CC0 model](../../../catalog/kits/shipyard/portable-ventilation-fan.kcad.ts)
-has a 490 mm frame at default scale. Frame and shroud paint, grille steel,
-and impeller aluminum have separate color controls. The low-poly export
-uses 1,704 of its 1,800-triangle budget.
+has a 490 mm frame at default scale. The original was 1,180 mm wide. Frame
+and shroud paint, grille steel, and impeller aluminum have separate color
+controls. The fused housing and other components use 1,512 of the 1,800
+triangles in the low-poly budget.
 
 ## Five-preview audit
 
@@ -37,15 +38,18 @@ npx vitest run tests/integration/catalog/portableVentilationFanPassage.test.ts
 ```
 
 The [capture source](capture.ts) exports both revisions through the catalog
-GLB pipeline. It renders the catalog views at 35° yaw and 22° pitch, the
-front at 0° yaw and pitch, and the rear at 155° yaw and 12° pitch. The
-recording is H.264 at 1024 × 512 pixels and 24 fps. Frames at 2 and 9
-seconds were inspected for visible blade gaps, a legible grille and labels,
-and the change from gold to silver blades with the preset.
+GLB pipeline. The corrected source SHA-256 is
+`c1706d2e9dd32f7439ac80e2b23533225b2579c6d8d5b506d27717a5de1285ec`.
+It renders the catalog views at 35° yaw and 22° pitch, the
+front at 0° yaw and pitch, and the rear at 155° yaw and 12° pitch. The two
+front views share a 0.60 m frame height so the size edit is visible. The
+recording is H.264 at 1024 × 512 pixels and 24 fps. Frames at 2, 6, and 10
+seconds were inspected for visible blade gaps, the rear motor and supports,
+and the change in size and blade color with the preset.
 
 The [GLB regression](../../../tests/integration/catalog/portableVentilationFanPassage.test.ts)
-checks clear axial rays in four sectors, the enclosing duct and seated
-blade roots at the minimum, default and maximum scale. The original slab
-blocked the axial rays at all three scales. The views and tests show
+checks clear axial rays in four sectors, the duct wall at mid-depth, and points
+inside both the hub and blade roots at the minimum, default and maximum scale.
+The original slab blocked the axial rays at all three scales. The views and tests show
 local scene geometry. Airflow and physical guard performance were outside
 the scope of the checks.
