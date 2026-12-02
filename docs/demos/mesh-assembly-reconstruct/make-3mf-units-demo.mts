@@ -13,7 +13,7 @@ import { lowerScriptScene } from '../../../src/agent/script-runtime/checkInterfe
 import { runScript } from '../../../src/composition/runScript';
 import { OcctBackend } from '../../../src/kernel/backends/occt/occtBackend';
 import { extractSectionProfile } from '../../../src/kernel/backends/occt/planarProfile';
-import { exportNamed3mfFixture, requoteCentimeterUnit } from './3mf-names-fixture.mts';
+import { exportNamed3mfFixture, withMixedAttributeQuotes } from './3mf-names-fixture.mts';
 
 const video = { width: 1280, height: 720, fps: 24, seconds: 8, crf: 24 };
 const sectionZ = 15;
@@ -31,16 +31,19 @@ function sectionPath(body: OcctBackend): string {
   }).join(' ');
 }
 
-const archive = requoteCentimeterUnit(await exportNamed3mfFixture());
+const archive = withMixedAttributeQuotes(await exportNamed3mfFixture());
 const xml = strFromU8(unzipSync(archive)['3D/3dmodel.model']);
 const unitAttribute = xml.match(/\bunit\s*=\s*'centimeter'/)?.[0];
-assert(unitAttribute);
+const guideAttributes = xml.match(/<object (name="Guide &amp; Seat id='999'" id="\d+")/)?.[1];
+assert(unitAttribute && guideAttributes);
 const rebuilt = await callMcpTool('mesh_to_features', {
   data: Buffer.from(archive).toString('base64'), format: '3mf', assembly: true,
 }) as AssemblyResult;
 assert(rebuilt.ok, JSON.stringify(rebuilt));
 assert.equal(rebuilt.fidelity.verdict, 'faithful');
 assert.equal(rebuilt.fidelity.parametricParts, 2);
+const sourceNames = rebuilt.parts.map(({ sourceName }) => sourceName);
+assert.deepEqual(sourceNames, ["Guide & Seat id='999'", "Pin's Tip <6 mm>"]);
 const { scene, diagnostics } = await lowerScriptScene(await runScript({ code: rebuilt.script, fileName: 'reconstructed.kcad.ts' }));
 assert(scene, JSON.stringify(diagnostics));
 assert(!diagnostics.some((d) => d.severity === 'error'), JSON.stringify(diagnostics));
@@ -50,7 +53,7 @@ const parts = scene.parts.map((part) => {
   return { name: part.name, dimensionsMm: max.map((value, axis) => round(value - min[axis])), path: sectionPath(body) };
 });
 assert.deepEqual(parts.map(({ name, dimensionsMm }) => [name, dimensionsMm]), [
-  ['guide_Seat', [40, 36, 30]], ['pin_s_Tip_6_mm', [16, 5.8, 5.8]],
+  ['guide_Seat_id_999', [40, 36, 30]], ['pin_s_Tip_6_mm', [16, 5.8, 5.8]],
 ]);
 
 const frame = await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${video.width}" height="${video.height}">
@@ -65,9 +68,10 @@ const frame = await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" w
     <rect x="590" y="249" width="622" height="360" rx="14" fill="#1c2d40"/>
     <text x="630" y="301" font-size="24" fill="#a5bdd6">3MF model XML</text>
     <text x="630" y="350" font-size="31" font-family="DejaVu Sans Mono">${unitAttribute}</text>
-    <text x="630" y="414" font-size="24" fill="#a5bdd6">Measured after rebuilding both editable parts</text>
-    <text x="630" y="469" font-size="30" fill="#b9ddff">Guide · ${parts[0].dimensionsMm.join(' × ')} mm</text>
-    <text x="630" y="524" font-size="30" fill="#ffe8b5">Pin · ${parts[1].dimensionsMm.join(' × ')} mm</text>
+    <text x="630" y="393" font-size="20" font-family="DejaVu Sans Mono">${guideAttributes.replaceAll('&', '&amp;')}</text>
+    <text x="630" y="454" font-size="24" fill="#a5bdd6">Measured after rebuilding both editable parts</text>
+    <text x="630" y="505" font-size="30" fill="#b9ddff">Guide · ${parts[0].dimensionsMm.join(' × ')} mm</text>
+    <text x="630" y="556" font-size="30" fill="#ffe8b5">Pin · ${parts[1].dimensionsMm.join(' × ')} mm</text>
   </g>
 </svg>`)).png().toBuffer();
 const output = join(import.meta.dirname, '3mf-units.mp4');
@@ -77,7 +81,7 @@ execFileSync('ffmpeg', [
   '-pix_fmt', 'yuv420p', '-movflags', '+faststart', output,
 ], { input: frame });
 await writeFile(join(import.meta.dirname, '3mf-units-evidence.json'), JSON.stringify({
-  archive: { sha256: hash(archive), unitAttribute },
-  sectionZ, parts: parts.map(({ name, dimensionsMm }) => ({ name, dimensionsMm })), fidelity: rebuilt.fidelity,
+  archive: { sha256: hash(archive), unitAttribute, guideAttributes },
+  sectionZ, parts: parts.map(({ name, dimensionsMm }, index) => ({ sourceName: sourceNames[index], name, dimensionsMm })), fidelity: rebuilt.fidelity,
   video: { ...video, codec: 'H.264', pixelFormat: 'yuv420p', sha256: hash(await readFile(output)) },
 }, null, 2) + '\n');

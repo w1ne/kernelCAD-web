@@ -1,12 +1,14 @@
 {
   "archive": {
-    "sha256": "be7039cb9f9b1404deae3ff7836a90e0c45a239de67b6561a5c39b88cc0854ed",
-    "unitAttribute": "unit = 'centimeter'"
+    "sha256": "c25e2bc5144ce33a67a38e76ead9538d212e69d7516cecf4b17caf0a7bfd76bd",
+    "unitAttribute": "unit = 'centimeter'",
+    "guideAttributes": "name=\"Guide &amp; Seat id='999'\" id=\"1\""
   },
   "sectionZ": 15,
   "parts": [
     {
-      "name": "guide_Seat",
+      "sourceName": "Guide & Seat id='999'",
+      "name": "guide_Seat_id_999",
       "dimensionsMm": [
         40,
         36,
@@ -14,6 +16,7 @@
       ]
     },
     {
+      "sourceName": "Pin's Tip <6 mm>",
       "name": "pin_s_Tip_6_mm",
       "dimensionsMm": [
         16,
@@ -41,6 +44,6 @@
     "crf": 24,
     "codec": "H.264",
     "pixelFormat": "yuv420p",
-    "sha256": "d1df3d9a1a5cd0430b34c64a69659e1622e3b72f4615535d8a4535a44708803c"
+    "sha256": "769405c046b2bfef61638d682eace1f74916d5110a86a00889489f0077d7e0fc"
   }
 }

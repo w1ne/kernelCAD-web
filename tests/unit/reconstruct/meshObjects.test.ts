@@ -86,6 +86,16 @@ describe('splitMeshObjects', () => {
     ]);
   });
 
+  it.each([
+    [`"Guide id='999'"`, "Guide id='999'"],
+    [`'Guide id="999"'`, 'Guide id="999"'],
+  ])('keeps attribute-like text in the 3MF object label %s', (label, sourceName) => {
+    const tri = '<mesh><vertices><vertex x="0" y="0" z="0"/><vertex x="1" y="0" z="0"/><vertex x="0" y="1" z="0"/></vertices><triangles><triangle v1="0" v2="1" v3="2"/></triangles></mesh>';
+    const model = `<model><resources><object name=${label} id="1">${tri}</object></resources>
+      <build><item objectid="1"/></build></model>`;
+    expect(splitMeshObjects(threeMf(model), '3mf').map((part) => part.sourceName)).toEqual([sourceName]);
+  });
+
   it('refuses STL, which has no objects', () => {
     expect(() => splitMeshObjects(new Uint8Array(84), 'stl')).toThrow(MeshParseError);
   });

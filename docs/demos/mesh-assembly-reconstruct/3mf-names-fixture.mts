@@ -9,12 +9,16 @@ import { export3mfAsync } from '../../../src/kernel/backends/occt/export3mf';
 import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
 import { releaseWorldFrameParts, sceneToWorldFrameParts } from '../../../src/kernel/backends/occt/sceneToWorldFrame';
 
-export function requoteCentimeterUnit(archive: Uint8Array): Uint8Array {
+export function withMixedAttributeQuotes(archive: Uint8Array): Uint8Array {
   const files = unzipSync(archive);
   const path = '3D/3dmodel.model';
   const xml = strFromU8(files[path]);
+  const guideTag = /<object (id="\d+") type="model" name="Guide &amp; Seat"/;
   assert(xml.includes('unit="centimeter"'));
-  files[path] = strToU8(xml.replace('unit="centimeter"', "unit = 'centimeter'"));
+  assert(guideTag.test(xml));
+  files[path] = strToU8(xml
+    .replace('unit="centimeter"', "unit = 'centimeter'")
+    .replace(guideTag, `<object name="Guide &amp; Seat id='999'" $1 type="model"`));
   return zipSync(files, { mtime: new Date(2000, 0, 1) });
 }
 
