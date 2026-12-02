@@ -31,10 +31,10 @@ when_to_use: >-
   reconstruct.assembly.part-unsupported, and coaxial / planar-contact /
   clearance relationships are measured and reported, never made into mates.
   For 3MF, reconstruction reads the primary model identified by the package
-  StartPart relationship. Vertices and build placements use that model's
-  declared unit. Rebuilt dimensions and placements are in millimetres. The
-  result's sourceName field keeps each decoded 3MF object label, including
-  punctuation.
+  StartPart relationship. Both modes apply build-item and component transforms
+  and convert the model unit to millimetres. Single-part mode uses only
+  instances referenced by the build when a build is present. In assembly mode,
+  sourceName keeps each decoded 3MF object label, including punctuation.
 ---
 
 ```typescript

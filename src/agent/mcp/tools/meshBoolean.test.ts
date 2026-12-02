@@ -45,17 +45,19 @@ function cubeObj(): string {
   return `${vertices.map(vertex => `v ${vertex}`).join('\n')}\n${faces.map(face => `f ${face}`).join('\n')}`;
 }
 
-function cube3mf(): Uint8Array {
+function cube3mf(translationX?: number): Uint8Array {
   const vertices = ['-1 -1 -1', '1 -1 -1', '1 1 -1', '-1 1 -1', '-1 -1 1', '1 -1 1', '1 1 1', '-1 1 1'];
   const faces = ['0 2 1', '0 3 2', '4 5 6', '4 6 7', '0 1 5', '0 5 4',
     '1 2 6', '1 6 5', '2 3 7', '2 7 6', '3 0 4', '3 4 7'];
+  const build = translationX === undefined ? '' :
+    `<build><item objectid="1" transform="1 0 0 0 1 0 0 0 1 ${translationX} 0 0"/></build>`;
   const model = `<model unit="millimeter"><resources><object id="1"><mesh><vertices>${vertices.map(vertex => {
     const [x, y, z] = vertex.split(' ');
     return `<vertex x="${x}" y="${y}" z="${z}"/>`;
   }).join('')}</vertices><triangles>${faces.map(face => {
     const [v1, v2, v3] = face.split(' ');
     return `<triangle v1="${v1}" v2="${v2}" v3="${v3}"/>`;
-  }).join('')}</triangles></mesh></object></resources></model>`;
+  }).join('')}</triangles></mesh></object></resources>${build}</model>`;
   return zipSync({ '3D/model.model': new TextEncoder().encode(model) });
 }
 
@@ -82,6 +84,16 @@ describe('mesh_boolean MCP tool', () => {
     });
     expect(result.ok, result.error).toBe(true);
     expect(result.volumeMm3).toBeCloseTo(8);
+  });
+
+  it('intersects a 3MF operand at its build placement', async () => {
+    const result = await meshBooleanTool({
+      operation: 'intersect',
+      a: { data: Buffer.from(cube3mf(1)).toString('base64'), format: '3mf' },
+      b: { data: Buffer.from(cubeStl()).toString('base64'), format: 'stl' },
+    });
+    expect(result.ok, result.error).toBe(true);
+    expect(result.volumeMm3).toBeCloseTo(4);
   });
 
   it('returns actionable errors for invalid inputs', async () => {

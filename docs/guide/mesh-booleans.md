@@ -7,6 +7,9 @@ returns the output volume in mm³, triangle count, and a binary STL payload.
 Pass that payload to `import_step` as `content_base64` to reopen it as a mesh
 body, or save it to an STL file for downstream mesh workflows.
 
+3MF operands use the build's placed mesh instances in millimetres. Resource-only
+archives use their original mesh coordinates converted to millimetres.
+
 ```json
 {
   "operation": "subtract",

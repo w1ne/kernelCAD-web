@@ -56,10 +56,11 @@ interface ObjectComponent {
   transform: number[];
 }
 
-/** How a model part's XML names the Production `path` attribute, and whether it may use it. */
+/** Rules for parsing a model part's objects and component references. */
 interface PartContext {
   pathAttribute?: string;
   isRoot: boolean;
+  mode: 'solid' | 'soup';
 }
 
 type ObjectResource = { kind: 'mesh'; mesh: ObjectMesh } | { kind: 'components'; components: ObjectComponent[] };
@@ -137,8 +138,10 @@ function parseObjectMesh(objectId: string, body: string, maxTriangles: number, p
   }
   const vertices = parseObjectVertices(verticesXml, objectId);
   const triangles = parseObjectTriangles(trianglesXml, vertices.length / 3, objectId, maxTriangles);
-  const shellIssue = multiShellGeometryIssue(vertices, triangles);
-  if (shellIssue !== undefined) throw new ThreeMfImportError(`3MF object ${objectId} ${shellIssue}`);
+  if (part.mode === 'solid') {
+    const shellIssue = multiShellGeometryIssue(vertices, triangles);
+    if (shellIssue !== undefined) throw new ThreeMfImportError(`3MF object ${objectId} ${shellIssue}`);
+  }
   return { kind: 'mesh', mesh: { vertices, triangles } };
 }
 
@@ -200,18 +203,19 @@ interface ModelPart {
   pathAttribute?: string;
 }
 
-function parseModelPart(xml: string, maxTriangles: number, isRoot: boolean): ModelPart {
+function parseModelPart(xml: string, maxTriangles: number, isRoot: boolean, mode: PartContext['mode']): ModelPart {
   const modelTag = new RegExp(String.raw`<model\b(${XML_TAG_ATTRIBUTES})>`, 'i').exec(xml)?.[1];
-  if (!modelTag) throw new ThreeMfImportError('3MF model part has no model element.');
+  if (modelTag === undefined) throw new ThreeMfImportError('3MF model part has no model element.');
   const prefix = productionPrefix(modelTag);
   assertRequiredExtensions(modelTag, prefix);
   const unit = attribute(modelTag, 'unit') ?? 'millimeter';
   if (UNIT_TO_MM[unit] === undefined) throw new ThreeMfImportError(`3MF unit '${unit}' is not supported.`);
   if (!/<resources\b/i.test(xml)) throw new ThreeMfImportError('3MF model part has no resources element.');
   const pathAttribute = prefix === undefined ? undefined : `${prefix}:path`;
-  const objects = parseObjectMeshes(xml, maxTriangles, { pathAttribute, isRoot });
-  const buildXml = /<build\b[^>]*>([\s\S]*?)<\/build\s*>/i.exec(xml)?.[1];
-  if (isRoot && buildXml === undefined) throw new ThreeMfImportError('3MF model part has no build element.');
+  const objects = parseObjectMeshes(xml, maxTriangles, { pathAttribute, isRoot, mode });
+  const build = new RegExp(String.raw`<build\b${XML_TAG_ATTRIBUTES}(?:/\s*>|>([\s\S]*?)</build\s*>)`, 'i').exec(xml);
+  const buildXml = build === null ? undefined : (build[1] ?? '');
+  if (isRoot && mode === 'solid' && buildXml === undefined) throw new ThreeMfImportError('3MF model part has no build element.');
   return { unit, objects, buildXml, pathAttribute };
 }
 
@@ -222,12 +226,14 @@ class ModelParts {
   private readonly parts = new Map<string, ModelPart>();
   private readonly pkg: ThreeMfPackage;
   private readonly maxTriangles: number;
+  private readonly mode: PartContext['mode'];
 
-  constructor(pkg: ThreeMfPackage, maxTriangles: number) {
+  constructor(pkg: ThreeMfPackage, maxTriangles: number, mode: PartContext['mode']) {
     this.pkg = pkg;
     this.maxTriangles = maxTriangles;
+    this.mode = mode;
     const xml = pkg.modelXml(pkg.rootPath)!;
-    this.root = parseModelPart(xml, maxTriangles, true);
+    this.root = parseModelPart(xml, maxTriangles, true, mode);
     this.unitScale = UNIT_TO_MM[this.root.unit];
     this.parts.set(partKey(pkg.rootPath), this.root);
   }
@@ -248,7 +254,7 @@ class ModelParts {
     if (cached) return cached;
     const xml = this.pkg.modelXml(key);
     if (xml === undefined) throw new ThreeMfImportError(`3MF model part '${path}' is missing from the package.`);
-    const part = parseModelPart(xml, this.maxTriangles, false);
+    const part = parseModelPart(xml, this.maxTriangles, false, this.mode);
     if (part.unit !== this.root.unit) {
       throw new ThreeMfImportError(
         `3MF model part '${path}' unit '${part.unit}' differs from the root model unit '${this.root.unit}'.`,
@@ -332,24 +338,39 @@ function appendObjectInstances(
   }
 }
 
-/**
- * Parse core 3MF mesh objects and build items into a double-precision triangle
- * soup in mm. Production-extension `p:path` components and build items are
- * resolved into the model part they name.
- */
-export function parse3mfMesh(bytes: Uint8Array, maxTriangles = STL_DEFAULT_MAX_TRIANGLES): ThreeMfMesh {
-  const parts = new ModelParts(read3mfPackage(bytes), maxTriangles);
-  const { root } = parts;
-  const state: BuildMeshState = { bodyPositions: [], triangleCount: 0 };
-  const itemRe = /<item\b([^>]*)\/?\s*>/gi;
+function* buildItems(root: ModelPart): Generator<ObjectComponent> {
+  if (root.buildXml === undefined) {
+    // Older triangle-soup callers also accept resource-only mesh packages.
+    for (const [objectId, object] of root.objects) {
+      if (object.kind === 'mesh') yield { objectId, transform: parseTransform(undefined) };
+    }
+    return;
+  }
+  const itemRe = new RegExp(String.raw`<item\b(${XML_TAG_ATTRIBUTES})>`, 'gi');
   let item: RegExpExecArray | null;
-  while ((item = itemRe.exec(root.buildXml!)) !== null) {
+  while ((item = itemRe.exec(root.buildXml)) !== null) {
     const objectId = attribute(item[1], 'objectid');
     if (!objectId) throw new ThreeMfImportError('3MF build item has no objectid.');
     const path = root.pathAttribute === undefined ? undefined : attribute(item[1], root.pathAttribute);
     const transform = parseTransform(attribute(item[1], 'transform'));
     if (transformDeterminant(transform) === 0) throw new ThreeMfImportError('3MF build item has a singular transform.');
-    appendObjectInstances({ objectId, path }, parts, transform, maxTriangles, state, new Set());
+    yield { objectId, path, transform };
+  }
+}
+
+/**
+ * Read placed core and Production-extension mesh instances in millimetres.
+ * Soup consumers validate their own topology and also accept legacy archives
+ * that contain mesh resources without a build element.
+ */
+export function parse3mfMesh(
+  bytes: Uint8Array, maxTriangles = STL_DEFAULT_MAX_TRIANGLES, mode: PartContext['mode'] = 'solid',
+): ThreeMfMesh {
+  const parts = new ModelParts(read3mfPackage(bytes), maxTriangles, mode);
+  const { root } = parts;
+  const state: BuildMeshState = { bodyPositions: [], triangleCount: 0 };
+  for (const item of buildItems(root)) {
+    appendObjectInstances(item, parts, item.transform, maxTriangles, state, new Set());
   }
   const positionCount = state.bodyPositions.reduce((total, positions) => total + positions.length, 0);
   const positions = new Float64Array(positionCount);

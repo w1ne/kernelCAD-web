@@ -61,6 +61,23 @@ describe('meshIO', () => {
     expect(soup.unit).toBe('centimeter');
   });
 
+  it('keeps scan facets for reconstruction and counts repeated build instances against the triangle budget', () => {
+    const model = `<model><resources><object id="1"><mesh><vertices>
+      <vertex x="0" y="0" z="0"/><vertex x="1" y="0" z="0"/><vertex x="0" y="1" z="0"/>
+      <vertex x="0" y="0" z="1"/><vertex x="1" y="0" z="1"/><vertex x="0" y="1" z="1"/>
+      </vertices><triangles><triangle v1="0" v2="1" v3="2"/><triangle v1="3" v2="4" v3="5"/></triangles>
+      </mesh></object></resources>
+      <build><item objectid="1"/><item objectid="1" transform="1 0 0 0 1 0 0 0 1 10 0 0"/></build></model>`;
+    const archive = (xml: string) => zipSync({ '3D/3dmodel.model': strToU8(xml) });
+    const bytes = archive(model);
+    const soup = parseMeshBytes(bytes, '3mf', 4);
+    expect(soup.positions).toHaveLength(36);
+    expect([...soup.positions.slice(18, 21)]).toEqual([10, 0, 0]);
+    expect(() => parseMeshBytes(bytes, '3mf', 3)).toThrow(/4 triangles, past the 3 import budget/);
+    expect(() => parseMeshBytes(archive(model.replace(/<build>.*<\/build>/, '<build/>')), '3mf'))
+      .toThrow(/build contains no usable finite mesh triangles/);
+  });
+
   it('refuses bytes that are no mesh at all', () => {
     const junk = new TextEncoder().encode('hello, this is not a mesh');
     expect(() => detectMeshFormat(undefined, junk)).toThrow(MeshParseError);

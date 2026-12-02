@@ -214,7 +214,8 @@ async function loadSoup(
   }
   if (input.solid !== undefined) return { failure: fail('mesh_to_features: `solid` applies to STEP input only.', 'cli.invalid-args') };
   try {
-    return { soup: parseMeshBytes(bytes, (input.format ?? detectMeshFormat(name, bytes)) as MeshFormat) };
+    const format = (input.format ?? detectMeshFormat(name, bytes)) as MeshFormat;
+    return { soup: parseMeshBytes(bytes, format, input.maxTriangles ?? DEFAULT_MAX_MESH_TRIANGLES) };
   } catch (e) {
     if (e instanceof MeshParseError) return { failure: fail(`mesh_to_features: ${e.message}`, 'cli.invalid-args') };
     throw e;
