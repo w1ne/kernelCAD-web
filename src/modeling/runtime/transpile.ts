@@ -4,6 +4,7 @@ import * as nodeModule from 'node:module';
 import type * as TS from 'typescript';
 import { lazyTs as ts } from '../../shared/runtime/lazyTypescript';
 import { KernelError } from '../../shared/intent/kernelError';
+import { functionBodySyntaxError } from './browserTranspile';
 
 export interface TranspileResult {
   code: string;
@@ -70,7 +71,10 @@ function stripTypes(source: string): string | undefined {
   try {
     const out = withoutStripWarning(() => nodeStrip(wrapped, { mode: 'strip' }));
     if (out.length !== wrapped.length) return undefined;
-    return out.slice(WRAP_HEAD.length, WRAP_HEAD.length + source.length);
+    const code = out.slice(WRAP_HEAD.length, WRAP_HEAD.length + source.length);
+    // A stray `}` that closes the wrapper still strips cleanly (#1888); the
+    // slow path reports where it is.
+    return functionBodySyntaxError(code) === undefined ? code : undefined;
   } catch {
     return undefined;
   }
@@ -88,12 +92,22 @@ function assertParses(source: string, fileName: string): void {
   const diagnostics = (sourceFile as unknown as { parseDiagnostics?: readonly TS.DiagnosticWithLocation[] })
     .parseDiagnostics;
   const first = diagnostics?.find(d => d.category === ts.DiagnosticCategory.Error);
-  if (first === undefined) return;
-  const offset = Math.min(Math.max(first.start - WRAP_HEAD.length, 0), source.length);
+  if (first !== undefined) {
+    throwSyntaxError(source, fileName, first.start, ts.flattenDiagnosticMessageText(first.messageText, '\n'));
+  }
+  // `return 1; } function f() {` parses, because its `}` closes the wrapper
+  // and the wrapper's own `}` closes `f` (#1888). The wrapper must be the
+  // only top-level statement.
+  if (sourceFile.statements.length > 1) {
+    throwSyntaxError(source, fileName, sourceFile.statements[0].end - 1, "Unexpected '}': it closes the script before the end of the file.");
+  }
+}
+
+function throwSyntaxError(source: string, fileName: string, wrappedStart: number, text: string): never {
+  const offset = Math.min(Math.max(wrappedStart - WRAP_HEAD.length, 0), source.length);
   const before = source.slice(0, offset).split('\n');
   const line = before.length;
   const column = before[before.length - 1].length + 1;
-  const text = ts.flattenDiagnosticMessageText(first.messageText, '\n');
   throw new KernelError(
     'cli.script-exception',
     `SyntaxError: ${text} (${fileName}:${line}:${column})`,
