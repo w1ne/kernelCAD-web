@@ -1,0 +1,4 @@
+Only apiary/bottling-stand changed in the regenerated index.
+sourceSha256: 9ac69bb8ffb8b0faf4ebec7f5c59f556c454c6ad692b3d07b34b86fda3b2bdc9
+preview: /assets/apiary-bottling-stand.png
+stats: {"triangles": 1253, "sizeM": [0.36, 0.568, 0.45], "minUpM": 0, "materials": 1}

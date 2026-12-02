@@ -1,0 +1,4 @@
+The standalone Studio inspection command timed out attaching to existing Chrome.
+The checked-in front, right, top and isometric images use the GLB software renderer.
+The existing DIN rail end stop and hose barb preview tests also timed out on a
+CDP retry. Their eight geometry tests passed.

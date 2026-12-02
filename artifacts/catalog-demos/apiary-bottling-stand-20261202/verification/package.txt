@@ -1,0 +1,6 @@
+Catalog npm dry-run pack includes these changed assets:
+catalog/index.json
+catalog/kits/apiary/bottling-stand.kcad.ts
+catalog/kits/apiary/previews/bottling-stand.png
+catalog/kits/apiary/README.md
+The package file list excludes the demo bundle and private comparison notes.

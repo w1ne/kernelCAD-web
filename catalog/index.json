@@ -28082,13 +28082,14 @@
       "id": "bottling-stand",
       "kit": "apiary",
       "title": "Honey bottling stand",
-      "description": "Small bottling platform with raised support rails, bottle seat and valve clearance. Material controls: timber, stainless, rubber. Presets: brightStainless and warmHarvest.",
+      "description": "Two-level timber honey bottling stand with a lidded stainless pail, a downward honey gate, and an open amber glass jar on the lower shelf. Overall scale, jar height and four material colors are editable. Includes bright stainless and warm harvest presets.",
       "category": "prop",
       "origin": "base",
       "tags": [
         "apiary",
         "beekeeping",
         "honey",
+        "bottling",
         "agriculture",
         "low poly",
         "scene prop"
@@ -28102,7 +28103,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/apiary/bottling-stand.kcad.ts",
       "preview": "/assets/apiary-bottling-stand.png",
-      "sourceSha256": "b02c2119adb3c4cd6eb4465b20d15dc2bd5879573188a29c4a5ec4857de69266",
+      "sourceSha256": "9ac69bb8ffb8b0faf4ebec7f5c59f556c454c6ad692b3d07b34b86fda3b2bdc9",
       "triangleBudget": 1800,
       "params": [
         {
@@ -28131,26 +28132,43 @@
           "type": "color",
           "default": "#333a3b",
           "label": "Rubber"
+        },
+        {
+          "name": "glass",
+          "type": "color",
+          "default": "#da8a24",
+          "label": "Amber glass"
+        },
+        {
+          "name": "jarHeight",
+          "type": "number",
+          "default": 115,
+          "label": "Jar height (mm)",
+          "min": 85,
+          "max": 135,
+          "step": 5
         }
       ],
       "presets": {
         "brightStainless": {
           "timber": "#d4a462",
           "stainless": "#d9dfdc",
-          "rubber": "#485152"
+          "rubber": "#485152",
+          "glass": "#e8ab3c"
         },
         "warmHarvest": {
           "timber": "#68543d",
           "stainless": "#788482",
-          "rubber": "#252b2c"
+          "rubber": "#252b2c",
+          "glass": "#b76a1e"
         }
       },
       "stats": {
-        "triangles": 84,
+        "triangles": 1253,
         "sizeM": [
-          0.56,
-          0.485,
-          0.43
+          0.36,
+          0.568,
+          0.45
         ],
         "minUpM": 0,
         "materials": 1
@@ -28160,29 +28178,52 @@
           "name": "timber",
           "color": "#b8874a",
           "parts": [
-            "base",
-            "back-post",
-            "top-rail",
-            "bottle-stop"
+            "pail-platform",
+            "jar-shelf",
+            "runner-left",
+            "pail-leg-left-front",
+            "pail-leg-left-rear",
+            "jar-leg-left-front",
+            "jar-leg-left-rear",
+            "runner-right",
+            "pail-leg-right-front",
+            "pail-leg-right-rear",
+            "jar-leg-right-front",
+            "jar-leg-right-rear"
           ],
           "param": "timber"
-        },
-        {
-          "name": "stainless",
-          "color": "#aeb9b7",
-          "parts": [
-            "left-guide",
-            "right-guide"
-          ],
-          "param": "stainless"
         },
         {
           "name": "rubber",
           "color": "#333a3b",
           "parts": [
-            "front-feet"
+            "foot-left-front",
+            "foot-left-rear",
+            "foot-right-front",
+            "foot-right-rear",
+            "lid-grip",
+            "gate-lever"
           ],
           "param": "rubber"
+        },
+        {
+          "name": "stainless",
+          "color": "#aeb9b7",
+          "parts": [
+            "bottling-pail",
+            "lid",
+            "honey-gate",
+            "gate-spout"
+          ],
+          "param": "stainless"
+        },
+        {
+          "name": "glass",
+          "color": "#da8a24",
+          "parts": [
+            "open-jar"
+          ],
+          "param": "glass"
         }
       ]
     },
