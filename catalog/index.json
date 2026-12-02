@@ -254096,7 +254096,7 @@
       "id": "infeed-hopper",
       "kit": "recycling-facility",
       "title": "Infeed hopper",
-      "description": "Loader-fed infeed hopper at about real size: flared open hopper with raised loader wall and bolted wear plates, steel-pan apron conveyor floor exiting a low front opening, paddled metering drum levelling the burden, chain-drive motor on the head shaft, leg frame and service platform with handrail. Material controls: hopper paint, wear-plate steel, apron pans and drum, safety trim; mixed recyclables, cardboard or containers in the hopper. plant, weathered, stainless and highVisibility presets.",
+      "description": "Loader-fed infeed hopper at about real size: flared open hopper with raised loader wall and bolted wear plates. The steel-pan apron forms the hopper floor and runs through the open discharge beneath the paddled metering drum. Includes a chain-drive motor on the head shaft, leg frame and service platform with handrail. Material controls: hopper paint, wear-plate steel, apron pans and drum, safety trim; mixed recyclables, cardboard, containers or an empty apron. plant, weathered, stainless and highVisibility presets.",
       "category": "prop",
       "origin": "base",
       "tags": [
@@ -254122,7 +254122,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/recycling-facility/infeed-hopper.kcad.ts",
       "preview": "/assets/recycling-facility-infeed-hopper.png",
-      "sourceSha256": "19f7d50c5d13b263c87698244a244f57157fafd153e9493b113c1ff18b682787",
+      "sourceSha256": "ef1fd0cccf48240c700ff4b101faea862105fbcb14fe490a75d0699fcf490099",
       "triangleBudget": 1800,
       "params": [
         {
@@ -254198,7 +254198,7 @@
         }
       },
       "stats": {
-        "triangles": 1360,
+        "triangles": 1404,
         "sizeM": [
           4.11,
           3.6,
@@ -254294,6 +254294,8 @@
             "pan-15",
             "pan-16",
             "pan-17",
+            "pan-18",
+            "pan-19",
             "chain--1",
             "chain-1",
             "head-sprocket-shaft",
