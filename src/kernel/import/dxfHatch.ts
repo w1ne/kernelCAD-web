@@ -24,7 +24,8 @@
 //   2 circular arc  a bulge segment
 //   3 elliptic arc  rational quadratic NURBS arcs, as for ELLIPSE
 //   4 spline        one NURBS segment from the control net, clamped as for
-//                   SPLINE; R2010 fit data and end tangents are skipped
+//                   SPLINE, with omitted weights defaulting to 1; R2010 fit
+//                   data and end tangents are skipped
 // A clockwise arc or elliptic-arc edge (group code 73 = 0) stores its angles
 // as complementary angles (360 - angle), so it runs clockwise from -50 to
 // -51. Elliptic-arc endpoints can be stored as geometric angles or ellipse
@@ -265,7 +266,7 @@ function splineEdge(b: EntityBlock, read: EdgeReader, scale: number, source: str
   const weights: number[] = [];
   for (let i = 0; i < controlCount; i++) {
     controlPoints.push([read.take(10) * scale, read.take(20) * scale]);
-    if (rational === 1) weights.push(read.take(42));
+    if (rational === 1) weights.push(read.peek() === 42 ? read.take(42) : 1);
   }
   if (weights.some(weight => !(weight > 0))) {
     throw new DxfParseError('malformed-entity', `${where}: control-point weights must be positive.`);

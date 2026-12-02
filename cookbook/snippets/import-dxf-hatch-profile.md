@@ -45,8 +45,9 @@ or ellipse parameters closes the whole boundary path. It keeps the exact
 curve when one interpretation closes the path. Ambiguous or disconnected
 boundaries, crossing or touching paths, and out-of-plane hatches produce a
 diagnostic.
-Fit-point-only spline edges are refused; spline edges with control points are
-read exactly and their fit data is skipped.
+Spline edges retain their control points and explicit weights. An omitted
+control-point weight defaults to 1. The importer skips fit data on those edges
+and refuses edges that contain fit points only.
 `examples/interoperability/dxf-hatch/import-hatch-edge-bracket.kcad.ts`
 imports an edge-path bracket plate with a slot and two round holes;
 `examples/interoperability/dxf-hatch/import-hatch-curved-edge-plate.kcad.ts`
@@ -57,3 +58,5 @@ The [negative-Z demo](../../docs/demos/dxf-hatch-negative-z/README.md) shows a
 reflected plate with one round and one elliptical through-hole.
 The [elliptical segment demo](../../docs/demos/dxf-hatch-elliptic-segment/README.md)
 shows a plate with an off-axis elliptical arc joined to a chord.
+The [spline weight demo](../../docs/demos/dxf-hatch-spline-weight-defaults/README.md)
+shows an exact quarter-circle cutout with two omitted unit weights.

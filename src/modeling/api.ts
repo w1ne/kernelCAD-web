@@ -193,8 +193,9 @@ export interface PartsLib {
    * planar HATCH boundaries (polyline paths, or edge paths of line,
    * circular-arc, elliptic-arc and spline edges), and clamped continuous
    * planar SPLINE entities with control points and knots. HATCH bulges and
-   * arc edges map to exact arcs, elliptic-arc and spline edges to exact NURBS;
-   * a multi-path HATCH keeps its declared holes, so each filled area is ONE
+   * arc edges map to exact arcs, elliptic-arc and spline edges to exact NURBS.
+   * An omitted HATCH spline control-point weight defaults to 1.
+   * A multi-path HATCH keeps its declared holes, so each filled area is ONE
    * sketch with its inner paths as holes. Partial elliptic arcs with
    * off-axis endpoints are resolved by boundary closure. Ambiguous arcs,
    * fit-point-only spline edges, crossing and out-of-plane hatches are refused.

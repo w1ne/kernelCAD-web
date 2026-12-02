@@ -50,7 +50,7 @@ function splineEdge(opts: {
   degree: number;
   knots: number[];
   points: Array<[number, number]>;
-  weights?: number[];
+  weights?: Array<number | undefined>;
   tail?: Array<[number, string | number]>;
 }): HatchEdge {
   const { degree, knots, points, weights, tail = [] } = opts;
@@ -58,8 +58,10 @@ function splineEdge(opts: {
     spline: [
       [94, degree], [73, weights ? 1 : 0], [74, 0], [95, knots.length], [96, points.length],
       ...knots.map((k): [number, number] => [40, k]),
-      ...points.flatMap(([x, y], i): Array<[number, number]> =>
-        weights ? [[10, x], [20, y], [42, weights[i]]] : [[10, x], [20, y]]),
+      ...points.flatMap(([x, y], i): Array<[number, number]> => {
+        const weight = weights?.[i];
+        return weight === undefined ? [[10, x], [20, y]] : [[10, x], [20, y], [42, weight]];
+      }),
       ...tail,
     ],
   };
@@ -706,6 +708,32 @@ describe('importDxfText — entities', () => {
     const [curve] = nurbsCommands(r.regions[0].commands);
     expect(curve.weights?.map(weight => weight.evaluated)).toEqual([1, w, 1]);
     for (const [x, y] of nurbsSamples(curve)) expect(Math.hypot(x, y)).toBeCloseTo(20, 12);
+  });
+
+  it('uses unit weights for a rational HATCH spline with no group 42 records', () => {
+    const r = importDxfText(hatch(
+      [91, 1],
+      ...edgePath([
+        { line: [0, 0, 20, 0] },
+        splineEdge({ degree: 2, knots: [0, 0, 0, 1, 1, 1], points: [[20, 0], [20, 20], [0, 20]], weights: [] }),
+        { line: [0, 20, 0, 0] },
+      ]),
+      [75, 0],
+    ));
+    const [curve] = nurbsCommands(r.regions[0].commands);
+    expect(curve.weights?.map(weight => weight.evaluated)).toEqual([1, 1, 1]);
+  });
+
+  it('refuses an explicit zero HATCH spline weight', () => {
+    expect(() => importDxfText(hatch(
+      [91, 1],
+      ...edgePath([
+        { line: [0, 0, 20, 0] },
+        splineEdge({ degree: 2, knots: [0, 0, 0, 1, 1, 1], points: [[20, 0], [20, 20], [0, 20]], weights: [1, 0, 1] }),
+        { line: [0, 20, 0, 0] },
+      ]),
+      [75, 0],
+    ))).toThrow(/control-point weights must be positive/);
   });
 
   it('refuses fit-point-only HATCH spline edges', () => {
