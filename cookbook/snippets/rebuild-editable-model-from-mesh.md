@@ -33,8 +33,9 @@ when_to_use: >-
   For 3MF, reconstruction reads the primary model identified by the package
   StartPart relationship. Both modes apply build-item and component transforms
   and convert the model unit to millimetres. Single-part mode uses only
-  instances referenced by the build when a build is present. In assembly mode,
-  sourceName keeps each decoded 3MF object label, including punctuation.
+  instances referenced by the build when a build is present. Those instances
+  count toward max_triangles. In assembly mode, sourceName keeps each decoded
+  3MF object label, including punctuation.
 ---
 
 ```typescript
