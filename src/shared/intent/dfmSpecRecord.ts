@@ -115,6 +115,8 @@ export interface DfmMouldingMetadata {
 
 /** Normalized FDM settings stored on the record when `process: 'fdm'`. */
 export interface DfmFdmMetadata {
+  /** Optional explicit wall minimum, mm; the two-nozzle floor still applies. */
+  minWallMm?: number;
   /** Unit vector, part-local frame. */
   buildDirection: [number, number, number];
   nozzleMm: number;

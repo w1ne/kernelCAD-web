@@ -31,7 +31,7 @@ import type { CncSettings } from '../../../modeling/runtime/dfm/cncCheck';
 import { FDM_DEFAULTS, type DfmFdmMetadata } from '../../../shared/intent/dfmSpecRecord';
 import { findDfmSpec, resolveParts } from '../../../modeling/runtime/dfm/runDfmChecks';
 import {
-  checkFdmPrintability, FDM_FEATURE_DIAMETER_TOLERANCE_MM, type FdmPartReport,
+  checkFdmPrintability, fdmMinimumWallMm, FDM_FEATURE_DIAMETER_TOLERANCE_MM, type FdmPartReport,
 } from '../../../modeling/runtime/dfm/fdmCheck';
 import {
   axisVector, checkCncMachinability, CNC_CORNER_RADIUS_TOLERANCE_MM,
@@ -88,7 +88,7 @@ export interface DfmReviewInput {
   pull_direction?: string;
   /** Injection molding: minimum draft, degrees (default 1). */
   min_draft_deg?: number;
-  /** Injection molding: minimum wall, mm (default 1, MOULDING_DEFAULTS). */
+  /** Minimum wall, mm. FDM: max(value, 2 × nozzle); injection molding: default 1. */
   min_wall_mm?: number;
   /** Injection molding: maximum wall, mm (default 4). */
   max_wall_mm?: number;
@@ -290,6 +290,7 @@ function fdmSettingsFor(model: BuiltModel, input: DfmReviewInput, buildDirection
   return {
     buildDirection: buildDirection ?? base.buildDirection,
     nozzleMm: input.nozzle_mm ?? base.nozzleMm,
+    ...(input.min_wall_mm !== undefined ? { minWallMm: input.min_wall_mm } : {}),
     maxOverhangDeg: input.max_overhang_deg ?? base.maxOverhangDeg,
     maxBridgeMm: input.max_bridge_mm ?? base.maxBridgeMm,
     printer: input.printer ?? base.printer,
@@ -514,15 +515,16 @@ function overhangChecks(c: CheckFn, rep: FdmPartReport): DfmReviewCheck[] {
 }
 
 function featureChecks(c: CheckFn, rep: FdmPartReport): DfmReviewCheck[] {
-  const minWall = 2 * rep.settings.nozzleMm;
+  const minWall = fdmMinimumWallMm(rep.settings);
+  const wallRequirement = minWall > 2 * rep.settings.nozzleMm ? 'the declared minimum' : '2 × nozzle';
   const holes = rep.smallFeatures.filter(f => f.kind === 'hole');
   const pins = rep.smallFeatures.filter(f => f.kind === 'pin');
   const smallest = Math.min(...holes.map(h => h.diameterMm));
   const smallestPin = Math.min(...pins.map(pin => pin.diameterMm));
   const wallCheck = rep.walls.violations.length > 0
-    ? c('fdm.min-wall', 'fail', `Walls as thin as ${r2(rep.walls.thinnestMm)} mm, below 2 × nozzle (${r2(minWall)} mm).`, rep.walls.thinnestMm, minWall, { unit: 'mm', op: '>=' })
+    ? c('fdm.min-wall', 'fail', `Walls as thin as ${r2(rep.walls.thinnestMm)} mm, below ${wallRequirement} (${r2(minWall)} mm).`, rep.walls.thinnestMm, minWall, { unit: 'mm', op: '>=' })
     : Number.isFinite(rep.walls.thinnestMm)
-      ? c('fdm.min-wall', 'pass', `Walls are at least 2 × nozzle (${r2(minWall)} mm).`, rep.walls.thinnestMm, minWall, { unit: 'mm', op: '>=' })
+      ? c('fdm.min-wall', 'pass', `Walls are at least ${wallRequirement} (${r2(minWall)} mm).`, rep.walls.thinnestMm, minWall, { unit: 'mm', op: '>=' })
       : c('fdm.min-wall', 'not-checked', 'Wall thickness was not measured (no inward wall ray hit the far side).');
   return [
     wallCheck,

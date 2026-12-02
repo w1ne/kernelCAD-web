@@ -86,7 +86,7 @@ export interface FdmPartReport {
   orientation: FdmOrientationResult;
   /** The six axis-aligned build directions, best first. */
   ranking: FdmOrientationSummary[];
-  /** Min-wall sampling at 2 × nozzle (part-local locations). */
+  /** Min-wall sampling at max(explicit minimum, 2 × nozzle), in part-local coordinates. */
   walls: MinWallResult;
   smallFeatures: FdmSmallFeature[];
   /** 'fail' when any FDM finding for this part is error severity. */
@@ -119,6 +119,11 @@ export interface FdmCheckResult {
   diagnostics: CompilerDiagnostic[];
 }
 
+/** Effective wall requirement: an explicit minimum cannot weaken the nozzle floor. */
+export function fdmMinimumWallMm(settings: Pick<DfmFdmMetadata, 'nozzleMm' | 'minWallMm'>): number {
+  return Math.max(2 * settings.nozzleMm, settings.minWallMm ?? 0);
+}
+
 /** Run the FDM printability check on one part (part-local frame). */
 export function checkFdmPrintability(shape: OcctBackend, opts: FdmCheckOptions): FdmCheckResult {
   const { settings } = opts;
@@ -138,7 +143,7 @@ export function checkFdmPrintability(shape: OcctBackend, opts: FdmCheckOptions):
   const orientation = ranked.find(r => declaredLabel !== undefined && r.label === declaredLabel)
     ?? analyzeBuildDirection(prep, settings.buildDirection, analysisSettings);
   const ranking = ranked.map(summarize);
-  const walls = checkMinWall(mesh, 2 * settings.nozzleMm, { bvh, maxWedgeDeg: FDM_WALL_MAX_WEDGE_DEG });
+  const walls = checkMinWall(mesh, fdmMinimumWallMm(settings), { bvh, maxWedgeDeg: FDM_WALL_MAX_WEDGE_DEG });
   const smallFeatures = findSmallFeatures(shape, settings.nozzleMm);
 
   const report: FdmPartReport = { settings, orientation, ranking, walls, smallFeatures, verdict: 'pass' };
@@ -316,16 +321,18 @@ function fdmDiagnostics(
     ));
   }
 
-  // Walls below 2 × nozzle.
-  const minWall = 2 * settings.nozzleMm;
+  // The explicit wall requirement may be stricter than the nozzle floor.
+  const minWall = fdmMinimumWallMm(settings);
+  const explicitWallMinimum = minWall > 2 * settings.nozzleMm;
   report.walls.violations.forEach((v, i) => {
     const note = i === 0 && report.walls.truncated
       ? ` More thin clusters exist; first ${MAX_REPORTED_CLUSTERS} shown.`
       : '';
     out.push(emit(
-      'dfm.fdm.wall-below-nozzle',
+      explicitWallMinimum ? 'dfm.wall.too-thin' : 'dfm.fdm.wall-below-nozzle',
       `dfm.fdm: part '${part}' has a ${v.thicknessMm.toFixed(3)} mm wall at ${xyz(toWorld(v.location))} — below ` +
-        `2 × nozzle (${mm2(minWall)} mm for a ${settings.nozzleMm} mm nozzle); cluster of ${v.sampleCount} sample(s).${note}`,
+        `${explicitWallMinimum ? `the declared minimum (${mm2(minWall)} mm)` : `2 × nozzle (${mm2(minWall)} mm for a ${settings.nozzleMm} mm nozzle)`}; cluster of ${v.sampleCount} sample(s).${note}`,
+      explicitWallMinimum ? `Thicken the wall to at least ${minWall} mm to meet the declared FDM wall requirement.` : undefined,
     ));
   });
 
