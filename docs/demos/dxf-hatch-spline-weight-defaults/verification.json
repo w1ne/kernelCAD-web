@@ -1,0 +1,92 @@
+{
+  "scope": "Deterministic local model replay and B-rep validation",
+  "invocation": "node --import tsx docs/demos/dxf-hatch-spline-weight-defaults/capture.mts",
+  "sourceSha256": {
+    "fixture": "d4c27ee2b92dc11fa92e78503fa42c54e5a1720bcd727b53b407dd7880517fcc",
+    "model": "52ec7288266c24c0cff0823f4b3f27d8c3f1cd7304b248d2120ed8e069aa12c7",
+    "capture": "6712d47d8225df70912af92e6a86b8ab149b427fec8b4271d62ea68f2eda3c87"
+  },
+  "measurements": {
+    "validBrep": true,
+    "solids": 1,
+    "boundsMm": {
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        40,
+        28,
+        3
+      ]
+    },
+    "openingsPerCap": [
+      [
+        {
+          "edgeTypes": [
+            "BSPLINE_CURVE",
+            "LINE",
+            "LINE"
+          ],
+          "arcLengthMm": 18.849558710897156
+        }
+      ],
+      [
+        {
+          "edgeTypes": [
+            "BSPLINE_CURVE",
+            "LINE",
+            "LINE"
+          ],
+          "arcLengthMm": 18.849558710897156
+        }
+      ]
+    ],
+    "volumeMm3": 3020.707993440621,
+    "analyticVolumeMm3": 3020.7079934123026
+  },
+  "render": {
+    "meshSettings": {
+      "tolerance": 0.02,
+      "angularTolerance": 0.15
+    },
+    "renderSettings": {
+      "size": 560,
+      "background": "#20343f"
+    },
+    "views": [
+      {
+        "yawDeg": 0,
+        "pitchDeg": 90
+      },
+      {
+        "yawDeg": 22,
+        "pitchDeg": 54
+      }
+    ]
+  },
+  "videoSettings": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "secondsPerCard": 5,
+    "crf": 21
+  },
+  "videoSha256": "062713bb87f578b75d77e1e9273dc986bbb2f1138a96a35b67bc49f5a2ba4881",
+  "probe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1"
+      }
+    ],
+    "format": {
+      "duration": "10.000000"
+    }
+  }
+}

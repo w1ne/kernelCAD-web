@@ -5,9 +5,10 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
-import { dirname, join, relative, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { getOC } from 'replicad';
 import sharp from 'sharp';
+import { renderTrianglesPng, type SoftTriangle } from '../../../scripts/lib/glbSoftwareRender';
 import { isValidShape } from '../../../src/kernel/backends/occt/booleanRecovery';
 import { OcctBackend } from '../../../src/kernel/backends/occt/occtBackend';
 import { buildModel } from '../../../src/modeling/buildModel';
@@ -16,14 +17,12 @@ const output = dirname(import.meta.filename);
 const fixtureDir = resolve('examples/interoperability/dxf-hatch');
 const fixture = join(fixtureDir, 'hatch-spline-weight-plate.dxf');
 const model = join(fixtureDir, 'import-hatch-spline-weight-plate.kcad.ts');
-const invocation = 'PW_CDP_URL=<existing Chrome endpoint> node --import tsx docs/demos/dxf-hatch-spline-weight-defaults/capture.mts';
-const renderSettings = ['--width', '560', '--height', '560', '--no-watermark', '--screenshot-timeout', '12000'];
+const invocation = 'node --import tsx docs/demos/dxf-hatch-spline-weight-defaults/capture.mts';
+const meshSettings = { tolerance: 0.02, angularTolerance: 0.15 };
+const renderSettings = { size: 560, background: '#20343f' };
+const views = [{ yawDeg: 0, pitchDeg: 90 }, { yawDeg: 22, pitchDeg: 54 }];
 const videoSettings = { width: 1280, height: 720, fps: 24, secondsPerCard: 5, crf: 21 };
 const sha256 = (data: Buffer | string) => createHash('sha256').update(data).digest('hex');
-const cdpUrl = process.env.PW_CDP_URL;
-assert.ok(cdpUrl, 'Set PW_CDP_URL to an already-running Chrome CDP endpoint.');
-const browserStatus = await fetch(new URL('/json/version', cdpUrl), { signal: AbortSignal.timeout(3000) });
-assert.ok(browserStatus.ok && (await browserStatus.json()).webSocketDebuggerUrl, 'Chrome CDP is unavailable.');
 
 const code = await readFile(model, 'utf8');
 const result = await buildModel({ code, fileName: model, scriptDir: fixtureDir, kernel: 'occt' });
@@ -48,9 +47,20 @@ for (const openings of openingsPerCap) {
   assert.ok(Math.abs((openings[0].arcLengthMm ?? 0) - 6 * Math.PI) < 1e-5);
 }
 assert.ok(Math.abs(volumeMm3 - analyticVolumeMm3) < 0.00005);
+
+const mesh = brep.mesh(meshSettings);
+const triangles: SoftTriangle[] = [];
+for (let i = 0; i < mesh.triangles.length; i += 3) {
+  const v = mesh.triangles.slice(i, i + 3).map(index => {
+    const [x, y, z] = mesh.vertices.slice(index * 3, index * 3 + 3);
+    return [x, z, -y]; // Convert the OCCT Z-up mesh to the renderer's Y-up frame.
+  });
+  triangles.push({ v, color: [0.42, 0.79, 0.82] });
+}
 body.dispose();
 
-async function card(preview: string, title: string, lines: string[]): Promise<Buffer> {
+async function card(view: typeof views[number], title: string, lines: string[]): Promise<Buffer> {
+  const preview = await renderTrianglesPng(triangles, { ...renderSettings, ...view });
   const { width, height } = videoSettings;
   const canvas = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
     <rect width="${width}" height="${height}" fill="#14232d"/>
@@ -64,23 +74,15 @@ async function card(preview: string, title: string, lines: string[]): Promise<Bu
 }
 
 const work = await mkdtemp(join(output, '.capture-'));
-const inspect = join(work, 'inspect');
 const video = join(output, 'demo.mp4');
-let renderViews: string[];
 try {
-  execFileSync(process.execPath, ['dist/cli/index.js', 'render', 'inspect', model, inspect, ...renderSettings],
-    { timeout: 65000, stdio: 'inherit' });
-  const manifest = JSON.parse(await readFile(join(inspect, 'manifest.json'), 'utf8'));
-  renderViews = manifest.views;
-  assert.deepEqual(renderViews, ['front', 'right', 'top', 'iso']);
-  const frameDir = join(inspect, 'channels', 'rgb');
   const cards = [
-    await card(join(frameDir, 'top.png'), 'Import the DXF HATCH', [
+    await card(views[0], 'Import the DXF HATCH', [
       'lib.fromDXF(…) loads one sketch',
       'End weights default to 1',
       'The middle weight stays at √½',
     ]),
-    await card(join(frameDir, 'iso.png'), 'Extrude and measure', [
+    await card(views[1], 'Extrude and measure', [
       'plate.extrude(3) · 3 mm thickness',
       'One valid solid · 12 mm radius cutout',
       `Measured volume ${volumeMm3.toFixed(3)} mm³`,
@@ -101,7 +103,7 @@ await writeFile(join(output, 'verification.json'), JSON.stringify({
   invocation,
   sourceSha256: { fixture: sha256(await readFile(fixture)), model: sha256(code), capture: sha256(await readFile(import.meta.filename)) },
   measurements: { validBrep, solids, boundsMm, openingsPerCap, volumeMm3, analyticVolumeMm3 },
-  render: { command: ['node', 'dist/cli/index.js', 'render', 'inspect', relative(process.cwd(), model), '<temporary output>', ...renderSettings], views: renderViews },
+  render: { meshSettings, renderSettings, views },
   videoSettings,
   videoSha256: sha256(await readFile(video)),
   probe,
