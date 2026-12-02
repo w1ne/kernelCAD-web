@@ -1,0 +1,34 @@
+{
+  "scope": "Deterministic local model replay and rendered tessellation.",
+  "invocation": "node --import tsx docs/demos/sweep-hollow-profile/capture-demo.mts",
+  "sourceSha256": "c56092a95c941452ba65c2a21425b3a0b9c5ce62a183870b8d55fbcbb1380a31",
+  "measurements": {
+    "validBrep": true,
+    "solids": 1,
+    "ends": [
+      {
+        "sectionAreaMm2": 21.991148575128538,
+        "openings": 1
+      },
+      {
+        "sectionAreaMm2": 21.991148575128538,
+        "openings": 1
+      }
+    ],
+    "volumeMm3": 1262.8368240290467,
+    "analyticVolumeMm3": 1262.836824029047
+  },
+  "meshSettings": {
+    "tolerance": 0.02,
+    "angularTolerance": 0.15
+  },
+  "settings": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "durationSeconds": 12,
+    "codec": "H.264",
+    "pixelFormat": "yuv420p"
+  },
+  "videoSha256": "e8203b824232c7904c3f8b769f7a11ab2efd1db5be8c86d1f197a40a129de6c0"
+}

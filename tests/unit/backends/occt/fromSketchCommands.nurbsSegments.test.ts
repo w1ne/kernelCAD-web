@@ -274,7 +274,7 @@ describe('OcctBackend.fromSketchCommands — NURBS sketches with holes', () => {
     expect(solid.volume()).toBeCloseTo(300 * 2 * Math.PI * 20, 4);
   });
 
-  it('refuses a holed NURBS profile where only one wire can be used', () => {
+  it('sweeps a holed NURBS profile and refuses it where only one wire can be used', () => {
     const commands: SketchCommand[] = [
       { kind: 'moveTo', x: mm(0), y: mm(0) },
       { kind: 'lineTo', x: mm(20), y: mm(0) },
@@ -283,7 +283,11 @@ describe('OcctBackend.fromSketchCommands — NURBS sketches with holes', () => {
       { kind: 'close' },
       ...squareHole(5, 15),
     ];
-    expect(() => OcctBackend.liftSketchToFace(OcctBackend.fromSketchCommands(commands), 'XY'))
-      .toThrow(/2 closed loops/);
+    const profile = OcctBackend.fromSketchCommands(commands);
+    expect(() => OcctBackend.liftSketchToFace(profile, 'XY')).toThrow(/2 closed loops/);
+
+    const solid = OcctBackend.sweepFromSketch(profile, [[0, 0, 0], [0, 0, 10]]);
+    expect(solid.solidComponents()).toHaveLength(1);
+    expect(solid.volume()).toBeCloseTo((400 + 200 / 3 - 100) * 10, 5);
   });
 });

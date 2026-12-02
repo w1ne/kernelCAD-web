@@ -13,6 +13,7 @@ import { buildNurbsProfileOnPlane, buildNurbsSketchOnPlane, hasNurbsSegments } f
 import { resolveTangency } from './tangencySolver';
 import { sweepProfileAlongHelix, type HelicalSweepSpec } from './helicalSweep';
 import { buildSweepBendSpine } from './sweepBendSpine';
+import { sweepFaceAlongSpine } from './sweepFaceAlongSpine';
 import { drawingFromCommands } from './sketchToDrawing';
 import { encodeBinaryStlBytes } from './exportStlBinary';
 import { verifyWatertight, type WatertightReport } from './meshHeal';
@@ -463,34 +464,29 @@ export class OcctBackend implements ShapeBackend {
   static liftSketchToFace(
     sketch: OcctBackend,
     plane: 'XY' | 'XZ' | 'YZ',
-  ): { face: () => { outerWire: () => replicad.Wire } } {
+    { preserveHoles = false } = {},
+  ): { face: () => replicad.Face } {
     if (sketch.kind !== 'sketch' || (!sketch._drawing && !sketch._hasNurbs)) {
       throw new Error('OcctBackend.liftSketchToFace: input is not a sketch.');
     }
-    if (sketch._hasNurbs && sketch._commands) {
-      const built = buildNurbsSketchOnPlane(sketch._commands, plane);
-      // The NURBS path produces a single closed `replicad.Sketch` (a holed
-      // profile throws); the multi-face guard below is therefore a no-op
-      // here, but we keep the same shape
-      // of the returned object so callers (`sweepFromSketch`,
-      // `variableSweepLowerer`) don't branch.
-      const liftedSketch = built as unknown as { face: () => { outerWire: () => replicad.Wire } };
-      return { face: liftedSketch.face.bind(liftedSketch) };
+    const lifted = sketch._hasNurbs && sketch._commands
+      ? (preserveHoles ? buildNurbsProfileOnPlane : buildNurbsSketchOnPlane)(sketch._commands, plane)
+      : sketch._drawing!.sketchOnPlane(plane);
+    // Drawing.cut can wrap a single connected region in a Sketches collection.
+    const section = lifted instanceof replicad.Sketches && preserveHoles && lifted.sketches.length === 1
+      ? lifted.sketches[0]!
+      : lifted;
+    if (section instanceof replicad.Sketches) {
+      throw new Error('SWEEP_MULTI_FACE_PROFILE: profile drawing produces multiple faces; sweep accepts one connected region');
     }
-    const lifted = sketch._drawing!.sketchOnPlane(plane);
-    if (typeof (lifted as { face?: unknown }).face !== 'function') {
-      throw new Error('SWEEP_MULTI_FACE_PROFILE: profile drawing produces multiple faces; sweep accepts a single closed loop');
-    }
-    const liftedSketch = lifted as unknown as { face: () => { outerWire: () => replicad.Wire } };
-    return { face: liftedSketch.face.bind(liftedSketch) };
+    return { face: section.face.bind(section) };
   }
 
   /**
    * Sweep a sketch-tagged OcctBackend's profile along a 3D polyline rail.
    *
-   * The profile is the sketch's outer wire lifted onto the XY plane. The rail
-   * is assembled from sequential straight edges between rail points. Replicad's
-   * `genericSweep` produces the swept Shape3D.
+   * The profile is one connected face lifted onto the XY plane. Its inner
+   * wires travel along the same spine as its outer boundary.
    *
    * @param sketch sketch-tagged backend (built via `fromSketchCommands`)
    * @param rail polyline of 3D points; must have ≥ 2 entries
@@ -569,45 +565,16 @@ export class OcctBackend implements ShapeBackend {
       }
       spineWire = replicad.assembleWire(edges);
     }
-    // Lift via the shared helper (handles sketch-kind check + multi-face guard).
-    const { face } = OcctBackend.liftSketchToFace(sketch, 'XY');
-    let profileWire = face().outerWire();
-    if (smoothSpine) {
-      // Place the profile AT the rail start, normal along the spine's start
-      // tangent (replicad's own `Sketch.sweepSketch` builds the profile on
-      // exactly this plane). Lifting on world-XY at the origin and letting
-      // OCCT transport the profile→spine offset through the rotating frame
-      // distorts the solid whenever the rail does not start at the origin
-      // with a +Z tangent (e.g. a Z-axis helix starts at (r, 0, 0) with a
-      // mostly-tangential direction).
-      const tangent = spineWire.tangentAt(0).normalize();
-      const [tx, ty, tz] = [tangent.x, tangent.y, tangent.z];
-      // Rotate the profile's +Z normal onto the start tangent.
-      const dot = Math.min(1, Math.max(-1, tz));
-      if (dot < 1 - 1e-12) {
-        const angleDeg = (Math.acos(dot) * 180) / Math.PI;
-        // axis = +Z × tangent; degenerate only when tangent ∥ ±Z — for the
-        // antiparallel case any axis perpendicular to Z works, pick +X.
-        const axis: [number, number, number] =
-          Math.hypot(-ty, tx) < 1e-12 ? [1, 0, 0] : [-ty, tx, 0];
-        profileWire = profileWire.rotate(angleDeg, [0, 0, 0], axis);
-      }
-      profileWire = profileWire.translate(rail[0]);
+    try {
+      const section = OcctBackend.liftSketchToFace(sketch, 'XY', { preserveHoles: true });
+      return new OcctBackend(sweepFaceAlongSpine(section.face(), spineWire, {
+        frenet: opts.frenet ?? false,
+        // The exact bend-radius spine already has tangent arcs at its joins.
+        transitionMode: opts.bendRadius === undefined ? (opts.transitionMode ?? 'right') : 'right',
+      }, smoothSpine ? rail[0] : undefined));
+    } finally {
+      spineWire.delete();
     }
-    // Sweep. Default `forceProfileSpineOthogonality: true` (replicad's typo'd
-    // spelling preserved on-wire) — without it, a perpendicular profile on a
-    // planar rail silently collapses to a flat shape because the spine's
-    // tangent is co-planar with the profile. Replicad's own `Sketch.sweepSketch`
-    // sets this to true by default for the same reason.
-    const swept = replicad.genericSweep(profileWire, spineWire, {
-      frenet: opts.frenet ?? false,
-      forceProfileSpineOthogonality: true,
-      // A bendRadius spine is already tangent-continuous, so every join is
-      // 'right' by construction; a round transition there would add a second
-      // corner treatment and reintroduce the unsewn tangent-arc faces.
-      transitionMode: opts.bendRadius === undefined ? (opts.transitionMode ?? 'right') : 'right',
-    });
-    return new OcctBackend(swept);
   }
 
   /**
