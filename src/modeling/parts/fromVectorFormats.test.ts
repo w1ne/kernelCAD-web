@@ -230,6 +230,25 @@ async function lower(session: CaptureSession, id: string): Promise<OcctBackend> 
 }
 
 describe('lib.fromDXF — round trip to a solid', () => {
+  it('extrudes the model-space plate and bore from a drawing with a paper-space border and title block', async () => {
+    const session = new CaptureSession();
+    const api = createModelingApi({ session, scriptDir: process.cwd() });
+
+    const profiles = await api.lib.fromDXF('examples/interoperability/dxf-model-space/mounting-plate.dxf');
+    expect(profiles).toHaveLength(2);
+    const [outline, hole] = profiles;
+    const solid = outline.extrude(3).subtract(hole.extrude(3));
+    const backend = await lower(session, solid.id);
+    const shape = backend.getReplicadShape();
+    expect(isValidShape(getOC(), shape.wrapped)).toBe(true);
+    expect(shape.faces).toHaveLength(7);
+    expect(backend.volume()).toBeCloseTo((60 * 40 - 25 * Math.PI) * 3, 5);
+    expect(backend.boundingBox()).toMatchObject({
+      min: [expect.closeTo(0, 6), expect.closeTo(0, 6), expect.closeTo(0, 6)],
+      max: [expect.closeTo(60, 6), expect.closeTo(40, 6), expect.closeTo(3, 6)],
+    });
+  });
+
   it('imports a binary DXF mechanical plate and keeps the exact hole through B-rep extrusion', async () => {
     const session = new CaptureSession();
     const api = createModelingApi({ session, scriptDir: process.cwd() });
