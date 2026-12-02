@@ -14,7 +14,7 @@ meta({
   name: "conveyor-take-up-station",
   license: 'CC0-1.0',
   title: "Conveyor take-up station",
-  description: "Vertical gravity take-up tower for a 1200 mm conveyor at about real size: four-column braced steel tower, two bend pulleys on bearings at the top, return belt led down round a rubber-lagged take-up pulley and back up, take-up carriage with bearing blocks on two vertical guide rails, concrete counterweight box hung under the carriage, grated head platform with handrails and toe boards, access ladder, guard fence round the counterweight and the return belt continuing on idlers both sides. Take-up travel choice (high, mid, low) moves the carriage along its rails. Material controls: frame steel, pulley paint, belt rubber and counterweight concrete. weathered, mineGreen and highVisibility presets.",
+  description: "Vertical gravity take-up tower for a 1200 mm conveyor at about real size: four-column braced steel tower, two bend pulleys on bearings at the top, one continuous return belt guided around both bend pulleys and under the rubber-lagged take-up pulley, take-up carriage with bearing blocks on two vertical guide rails, concrete counterweight box hung under the carriage, grated head platform with handrails and toe boards, access ladder, guard fence round the counterweight and return idlers on both sides. Take-up travel choice (high, mid, low) moves the carriage along its rails and changes the depth of the belt loop. Material controls: frame steel, pulley paint, belt rubber and counterweight concrete. weathered, mineGreen and highVisibility presets.",
   tags: ['mining', 'conveyor', 'belt conveyor', 'take-up', 'counterweight', 'pulley', 'materials handling'],
   kit: 'mining',
   category: 'prop',
@@ -64,18 +64,23 @@ const tube = (a, b, r, n = 8) => {
 };
 
 const rail = '#e8c21e', shaft = '#9aa2a6';
-const BW = 700; // half belt width plus edge
-const RB = 300, XB = 800, ZB = 6200; // bend pulleys: radius, x offset, axis height
+const BW = 700; // pulley face half width
+const BELT_HALF_WIDTH = 600;
+const BELT_THICKNESS = 18, LAGGING = 15, PULLEY_FACETS = 16;
+const RB = 300, ZB = 6200; // bend pulley radius and axis height
 const RT = 500; // take-up pulley radius
+const bendContact = RB + LAGGING, takeUpContact = RT + LAGGING;
+// The belt bends in opposite directions, so add its thickness between the contact radii.
+const XB = bendContact + BELT_THICKNESS + takeUpContact;
 const ZT = { high: 4800, mid: 4050, low: 3300 }[travel.value]; // take-up pulley axis height
 const TX = 1400, TY = 1100; // tower column half spacing
 const ZP = ZB + 600; // head platform
 
 // A pulley across the belt with end discs, shaft and two bearing blocks.
 const pulley = (name, r, x, z, carriageMounted) => {
-  add(`${name}-drum`, latheY([[r, -BW], [r, BW]], x, z, 16).color(pulleyPaint));
-  add(`${name}-lagging`, latheY([[r + 15, -BW + 60], [r + 15, BW - 60]], x, z, 16).color(beltRubber));
-  for (const [k, s] of [-1, 1].entries()) add(`${name}-disc-${k}`, latheY([[r + 25, s > 0 ? BW - 30 : -BW], [r + 25, s > 0 ? BW : -BW + 30]], x, z, 16).color(pulleyPaint));
+  add(`${name}-drum`, latheY([[r, -BW], [r, BW]], x, z, PULLEY_FACETS).color(pulleyPaint));
+  add(`${name}-lagging`, latheY([[r + LAGGING, -BW + 60], [r + LAGGING, BW - 60]], x, z, PULLEY_FACETS).color(beltRubber));
+  for (const [k, s] of [-1, 1].entries()) add(`${name}-disc-${k}`, latheY([[r + 25, s > 0 ? BW - 30 : -BW], [r + 25, s > 0 ? BW : -BW + 30]], x, z, PULLEY_FACETS).color(pulleyPaint));
   add(`${name}-shaft`, latheY([[70, -BW - 400], [70, BW + 400]], x, z, 8).color(shaft));
   for (const [k, y] of [-BW - 260, BW + 260].entries()) add(`${name}-bearing-${k}`, blk(x - 180, y - 90, z - (carriageMounted ? 130 : 220), x + 180, y + 90, z + 130).color(pulleyPaint));
 };
@@ -113,25 +118,35 @@ add('counterweight-lid', blk(-760, -860, ZT - 1300, 760, 860, ZT - 1270).color(f
 pulley('bend-pulley-in', RB, -XB, ZB, false);
 pulley('bend-pulley-out', RB, XB, ZB, false);
 pulley('take-up-pulley', RT, 0, ZT, true);
-const BT = 18; // belt thickness
+// Match the wraps to the pulley facets. Each long edge of the belt profile
+// touches the bend pulleys or the take-up pulley, since the belt reverses curvature.
+const wrap = (x, z, r, start, end) => {
+  const facets = Math.abs(end - start) * PULLEY_FACETS / 360;
+  return Array.from({ length: facets + 1 }, (_, i) => {
+    const angle = (start + (end - start) * i / facets) * Math.PI / 180;
+    return [x + r * Math.cos(angle), z + r * Math.sin(angle)];
+  });
+};
+const beltEdge = (bendRadius, takeUpRadius) => [
+  [-4300, ZB + bendRadius],
+  ...wrap(-XB, ZB, bendRadius, 90, 0),
+  ...wrap(0, ZT, takeUpRadius, 180, 360),
+  ...wrap(XB, ZB, bendRadius, 180, 90),
+  [4300, ZB + bendRadius],
+];
+const beltProfile = [
+  ...beltEdge(bendContact, takeUpContact + BELT_THICKNESS),
+  ...beltEdge(bendContact + BELT_THICKNESS, takeUpContact).reverse(),
+];
+add('return-belt', prismSideY(beltProfile, -BELT_HALF_WIDTH, BELT_HALF_WIDTH).color(beltRubber));
+
+const idlerHeight = ZB + bendContact - 70;
 for (const [k, s] of [-1, 1].entries()) {
-  // Vertical strands from the bend pulleys down to the take-up pulley.
-  add(`belt-drop-${k}`, blk(s * RT, -BW + 50, ZT, s * RT + s * BT, BW - 50, ZB).color(beltRubber));
-  // Return belt continuing away along the conveyor line.
-  add(`belt-run-${k}`, blk(s * XB, -BW + 50, ZB + RB, s * 4300, BW - 50, ZB + RB + BT).color(beltRubber));
   for (const [j, x] of [2500, 4000].entries()) {
-    add(`return-idler-${k}-${j}`, latheY([[70, -BW], [70, BW]], s * x, ZB + RB - 70, 10).color(pulleyPaint));
-    add(`idler-stand-${k}-${j}`, blk(s * x - 70, -BW - 180, 0, s * x + 70, -BW - 60, ZB + RB - 70).color(frameSteel));
-    add(`idler-stand-b-${k}-${j}`, blk(s * x - 70, BW + 60, 0, s * x + 70, BW + 180, ZB + RB - 70).color(frameSteel));
+    add(`return-idler-${k}-${j}`, latheY([[70, -BW], [70, BW]], s * x, idlerHeight, 12).color(pulleyPaint));
+    add(`idler-stand-${k}-${j}`, blk(s * x - 70, -BW - 180, 0, s * x + 70, -BW - 60, idlerHeight).color(frameSteel));
+    add(`idler-stand-b-${k}-${j}`, blk(s * x - 70, BW + 60, 0, s * x + 70, BW + 180, idlerHeight).color(frameSteel));
   }
-}
-// Belt wrap under the take-up pulley.
-add('belt-wrap', latheY([[RT + 33, -BW + 50], [RT + 33, BW - 50]], 0, ZT, 16).subtract(latheY([[RT + 15, -BW], [RT + 15, BW]], 0, ZT, 16)).subtract(blk(-RT - 100, -BW, ZT, RT + 100, BW, ZT + RT + 100)).color(beltRubber));
-// Quarter wraps over the bend pulleys: keep the top quadrant facing the tower centre.
-for (const [k, s] of [-1, 1].entries()) {
-  const c = s * XB, cut = s < 0 ? c - 500 : c;
-  const shell = latheY([[RB + 33, -BW + 50], [RB + 33, BW - 50]], c, ZB, 16).subtract(latheY([[RB + 15, -BW], [RB + 15, BW]], c, ZB, 16));
-  add(`belt-over-${k}`, shell.subtract(blk(cut, -BW, ZB - 400, cut + 500, BW, ZB + 400)).subtract(blk(c - 400, -BW, ZB - 400, c + 400, BW, ZB)).color(beltRubber));
 }
 
 // ---- Head platform, handrail and ladder ----
