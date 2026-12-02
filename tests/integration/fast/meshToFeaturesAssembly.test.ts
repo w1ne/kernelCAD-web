@@ -26,7 +26,7 @@ import { detectCylindricalHoles } from '../../../src/kernel/backends/occt/holeDe
 import { MAX_ASSEMBLY_OBJECTS, meshToFeaturesAssembly } from '../../../src/agent/mcp/tools/meshToFeaturesAssembly';
 import { occtReconstructionEvaluator } from '../../../src/agent/mcp/tools/meshToFeatures';
 import { soupToBinaryStl } from '../../../src/agent/reconstruct/meshObjects';
-import { exportNamed3mfFixture, withAlternate3mfPayload, withMixedAttributeQuotes, withPlacedGuideBuild } from '../../../docs/demos/mesh-assembly-reconstruct/3mf-names-fixture.mts';
+import { exportNamed3mfFixture, placedGuideTriangleBudget, withAlternate3mfPayload, withMixedAttributeQuotes, withPlacedGuideBuild } from '../../../docs/demos/mesh-assembly-reconstruct/3mf-names-fixture.mts';
 
 const init = initOcct();
 
@@ -132,9 +132,10 @@ describe('mesh_to_features assembly mode', () => {
     expect(selected.positions).toEqual(parse3mf(original).positions);
   });
 
-  it('rebuilds the single placed 3MF guide without the unused pin resource', async () => {
-    const bytes = withPlacedGuideBuild(await exportNamed3mfFixture());
-    const rebuilt = await call({ data: b64(bytes), format: '3mf' });
+  it('rebuilds the placed 3MF guide when an unused pin exceeds the triangle budget', async () => {
+    const source = await exportNamed3mfFixture({ finePin: true });
+    const options = { format: '3mf', max_triangles: placedGuideTriangleBudget };
+    const rebuilt = await call({ ...options, data: b64(withPlacedGuideBuild(source)) });
     expect(rebuilt.ok, rebuilt.error).toBe(true);
     const run = await runScript({ code: rebuilt.script!, fileName: 'guide.kcad.ts' });
     const { shapes, diagnostics } = await lowerScriptRun(run);
@@ -149,6 +150,9 @@ describe('mesh_to_features assembly mode', () => {
     const [bore] = detectCylindricalHoles(body as OcctBackend);
     expect([bore.kind, round(bore.diameterMm), round(bore.depthMm)]).toEqual(['blind', 6, 10]);
     expect(bore.axisOrigin.map(round)).toEqual([70, 70, 25]);
+    const bothPlaced = await call({ ...options, data: b64(source) });
+    expect(bothPlaced.ok).toBe(false);
+    expect(bothPlaced.error).toContain(`object 2 exceeds the ${placedGuideTriangleBudget} triangle import budget`);
   });
 
   it('preserves labels and dimensions when a centimetre 3MF mixes attribute quotes', async () => {
