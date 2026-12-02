@@ -43,6 +43,7 @@ Relationships:
 - coaxial link Ø6.2 bore / pin, radial clearance 0.101 mm.
 - clearance: clevisBracket/link 0.5 mm, clevisBracket/pin 0.0997 mm, link/pin 0.0997 mm. No interference.
 - Fit param `fit1Clearance` = 0.1 mm: `pin.radius = clevisBracke_crossHole1Diameter / 2 − fit1Clearance`. The clevis prefix is shortened to `clevisBracke` because `clevisBracket_crossHoles2Diameter` would be longer than the 32-character `param()` name limit.
+- Fit param `fit2Clearance` = 0.1 mm: the link bore follows the pin, `link.crossHole1Diameter = 2 × (pin.radius + fit2Clearance)`. The link bore has no `param()` of its own.
 
 Edit check: each bore is placed with `at` from the part's profile origin, and
 the clevis cross bore depth is `crossHole1Depth.add(length).subtract(40)`, so
@@ -51,6 +52,11 @@ it still runs to the far prong. With `link_width` 52 → 60 and
 interferences, and both Ø6.2 bores stay on the pin axis. Before this
 placement, the width edit alone moved the link bore 4 mm off the axis
 (link/pin interference 582 mm³), and the length edit failed to evaluate.
+
+Bore edit check: with `clevisBracke_crossHole1Diameter` 6.2 → 8, the pin
+grows to Ø7.8 and the link bore regenerates to Ø8, and the assembly check of
+`verify` reports no interference. Before `fit2Clearance`, the link bore stayed
+Ø6.2 and the same edit gave 475 mm³ of link/pin interference.
 
 ### 2. Enclosure (base + lid + 4 screw stand-ins): verdict `partial`
 

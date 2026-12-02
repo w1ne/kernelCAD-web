@@ -11,7 +11,9 @@
 // planar contact, clearance) are measured and reported, never turned into
 // mates. A coaxial hole / round-body pair with positive clearance between two
 // parametric parts gets one shared clearance param, so editing the hole
-// diameter regenerates the round part.
+// diameter regenerates the round part. A further bore the same round part
+// sits in (a pin through a clevis and a link) follows the round part with
+// its own clearance param, so that one edit regenerates every bore on it.
 
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -27,7 +29,7 @@ import { detectInterferences } from '../../../modeling/runtime/detectInterferenc
 import { lowerScriptScene } from '../../script-runtime/checkInterference';
 import { MeshParseError, detectMeshFormat, isStepSource, type MeshFormat, type TriangleSoup } from '../../reconstruct/meshIO';
 import { sanitizePartName, soupToBinaryStl, splitMeshObjects, type NamedSoup } from '../../reconstruct/meshObjects';
-import { addTurnedSteps, measureRelationships, partGeometry, type AssemblyRelationship, type ClearanceRelationship, type CoaxialRelationship, type PartGeometry } from '../../reconstruct/assemblyRelations';
+import { addTurnedSteps, cylinderOnAxis, measureRelationships, partGeometry, relationToleranceMm, type AssemblyRelationship, type ClearanceRelationship, type CoaxialRelationship, type PartGeometry } from '../../reconstruct/assemblyRelations';
 import { emitAssemblyScript, paramPrefixes, partParamName, type AssemblyPartSource, type FitLink } from '../../reconstruct/assemblyEmit';
 import { reconstructFromSoup, type PassSummary, type ReconstructEvaluator, type ReconstructSuccess } from '../../reconstruct/reconstruct';
 import type { AssumptionFact, AssumptionLedger } from '../../vision/ledger';
@@ -309,40 +311,70 @@ function matchParam(work: PartWork, pattern: RegExp, value: number): string | un
   return hits.length === 1 ? hits[0].name : undefined;
 }
 
-function findFits(works: PartWork[], rels: AssemblyRelationship[]): Array<FitLink & { measuredClearanceMm: number }> {
+/**
+ * Whether every bore of the hole part that the diameter param can drive lies
+ * on the shared axis: a param shared by bores elsewhere (`crossHoles2Diameter`
+ * for two parallel bores) must not follow a round part that sits in one.
+ */
+function allBoresOnAxis(geometry: PartGeometry | undefined, holeValue: number, r: CoaxialRelationship, tol: number): boolean {
+  if (!geometry) return false;
+  const dTol = Math.max(0.05, 0.01 * holeValue);
+  const bores = geometry.cylinders.filter((c) => c.concave && Math.abs(2 * c.radius - holeValue) <= dTol);
+  return bores.length > 0 && bores.every((c) => cylinderOnAxis(c, r.axis, r.point, tol));
+}
+
+function findFits(works: PartWork[], rels: AssemblyRelationship[], geometries: PartGeometry[]): Array<FitLink & { measuredClearanceMm: number }> {
   const byName = new Map(works.map((w) => [w.result.name, w]));
+  const geometryOf = new Map(geometries.map((g) => [g.name, g]));
+  const tol = relationToleranceMm(geometries);
   const fits: Array<FitLink & { measuredClearanceMm: number }> = [];
   const roundTaken = new Set<string>();
   const coaxial = rels
     .filter((r): r is CoaxialRelationship => r.kind === 'coaxial' && (r.radialClearanceMm ?? 0) > 0 && r.axialOverlapMm > 0)
     // The tightest fit first: a round body is linked to the hole it sits in, not to a looser coaxial bore.
     .sort((a, b) => a.radialClearanceMm! - b.radialClearanceMm! || b.axialOverlapMm - a.axialOverlapMm);
-  for (const r of coaxial) {
+  const pairs = coaxial.flatMap((r) => {
     const holeIsA = r.surfaceA === 'hole';
     const hole = byName.get(holeIsA ? r.a : r.b);
     const round = byName.get(holeIsA ? r.b : r.a);
-    if (!hole?.recon || !round?.recon) continue;
-    const holeD = holeIsA ? r.diameterAMm : r.diameterBMm;
-    const roundD = holeIsA ? r.diameterBMm : r.diameterAMm;
-    const holeParam = matchParam(hole, DIAMETER_PARAM, holeD);
-    const roundParam = matchParam(round, RADIUS_PARAM, roundD / 2);
-    if (!holeParam || !roundParam) continue;
-    const key = `${round.result.name}.${roundParam}`;
-    if (roundTaken.has(key)) continue;
+    if (!hole?.recon || !round?.recon) return [];
+    const holeParam = matchParam(hole, DIAMETER_PARAM, holeIsA ? r.diameterAMm : r.diameterBMm);
+    const roundParam = matchParam(round, RADIUS_PARAM, (holeIsA ? r.diameterBMm : r.diameterAMm) / 2);
+    if (!holeParam || !roundParam) return [];
     const hv = hole.recon.features.params.find((p) => p.name === holeParam)!.value;
     const rv = round.recon.features.params.find((p) => p.name === roundParam)!.value;
     const value = Math.round((hv / 2 - rv) * 1e6) / 1e6;
-    if (!(value > 0)) continue;
-    roundTaken.add(key);
+    if (!(value > 0)) return [];
+    return [{ r, hole, round, holeParam, roundParam, hv, value, holeKey: `${hole.result.name}.${holeParam}`, roundKey: `${round.result.name}.${roundParam}` }];
+  });
+  const push = (kind: FitLink['kind'], p: (typeof pairs)[number]) =>
     fits.push({
       name: `fit${fits.length + 1}Clearance`,
-      holePart: hole.result.name,
-      holeParam,
-      roundPart: round.result.name,
-      roundParam,
-      value,
-      measuredClearanceMm: r.radialClearanceMm!,
+      kind,
+      holePart: p.hole.result.name,
+      holeParam: p.holeParam,
+      roundPart: p.round.result.name,
+      roundParam: p.roundParam,
+      value: p.value,
+      measuredClearanceMm: p.r.radialClearanceMm!,
     });
+  // Leaders: each round part follows the tightest hole it sits in.
+  const leaders = new Set<string>();
+  for (const p of pairs) {
+    if (roundTaken.has(p.roundKey)) continue;
+    roundTaken.add(p.roundKey);
+    leaders.add(p.holeKey);
+    push('round-follows-hole', p);
+  }
+  // Followers: a further bore a driven round part sits in follows that round
+  // part. A leader hole never follows (that would be a cycle) and a bore
+  // follows at most one round part.
+  const followers = new Set<string>();
+  for (const p of pairs) {
+    if (!roundTaken.has(p.roundKey) || leaders.has(p.holeKey) || followers.has(p.holeKey)) continue;
+    if (!allBoresOnAxis(geometryOf.get(p.hole.result.name), p.hv, p.r, tol)) continue;
+    followers.add(p.holeKey);
+    push('hole-follows-round', p);
   }
   return fits;
 }
@@ -427,6 +459,12 @@ function buildLedger(works: PartWork[], rels: AssemblyRelationship[], fits: Asse
     }
     const params = new Set(w.recon.features.params.map((p) => p.name));
     for (const f of w.recon.ledger.facts) {
+      // A fit-driven param has no param() of its own: its fact is not a set_param target.
+      const driver = fits.find((x) => (x.kind === 'round-follows-hole' ? x.roundPart === w.result.name && x.roundParam === f.id : x.holePart === w.result.name && x.holeParam === f.id));
+      if (driver) {
+        facts.push({ ...f, id: `${w.result.name}.${f.id}`, statement: `[${w.result.name}] ${f.statement} Driven by ${driver.name} in the assembly; it has no param of its own.` });
+        continue;
+      }
       // Param facts keep the param name, so resolve_assumptions still yields set_param overrides.
       const id = params.has(f.id) ? partParamName(prefixes.get(w.result.name)!, f.id) : `${w.result.name}.${f.id}`;
       facts.push({ ...f, id, statement: `[${w.result.name}] ${f.statement}` });
@@ -444,9 +482,14 @@ function buildLedger(works: PartWork[], rels: AssemblyRelationship[], fits: Asse
     });
   });
   for (const f of fits) {
+    const leader = fits.find((x) => x.kind === 'round-follows-hole' && x.roundPart === f.roundPart && x.roundParam === f.roundParam);
+    const editPoint = leader ? `${leader.holePart}.${leader.holeParam} (which ${f.roundPart}.${f.roundParam} follows through ${leader.name})` : `${f.roundPart}.${f.roundParam}`;
+    const statement = f.kind === 'round-follows-hole'
+      ? `Derived relationship: ${f.roundPart}.${f.roundParam} = ${f.holePart}.${f.holeParam} / 2 - ${f.name}. Param values give ${f.value} mm; the mesh cylinders measure ${f.measuredClearanceMm} mm radial clearance. Editing the hole diameter regenerates ${f.roundPart}.`
+      : `Derived relationship: ${f.holePart}.${f.holeParam} = 2 * (${f.roundPart}.${f.roundParam} + ${f.name}). Param values give ${f.value} mm; the mesh cylinders measure ${f.measuredClearanceMm} mm radial clearance. ${f.holePart}.${f.holeParam} has no param of its own: editing ${editPoint} regenerates the ${f.holePart} bore.`;
     facts.push({
       id: f.name,
-      statement: `Derived relationship: ${f.roundPart}.${f.roundParam} = ${f.holePart}.${f.holeParam} / 2 - ${f.name}. Param values give ${f.value} mm; the mesh cylinders measure ${f.measuredClearanceMm} mm radial clearance. Editing the hole diameter regenerates ${f.roundPart}.`,
+      statement,
       kind: 'inferred',
       evidence: { source: 'mesh' },
       value: f.value,
@@ -575,8 +618,9 @@ export async function meshToFeaturesAssembly(opts: AssemblyRunOptions): Promise<
   const label = opts.fileName ?? 'inline data';
   const works: PartWork[] = [];
   for (const o of objects) works.push(await reconstructPart(o, opts, label, `./${stem}.parts/${o.name}.stl`));
-  const measured = measureRelationships(works.map(geometryOf));
-  const fits = findFits(works, measured);
+  const geometries = works.map(geometryOf);
+  const measured = measureRelationships(geometries);
+  const fits = findFits(works, measured, geometries);
   const parts = works.map((w) => w.result);
   const fidelity = aggregateFidelity(parts);
   const verdictLine = `${parts.length} parts: ${fidelity.parametricParts} parametric, ${fidelity.meshFallbackParts} mesh-fallback; assembly verdict ${fidelity.verdict} (lowest volume IoU ${fixed(fidelity.volumeIoU, 4)} on ${fidelity.worstPart ?? 'none'}, largest max deviation ${fixed(fidelity.maxDeviationMm, 3)} mm on ${fidelity.worstDeviationPart ?? 'none'}).`;

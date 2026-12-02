@@ -58,3 +58,33 @@ describe('emitAssemblyScript escaping', () => {
     expect(commentText("Clevis.001 (john's)")).toBe("Clevis.001 (john's)");
   });
 });
+
+describe('emitAssemblyScript fits', () => {
+  const part = (name: string, params: Array<[string, number]>) => ({
+    status: 'parametric' as const,
+    name,
+    sourceName: name,
+    script: `// banner\n\n${params.map(([p, v]) => `const ${p} = param('${p}', ${v}, { min: 0, max: 100 });`).join('\n')}\n\nreturn box(1, 1, 1);\n`,
+    note: 'extrude body.',
+  });
+  const parts = [part('clevis', [['boreDiameter', 6.2]]), part('link', [['boreDiameter', 6.2]]), part('pin', [['radius', 3], ['height', 50]])];
+  const prefixes = paramPrefixes(parts.map((p) => ({ name: p.name, params: p.name === 'pin' ? ['radius', 'height'] : ['boreDiameter'] })));
+  const leader = { name: 'fit1Clearance', kind: 'round-follows-hole' as const, holePart: 'clevis', holeParam: 'boreDiameter', roundPart: 'pin', roundParam: 'radius', value: 0.1 };
+  const follower = { name: 'fit2Clearance', kind: 'hole-follows-round' as const, holePart: 'link', holeParam: 'boreDiameter', roundPart: 'pin', roundParam: 'radius', value: 0.1 };
+
+  it('drives a follower bore from the fit-driven pin radius and does not hoist its param', () => {
+    const script = emitAssemblyScript({ assemblyName: 'asm', sourceName: 'asm.obj', verdictLine: '3 parts.', parts, fits: [leader, follower], relationships: [], prefixes });
+    expect(script).toContain('  const boreDiameter = clevis_boreDiameter.divide(2).subtract(fit1Clearance).add(fit2Clearance).multiply(2); // fit2Clearance: follows pin.radius');
+    expect(script).toContain('  const radius = clevis_boreDiameter.divide(2).subtract(fit1Clearance); // fit1Clearance: follows clevis.boreDiameter');
+    expect(script).not.toMatch(/param\("link_boreDiameter"/);
+    expect(script).not.toMatch(/param\("pin_radius"/);
+    expect(script).toMatch(/param\("clevis_boreDiameter", 6\.2,/);
+    expect(script).toContain('const fit2Clearance = param("fit2Clearance", 0.1, { min: 0, max: 1 }); // radial clearance of pin in link.boreDiameter, link.boreDiameter follows pin.radius');
+  });
+
+  it('drives a follower bore from a free round param when the round has no leader fit', () => {
+    const script = emitAssemblyScript({ assemblyName: 'asm', sourceName: 'asm.obj', verdictLine: '3 parts.', parts, fits: [follower], relationships: [], prefixes });
+    expect(script).toContain('  const boreDiameter = pin_radius.add(fit2Clearance).multiply(2); // fit2Clearance: follows pin.radius');
+    expect(script).toMatch(/param\("pin_radius", 3,/);
+  });
+});
