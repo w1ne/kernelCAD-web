@@ -15,6 +15,8 @@ import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
 import { OcctBackend } from '../../../src/kernel/backends/occt/occtBackend';
 import { OBJ_ZIP_ENTRY } from '../../../src/kernel/export/meshFormats';
 import { runAndExport } from '../../../src/agent/script-runtime/export';
+import { lowerScriptRun } from '../../../src/agent/script-runtime/lowerScriptRun';
+import { resolveRootId } from '../../../src/composition/buildModel';
 import { runScript } from '../../../src/composition/runScript';
 import { lowerScriptScene } from '../../../src/agent/script-runtime/checkInterference';
 import { parse3mf, parseStl, type TriangleSoup } from '../../../src/agent/reconstruct/meshIO';
@@ -24,7 +26,7 @@ import { detectCylindricalHoles } from '../../../src/kernel/backends/occt/holeDe
 import { MAX_ASSEMBLY_OBJECTS, meshToFeaturesAssembly } from '../../../src/agent/mcp/tools/meshToFeaturesAssembly';
 import { occtReconstructionEvaluator } from '../../../src/agent/mcp/tools/meshToFeatures';
 import { soupToBinaryStl } from '../../../src/agent/reconstruct/meshObjects';
-import { exportNamed3mfFixture, withAlternate3mfPayload, withMixedAttributeQuotes } from '../../../docs/demos/mesh-assembly-reconstruct/3mf-names-fixture.mts';
+import { exportNamed3mfFixture, withAlternate3mfPayload, withMixedAttributeQuotes, withPlacedGuideBuild } from '../../../docs/demos/mesh-assembly-reconstruct/3mf-names-fixture.mts';
 
 const init = initOcct();
 
@@ -128,6 +130,25 @@ describe('mesh_to_features assembly mode', () => {
     const selected = parse3mf(withAlternate3mfPayload(original));
     expect(selected.unit).toBe('centimeter');
     expect(selected.positions).toEqual(parse3mf(original).positions);
+  });
+
+  it('rebuilds the single placed 3MF guide without the unused pin resource', async () => {
+    const bytes = withPlacedGuideBuild(await exportNamed3mfFixture());
+    const rebuilt = await call({ data: b64(bytes), format: '3mf' });
+    expect(rebuilt.ok, rebuilt.error).toBe(true);
+    const run = await runScript({ code: rebuilt.script!, fileName: 'guide.kcad.ts' });
+    const { shapes, diagnostics } = await lowerScriptRun(run);
+    expect(diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
+    const body = shapes.get(resolveRootId(run.returnValue, undefined)!);
+    expect(body).toBeInstanceOf(OcctBackend);
+    const bounds = (body as OcctBackend).boundingBox();
+    const round = (value: number) => Number(value.toFixed(3));
+    expect(bounds.min.map(round)).toEqual([44, 30, 10]);
+    expect(bounds.max.map(round)).toEqual([80, 70, 40]);
+    expect(rebuilt.fidelity?.verdict).toBe('faithful');
+    const [bore] = detectCylindricalHoles(body as OcctBackend);
+    expect([bore.kind, round(bore.diameterMm), round(bore.depthMm)]).toEqual(['blind', 6, 10]);
+    expect(bore.axisOrigin.map(round)).toEqual([70, 70, 25]);
   });
 
   it('preserves labels and dimensions when a centimetre 3MF mixes attribute quotes', async () => {

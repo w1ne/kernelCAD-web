@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { strToU8, zipSync } from 'fflate';
 import { sanitizePartName, soupToBinaryStl, splitMeshObjects } from '../../../src/agent/reconstruct/meshObjects';
-import { MeshParseError, parseStl } from '../../../src/agent/reconstruct/meshIO';
+import { MeshParseError, parse3mf, parseStl } from '../../../src/agent/reconstruct/meshIO';
 import { measureRelationships, partGeometry } from '../../../src/agent/reconstruct/assemblyRelations';
 import { boxSoup } from './testMeshes';
 
@@ -64,13 +64,17 @@ describe('splitMeshObjects', () => {
       <item objectid="3" transform="0 1 0 -1 0 0 0 0 1 0 0 0"/>
     </build></model>`;
     const xml = singleQuotes ? model.replaceAll(/="([^"]*)"/g, " = '$1'") : model;
-    const parts = splitMeshObjects(threeMf(xml), '3mf');
+    const bytes = threeMf(xml);
+    const parts = splitMeshObjects(bytes, '3mf');
     expect(parts.map((p) => p.name)).toEqual(['base', 'lid']);
     expect(parts.map((p) => p.soup.unit)).toEqual(['centimeter', 'centimeter']);
     // Base: translated 10 cm in x -> 100 mm.
     expect(bbox(parts[0].soup.positions)).toEqual({ min: [100, 0, 0], max: [110, 10, 0] });
     // Lid: component lifted 2 cm, then the item turns it 90 deg about z: (1,0) -> (0,1), (0,1) -> (-1,0).
     expect(bbox(parts[1].soup.positions)).toEqual({ min: [-10, 0, 20], max: [0, 10, 20] });
+    const whole = parse3mf(bytes);
+    expect(whole.unit).toBe('centimeter');
+    expect([...whole.positions]).toEqual(parts.flatMap(({ soup }) => [...soup.positions]));
   });
 
   it('decodes 3MF label references once and deduplicates the resulting part names', () => {

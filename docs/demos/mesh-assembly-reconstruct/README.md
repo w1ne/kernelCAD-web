@@ -85,3 +85,14 @@ OCCT cross-section and measured dimensions in millimetres.
 
 - [Fixture generator](./3mf-names-fixture.mts) and [measured evidence](./3mf-primary-model-evidence.json).
 - Replay from the repository root with Node.js and FFmpeg using `node --import tsx docs/demos/mesh-assembly-reconstruct/make-3mf-primary-model-demo.mts`.
+
+## Preserving 3MF build placement
+
+[Watch the single-part CLI replay](./3mf-build-placement.mp4). The centimetre 3MF
+places the guide through a component and a rotated build item. The archive also
+stores a pin resource unused by the build. The rebuilt guide measures
+36 × 40 × 30 mm at minimum XYZ (44, 30, 10) mm. Its local OCCT cross-section
+shows the Ø6 mm, 10 mm deep blind bore opening toward +Y.
+
+- [Fixture generator](./3mf-names-fixture.mts) and [measured evidence](./3mf-build-placement-evidence.json).
+- From the repository root with Node.js 24 and FFmpeg, run `npm run build:cli:bundle` and then `node --import tsx docs/demos/mesh-assembly-reconstruct/make-3mf-build-placement-demo.mts`.

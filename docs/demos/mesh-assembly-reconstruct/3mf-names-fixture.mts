@@ -41,6 +41,24 @@ export function withAlternate3mfPayload(archive: Uint8Array): Uint8Array {
   }, { mtime: new Date(2000, 0, 1) });
 }
 
+export const guideBuild = {
+  componentTransform: '1 0 0 0 1 0 0 0 1 1 0 0',
+  itemTransform: '0 1 0 -1 0 0 0 0 1 8 2 1',
+};
+
+/** Place the guide via a component and keep the pin as an unused resource. */
+export function withPlacedGuideBuild(archive: Uint8Array): Uint8Array {
+  const files = unzipSync(archive);
+  const path = '3D/3dmodel.model';
+  const xml = strFromU8(files[path]);
+  const guideId = /<object id="(\d+)" type="model" name="Guide &amp; Seat"/.exec(xml)?.[1];
+  assert(guideId && xml.includes('</resources>') && /<build>[\s\S]*?<\/build>/.test(xml));
+  files[path] = strToU8(xml
+    .replace('</resources>', `<object id="99" type="model"><components><component objectid="${guideId}" transform="${guideBuild.componentTransform}"/></components></object></resources>`)
+    .replace(/<build>[\s\S]*?<\/build>/, `<build><item objectid="99" transform="${guideBuild.itemTransform}"/></build>`));
+  return zipSync(files, { mtime: new Date(2000, 0, 1) });
+}
+
 export async function exportNamed3mfFixture() {
   const fileName = 'blind-bore-fixture.kcad.ts';
   const code = await readFile(new URL(fileName, import.meta.url), 'utf8');

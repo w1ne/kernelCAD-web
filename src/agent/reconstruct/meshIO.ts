@@ -8,6 +8,7 @@
 // NOT go through `lib.fromSTL` (which sews facets into a B-rep and costs
 // ~0.45 ms/triangle). Pure TypeScript: callers pass bytes they already read.
 
+import { parse3mfMesh } from '../../kernel/backends/occt/import3mf';
 import { read3mfPackage, ThreeMfImportError } from '../../kernel/backends/occt/import3mfPackage';
 
 export type MeshFormat = 'stl' | 'obj' | '3mf';
@@ -69,14 +70,14 @@ function isBinaryStl(bytes: Uint8Array): boolean {
   return bytes.byteLength === 84 + n * 50;
 }
 
-export function parseMeshBytes(bytes: Uint8Array, format: MeshFormat): TriangleSoup {
+export function parseMeshBytes(bytes: Uint8Array, format: MeshFormat, max3mfTriangles?: number): TriangleSoup {
   switch (format) {
     case 'stl':
       return parseStl(bytes);
     case 'obj':
       return parseObj(new TextDecoder().decode(bytes));
     case '3mf':
-      return parse3mf(bytes);
+      return parse3mf(bytes, max3mfTriangles);
   }
 }
 
@@ -137,16 +138,7 @@ export function parseObj(text: string): TriangleSoup {
   return { positions, format: 'obj', unitDeclared: false };
 }
 
-const UNIT_TO_MM: Record<string, number> = {
-  micron: 0.001,
-  millimeter: 1,
-  centimeter: 10,
-  inch: 25.4,
-  foot: 304.8,
-  meter: 1000,
-};
-
-/** Resolve the package's primary model for both reconstruction modes. */
+/** Resolve the package's primary model for named-object reconstruction. */
 export function read3mfRootModel(bytes: Uint8Array): string {
   try {
     const pkg = read3mfPackage(bytes);
@@ -157,41 +149,12 @@ export function read3mfRootModel(bytes: Uint8Array): string {
   }
 }
 
-export function parse3mf(bytes: Uint8Array): TriangleSoup {
-  const xml = read3mfRootModel(bytes);
-  const unit = /<model[^>]*\sunit="([a-z]+)"/i.exec(xml)?.[1] ?? 'millimeter';
-  const unitScale = UNIT_TO_MM[unit] ?? 1;
-  const out: number[] = [];
-  const objectRe = /<object\b[\s\S]*?<\/object>/g;
-  let obj: RegExpExecArray | null;
-  while ((obj = objectRe.exec(xml)) !== null) {
-    const body = obj[0];
-    const verts: number[] = [];
-    const vRe = /<vertex\b([^>]*)\/?>/g;
-    let v: RegExpExecArray | null;
-    while ((v = vRe.exec(body)) !== null) {
-      const attr = v[1];
-      verts.push(num(attr, 'x'), num(attr, 'y'), num(attr, 'z'));
-    }
-    const tRe = /<triangle\b([^>]*)\/?>/g;
-    let t: RegExpExecArray | null;
-    const vCount = verts.length / 3;
-    while ((t = tRe.exec(body)) !== null) {
-      const attr = t[1];
-      for (const key of ['v1', 'v2', 'v3']) {
-        const i = num(attr, key);
-        if (!(i >= 0 && i < vCount)) throw new MeshParseError('3MF parse failed — a triangle references a missing vertex.');
-        out.push(verts[i * 3] * unitScale, verts[i * 3 + 1] * unitScale, verts[i * 3 + 2] * unitScale);
-      }
-    }
+export function parse3mf(bytes: Uint8Array, maxTriangles?: number): TriangleSoup {
+  try {
+    const { positions, unit } = parse3mfMesh(bytes, maxTriangles, 'soup');
+    return { positions, format: '3mf', unitDeclared: true, unit };
+  } catch (error) {
+    if (error instanceof ThreeMfImportError) throw new MeshParseError(error.message);
+    throw error;
   }
-  if (out.length === 0 || out.some((c) => !Number.isFinite(c))) {
-    throw new MeshParseError('3MF parse failed — the model part holds no mesh triangles.');
-  }
-  return { positions: Float64Array.from(out), format: '3mf', unitDeclared: true, unit };
-}
-
-function num(attr: string, key: string): number {
-  const m = new RegExp(`\\b${key}="([^"]+)"`).exec(attr);
-  return m ? Number(m[1]) : NaN;
 }

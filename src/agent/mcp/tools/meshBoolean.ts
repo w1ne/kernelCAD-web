@@ -71,7 +71,7 @@ async function readBoundedFile(path: string, workspaceRoot: string): Promise<Uin
   }
 }
 
-async function readSource(source: MeshBooleanSource, workspaceRoot: string) {
+async function readSource(source: MeshBooleanSource, workspaceRoot: string, maxTriangles: number) {
   if (!source || (source.file === undefined) === (source.data === undefined)) {
     throw new MeshBooleanError('Each operand must provide exactly one of file or data.');
   }
@@ -93,7 +93,7 @@ async function readSource(source: MeshBooleanSource, workspaceRoot: string) {
   }
   if (bytes.length === 0 || bytes.length > MAX_BYTES) throw new MeshBooleanError('Mesh input must be between 1 byte and 50 MB.');
   const format = source.format ?? detectMeshFormat(name, bytes);
-  return parseMeshBytes(bytes, format);
+  return parseMeshBytes(bytes, format, maxTriangles);
 }
 
 function asTriangleMesh(soup: ReturnType<typeof parseMeshBytes>) {
@@ -172,7 +172,7 @@ export async function meshBooleanTool(input: MeshBooleanToolInput): Promise<Mesh
     const maxTriangles = validateOperationAndLimit(input);
     const workspaceRoot = input.workspaceRoot ?? process.cwd();
     const [leftSoup, rightSoup] = await Promise.all([
-      readSource(input.a, workspaceRoot), readSource(input.b, workspaceRoot),
+      readSource(input.a, workspaceRoot, maxTriangles), readSource(input.b, workspaceRoot, maxTriangles),
     ]);
     validateUnits(leftSoup, rightSoup);
     const leftCount = leftSoup.positions.length / 9;
