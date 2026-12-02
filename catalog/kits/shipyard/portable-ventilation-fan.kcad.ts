@@ -70,11 +70,11 @@ for (const angle of [45, 135, 225, 315]) {
   add(`motor-bracket-${angle}`, bracket.color(structuralSteel));
 }
 
-const blade = path().moveTo(43, -17).lineTo(167, -45).lineTo(200, -29)
+const blade = () => path().moveTo(43, -17).lineTo(167, -45).lineTo(200, -29)
   .lineTo(207, 18).lineTo(154, 44).lineTo(48, 22).close()
   .extrude(5).translate(0, 0, -2.5).rotateX(72);
 for (let i = 0; i < 4; i++) {
-  add(`fan-blade-${i}`, blade.rotateY(90 * i).translate(0, 0, axisHeight).color(impellerAluminum));
+  add(`fan-blade-${i}`, blade().rotateY(90 * i).translate(0, 0, axisHeight).color(impellerAluminum));
 }
 
 for (const x of [-185, 185]) {
