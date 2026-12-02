@@ -9,8 +9,7 @@
 // component transforms applied, so every part keeps its placement in the
 // build frame. Pure TypeScript, like `meshIO.ts`.
 
-import { attribute, XML_TAG_ATTRIBUTES } from '../../kernel/backends/occt/import3mfPackage';
-import { MeshParseError, read3mfRootModel, type MeshFormat, type TriangleSoup } from './meshIO';
+import { MeshParseError, read3mfMesh, type MeshFormat, type TriangleSoup } from './meshIO';
 
 export interface NamedSoup {
   /** Object label from the source file. */
@@ -21,12 +20,12 @@ export interface NamedSoup {
 }
 
 /** Split OBJ or 3MF bytes into one soup per named object. STL has no objects, so it returns one. */
-export function splitMeshObjects(bytes: Uint8Array, format: MeshFormat): NamedSoup[] {
+export function splitMeshObjects(bytes: Uint8Array, format: MeshFormat, max3mfTriangles?: number): NamedSoup[] {
   switch (format) {
     case 'obj':
       return nameAll(splitObj(new TextDecoder().decode(bytes)));
     case '3mf':
-      return nameAll(split3mf(bytes));
+      return nameAll(split3mf(bytes, max3mfTriangles));
     case 'stl':
       throw new MeshParseError('An STL file holds one unnamed triangle set; assembly mode needs an OBJ, a 3MF or a STEP file with named objects.');
   }
@@ -106,48 +105,6 @@ function splitObj(text: string): Array<{ sourceName: string; soup: TriangleSoup 
   return out;
 }
 
-const UNIT_TO_MM: Record<string, number> = {
-  micron: 0.001,
-  millimeter: 1,
-  centimeter: 10,
-  inch: 25.4,
-  foot: 304.8,
-  meter: 1000,
-};
-
-/** Row-vector affine transform as 3MF writes it: m00 m01 m02 m10 m11 m12 m20 m21 m22 m30 m31 m32. */
-type Affine = number[];
-const IDENTITY: Affine = [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0];
-
-function parseAffine(attr: string): Affine {
-  const value = attribute(attr, 'transform');
-  if (value === undefined) return IDENTITY;
-  const v = value.trim().split(/\s+/).map(Number);
-  if (v.length !== 12 || v.some((x) => !Number.isFinite(x))) throw new MeshParseError('3MF parse failed — a transform is not 12 numbers.');
-  return v;
-}
-
-/** `a` then `b` (row vectors: p · A · B). */
-function compose(a: Affine, b: Affine): Affine {
-  const r = (i: number, j: number, m: Affine) => m[i * 3 + j];
-  const out: number[] = [];
-  for (let i = 0; i < 4; i++) {
-    for (let j = 0; j < 3; j++) {
-      let s = i === 3 ? r(3, j, b) : 0;
-      for (let k = 0; k < 3; k++) s += r(i, k, a) * r(k, j, b);
-      out.push(s);
-    }
-  }
-  return out;
-}
-
-interface ObjectDef {
-  name?: string;
-  verts: number[];
-  tris: number[];
-  components: Array<{ id: string; transform: Affine }>;
-}
-
 const XML_ENTITIES: Record<string, string> = { amp: '&', apos: "'", gt: '>', lt: '<', quot: '"' };
 const XML_CHAR = /^[\t\n\r -\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]$/u;
 
@@ -162,69 +119,12 @@ function decode3mfName(value: string): string {
   });
 }
 
-function parseObjects(xml: string): Map<string, ObjectDef> {
-  const defs = new Map<string, ObjectDef>();
-  const objectRe = new RegExp(String.raw`<object\b(${XML_TAG_ATTRIBUTES})>([\s\S]*?)</object>`, 'g');
-  let obj: RegExpExecArray | null;
-  while ((obj = objectRe.exec(xml)) !== null) {
-    const id = attribute(obj[1], 'id');
-    if (id === undefined) continue;
-    const body = obj[2];
-    const verts: number[] = [];
-    const tris: number[] = [];
-    for (const v of body.matchAll(/<vertex\b([^>]*)\/?>/g)) {
-      verts.push(Number(attribute(v[1], 'x')), Number(attribute(v[1], 'y')), Number(attribute(v[1], 'z')));
-    }
-    for (const t of body.matchAll(/<triangle\b([^>]*)\/?>/g)) {
-      tris.push(Number(attribute(t[1], 'v1')), Number(attribute(t[1], 'v2')), Number(attribute(t[1], 'v3')));
-    }
-    const components: ObjectDef['components'] = [];
-    for (const c of body.matchAll(/<component\b([^>]*)\/?>/g)) {
-      if (attribute(c[1], 'p:path') !== undefined) throw new MeshParseError('3MF parse failed — components in other model parts (p:path) are not read in assembly mode.');
-      const ref = attribute(c[1], 'objectid');
-      if (ref !== undefined) components.push({ id: ref, transform: parseAffine(c[1]) });
-    }
-    const name = attribute(obj[1], 'name');
-    defs.set(id, { ...(name ? { name: decode3mfName(name) } : {}), verts, tris, components });
-  }
-  return defs;
-}
-
-function flatten(defs: Map<string, ObjectDef>, id: string, transform: Affine, out: number[], depth: number): void {
-  const def = defs.get(id);
-  if (!def) throw new MeshParseError(`3MF parse failed — the build references a missing object id ${id}.`);
-  if (depth > 16) throw new MeshParseError('3MF parse failed — components nest more than 16 levels.');
-  const vCount = def.verts.length / 3;
-  for (const i of def.tris) {
-    if (!(i >= 0 && i < vCount)) throw new MeshParseError('3MF parse failed — a triangle references a missing vertex.');
-    const x = def.verts[i * 3], y = def.verts[i * 3 + 1], z = def.verts[i * 3 + 2];
-    for (let j = 0; j < 3; j++) out.push(x * transform[j] + y * transform[3 + j] + z * transform[6 + j] + transform[9 + j]);
-  }
-  for (const c of def.components) flatten(defs, c.id, compose(c.transform, transform), out, depth + 1);
-}
-
-function split3mf(bytes: Uint8Array): Array<{ sourceName: string; soup: TriangleSoup }> {
-  const xml = read3mfRootModel(bytes);
-  const modelTag = new RegExp(String.raw`<model\b(${XML_TAG_ATTRIBUTES})>`, 'i').exec(xml)?.[1] ?? '';
-  const unit = attribute(modelTag, 'unit') ?? 'millimeter';
-  const scale = UNIT_TO_MM[unit] ?? 1;
-  const unitScale: Affine = [scale, 0, 0, 0, scale, 0, 0, 0, scale, 0, 0, 0];
-  const defs = parseObjects(xml);
-  const items = [...xml.matchAll(/<item\b([^>]*)\/?>/g)].map((m) => ({ id: attribute(m[1], 'objectid'), transform: parseAffine(m[1]) }));
-  const out: Array<{ sourceName: string; soup: TriangleSoup }> = [];
-  for (const item of items) {
-    if (item.id === undefined) continue;
-    const coords: number[] = [];
-    flatten(defs, item.id, compose(item.transform, unitScale), coords, 0);
-    if (coords.length === 0) continue;
-    if (coords.some((c) => !Number.isFinite(c))) throw new MeshParseError('3MF parse failed — a vertex has a non-numeric coordinate.');
-    out.push({
-      sourceName: defs.get(item.id)?.name ?? `object${item.id}`,
-      soup: { positions: Float64Array.from(coords), format: '3mf', unitDeclared: true, unit },
-    });
-  }
-  if (out.length === 0) throw new MeshParseError('3MF parse failed — the build holds no mesh triangles.');
-  return out;
+function split3mf(bytes: Uint8Array, maxTriangles?: number): Array<{ sourceName: string; soup: TriangleSoup }> {
+  const { items, unit } = read3mfMesh(bytes, maxTriangles, 'assembly');
+  return items.map(({ objectId, name, positions }) => ({
+    sourceName: name ? decode3mfName(name) : `object${objectId}`,
+    soup: { positions, format: '3mf', unitDeclared: true, unit },
+  }));
 }
 
 /** Binary STL bytes for a soup (float32, zero normals): the mesh-fallback part file. */
