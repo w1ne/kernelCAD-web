@@ -295,6 +295,10 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     // bar/pin is clear at samples 15 and 30; bisecting bar/base at 22.5 hits it.
     const pin = byPair.get('bar/pin')!;
     expect(pin.worstPose.swing).toBe(22.5);
+    expect(swept.collidingPoses).toContainEqual({
+      pose: { swing: 22.5 },
+      contacts: [{ partA: pin.partA, partB: pin.partB, volumeMm3: pin.worstVolumeMm3 }],
+    });
     expect(pin.stretches).toHaveLength(1);
     const [s] = pin.stretches;
     expect(s.start).toBe(22.5);

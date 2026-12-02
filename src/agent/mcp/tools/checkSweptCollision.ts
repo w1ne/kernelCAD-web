@@ -41,9 +41,9 @@ export type CheckSweptCollisionOutput =
 
 /**
  * `check_swept_collision` MCP tool. Sweeps the declared joint range(s) and
- * reports sampled poses where a moving pair exceeds the configured overlap
- * cutoff. Pairs with a known fixed relative pose are left to the static
- * interference check; explicit sample lists retain all measured contacts.
+ * reports measured poses where a moving pair exceeds the configured overlap
+ * cutoff, including the worst hit for pairs found only during refinement.
+ * Pairs with a known fixed relative pose are left to the static check.
  * Overlap-walk boundaries expose the same cutoff. Local in-process compute;
  * no network round-trip.
  */
