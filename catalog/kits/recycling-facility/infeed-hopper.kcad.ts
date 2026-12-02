@@ -14,7 +14,7 @@ meta({
   name: "infeed-hopper",
   license: 'CC0-1.0',
   title: "Infeed hopper",
-  description: "Loader-fed infeed hopper at about real size: flared open hopper with raised loader wall and bolted wear plates, steel-pan apron conveyor floor exiting a low front opening, paddled metering drum levelling the burden, chain-drive motor on the head shaft, leg frame and service platform with handrail. Material controls: hopper paint, wear-plate steel, apron pans and drum, safety trim; mixed recyclables, cardboard or containers in the hopper. plant, weathered, stainless and highVisibility presets.",
+  description: "Loader-fed infeed hopper at about real size: flared open hopper with raised loader wall and bolted wear plates. The steel-pan apron forms the hopper floor and runs through the open discharge beneath the paddled metering drum. Includes a chain-drive motor on the head shaft, leg frame and service platform with handrail. Material controls: hopper paint, wear-plate steel, apron pans and drum, safety trim; mixed recyclables, cardboard, containers or an empty apron. plant, weathered, stainless and highVisibility presets.",
   tags: ["recycling", "infeed hopper", "receiving hopper", "apron feeder", "metering drum", "loader", "tipping floor", "sort line", "materials recovery", "waste management", "low poly", "scene prop"],
   kit: "recycling-facility",
   category: 'prop',
@@ -52,10 +52,12 @@ const ZF = 1100, BW = 1400; // apron floor height, apron width
 const Y0 = -3000, Y1 = 2600, YF = 1800; // hopper back, apron head, front wall
 const ZT = 3200; // hopper rim height
 
-// Flared hopper: (x, z) cross-section with sloped side walls, opened up top.
+// The inner profile opens the shell above and below so the apron can form the floor.
 const outer = [[-BW / 2 - 60, ZF - 40], [BW / 2 + 60, ZF - 40], [1700, ZT], [-1700, ZT]];
-const inner = [[-BW / 2, ZF], [BW / 2, ZF], [1620, ZT + 50], [-1620, ZT + 50]];
-add("hopper-body", alongY(outer, Y0, YF).subtract(alongY(inner, Y0 + 80, YF - 80)).color(hopper));
+const inner = [[-BW / 2, ZF - 60], [BW / 2, ZF - 60], [1620, ZT + 50], [-1620, ZT + 50]];
+const discharge = blk(0, YF - 40, ZF - 60, BW, 120, 580);
+add("hopper-body", alongY(outer, Y0, YF)
+  .subtract(alongY(inner, Y0 + 80, YF - 80)).subtract(discharge).color(hopper));
 // Raised loader-side back wall leaning out, and a lower front wall over the outlet.
 add("loader-wall", profileYZ([[Y0, ZF - 40], [Y0 + 80, ZF - 40], [Y0 - 400, ZT + 400], [Y0 - 480, ZT + 400]], 3400).color(hopper));
 add("front-wall", blk(0, YF - 40, ZF + 900, 3300, 80, ZT - ZF - 900).color(hopper));
@@ -68,9 +70,15 @@ for (const s of [-1, 1]) for (let k = 0; k < 4; k++) {
 }
 add("loader-wear-plate", box(3000, 30, 1600, true).rotateX(-14).translate(0, Y0 - 160, ZF + 1300).color(wear));
 
-// Apron conveyor floor: overlapping steel pans on side chains, out to the head.
-for (let k = 0; k < 18; k++) add(`pan-${k}`, blk(0, Y0 + 150 + k * 300, ZF - 30, BW - 20, 280, 30).rotateX(-4).translate(0, 0, 10).color(pans));
+// Level steel pans with 2 mm seams run across the bunker and out to the head shaft.
+const panCount = 20;
+const pitch = (Y1 - Y0) / panCount;
+for (let k = 0; k < panCount; k++) {
+  add(`pan-${k}`, blk(0, Y0 + (k + 0.5) * pitch, ZF - 30, BW - 20, pitch - 2, 30).color(pans));
+}
 for (const s of [-1, 1]) {
+  // Wear strips underlap the outer pan edges and close the gaps to the flared walls.
+  add(`apron-skirt-${s}`, blk(s * (BW / 2 + 22.5), (Y0 + YF) / 2, ZF - 40, 75, YF - Y0, 15).color(wear));
   add(`chain-${s}`, blk(s * (BW / 2 + 40), (Y0 + Y1) / 2, ZF - 140, 60, Y1 - Y0, 110).color(pans));
   add(`apron-side-${s}`, blk(s * (BW / 2 + 100), (YF + Y1) / 2, ZF - 200, 40, Y1 - YF, 700).color(hopper));
 }
@@ -111,7 +119,8 @@ for (let k = 0; k < 4; k++) add(`step-${k}`, blk(PX, DY - 1150 - k * 260, ZF - 2
 if (load.value !== 'empty') {
   const col = load.value === 'cardboard' ? ['#b08a5a', '#c9a777', '#8f6d45'] : load.value === 'containers' ? ['#5c8fc4', '#d9d9d2', '#c8402a'] : ['#8a6f55', '#c8a23a', '#5c8fc4'];
   add("heap", alongY([[-680, ZF + 20], [680, ZF + 20], [1240, ZF + 1300], [300, ZF + 1750], [-1150, ZF + 1250]], Y0 + 300, YF - 300).color(col[0]));
-  add("carpet", blk(0, (YF + Y1) / 2, ZF + 10, BW - 120, Y1 - YF, 220).color(col[0]));
+  const carpetStart = YF - 450;
+  add("carpet", blk(0, (carpetStart + Y1) / 2, ZF, BW - 120, Y1 - carpetStart, 220).color(col[0]));
   for (let k = 0; k < 7; k++) add(`lump-${k}`, box(420, 320, 200, true).rotateZ(25 * k).rotateY(12 * k).translate(-700 + (k % 4) * 450, Y0 + 700 + k * 550, ZF + 1450 + (k % 3) * 150).color(col[1 + (k % 2)]));
 }
 

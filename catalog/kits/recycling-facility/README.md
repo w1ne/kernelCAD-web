@@ -61,6 +61,11 @@ routes all 16 flails through the existing `wearSteel` control. The handoff
 contains a five-preview audit, the exported-GLB regression, same-view rotor
 comparison and inspected local MP4.
 
+The [infeed hopper outlet demo](../../../artifacts/catalog-demos/recycling-infeed-hopper-20261202/README.md)
+shows the steel apron forming the floor and passing through the opening under
+the metering drum. In Studio, set **Material in hopper** to **empty** to see
+the apron pans and the opening.
+
 These are visualization assets. They do not represent equipment specifications,
 process performance, operator safety, regulatory compliance, or physical
 acceptance.
