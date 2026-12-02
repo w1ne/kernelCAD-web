@@ -16,7 +16,7 @@ The [marine wave demo bundle](../../../artifacts/catalog-demos/marine-wave-20261
 | `boat-hook` | Boat hook | Long boat hook with a tapered pole, curved pickup tip and short crossbar. Material controls: timber, stainlessSteel, safetyAmber. | scale · timber · stainlessSteel · safetyAmber | 190 |
 | `boat-oar` | Boat oar | Single wooden boat oar with a long tapered-looking shaft, broad blade and hand grip. Material controls: timber, rubber, stainlessSteel. | scale · timber · rubber · stainlessSteel | 144 |
 | `boat-paddle` | Boat paddle | Single-blade canoe paddle with a wide leaf-shaped blade, straight shaft and T-grip. Material controls: timber, stainlessSteel, rubber. | scale · timber · stainlessSteel · rubber | 172 |
-| `boat-trailer` | Boat trailer | Single-axle boat trailer with a winch post, keel rollers, twin bunks and road wheels. Material controls: paintedSteel, galvanizedSteel, rubber, stainlessSteel. | scale · paintedSteel · galvanizedSteel · rubber · stainlessSteel | 324 |
+| `boat-trailer` | Boat trailer | Single-axle trailer prop with a coupler on the chassis tongue, two bunks on galvanized supports, a winch post and a jack foot. Material controls: paintedSteel, galvanizedSteel, rubber, stainlessSteel. | scale · paintedSteel · galvanizedSteel · rubber · stainlessSteel | 396 |
 | `cargo-ship` | Cargo ship | Container feeder with a lofted hull and bulbous bow, red antifouling below the waterline, aft white accommodation block with bridge wings and funnel, hatch coamings and mixed-colour container stacks. Shape choices: full, partial or empty deck load; gearless or with two deck cranes. Material controls: paintedHull, antifouling, superstructurePaint, cargoCoating. | scale · load · gear · paintedHull · antifouling · superstructurePaint · cargoCoating | 1662 |
 | `channel-marker-buoy` | Channel marker buoy | Tall channel marker buoy with a flared float, mast, top daymark and weighted foot. Material controls: safetyVinyl, safetyAmber, galvanizedSteel. | scale · safetyVinyl · safetyAmber · galvanizedSteel | 266 |
 | `coiled-mooring-rope` | Coiled mooring rope | Thick mooring rope arranged in three low coils with a short loose end and eye splice. Material controls: ropeFiber, stainlessSteel. | scale · ropeFiber · stainlessSteel | 428 |
@@ -62,6 +62,9 @@ verification; the branch has not been deployed.
 `cargo-ship`, `motorboat` and `fishing-boat` were rebuilt by hand from extruded-polygon slabs into hulls lofted through transom, midbody and stem stations, with antifouling or gelcoat below the waterline and real shape choices; see the [marine hull silhouette bundle](../../../artifacts/catalog-demos/marine-hull-silhouette-20261106/README.md). Those three sources are now hand-authored: do not regenerate them with the wave generator below, which would overwrite them with the old slab geometry.
 
 ## Rebuild and verify
+
+The [boat trailer demo](../../../artifacts/catalog-demos/marine-boat-trailer-20261202/README.md)
+shows the chassis and bunk repair in the default and high-visibility finishes.
 
 ```sh
 python3 artifacts/catalog-demos/marine-wave-20261102/generate_marine_assets.py
