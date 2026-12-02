@@ -1,0 +1,48 @@
+{
+  "archive": {
+    "bytes": 23896,
+    "sha256": "2d8aa4566c6aedca7de6e2b0c02c286d75524a728d1167a6c67384368d81427b",
+    "printUnit": "cm",
+    "archivedLabels": [
+      "Guide &amp; Seat",
+      "Pin&apos;s Tip &lt;6 mm&gt;"
+    ]
+  },
+  "parts": [
+    {
+      "sourceName": "Guide & Seat",
+      "name": "guide_Seat",
+      "status": "parametric"
+    },
+    {
+      "sourceName": "Pin's Tip <6 mm>",
+      "name": "pin_s_Tip_6_mm",
+      "status": "parametric"
+    }
+  ],
+  "partCalls": [
+    "asm.part(\"guide_Seat\", guide_SeatShape());",
+    "asm.part(\"pin_s_Tip_6_mm\", pin_s_Tip_6_mmShape());"
+  ],
+  "fidelity": {
+    "verdict": "faithful",
+    "volumeIoU": 0.9977027438761501,
+    "maxDeviationMm": 0.005397575161192835,
+    "rmsMm": 0.0026530436876124894,
+    "worstPart": "pin_s_Tip_6_mm",
+    "worstDeviationPart": "pin_s_Tip_6_mm",
+    "parametricParts": 2,
+    "meshFallbackParts": 0,
+    "measuredParts": 2
+  },
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "secondsPerFrame": 5,
+    "crf": 24,
+    "codec": "H.264",
+    "pixelFormat": "yuv420p",
+    "sha256": "a127b0c106187240cfb0cfbf1032f42dca1097ae57749ed02205620feb0ef990"
+  }
+}

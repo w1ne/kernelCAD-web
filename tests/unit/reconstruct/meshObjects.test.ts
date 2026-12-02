@@ -71,6 +71,19 @@ describe('splitMeshObjects', () => {
     expect(bbox(parts[1].soup.positions)).toEqual({ min: [-10, 0, 20], max: [0, 10, 20] });
   });
 
+  it('decodes 3MF label references once and deduplicates the resulting part names', () => {
+    const tri = '<mesh><vertices><vertex x="0" y="0" z="0"/><vertex x="1" y="0" z="0"/><vertex x="0" y="1" z="0"/></vertices><triangles><triangle v1="0" v2="1" v3="2"/></triangles></mesh>';
+    const model = `<model><resources>
+      <object id="1" name="&#71;uide &#x26; Seat &amp;lt; &quot;A&quot; &#x1F527;">${tri}</object>
+      <object id="2" name="Guide &amp; Seat &amp;lt; &quot;A&quot; 🔧">${tri}</object>
+    </resources><build><item objectid="1"/><item objectid="2"/></build></model>`;
+    const parts = splitMeshObjects(threeMf(model), '3mf');
+    expect(parts.map((p) => [p.sourceName, p.name])).toEqual([
+      ['Guide & Seat &lt; "A" 🔧', 'guide_Seat_lt_A'],
+      ['Guide & Seat &lt; "A" 🔧', 'guide_Seat_lt_A_2'],
+    ]);
+  });
+
   it('refuses STL, which has no objects', () => {
     expect(() => splitMeshObjects(new Uint8Array(84), 'stl')).toThrow(MeshParseError);
   });
