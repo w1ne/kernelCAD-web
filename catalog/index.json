@@ -178578,7 +178578,7 @@
       "id": "conveyor-take-up-station",
       "kit": "mining",
       "title": "Conveyor take-up station",
-      "description": "Vertical gravity take-up tower for a 1200 mm conveyor at about real size: four-column braced steel tower, two bend pulleys on bearings at the top, return belt led down round a rubber-lagged take-up pulley and back up, take-up carriage with bearing blocks on two vertical guide rails, concrete counterweight box hung under the carriage, grated head platform with handrails and toe boards, access ladder, guard fence round the counterweight and the return belt continuing on idlers both sides. Take-up travel choice (high, mid, low) moves the carriage along its rails. Material controls: frame steel, pulley paint, belt rubber and counterweight concrete. weathered, mineGreen and highVisibility presets.",
+      "description": "Vertical gravity take-up tower for a 1200 mm conveyor at about real size: four-column braced steel tower, two bend pulleys on bearings at the top, one continuous return belt guided around both bend pulleys and under the rubber-lagged take-up pulley, take-up carriage with bearing blocks on two vertical guide rails, concrete counterweight box hung under the carriage, grated head platform with handrails and toe boards, access ladder, guard fence round the counterweight and return idlers on both sides. Take-up travel choice (high, mid, low) moves the carriage along its rails and changes the depth of the belt loop. Material controls: frame steel, pulley paint, belt rubber and counterweight concrete. weathered, mineGreen and highVisibility presets.",
       "category": "prop",
       "origin": "base",
       "tags": [
@@ -178599,7 +178599,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/mining/conveyor-take-up-station.kcad.ts",
       "preview": "/assets/mining-conveyor-take-up-station.png",
-      "sourceSha256": "b7bde6018570895a3c1c472192677f042ad90d45e8ec5f7702db5b3aa5e43be9",
+      "sourceSha256": "a676bed92d754113d0a2b4b3437f1252613480fb8ed238842232d11cbdce0e03",
       "triangleBudget": 4400,
       "params": [
         {
@@ -178668,7 +178668,7 @@
         }
       },
       "stats": {
-        "triangles": 2864,
+        "triangles": 2872,
         "sizeM": [
           8.6,
           7.922,
@@ -178781,13 +178781,7 @@
             "bend-pulley-in-lagging",
             "bend-pulley-out-lagging",
             "take-up-pulley-lagging",
-            "belt-drop-0",
-            "belt-run-0",
-            "belt-drop-1",
-            "belt-run-1",
-            "belt-wrap",
-            "belt-over-0",
-            "belt-over-1"
+            "return-belt"
           ],
           "param": "beltRubber"
         },
