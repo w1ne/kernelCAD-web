@@ -42,7 +42,7 @@ export async function inspectBomTool(input: InspectBomInput): Promise<InspectBom
       ok: false,
       featureCount: evaluation.featureCount,
       error: evaluation.diagnostics[0]?.message ?? 'Script evaluation failed.',
-      errorCode: evaluation.diagnostics[0]?.code,
+      errorCode: evaluation.diagnostics[0]?.code ?? 'cli.script-exception',
     };
   }
 
@@ -57,6 +57,7 @@ export async function inspectBomTool(input: InspectBomInput): Promise<InspectBom
       error: input.assembly
         ? `inspect({ of: 'bom' }): assembly '${input.assembly}' not found.`
         : "inspect({ of: 'bom' }): no assembly captured by the script.",
+      errorCode: 'feature.invalid-args',
     };
   }
 
