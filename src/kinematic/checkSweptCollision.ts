@@ -72,6 +72,7 @@ import type {
   SweptCollisionContact,
   SweptCollisionOpts,
   SweptCollisionResult,
+  SweptOverlapPair,
   SweptWalkReport,
 } from './types';
 
@@ -229,11 +230,14 @@ async function sweepWalks(
     const run = await walkSamples(ctx, walk, continuation, joint);
     posesSampled += run.posesSampled;
     const fixedPairs = joint === undefined ? new Set<string>() : findFixedPairs(run.samples).keys;
-    collidingPoses.push(...withoutFixedContacts(run.collidingPoses, fixedPairs));
+    const coarseCollisions = withoutFixedContacts(run.collidingPoses, fixedPairs);
+    collidingPoses.push(...coarseCollisions);
     unknownPoses.push(...run.unknownPoses);
     if (run.stop !== undefined) loopDiagnostics.push(run.stop);
     if (joint !== undefined && refine !== undefined) {
-      reports.push(await refineSweptWalk(ctx, joint, run.samples, refine));
+      const report = await refineSweptWalk(ctx, joint, run.samples, refine);
+      reports.push(report);
+      collidingPoses.push(...refinementOnlyCollisions(joint, coarseCollisions, report.overlaps));
     }
   }
   loopDiagnostics.unshift(...continuation.advisories());
@@ -326,6 +330,25 @@ function withoutFixedContacts(
     if (contacts.length > 0) filtered.push({ ...pose, contacts });
   }
   return filtered;
+}
+
+/** Surface the strongest measured hit for each pair missed by the coarse sample grid. */
+function refinementOnlyCollisions(
+  joint: string,
+  coarseCollisions: ReadonlyArray<SweptCollidingPose>,
+  overlaps: ReadonlyArray<SweptOverlapPair>,
+): SweptCollidingPose[] {
+  const coarsePairs = new Set(coarseCollisions.flatMap(({ contacts }) =>
+    contacts.map(({ partA, partB }) => pairKey(partA, partB))));
+  const contactsByPosition = new Map<number, SweptCollisionContact[]>();
+  for (const { partA, partB, worstPose, worstVolumeMm3 } of overlaps) {
+    if (coarsePairs.has(pairKey(partA, partB))) continue;
+    const position = worstPose[joint];
+    const contacts = contactsByPosition.get(position) ?? [];
+    contacts.push({ partA, partB, volumeMm3: worstVolumeMm3 });
+    contactsByPosition.set(position, contacts);
+  }
+  return Array.from(contactsByPosition, ([position, contacts]) => ({ pose: { [joint]: position }, contacts }));
 }
 
 /** Solve one walk sample and measure it against the cached scene. A pose

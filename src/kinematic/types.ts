@@ -121,9 +121,9 @@ export interface SweptCollisionContact {
   readonly volumeMm3?: number;
 }
 
-/** One sampled pose with swept part pairs that intersect. For an inferred
- *  joint walk, pairs fixed across every measured pose are left to the static
- *  interference check; explicit pose lists retain their measured contacts. */
+/** One measured pose with swept part pairs that intersect. For a joint walk,
+ *  pairs fixed across the walk are left to the static interference check.
+ *  Explicit pose lists retain their measured contacts. */
 export interface SweptCollidingPose {
   readonly pose: NumericPoses;
   readonly contacts: ReadonlyArray<SweptCollisionContact>;
@@ -195,7 +195,9 @@ export interface SweptWalkReport {
 }
 
 export interface SweptCollisionResult extends KinematicResultBase {
+  /** Coarse overlap poses and the worst measured pose for each refinement-only pair. */
   readonly collidingPoses: ReadonlyArray<SweptCollidingPose>;
+  /** Number of coarse or explicit samples processed. */
   readonly posesSampled: number;
   /** One overlap report per single-joint walk (absent for explicit samples). */
   readonly walks?: ReadonlyArray<SweptWalkReport>;
