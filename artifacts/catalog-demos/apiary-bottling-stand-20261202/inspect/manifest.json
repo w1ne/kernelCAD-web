@@ -1,0 +1,24 @@
+{
+  "renderer": "Catalog software renderer (GLB mesh)",
+  "source": "catalog/kits/apiary/bottling-stand.kcad.ts",
+  "sourceSha256": "9ac69bb8ffb8b0faf4ebec7f5c59f556c454c6ad692b3d07b34b86fda3b2bdc9",
+  "pixels": 512,
+  "views": {
+    "front": {
+      "yawDeg": 0,
+      "pitchDeg": 0
+    },
+    "right": {
+      "yawDeg": 90,
+      "pitchDeg": 0
+    },
+    "top": {
+      "yawDeg": 0,
+      "pitchDeg": 90
+    },
+    "iso": {
+      "yawDeg": 35,
+      "pitchDeg": 22
+    }
+  }
+}

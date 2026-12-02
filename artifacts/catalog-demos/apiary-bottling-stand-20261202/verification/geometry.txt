@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "partCount": 23,
+  "comparisonCount": 29,
+  "epsilonMm3": 0.01,
+  "pairs": [],
+  "diagnostics": []
+}
+Assembly validates clean (23 parts, 0 joints).
+Local STEP export succeeded (1119985 bytes).
