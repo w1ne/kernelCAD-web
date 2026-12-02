@@ -29,9 +29,11 @@ The renderer requires Python packages `numpy`, `matplotlib`, and `vtk`, plus `ff
 ## Verification
 
 ```sh
-npx vitest run tests/unit/dfm/dfmReviewWallRequirement.test.ts tests/unit/kernel/export/rigHierarchy.test.ts tests/integration/kernel/export/glbRigDemoCapture.test.ts --maxWorkers=1
+npx vitest run tests/unit/dfm/fdmPrintability.test.ts tests/unit/dfm/dfmReviewWallRequirement.test.ts tests/unit/kernel/export/rigHierarchy.test.ts tests/integration/kernel/export/glbRigDemoCapture.test.ts --maxWorkers=1
 ```
 
-Recorded on 2 December 2026 with Node 24.22.2 and a clean `npm ci` using the unchanged lockfile: 18 targeted tests passed across 3 files. The range tests include finite-input overflow after rest-pose subtraction. Full TypeScript checking, all 13 quality/cycle ratchet tests, and all 3 public-distribution boundary tests passed.
+Recorded on 2 December 2026 with Node 24.22.2 and a clean `npm ci` using the unchanged lockfile: 43 targeted tests passed across 4 files, including the existing FDM printability checks and default diagnostic wording. The range tests include finite-input overflow after rest-pose subtraction. Full TypeScript checking, all 13 quality/cycle ratchet tests, and all 3 public-distribution boundary tests passed.
 
-The normal `npm run qc:lint` and `npm run qc:build` gates passed, including generated-skill drift checks, evaluation of all 128 cookbook snippets, and 106 sampled points across 11 standard-part families. These range samples do not prove the entire parameter domain. The headless-player build and package release audit also passed.
+The normal `npm run qc:lint` and `npm run qc:build` gates passed before the final default-diagnostic wording correction, including generated-skill drift checks, evaluation of all 128 cookbook snippets, and 106 sampled points across 11 standard-part families. These range samples do not prove the entire parameter domain. The headless-player build and package release audit also passed.
+
+The wording correction retains the established nozzle diagnostic while leaving the explicit minimum diagnostic unchanged. The 43 targeted tests, scoped ESLint check, quality ratchet and diff check passed after that correction. The normal PR CI validates the complete submitted revision.

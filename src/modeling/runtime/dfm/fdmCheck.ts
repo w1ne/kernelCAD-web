@@ -331,7 +331,7 @@ function fdmDiagnostics(
     out.push(emit(
       explicitWallMinimum ? 'dfm.wall.too-thin' : 'dfm.fdm.wall-below-nozzle',
       `dfm.fdm: part '${part}' has a ${v.thicknessMm.toFixed(3)} mm wall at ${xyz(toWorld(v.location))} — below ` +
-        `${explicitWallMinimum ? 'the declared minimum' : '2 × nozzle'} (${mm2(minWall)} mm); cluster of ${v.sampleCount} sample(s).${note}`,
+        `${explicitWallMinimum ? `the declared minimum (${mm2(minWall)} mm)` : `2 × nozzle (${mm2(minWall)} mm for a ${settings.nozzleMm} mm nozzle)`}; cluster of ${v.sampleCount} sample(s).${note}`,
       explicitWallMinimum ? `Thicken the wall to at least ${minWall} mm to meet the declared FDM wall requirement.` : undefined,
     ));
   });
