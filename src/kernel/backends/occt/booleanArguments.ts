@@ -11,7 +11,8 @@
 // leaves some members uncut. Members of the same argument group may
 // interfere, so a compound body goes in as one argument per solid. A fuse
 // has the same fault: the touching solids stay unmerged, and the fuzzy-glue
-// retry can then drop members of the compound.
+// retry can then drop members of the compound. An intersect with a compound
+// of overlapping solids returns no common volume at all.
 
 import type { getOC } from 'replicad';
 

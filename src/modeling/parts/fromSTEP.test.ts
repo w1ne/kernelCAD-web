@@ -11,6 +11,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
+import { getOC, makeBox, makeCompound } from 'replicad';
 import { CaptureSession } from '../capture/captureSession';
 import { createModelingApi } from '../api';
 import { OcctBackend, initOcct } from '../../kernel/backends/occt/occtBackend';
@@ -27,7 +28,22 @@ beforeAll(async () => {
   tmpDir = mkdtempSync(join(tmpdir(), 'kcad-fromstep-'));
   stepPath = join(tmpDir, 'box.step');
   writeFileSync(stepPath, bytes);
+  // A multi-body STEP part: two 20 mm cubes that overlap by 10 x 20 x 20.
+  const overlapping = new OcctBackend(
+    makeCompound([makeBox([0, 0, 0], [20, 20, 20]), makeBox([10, 0, 0], [30, 20, 20])]) as never,
+  );
+  writeFileSync(join(tmpDir, 'overlapping-bodies.step'), await overlapping.exportSTEPAsync());
 });
+
+function validBrep(backend: OcctBackend): boolean {
+  const oc = getOC() as any;
+  const analyzer = new oc.BRepCheck_Analyzer(backend.getReplicadShape().wrapped, false, false);
+  try {
+    return Boolean(analyzer.IsValid_2());
+  } finally {
+    analyzer.delete?.();
+  }
+}
 
 afterAll(() => {
   rmSync(tmpDir, { recursive: true, force: true });
@@ -98,6 +114,26 @@ describe('lib.fromSTEP', () => {
       hint: expect.stringContaining('lib.fromNativeCAD'),
     });
     expect(session.getRecords()).toHaveLength(0);
+  });
+
+  it('intersects an imported compound of overlapping solids', async () => {
+    const session = new CaptureSession();
+    const api = createModelingApi({ session, scriptDir: tmpDir });
+    const imported = await api.lib.fromSTEP('overlapping-bodies.step');
+    // [5, 25] x [5, 15] x [5, 15] lies inside the union of the two cubes and crosses both.
+    const common = imported.intersect(api.box(20, 10, 10, false).translate(5, 5, 5));
+
+    const lowerer = new OcctLowerer();
+    lowerer.importedGeometry = session.importedGeometry;
+    const result = await new RecomputeEngine(lowerer).run(session.getRecords(), { paramTable: session.paramTable });
+    expect(result.diagnostics.filter((d) => d.severity === 'error')).toHaveLength(0);
+
+    const backend = result.shapes.get(common.id) as OcctBackend;
+    expect(backend.volume()).toBeCloseTo(20 * 10 * 10, 3);
+    const box = backend.boundingBox();
+    expect(box.min.map((v) => Number(v.toFixed(3)))).toEqual([5, 5, 5]);
+    expect(box.max.map((v) => Number(v.toFixed(3)))).toEqual([25, 15, 15]);
+    expect(validBrep(backend)).toBe(true);
   });
 
   it('rejects empty path', async () => {
