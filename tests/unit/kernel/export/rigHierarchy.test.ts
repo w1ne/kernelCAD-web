@@ -62,6 +62,15 @@ describe('buildRigTree', () => {
     }))).toThrow("GLB rig mate 'lid' has a non-finite rest pose");
   });
 
+  it.each(['revolute', 'prismatic'] as const)('rejects %s limits that overflow relative to a finite rest pose', (type) => {
+    expect(() => buildRigTree(rigAssembly({
+      mates: [{
+        name: 'lid', type, a: 'base.hinge', b: 'lid.hinge',
+        limitsDeg: [0, Number.MAX_VALUE], limitsMm: [0, Number.MAX_VALUE], pose: -Number.MAX_VALUE,
+      }],
+    }))).toThrow("GLB rig mate 'lid' has a non-finite range relative to its rest pose");
+  });
+
   it('copies a coupleMates coupling onto the driven pivot rig entry only', () => {
     const tree = buildRigTree(rigAssembly({
       parts: [

@@ -32,4 +32,6 @@ The renderer requires Python packages `numpy`, `matplotlib`, and `vtk`, plus `ff
 npx vitest run tests/unit/dfm/dfmReviewWallRequirement.test.ts tests/unit/kernel/export/rigHierarchy.test.ts tests/integration/kernel/export/glbRigDemoCapture.test.ts --maxWorkers=1
 ```
 
-Recorded on 2 December 2026: 16 tests passed across 3 files. CLI TypeScript checking was attempted; this checkout uses an existing dependency installation that lacks the already-declared `koffi` package, so that check stops at the unchanged `src/kernel/import/stepBundleWriter.ts` import. No TypeScript source error was reported for the changed files.
+Recorded on 2 December 2026 with Node 24.22.2 and a clean `npm ci` using the unchanged lockfile: 18 targeted tests passed across 3 files. The range tests include finite-input overflow after rest-pose subtraction. Full TypeScript checking, all 13 quality/cycle ratchet tests, and all 3 public-distribution boundary tests passed.
+
+The normal `npm run qc:lint` and `npm run qc:build` gates passed, including generated-skill drift checks, evaluation of all 128 cookbook snippets, and 106 sampled points across 11 standard-part families. These range samples do not prove the entire parameter domain. The headless-player build and package release audit also passed.
