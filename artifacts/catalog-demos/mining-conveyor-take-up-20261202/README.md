@@ -52,6 +52,8 @@ and 1.3 respectively. All three cases failed on the original source.
 
 The default preview is 2,872 triangles against a budget of 4,400. The
 changed-preview gate measured zero changed pixels against a fresh render.
+The hosted catalog binding check accepts the belt's `prismSideY` extrusion.
+The revised source reproduced the preview and demo byte for byte.
 The Mining kit scored 50/50 (100%) on the structural gate. The full catalog
 scored 2,396/2,402 (99.75%). The generated asset page, preview, default STEP
 and four GLB downloads were verified locally.

@@ -138,7 +138,7 @@ const beltProfile = [
   ...beltEdge(bendContact, takeUpContact + BELT_THICKNESS),
   ...beltEdge(bendContact + BELT_THICKNESS, takeUpContact).reverse(),
 ];
-add('return-belt', prismSide(beltProfile, BELT_HALF_WIDTH).color(beltRubber));
+add('return-belt', prismSideY(beltProfile, -BELT_HALF_WIDTH, BELT_HALF_WIDTH).color(beltRubber));
 
 const idlerHeight = ZB + bendContact - 70;
 for (const [k, s] of [-1, 1].entries()) {
