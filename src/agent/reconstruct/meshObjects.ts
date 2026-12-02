@@ -10,6 +10,7 @@
 // build frame. Pure TypeScript, like `meshIO.ts`.
 
 import { unzipSync } from 'fflate';
+import { attribute } from '../../kernel/backends/occt/import3mfPackage';
 import { MeshParseError, type MeshFormat, type TriangleSoup } from './meshIO';
 
 export interface NamedSoup {
@@ -120,9 +121,9 @@ type Affine = number[];
 const IDENTITY: Affine = [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0];
 
 function parseAffine(attr: string): Affine {
-  const m = /\btransform="([^"]+)"/.exec(attr);
-  if (!m) return IDENTITY;
-  const v = m[1].trim().split(/\s+/).map(Number);
+  const value = attribute(attr, 'transform');
+  if (value === undefined) return IDENTITY;
+  const v = value.trim().split(/\s+/).map(Number);
   if (v.length !== 12 || v.some((x) => !Number.isFinite(x))) throw new MeshParseError('3MF parse failed — a transform is not 12 numbers.');
   return v;
 }
@@ -148,10 +149,6 @@ interface ObjectDef {
   components: Array<{ id: string; transform: Affine }>;
 }
 
-function attrOf(attr: string, key: string): string | undefined {
-  return new RegExp(`(?:^|\\s)${key}="([^"]*)"`).exec(attr)?.[1];
-}
-
 const XML_ENTITIES: Record<string, string> = { amp: '&', apos: "'", gt: '>', lt: '<', quot: '"' };
 const XML_CHAR = /^[\t\n\r -\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]$/u;
 
@@ -171,24 +168,24 @@ function parseObjects(xml: string): Map<string, ObjectDef> {
   const objectRe = /<object\b([^>]*)>([\s\S]*?)<\/object>/g;
   let obj: RegExpExecArray | null;
   while ((obj = objectRe.exec(xml)) !== null) {
-    const id = attrOf(obj[1], 'id');
+    const id = attribute(obj[1], 'id');
     if (id === undefined) continue;
     const body = obj[2];
     const verts: number[] = [];
     const tris: number[] = [];
     for (const v of body.matchAll(/<vertex\b([^>]*)\/?>/g)) {
-      verts.push(Number(attrOf(v[1], 'x')), Number(attrOf(v[1], 'y')), Number(attrOf(v[1], 'z')));
+      verts.push(Number(attribute(v[1], 'x')), Number(attribute(v[1], 'y')), Number(attribute(v[1], 'z')));
     }
     for (const t of body.matchAll(/<triangle\b([^>]*)\/?>/g)) {
-      tris.push(Number(attrOf(t[1], 'v1')), Number(attrOf(t[1], 'v2')), Number(attrOf(t[1], 'v3')));
+      tris.push(Number(attribute(t[1], 'v1')), Number(attribute(t[1], 'v2')), Number(attribute(t[1], 'v3')));
     }
     const components: ObjectDef['components'] = [];
     for (const c of body.matchAll(/<component\b([^>]*)\/?>/g)) {
-      if (/\bp:path="/.test(c[1])) throw new MeshParseError('3MF parse failed — components in other model parts (p:path) are not read in assembly mode.');
-      const ref = attrOf(c[1], 'objectid');
+      if (attribute(c[1], 'p:path') !== undefined) throw new MeshParseError('3MF parse failed — components in other model parts (p:path) are not read in assembly mode.');
+      const ref = attribute(c[1], 'objectid');
       if (ref !== undefined) components.push({ id: ref, transform: parseAffine(c[1]) });
     }
-    const name = attrOf(obj[1], 'name');
+    const name = attribute(obj[1], 'name');
     defs.set(id, { ...(name ? { name: decode3mfName(name) } : {}), verts, tris, components });
   }
   return defs;
@@ -217,11 +214,12 @@ function split3mf(bytes: Uint8Array): Array<{ sourceName: string; soup: Triangle
   const modelName = Object.keys(files).find((n) => n.toLowerCase().endsWith('.model'));
   if (!modelName) throw new MeshParseError('3MF parse failed — no 3D/*.model part in the archive.');
   const xml = new TextDecoder().decode(files[modelName]);
-  const unit = /<model[^>]*\sunit="([a-z]+)"/i.exec(xml)?.[1] ?? 'millimeter';
+  const modelTag = /<model\b([^>]*)>/i.exec(xml)?.[1] ?? '';
+  const unit = attribute(modelTag, 'unit') ?? 'millimeter';
   const scale = UNIT_TO_MM[unit] ?? 1;
   const unitScale: Affine = [scale, 0, 0, 0, scale, 0, 0, 0, scale, 0, 0, 0];
   const defs = parseObjects(xml);
-  const items = [...xml.matchAll(/<item\b([^>]*)\/?>/g)].map((m) => ({ id: attrOf(m[1], 'objectid'), transform: parseAffine(m[1]) }));
+  const items = [...xml.matchAll(/<item\b([^>]*)\/?>/g)].map((m) => ({ id: attribute(m[1], 'objectid'), transform: parseAffine(m[1]) }));
   const out: Array<{ sourceName: string; soup: TriangleSoup }> = [];
   for (const item of items) {
     if (item.id === undefined) continue;

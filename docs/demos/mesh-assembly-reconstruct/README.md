@@ -61,3 +61,14 @@ returns as `Guide & Seat` and becomes `guide_Seat` in the rebuilt script.
 - [Fixture source](./3mf-names-fixture.mts) and [measured evidence](./3mf-names-evidence.json).
 - Replay with Node.js 24 and FFmpeg using `node --import tsx docs/demos/mesh-assembly-reconstruct/make-3mf-names-demo.mts`.
 - Both frames show actual values from the local 3MF export and OCCT reconstruction.
+
+## Preserving 3MF dimensions
+
+[Watch the 3MF scale replay](./3mf-units.mp4). Export the guide and pin in
+centimetres, write the model attribute as `unit = 'centimeter'`, then pass the
+archive to `mesh_to_features` with `assembly: true`. The two rebuilt editable
+solids measure 40 × 36 × 30 mm and 16 × 5.8 × 5.8 mm.
+
+- [Fixture generator](./3mf-names-fixture.mts) and [measured evidence](./3mf-units-evidence.json).
+- Replay with Node.js 24 and FFmpeg using `node --import tsx docs/demos/mesh-assembly-reconstruct/make-3mf-units-demo.mts`.
+- The frame shows an OCCT cross-section at Z = 15 mm from the locally rebuilt solids.

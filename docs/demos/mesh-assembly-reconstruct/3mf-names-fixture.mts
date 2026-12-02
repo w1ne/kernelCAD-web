@@ -2,11 +2,21 @@
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
 import { lowerScriptScene } from '../../../src/agent/script-runtime/checkInterference';
 import { runScript } from '../../../src/composition/runScript';
 import { export3mfAsync } from '../../../src/kernel/backends/occt/export3mf';
 import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
 import { releaseWorldFrameParts, sceneToWorldFrameParts } from '../../../src/kernel/backends/occt/sceneToWorldFrame';
+
+export function requoteCentimeterUnit(archive: Uint8Array): Uint8Array {
+  const files = unzipSync(archive);
+  const path = '3D/3dmodel.model';
+  const xml = strFromU8(files[path]);
+  assert(xml.includes('unit="centimeter"'));
+  files[path] = strToU8(xml.replace('unit="centimeter"', "unit = 'centimeter'"));
+  return zipSync(files, { mtime: new Date(2000, 0, 1) });
+}
 
 export async function exportNamed3mfFixture() {
   const fileName = 'blind-bore-fixture.kcad.ts';

@@ -1,0 +1,46 @@
+{
+  "archive": {
+    "sha256": "be7039cb9f9b1404deae3ff7836a90e0c45a239de67b6561a5c39b88cc0854ed",
+    "unitAttribute": "unit = 'centimeter'"
+  },
+  "sectionZ": 15,
+  "parts": [
+    {
+      "name": "guide_Seat",
+      "dimensionsMm": [
+        40,
+        36,
+        30
+      ]
+    },
+    {
+      "name": "pin_s_Tip_6_mm",
+      "dimensionsMm": [
+        16,
+        5.8,
+        5.8
+      ]
+    }
+  ],
+  "fidelity": {
+    "verdict": "faithful",
+    "volumeIoU": 0.9977027438761501,
+    "maxDeviationMm": 0.005397575161192835,
+    "rmsMm": 0.0026530436876124894,
+    "worstPart": "pin_s_Tip_6_mm",
+    "worstDeviationPart": "pin_s_Tip_6_mm",
+    "parametricParts": 2,
+    "meshFallbackParts": 0,
+    "measuredParts": 2
+  },
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "seconds": 8,
+    "crf": 24,
+    "codec": "H.264",
+    "pixelFormat": "yuv420p",
+    "sha256": "d1df3d9a1a5cd0430b34c64a69659e1622e3b72f4615535d8a4535a44708803c"
+  }
+}
