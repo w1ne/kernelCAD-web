@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
+import { createHash } from 'node:crypto';
+import { glbTriangles, renderTrianglesPng } from '../../../scripts/lib/glbSoftwareRender';
 import { readFileSync } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
 import { NodeIO } from '@gltf-transform/core';
@@ -85,3 +87,15 @@ describe('boat trailer has connected coupler and bunk supports', () => {
     }
   }, 120_000);
 });
+
+// Verify the committed preview against the native source, including catalog metadata.
+it('matches the catalog metadata and committed native preview', async () => {
+  const result = await runAndExport({ fileName: basename(file), scriptDir: dirname(file), code: source,
+    format: 'glb', options: { format: 'glb', style: 'lowpoly', lowpoly: { maxTriangles: 1800 } } });
+  expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
+  const index = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../../catalog/index.json'), 'utf8'));
+  const asset = index.assets.find((row: { kit: string; id: string }) => row.kit === 'marine' && row.id === 'boat-trailer');
+  expect(asset.sourceSha256).toBe(createHash('sha256').update(source).digest('hex'));
+  const preview = await renderTrianglesPng(await glbTriangles(result.bytes), { label: `${asset.title} · ${asset.stats.triangles} tris` });
+  expect(preview.equals(readFileSync(resolve(import.meta.dirname, '../../../catalog/kits/marine/previews/boat-trailer.png')))).toBe(true);
+}, 120_000);
