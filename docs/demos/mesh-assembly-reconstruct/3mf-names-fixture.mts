@@ -60,6 +60,38 @@ export function withPlacedGuideBuild(archive: Uint8Array): Uint8Array {
   return zipSync(files, { mtime: new Date(2000, 0, 1) });
 }
 
+/** Move the exported meshes into Production model parts with independently scoped IDs. */
+export function withProductionBuild(archive: Uint8Array): Uint8Array {
+  const files = unzipSync(archive);
+  const rootPath = '3D/3dmodel.model';
+  const guidePath = '/3D/Objects/guide.model';
+  const pinPath = '/3D/Objects/pin.model';
+  const xml = strFromU8(files[rootPath]);
+  const [guide, pin] = Array.from(xml.matchAll(/<object id="\d+"[^>]*>[\s\S]*?<\/object>/g), ([object]) => object);
+  assert(guide?.includes('name="Guide &amp; Seat"') && pin?.includes('name="Pin&apos;s Tip &lt;6 mm&gt;"'));
+  const core = 'http://schemas.microsoft.com/3dmanufacturing/core/2015/02';
+  const production = 'http://schemas.microsoft.com/3dmanufacturing/production/2015/06';
+  const relationship = 'http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel';
+  const uuid = (id: number) => `00000000-0000-4000-8000-${String(id).padStart(12, '0')}`;
+  const model = (body: string) => `<model unit="centimeter" xmlns="${core}" xmlns:prod="${production}" requiredextensions="prod">${body}</model>`;
+  const child = (object: string, id: number) => model(`<resources>${object.replace(/id="\d+"/, `id="1" prod:UUID="${uuid(id)}"`)}</resources><build/>`);
+  files[guidePath.slice(1)] = strToU8(child(guide, 1));
+  files[pinPath.slice(1)] = strToU8(child(pin, 2));
+  files[rootPath] = strToU8(model(`<resources>
+    <object id="1" type="model" name="Guide &amp; Seat" prod:UUID="${uuid(3)}"><components>
+      <component objectid="1" prod:path="${guidePath}" prod:UUID="${uuid(4)}" transform="${guideBuild.componentTransform}"/>
+    </components></object></resources>
+    <build prod:UUID="${uuid(5)}">
+      <item objectid="1" prod:UUID="${uuid(6)}" transform="${guideBuild.itemTransform}"/>
+      <item objectid="1" prod:path="${pinPath}" prod:UUID="${uuid(7)}" transform="1 0 0 0 1 0 0 0 1 -2 2 1"/>
+    </build>`));
+  files['3D/_rels/3dmodel.model.rels'] = strToU8(`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+    <Relationship Target="${guidePath}" Id="guide" Type="${relationship}"/>
+    <Relationship Target="${pinPath}" Id="pin" Type="${relationship}"/>
+  </Relationships>`);
+  return zipSync(files, { mtime: new Date(2000, 0, 1) });
+}
+
 export async function exportNamed3mfFixture({ finePin = false } = {}) {
   const fileName = 'blind-bore-fixture.kcad.ts';
   const code = await readFile(new URL(fileName, import.meta.url), 'utf8');

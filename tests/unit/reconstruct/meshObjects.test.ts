@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
 // Splitting multi-object meshes into named soups for mesh_to_features assembly mode.
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { strToU8, zipSync } from 'fflate';
 import { sanitizePartName, soupToBinaryStl, splitMeshObjects } from '../../../src/agent/reconstruct/meshObjects';
 import { MeshParseError, parse3mf, parseStl } from '../../../src/agent/reconstruct/meshIO';
@@ -88,6 +89,33 @@ describe('splitMeshObjects', () => {
       ['Guide & Seat &lt; "A" 🔧', 'guide_Seat_lt_A'],
       ['Guide & Seat &lt; "A" 🔧', 'guide_Seat_lt_A_2'],
     ]);
+  });
+
+  it('resolves external build items without root objects and budgets repeated placements', () => {
+    const bytes = zipSync({
+      '3D/3dmodel.model': strToU8(`<model xmlns:p="http://schemas.microsoft.com/3dmanufacturing/production/2015/06">
+        <resources/><build>
+          <item p:path="/3D/Objects/part.model" objectid="1"/>
+          <item p:path="/3D/Objects/part.model" objectid="1" transform="-1 0 0 0 1 0 0 0 1 4 0 0"/>
+        </build></model>`),
+      '3D/Objects/part.model': strToU8(`<model><resources><object id="1" name="Plate">
+        <mesh><vertices><vertex x="0" y="0" z="0"/><vertex x="1" y="0" z="0"/><vertex x="0" y="1" z="0"/></vertices>
+        <triangles><triangle v1="0" v2="1" v3="2"/></triangles></mesh>
+        </object></resources><build/></model>`),
+    });
+    const parts = splitMeshObjects(bytes, '3mf', 2);
+    expect(parts.map(({ name }) => name)).toEqual(['plate', 'plate_2']);
+    expect([...parts[1].soup.positions]).toEqual([4, 0, 0, 4, 1, 0, 3, 0, 0]);
+    expect(() => splitMeshObjects(bytes, '3mf', 1)).toThrow('3MF build has 2 triangles, past the 1 import budget.');
+  });
+
+  it('keeps all component meshes in their named build item', () => {
+    const bytes = readFileSync(new URL('../../../examples/interoperability/3mf-production/standoff-plate.3mf', import.meta.url));
+    const [item, ...otherItems] = splitMeshObjects(bytes, '3mf');
+    expect(otherItems).toEqual([]);
+    expect(item.sourceName).toBe('standoff_plate');
+    expect(item.soup.positions.length / 9).toBe(52);
+    expect(bbox(item.soup.positions)).toEqual({ min: [0, 0, 0], max: [60, 40, 11] });
   });
 
   it.each([

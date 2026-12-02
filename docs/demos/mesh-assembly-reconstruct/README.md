@@ -97,3 +97,16 @@ cross-section shows the Ø6 mm, 10 mm deep blind bore opening toward +Y.
 
 - [Fixture generator](./3mf-names-fixture.mts) and [measured evidence](./3mf-build-placement-evidence.json).
 - From the repository root with Node.js 24 and FFmpeg, run `npm run build:cli:bundle` and then `node --import tsx docs/demos/mesh-assembly-reconstruct/make-3mf-build-placement-demo.mts`.
+
+## Reconstructing a 3MF assembly from separate model parts
+
+[Watch the Production 3MF replay](./3mf-production.mp4). The centimetre
+archive stores the guide and pin meshes in separate model parts. The guide
+is placed through a component and rotated 90° about Z by its build item.
+The pin's build item references its mesh directly. The local CLI and MCP
+tool rebuild both as named, editable parts. The OCCT cross-section at
+Z = 25 mm shows the guide's blind-bore opening and the separate pin at their build
+positions.
+
+- [Fixture generator](./3mf-names-fixture.mts), [capture source](./make-3mf-production-demo.mts), and [measured evidence](./3mf-production-evidence.json).
+- From the repository root with Node.js 24 and FFmpeg, run `npm run build:cli:bundle` and then `node --import tsx docs/demos/mesh-assembly-reconstruct/make-3mf-production-demo.mts`.
