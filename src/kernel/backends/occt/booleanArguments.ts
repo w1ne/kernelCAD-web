@@ -15,7 +15,7 @@
 
 import type { getOC } from 'replicad';
 
-/** Append `body` to a cut or fuse argument list: one entry per solid of a compound
+/** Append `body` to a boolean argument or tool list: one entry per solid of a compound
  *  made of two or more solids and nothing else, the shape itself otherwise
  *  (a plain solid, or a compound that also holds free shells, faces, edges
  *  or vertices). */
