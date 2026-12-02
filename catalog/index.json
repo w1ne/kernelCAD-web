@@ -254122,7 +254122,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/recycling-facility/infeed-hopper.kcad.ts",
       "preview": "/assets/recycling-facility-infeed-hopper.png",
-      "sourceSha256": "ef1fd0cccf48240c700ff4b101faea862105fbcb14fe490a75d0699fcf490099",
+      "sourceSha256": "d70d866e78ed57245f637350f3a193081d2b14b7b307a4d3d38354fea37a134c",
       "triangleBudget": 1800,
       "params": [
         {
@@ -254198,7 +254198,7 @@
         }
       },
       "stats": {
-        "triangles": 1404,
+        "triangles": 1428,
         "sizeM": [
           4.11,
           3.6,
@@ -254263,6 +254263,8 @@
             "wear-plate-1-2",
             "wear-plate-1-3",
             "loader-wear-plate",
+            "apron-skirt--1",
+            "apron-skirt-1",
             "drum-paddle-0",
             "drum-paddle-1",
             "drum-paddle-2",

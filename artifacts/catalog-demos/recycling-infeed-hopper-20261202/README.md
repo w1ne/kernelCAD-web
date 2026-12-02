@@ -5,6 +5,8 @@ and [repaired](after.png) mixed-load previews. With **Material in hopper** set
 to **empty**, the [original outlet](before-empty.png) shows a solid face.
 The [repaired outlet](after-empty.png) shows the dark steel apron running
 through the opening below the blue metering drum guard.
+The [top view of the empty hopper](after-empty-top.png) shows the wear strips
+between the apron and the sloped walls.
 
 The video shows locally exported geometry from the
 [CC0 model](../../../catalog/kits/recycling-facility/infeed-hopper.kcad.ts).
@@ -47,10 +49,11 @@ the apron visible below the guard.
 The [exported mesh test](../../../tests/integration/catalog/infeedHopperDischarge.test.ts)
 checks clearance at two heights across the discharge, verifies that the upper
 front wall remains, and measures the apron height in the bunker, through the
-opening and near the head. All three cases passed at scales 0.7, 1 and 1.3.
-The original source failed all three.
+opening and near the head. It also checks the wear strip on each side at three
+points along the bunker. All three cases passed at scales 0.7, 1 and 1.3. The
+original source failed all three.
 
-The default preview is 1,404 triangles against a budget of 1,800.
+The default preview is 1,428 triangles against a budget of 1,800.
 The changed-preview gate measured zero changed pixels against a fresh render.
 The Recycling facility structural gate passed 153/153 (100%). The whole catalog
 scored 2,396/2,402 (99.75%).

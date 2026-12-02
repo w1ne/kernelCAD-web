@@ -31,14 +31,19 @@ async function exportModel(model: string) {
 
 const empty = { load: 'empty' };
 const outletView = { yawDeg: 8, pitchDeg: 8 };
+const repairedEmpty = await exportModel(sourceWithParamValues(code, empty, file));
 const frames = [
   { name: 'before', model: await exportModel(original), label: 'Original · mixed load' },
   { name: 'after', model: glb, label: 'Repaired · mixed load' },
   { name: 'before-empty', model: await exportModel(sourceWithParamValues(original, empty, file)),
     label: 'Original · wall across discharge', ...outletView },
-  { name: 'after-empty', model: await exportModel(sourceWithParamValues(code, empty, file)),
+  { name: 'after-empty', model: repairedEmpty,
     label: 'Repaired · apron crosses the outlet', ...outletView },
 ];
+const top = await glbTriangles(repairedEmpty);
+writeFileSync(join(output, 'after-empty-top.png'), await renderTrianglesPng(top, {
+  yawDeg: 0, pitchDeg: 90, label: 'Repaired · empty hopper from above',
+}));
 for (const { name, model, ...settings } of frames) {
   const triangles = await glbTriangles(model);
   writeFileSync(join(output, `${name}.png`), await renderTrianglesPng(triangles, settings));

@@ -77,6 +77,8 @@ for (let k = 0; k < panCount; k++) {
   add(`pan-${k}`, blk(0, Y0 + (k + 0.5) * pitch, ZF - 30, BW - 20, pitch - 2, 30).color(pans));
 }
 for (const s of [-1, 1]) {
+  // Wear strips underlap the outer pan edges and close the gaps to the flared walls.
+  add(`apron-skirt-${s}`, blk(s * (BW / 2 + 22.5), (Y0 + YF) / 2, ZF - 40, 75, YF - Y0, 15).color(wear));
   add(`chain-${s}`, blk(s * (BW / 2 + 40), (Y0 + Y1) / 2, ZF - 140, 60, Y1 - Y0, 110).color(pans));
   add(`apron-side-${s}`, blk(s * (BW / 2 + 100), (YF + Y1) / 2, ZF - 200, 40, Y1 - YF, 700).color(hopper));
 }

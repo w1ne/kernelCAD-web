@@ -51,6 +51,12 @@ it.each([0.7, 1, 1.3])('carries the apron through the hopper outlet at scale %s'
   for (const z of [-2.86, 0, 1.80, 2.46, 2.58]) {
     expect.soft(firstHit(new Vector3(0, 1.15, z), down), `apron height at ${z}`).toBeCloseTo(0.05, 4);
   }
+  // The wear strips bridge the gap between each moving pan edge and the flared wall.
+  for (const x of [-0.705, 0.705]) {
+    for (const z of [-2.4, 0.1, 1.3]) {
+      expect.soft(firstHit(new Vector3(x, 1.15, z), down), `wear strip at ${x}, ${z}`).toBeCloseTo(0.075, 4);
+    }
+  }
   // The apron forms the floor. There is no shell slab below the pans.
   expect(firstHit(new Vector3(0, 1.045, 0), new Vector3(0, 1, 0))).toBeCloseTo(0.025, 4);
 }, 120_000);
