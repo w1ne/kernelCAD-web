@@ -291,12 +291,19 @@ const coverHoles = cylinder(5, 1.1, 16).translate(37.5 * 0.5, 37.5 * 0.866, -1)
   .union(cylinder(1.6, 2.3, 16).translate(37.5 * 0.5, 37.5 * 0.866, -0.05))    // head recess — the device must not stand on screw heads
   .patternCircular({ count: 3, axis: [0, 0, 1] });
 const stsCradle = box(26, 10, 2.55, true).translate(0, -23, 4.275);            // rises to world z -34.45 — 0.25 under the servo's bottom panel; pad with 1 mm foam for preload
-const cover = cylinder(3, 39.2, 96)
+const COVER_T = 3;
+const cover = cylinder(COVER_T, 39.2, 96)
   .union(stsCradle)
   .subtract(coverHoles)
   .color('plate');
-const battery = box(10, 50, 34, true).translate(-20, 0, 20).color('#3b6ea5');  // 103450 LiPo in a printed cradle
-const esp32   = box(18, 23, 7, true).translate(22.5, 5.5, 6.5).color('#1f7a3d'); // compact ESP32 module
+// Match each cover datum to the center of the component's bottom face.
+const batterySeat: [number, number, number] = [-20, 0, COVER_T];
+const espSeat: [number, number, number] = [22.5, 5.5, COVER_T];
+const BATTERY_H = 34, ESP_H = 7;
+const battery = box(10, 50, BATTERY_H, true)
+  .translate(batterySeat[0], batterySeat[1], batterySeat[2] + BATTERY_H / 2).color('#3b6ea5');  // 103450 LiPo in a printed cradle
+const esp32 = box(18, 23, ESP_H, true)
+  .translate(espSeat[0], espSeat[1], espSeat[2] + ESP_H / 2).color('#1f7a3d'); // compact ESP32 module
 
 // ── Servos ───────────────────────────────────────────────────────────────────
 // STS3215 vendor STEP + its stock Ø20 metal horn disc on the output.
@@ -350,14 +357,14 @@ mgPart.connector('mount', { type: 'frame', origin: { kind: 'vec3', value: [MC_X,
 
 const coverPart = asm.part('cover', cover);
 coverPart.connector('seat', { type: 'frame', origin: { kind: 'vec3', value: [0, 0, 0] } });
-coverPart.connector('batterySeat', { type: 'frame', origin: { kind: 'vec3', value: [0, 0, 3] } });
-coverPart.connector('espSeat', { type: 'frame', origin: { kind: 'vec3', value: [0, 0, 3] } });
+coverPart.connector('batterySeat', { type: 'frame', origin: { kind: 'vec3', value: batterySeat } });
+coverPart.connector('espSeat', { type: 'frame', origin: { kind: 'vec3', value: espSeat } });
 
 const batteryPart = asm.part('battery', battery);
-batteryPart.connector('seat', { type: 'frame', origin: { kind: 'vec3', value: [0, 0, 3] } });
+batteryPart.connector('seat', { type: 'frame', origin: { kind: 'vec3', value: batterySeat } });
 
 const espPart = asm.part('esp32', esp32);
-espPart.connector('seat', { type: 'frame', origin: { kind: 'vec3', value: [0, 0, 3] } });
+espPart.connector('seat', { type: 'frame', origin: { kind: 'vec3', value: espSeat } });
 
 asm.mate('index', 'base.drumAxis', 'drum.axis', 'revolute', { pose: drumDeg, limitsDeg: [0, 360], exposure: 'concealed' });
 asm.mate('meter', 'base.meterAxis', 'meter-disc.axis', 'revolute', { pose: meterDeg, limitsDeg: [0, 130], exposure: 'concealed' });
