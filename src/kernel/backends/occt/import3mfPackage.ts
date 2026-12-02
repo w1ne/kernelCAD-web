@@ -19,9 +19,16 @@ export class ThreeMfImportError extends Error {
 export const PRODUCTION_NAMESPACE = 'http://schemas.microsoft.com/3dmanufacturing/production/2015/06';
 const MODEL_RELATIONSHIP_TYPE = 'http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel';
 
+// Match the attributes up to the tag's closing bracket, skipping quoted values.
+export const XML_TAG_ATTRIBUTES = `(?:[^<>"']|"[^"<]*"|'[^'<]*')*`;
+
 export function attribute(tag: string, name: string): string | undefined {
-  const match = new RegExp(`(?:^|\\s)${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`).exec(tag);
-  return match?.[1] ?? match?.[2];
+  // Consume each quoted value before looking for the next attribute name.
+  const attributes = /(?:^|\s)([^\s=]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
+  for (const match of tag.matchAll(attributes)) {
+    if (match[1] === name) return match[2] ?? match[3];
+  }
+  return undefined;
 }
 
 export interface ThreeMfPackage {

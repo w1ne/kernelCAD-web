@@ -53,9 +53,9 @@ describe('splitMeshObjects', () => {
     expect(splitMeshObjects(enc(text), 'obj').map((p) => p.name)).toEqual(['screw', 'screw_2']);
   });
 
-  it('applies 3MF build-item and component transforms and the declared unit', () => {
+  it.each([false, true])('applies 3MF build-item and component transforms and the declared unit (single quotes: %s)', (singleQuotes) => {
     const tri = '<mesh><vertices><vertex x="0" y="0" z="0"/><vertex x="1" y="0" z="0"/><vertex x="0" y="1" z="0"/></vertices><triangles><triangle v1="0" v2="1" v3="2"/></triangles></mesh>';
-    const model = `<?xml version="1.0"?><model unit="centimeter" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><resources>
+    const model = `<?xml version="1.0"?><model xmlns:example="urn:kernelcad:fixture" example:note="A > B" unit="centimeter" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><resources>
       <object id="1" name="leaf" type="model">${tri}</object>
       <object id="2" name="Base" type="model">${tri}</object>
       <object id="3" name="Lid" type="model"><components><component objectid="1" transform="1 0 0 0 1 0 0 0 1 0 0 2"/></components></object>
@@ -63,8 +63,10 @@ describe('splitMeshObjects', () => {
       <item objectid="2" transform="1 0 0 0 1 0 0 0 1 10 0 0"/>
       <item objectid="3" transform="0 1 0 -1 0 0 0 0 1 0 0 0"/>
     </build></model>`;
-    const parts = splitMeshObjects(threeMf(model), '3mf');
+    const xml = singleQuotes ? model.replaceAll(/="([^"]*)"/g, " = '$1'") : model;
+    const parts = splitMeshObjects(threeMf(xml), '3mf');
     expect(parts.map((p) => p.name)).toEqual(['base', 'lid']);
+    expect(parts.map((p) => p.soup.unit)).toEqual(['centimeter', 'centimeter']);
     // Base: translated 10 cm in x -> 100 mm.
     expect(bbox(parts[0].soup.positions)).toEqual({ min: [100, 0, 0], max: [110, 10, 0] });
     // Lid: component lifted 2 cm, then the item turns it 90 deg about z: (1,0) -> (0,1), (0,1) -> (-1,0).
@@ -82,6 +84,18 @@ describe('splitMeshObjects', () => {
       ['Guide & Seat &lt; "A" 🔧', 'guide_Seat_lt_A'],
       ['Guide & Seat &lt; "A" 🔧', 'guide_Seat_lt_A_2'],
     ]);
+  });
+
+  it.each([
+    [`"Guide id='999'"`, "Guide id='999'"],
+    [`'Guide id="999"'`, 'Guide id="999"'],
+    [`"Guide > Seat id='999'"`, "Guide > Seat id='999'"],
+    [`'Guide > Seat id="999"'`, 'Guide > Seat id="999"'],
+  ])('keeps attribute-like text in the 3MF object label %s', (label, sourceName) => {
+    const tri = '<mesh><vertices><vertex x="0" y="0" z="0"/><vertex x="1" y="0" z="0"/><vertex x="0" y="1" z="0"/></vertices><triangles><triangle v1="0" v2="1" v3="2"/></triangles></mesh>';
+    const model = `<model><resources><object name=${label} id="1">${tri}</object></resources>
+      <build><item objectid="1"/></build></model>`;
+    expect(splitMeshObjects(threeMf(model), '3mf').map((part) => part.sourceName)).toEqual([sourceName]);
   });
 
   it('refuses STL, which has no objects', () => {

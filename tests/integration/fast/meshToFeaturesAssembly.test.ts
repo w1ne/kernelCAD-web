@@ -24,7 +24,7 @@ import { detectCylindricalHoles } from '../../../src/kernel/backends/occt/holeDe
 import { MAX_ASSEMBLY_OBJECTS, meshToFeaturesAssembly } from '../../../src/agent/mcp/tools/meshToFeaturesAssembly';
 import { occtReconstructionEvaluator } from '../../../src/agent/mcp/tools/meshToFeatures';
 import { soupToBinaryStl } from '../../../src/agent/reconstruct/meshObjects';
-import { exportNamed3mfFixture } from '../../../docs/demos/mesh-assembly-reconstruct/3mf-names-fixture.mts';
+import { exportNamed3mfFixture, withMixedAttributeQuotes } from '../../../docs/demos/mesh-assembly-reconstruct/3mf-names-fixture.mts';
 
 const init = initOcct();
 
@@ -110,6 +110,23 @@ const coaxialOf = (r: Result) => r.relationships!.find((x) => x.kind === 'coaxia
 const clearanceOf = (r: Result) => r.relationships!.find((x) => x.kind === 'clearance');
 
 describe('mesh_to_features assembly mode', () => {
+  it('preserves labels and dimensions when a centimetre 3MF mixes attribute quotes', async () => {
+    const bytes = withMixedAttributeQuotes(await exportNamed3mfFixture());
+    const rebuilt = await call({ data: b64(bytes), format: '3mf', assembly: true });
+    expect(rebuilt.ok, rebuilt.error).toBe(true);
+    expect(rebuilt.parts!.map(({ sourceName, name, status }) => [sourceName, name, status])).toEqual([
+      ["Guide & Seat > id='999'", 'guide_Seat_id_999', 'parametric'],
+      ["Pin's Tip <6 mm>", 'pin_s_Tip_6_mm', 'parametric'],
+    ]);
+
+    const run = await runScript({ code: rebuilt.script!, fileName: 'assembly.kcad.ts' });
+    const { scene, diagnostics } = await lowerScriptScene(run);
+    expect(diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
+    const guide = scene!.parts.find((part) => part.name === 'guide_Seat_id_999')!;
+    const { min, max } = (guide.shape as OcctBackend).boundingBox();
+    expect(max.map((value, axis) => Math.round((value - min[axis]) * 1000) / 1000)).toEqual([40, 36, 30]);
+  });
+
   it('round-trips 3MF object labels and emits an editable part ID from each decoded label', async () => {
     const bytes = await exportNamed3mfFixture();
     const rebuilt = await call({ data: b64(bytes), format: '3mf', assembly: true });
