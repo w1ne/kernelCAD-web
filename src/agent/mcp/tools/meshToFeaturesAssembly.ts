@@ -316,7 +316,7 @@ function matchParam(work: PartWork, pattern: RegExp, value: number): string | un
  * on the shared axis: a param shared by bores elsewhere (`crossHoles2Diameter`
  * for two parallel bores) must not follow a round part that sits in one.
  */
-function allBoresOnAxis(hole: PartWork, geometry: PartGeometry | undefined, holeValue: number, r: CoaxialRelationship, tol: number): boolean {
+function allBoresOnAxis(geometry: PartGeometry | undefined, holeValue: number, r: CoaxialRelationship, tol: number): boolean {
   if (!geometry) return false;
   const dTol = Math.max(0.05, 0.01 * holeValue);
   const bores = geometry.cylinders.filter((c) => c.concave && Math.abs(2 * c.radius - holeValue) <= dTol);
@@ -372,7 +372,7 @@ function findFits(works: PartWork[], rels: AssemblyRelationship[], geometries: P
   const followers = new Set<string>();
   for (const p of pairs) {
     if (!roundTaken.has(p.roundKey) || leaders.has(p.holeKey) || followers.has(p.holeKey)) continue;
-    if (!allBoresOnAxis(p.hole, geometryOf.get(p.hole.result.name), p.hv, p.r, tol)) continue;
+    if (!allBoresOnAxis(geometryOf.get(p.hole.result.name), p.hv, p.r, tol)) continue;
     followers.add(p.holeKey);
     push('hole-follows-round', p);
   }
