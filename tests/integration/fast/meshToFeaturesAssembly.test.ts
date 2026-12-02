@@ -165,6 +165,27 @@ describe('mesh_to_features assembly mode', () => {
     expect(r.script).not.toMatch(/\.subtract\((cylinder|box|prism|[a-z]\w*Shape)\(/);
   });
 
+  it('rebuilds a plate with bosses of different radius and height as one param set per boss, editable independently (#996)', async () => {
+    // 50 x 30 x 4 base; bosses (x, y, r, h, bore r): two equal ones share params, a taller wider one gets its own.
+    const bosses = [[8, 8, 3, 6, 1.25], [42, 8, 3, 6, 1.25], [25, 22, 4.5, 10, 2]];
+    const plate = `return box(50, 30, 4)${bosses.map(([x, y, r, h]) => `\n  .union(cylinder(${h}, ${r}).translate(${x}, ${y}, 4))`).join('')}${bosses.map(([x, y, , , b]) => `\n  .subtract(cylinder(30, ${b}).translate(${x}, ${y}, -5))`).join('')};`;
+    const obj = objText([['Plate', await scriptSoup(plate)], ['Pin', translated(await scriptSoup(pin(3)), [80, 0, 0])]]);
+    const r = await call({ data: b64(obj), format: 'obj', assembly: true });
+    expect(r.ok, r.error).toBe(true);
+    expect(r.parts!.map((p) => [p.name, p.status, p.reason])).toEqual([['plate', 'parametric', undefined], ['pin', 'parametric', undefined]]);
+    expect(r.fidelity!.verdict).toBe('faithful');
+    expect(r.script).not.toMatch(/base64/);
+    const names = [...r.script!.matchAll(/param\("plate_(boss\d+(?:Radius|Height))", ([\d.]+)/g)].map((m) => [m[1], Number(m[2])]);
+    expect(names.sort()).toEqual([['boss1Height', 6], ['boss1Radius', 3], ['boss2Height', 10], ['boss2Radius', 4.5]]);
+    const before = await partVolumes(r.script!);
+    const { callMcpTool } = await import('../../../src/agent/mcp/toolRegistry');
+    const edited = (await callMcpTool('set_param', { code: r.script!, param_name: 'plate_boss2Height', new_value: 14 })) as { new_code?: string; error?: string };
+    expect(edited.new_code, edited.error).toBeDefined();
+    const after = await partVolumes(edited.new_code!);
+    // Only the Ø9 boss (bore Ø4) grows 4 mm: π (4.5² − 2²) 4 ≈ 204 mm³.
+    expect(after.plate - before.plate).toBeCloseTo(Math.PI * (4.5 ** 2 - 2 ** 2) * 4, -1);
+  });
+
   it('NEGATIVE CONTROL: a pin larger than its hole reports interference with overlap volume and a negative coaxial clearance', async () => {
     const obj = objText([['Plate', await scriptSoup(PLATE)], ['Pin', await scriptSoup(pin(4.2))]]);
     const r = await call({ data: b64(obj), format: 'obj', assembly: true });

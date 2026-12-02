@@ -177,6 +177,7 @@ export function emitScript(plan: FeaturePlan, ctx: EmitContext): string {
     const zExpr: string[] = [];
     body.blocks.forEach((blk, k) => {
       if (k === 0) zExpr.push('');
+      else if (blk.base) zExpr.push(blk.base);
       else if (k === 1) zExpr.push(body.blocks[0].hParam);
       else {
         const zn = `block${k + 1}Base`;
@@ -372,8 +373,8 @@ function levelResolver(plan: FeaturePlan): LevelOf {
   } else {
     let top = 0;
     body.blocks.forEach((b, k) => {
-      const base = k === 0 ? undefined : k === 1 ? body.blocks[0].hParam : `block${k + 1}Base`;
-      top += values.get(b.hParam) ?? Number.NaN;
+      const base = k === 0 ? undefined : b.base ?? (k === 1 ? body.blocks[0].hParam : `block${k + 1}Base`);
+      top = (b.base ? exprValue(b.base, values) ?? Number.NaN : top) + (values.get(b.hParam) ?? Number.NaN);
       zLevels.push({ expr: base === undefined ? b.hParam : `${base}.add(${b.hParam})`, value: top });
     });
   }

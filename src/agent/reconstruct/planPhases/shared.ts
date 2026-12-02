@@ -59,6 +59,8 @@ export type BodyPlan =
         hParam: string;
         outline: OutlineKind;
         rounds: RoundsKind;
+        /** Param expression of the block's bottom when it stands on the base block instead of the block below. */
+        base?: string;
         /** Param-driven outline; absent for a literal one (then `loops` is emitted). */
         profile?: ProfileOut;
       }>;
