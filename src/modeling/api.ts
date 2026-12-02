@@ -195,9 +195,9 @@ export interface PartsLib {
    * planar SPLINE entities with control points and knots. HATCH bulges and
    * arc edges map to exact arcs, elliptic-arc and spline edges to exact NURBS;
    * a multi-path HATCH keeps its declared holes, so each filled area is ONE
-   * sketch with its inner paths as holes. Elliptic-arc HATCH edges that end
-   * off the ellipse axes, fit-point-only spline edges, crossing and
-   * out-of-plane hatches are refused.
+   * sketch with its inner paths as holes. Partial elliptic arcs with
+   * off-axis endpoints are resolved by boundary closure. Ambiguous arcs,
+   * fit-point-only spline edges, crossing and out-of-plane hatches are refused.
    * Zero-elevation HATCH boundaries support both Z normals. A -Z normal
    * reflects the stored profile across world X = 0, including curved holes.
    * Full and partial planar ellipses and supported splines are exact rational

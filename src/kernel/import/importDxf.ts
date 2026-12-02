@@ -44,9 +44,9 @@
 // unrecognised are refused: each carries profile geometry, so skipping it
 // would hand back a profile missing a piece with no indication. HATCH is
 // accepted with planar closed polyline paths and edge paths of line,
-// circular-arc, elliptic-arc and spline edges (dxfHatch.ts); elliptic-arc
-// edges that end off the ellipse axes, fit-point-only spline edges and
-// crossing paths are refused.
+// circular-arc, elliptic-arc and spline edges (dxfHatch.ts); ambiguous
+// elliptic-arc boundaries, fit-point-only spline edges and crossing paths
+// are refused.
 // SPLINE is accepted only when its planar control points and knots define a
 // continuous curve, or when it is a cubic with fit points only.
 // Non-cubic fit-point-only, nonplanar and discontinuous SPLINE entities, and

@@ -1,5 +1,7 @@
 # Unreleased
 
+- `lib.fromDXF` preserves partial elliptical HATCH edges with off-axis endpoints when one angle interpretation closes the boundary. See the [elliptical segment demo](docs/demos/dxf-hatch-elliptic-segment/README.md).
+
 - `lib.fromDXF` places zero-elevation HATCH boundaries with a −Z extrusion direction in world XY, preserving the curved outline and holes. See the [local demo](docs/demos/dxf-hatch-negative-z/README.md).
 
 - `Sketch.sweep` carries enclosed sketch openings along polyline and smooth rails. An Ø8/Ø6 mm annulus swept around a 6 mm centreline bend builds one valid hollow elbow with two open ends. See the [local demo](docs/demos/sweep-hollow-profile/README.md).

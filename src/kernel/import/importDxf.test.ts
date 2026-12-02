@@ -575,12 +575,12 @@ describe('importDxfText — entities', () => {
     { line: [x0, y0, x1, y0] }, { line: [x1, y0, x1, y1] }, { line: [x1, y1, x0, y1] }, { line: [x0, y1, x0, y0] },
   ];
 
-  it('reads a full elliptic-arc HATCH edge as an exact rational NURBS hole', () => {
+  it.each([0, 31])('reads a full elliptic-arc HATCH edge starting at %d° as an exact hole', start => {
     // Semi-axes 8 and 4 (major axis (8, 0), ratio 0.5) inside a 40 x 20 plate.
     const r = importDxfText(hatch(
       [91, 2],
       ...edgePath(rectangle(0, 0, 40, 20)),
-      ...edgePath([{ ellipse: [20, 10, 8, 0, 0.5, 0, 360, 1] }]),
+      ...edgePath([{ ellipse: [20, 10, 8, 0, 0.5, start, start + 360, 1] }]),
       [75, 0],
     ));
     expect(r.regions).toHaveLength(1);
@@ -623,14 +623,46 @@ describe('importDxfText — entities', () => {
     expectArea(r.regions[0].areaMm2, Math.PI * 20 * 10 - Math.PI);
   });
 
-  it('refuses an elliptic-arc HATCH edge whose end angles are not on an axis', () => {
-    // Readers disagree whether 50/51 are angles or ellipse parameters; the
-    // two readings give different curves here, so the edge is refused.
+  const rayAngle = Math.atan(Math.sqrt(3) / 2) * 180 / Math.PI;
+  it.each([
+    { encoding: 'geometric angles, clockwise', start: 360 - rayAngle, end: rayAngle, ccw: 0 },
+    { encoding: 'parameters, counter-clockwise', start: 300, end: 60, ccw: 1 },
+  ])('uses the joined chord to resolve off-axis HATCH endpoints ($encoding)', ({ start, end, ccw }) => {
+    // Parameters -60° to +60° on the ellipse centered at the origin.
+    const r = importDxfText(hatch(
+      [91, 1],
+      ...edgePath([
+        { ellipse: [0, 0, 10, 0, 0.5, start, end, ccw] },
+        { line: [5, 5 * Math.sqrt(3) / 2, 5, -5 * Math.sqrt(3) / 2] },
+      ]),
+      [75, 0],
+    ));
+    expect(r.regions).toHaveLength(1);
+    expectArea(r.regions[0].areaMm2, 25 * (2 * Math.PI / 3 - Math.sqrt(3) / 2));
+    const points = nurbsCommands(r.regions[0].commands).flatMap(arc => nurbsSamples(arc));
+    for (const [x, y] of points) {
+      expect(x).toBeGreaterThanOrEqual(5 - 1e-12);
+      expect((x / 10) ** 2 + (y / 5) ** 2).toBeCloseTo(1, 12);
+    }
+  });
+
+  it('refuses an off-axis elliptic HATCH path when both angle conventions close', () => {
+    expect(() => importDxfText(hatch(
+      [91, 1],
+      ...edgePath([
+        { ellipse: [0, 0, 10, 0, 0.5, 30, 210, 1] },
+        { ellipse: [0, 0, 10, 0, 0.5, 210, 390, 1] },
+      ]),
+      [75, 0],
+    ))).toThrow(/both angle conventions close/);
+  });
+
+  it('refuses an off-axis elliptic HATCH path when neither angle convention closes', () => {
     expect(() => importDxfText(hatch(
       [91, 1],
       ...edgePath([{ ellipse: [0, 0, 10, 0, 0.5, 30, 180, 1] }, { line: [-10, 0, 10, 0] }]),
       [75, 0],
-    ))).toThrow(/elliptic-arc boundary edge from 30 to 180 degrees/);
+    ))).toThrow(/boundary edge 1 does not join edge 2/);
   });
 
   it('reads a HATCH spline edge as an exact NURBS segment', () => {

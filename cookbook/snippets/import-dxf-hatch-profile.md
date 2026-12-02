@@ -39,11 +39,12 @@ return gasket.extrude(2);
 This import path accepts zero-elevation XY boundaries with extrusion
 direction `+Z` or `-Z`. With `-Z`, the importer negates the stored X
 coordinate for every path, including curved edges and holes.
-Edges that do not join end to end, crossing or touching paths
-and out-of-plane hatches are refused rather than guessed. DXF readers disagree
-whether elliptic-arc edge angles (group codes 50/51) are angles or ellipse
-parameters, so an elliptic-arc edge is accepted only where both readings give
-the same curve: a full ellipse, ends on the ellipse axes, or a circle.
+For partial elliptical edges whose endpoints fall between the ellipse axes,
+the importer checks whether treating groups 50 and 51 as geometric angles
+or ellipse parameters closes the whole boundary path. It keeps the exact
+curve when one interpretation closes the path. Ambiguous or disconnected
+boundaries, crossing or touching paths, and out-of-plane hatches produce a
+diagnostic.
 Fit-point-only spline edges are refused; spline edges with control points are
 read exactly and their fit data is skipped.
 `examples/interoperability/dxf-hatch/import-hatch-edge-bracket.kcad.ts`
@@ -54,3 +55,5 @@ See the [local verification demo](../../docs/demos/dxf-hatch-polyline-import/REA
 for the one-path DXF fixture, invocation and measured solid result.
 The [negative-Z demo](../../docs/demos/dxf-hatch-negative-z/README.md) shows a
 reflected plate with one round and one elliptical through-hole.
+The [elliptical segment demo](../../docs/demos/dxf-hatch-elliptic-segment/README.md)
+shows a plate with an off-axis elliptical arc joined to a chord.
