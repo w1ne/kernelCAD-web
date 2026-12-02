@@ -115,7 +115,7 @@ describe('mesh_to_features assembly mode', () => {
     const rebuilt = await call({ data: b64(bytes), format: '3mf', assembly: true });
     expect(rebuilt.ok, rebuilt.error).toBe(true);
     expect(rebuilt.parts!.map(({ sourceName, name, status }) => [sourceName, name, status])).toEqual([
-      ["Guide & Seat id='999'", 'guide_Seat_id_999', 'parametric'],
+      ["Guide & Seat > id='999'", 'guide_Seat_id_999', 'parametric'],
       ["Pin's Tip <6 mm>", 'pin_s_Tip_6_mm', 'parametric'],
     ]);
 

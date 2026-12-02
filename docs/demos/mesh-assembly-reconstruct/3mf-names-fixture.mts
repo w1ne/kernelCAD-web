@@ -17,8 +17,8 @@ export function withMixedAttributeQuotes(archive: Uint8Array): Uint8Array {
   assert(xml.includes('unit="centimeter"'));
   assert(guideTag.test(xml));
   files[path] = strToU8(xml
-    .replace('unit="centimeter"', "unit = 'centimeter'")
-    .replace(guideTag, `<object name="Guide &amp; Seat id='999'" $1 type="model"`));
+    .replace('unit="centimeter"', `xmlns:example="urn:kernelcad:fixture" example:note="A > B" unit = 'centimeter'`)
+    .replace(guideTag, `<object name="Guide &amp; Seat > id='999'" $1 type="model"`));
   return zipSync(files, { mtime: new Date(2000, 0, 1) });
 }
 

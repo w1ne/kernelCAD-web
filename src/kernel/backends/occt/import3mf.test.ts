@@ -77,6 +77,15 @@ describe('core 3MF triangle mesh import', () => {
     expect([Math.min(...zs), Math.max(...zs)]).toEqual([0, 100]);
   });
 
+  it('reads the declared unit and object ID after quoted greater-than signs', () => {
+    const bytes = cubeArchive((xml) => xml
+      .replace('unit="millimeter"', `xmlns:example="urn:kernelcad:fixture" example:note='A > B' unit = 'centimeter'`)
+      .replace('<object id="1"', `<object name="Guide > Seat id='999'" id="1"`));
+    const mesh = parse3mfMesh(bytes);
+    expect(mesh.unit).toBe('centimeter');
+    expect(axisRange(mesh.positions, 0)).toEqual([0, 100]);
+  });
+
   it('enforces the triangle budget while parsing the model', () => {
     const bytes = new Uint8Array(readFileSync(fixture));
     expect(() => parse3mfMesh(bytes, 11)).toThrow(/11 triangle import budget/);

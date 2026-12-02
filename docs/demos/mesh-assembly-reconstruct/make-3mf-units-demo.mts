@@ -34,8 +34,9 @@ function sectionPath(body: OcctBackend): string {
 const archive = withMixedAttributeQuotes(await exportNamed3mfFixture());
 const xml = strFromU8(unzipSync(archive)['3D/3dmodel.model']);
 const unitAttribute = xml.match(/\bunit\s*=\s*'centimeter'/)?.[0];
-const guideAttributes = xml.match(/<object (name="Guide &amp; Seat id='999'" id="\d+")/)?.[1];
-assert(unitAttribute && guideAttributes);
+const modelNote = xml.match(/\bexample:note="A > B"/)?.[0];
+const guideAttributes = xml.match(/<object (name="Guide &amp; Seat > id='999'" id="\d+")/)?.[1];
+assert(unitAttribute && modelNote && guideAttributes);
 const rebuilt = await callMcpTool('mesh_to_features', {
   data: Buffer.from(archive).toString('base64'), format: '3mf', assembly: true,
 }) as AssemblyResult;
@@ -43,7 +44,7 @@ assert(rebuilt.ok, JSON.stringify(rebuilt));
 assert.equal(rebuilt.fidelity.verdict, 'faithful');
 assert.equal(rebuilt.fidelity.parametricParts, 2);
 const sourceNames = rebuilt.parts.map(({ sourceName }) => sourceName);
-assert.deepEqual(sourceNames, ["Guide & Seat id='999'", "Pin's Tip <6 mm>"]);
+assert.deepEqual(sourceNames, ["Guide & Seat > id='999'", "Pin's Tip <6 mm>"]);
 const { scene, diagnostics } = await lowerScriptScene(await runScript({ code: rebuilt.script, fileName: 'reconstructed.kcad.ts' }));
 assert(scene, JSON.stringify(diagnostics));
 assert(!diagnostics.some((d) => d.severity === 'error'), JSON.stringify(diagnostics));
@@ -67,8 +68,8 @@ const frame = await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" w
     <text x="68" y="655" font-size="23">Rebuilt cross-section at Z = ${sectionZ} mm</text>
     <rect x="590" y="249" width="622" height="360" rx="14" fill="#1c2d40"/>
     <text x="630" y="301" font-size="24" fill="#a5bdd6">3MF model XML</text>
-    <text x="630" y="350" font-size="31" font-family="DejaVu Sans Mono">${unitAttribute}</text>
-    <text x="630" y="393" font-size="20" font-family="DejaVu Sans Mono">${guideAttributes.replaceAll('&', '&amp;')}</text>
+    <text x="630" y="338" font-size="20" font-family="DejaVu Sans Mono">${modelNote.replaceAll('>', '&gt;')} ${unitAttribute}</text>
+    <text x="630" y="380" font-size="20" font-family="DejaVu Sans Mono">${guideAttributes.replaceAll('&', '&amp;').replaceAll('>', '&gt;')}</text>
     <text x="630" y="454" font-size="24" fill="#a5bdd6">Measured after rebuilding both editable parts</text>
     <text x="630" y="505" font-size="30" fill="#b9ddff">Guide · ${parts[0].dimensionsMm.join(' × ')} mm</text>
     <text x="630" y="556" font-size="30" fill="#ffe8b5">Pin · ${parts[1].dimensionsMm.join(' × ')} mm</text>
@@ -81,7 +82,7 @@ execFileSync('ffmpeg', [
   '-pix_fmt', 'yuv420p', '-movflags', '+faststart', output,
 ], { input: frame });
 await writeFile(join(import.meta.dirname, '3mf-units-evidence.json'), JSON.stringify({
-  archive: { sha256: hash(archive), unitAttribute, guideAttributes },
+  archive: { sha256: hash(archive), unitAttribute, modelNote, guideAttributes },
   sectionZ, parts: parts.map(({ name, dimensionsMm }, index) => ({ sourceName: sourceNames[index], name, dimensionsMm })), fidelity: rebuilt.fidelity,
   video: { ...video, codec: 'H.264', pixelFormat: 'yuv420p', sha256: hash(await readFile(output)) },
 }, null, 2) + '\n');

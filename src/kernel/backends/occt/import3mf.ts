@@ -16,6 +16,7 @@ import {
   read3mfPackage,
   ThreeMfImportError,
   type ThreeMfPackage,
+  XML_TAG_ATTRIBUTES,
 } from './import3mfPackage';
 
 export { ThreeMfImportError } from './import3mfPackage';
@@ -143,7 +144,7 @@ function parseObjectMesh(objectId: string, body: string, maxTriangles: number, p
 
 function parseObjectMeshes(xml: string, maxTriangles: number, part: PartContext): Map<string, ObjectResource> {
   const objects = new Map<string, ObjectResource>();
-  const re = /<object\b([^>]*)>([\s\S]*?)<\/object\s*>/gi;
+  const re = new RegExp(String.raw`<object\b(${XML_TAG_ATTRIBUTES})>([\s\S]*?)</object\s*>`, 'gi');
   let object: RegExpExecArray | null;
   while ((object = re.exec(xml)) !== null) {
     const id = attribute(object[1], 'id');
@@ -200,7 +201,7 @@ interface ModelPart {
 }
 
 function parseModelPart(xml: string, maxTriangles: number, isRoot: boolean): ModelPart {
-  const modelTag = /<model\b([^>]*)>/i.exec(xml)?.[1];
+  const modelTag = new RegExp(String.raw`<model\b(${XML_TAG_ATTRIBUTES})>`, 'i').exec(xml)?.[1];
   if (!modelTag) throw new ThreeMfImportError('3MF model part has no model element.');
   const prefix = productionPrefix(modelTag);
   assertRequiredExtensions(modelTag, prefix);

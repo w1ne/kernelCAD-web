@@ -31,7 +31,8 @@ when_to_use: >-
   reconstruct.assembly.part-unsupported, and coaxial / planar-contact /
   clearance relationships are measured and reported, never made into mates.
   3MF vertices and build placements use the model's declared unit. Rebuilt
-  dimensions and placements are in millimetres.
+  dimensions and placements are in millimetres. The result's sourceName
+  field keeps each decoded 3MF object label, including punctuation.
 ---
 
 ```typescript

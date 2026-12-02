@@ -55,7 +55,7 @@ describe('splitMeshObjects', () => {
 
   it.each([false, true])('applies 3MF build-item and component transforms and the declared unit (single quotes: %s)', (singleQuotes) => {
     const tri = '<mesh><vertices><vertex x="0" y="0" z="0"/><vertex x="1" y="0" z="0"/><vertex x="0" y="1" z="0"/></vertices><triangles><triangle v1="0" v2="1" v3="2"/></triangles></mesh>';
-    const model = `<?xml version="1.0"?><model unit="centimeter" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><resources>
+    const model = `<?xml version="1.0"?><model xmlns:example="urn:kernelcad:fixture" example:note="A > B" unit="centimeter" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><resources>
       <object id="1" name="leaf" type="model">${tri}</object>
       <object id="2" name="Base" type="model">${tri}</object>
       <object id="3" name="Lid" type="model"><components><component objectid="1" transform="1 0 0 0 1 0 0 0 1 0 0 2"/></components></object>
@@ -89,6 +89,8 @@ describe('splitMeshObjects', () => {
   it.each([
     [`"Guide id='999'"`, "Guide id='999'"],
     [`'Guide id="999"'`, 'Guide id="999"'],
+    [`"Guide > Seat id='999'"`, "Guide > Seat id='999'"],
+    [`'Guide > Seat id="999"'`, 'Guide > Seat id="999"'],
   ])('keeps attribute-like text in the 3MF object label %s', (label, sourceName) => {
     const tri = '<mesh><vertices><vertex x="0" y="0" z="0"/><vertex x="1" y="0" z="0"/><vertex x="0" y="1" z="0"/></vertices><triangles><triangle v1="0" v2="1" v3="2"/></triangles></mesh>';
     const model = `<model><resources><object name=${label} id="1">${tri}</object></resources>
