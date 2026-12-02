@@ -8,7 +8,7 @@
 // NOT go through `lib.fromSTL` (which sews facets into a B-rep and costs
 // ~0.45 ms/triangle). Pure TypeScript: callers pass bytes they already read.
 
-import { unzipSync } from 'fflate';
+import { read3mfPackage, ThreeMfImportError } from '../../kernel/backends/occt/import3mfPackage';
 
 export type MeshFormat = 'stl' | 'obj' | '3mf';
 
@@ -146,16 +146,19 @@ const UNIT_TO_MM: Record<string, number> = {
   meter: 1000,
 };
 
-export function parse3mf(bytes: Uint8Array): TriangleSoup {
-  let files: Record<string, Uint8Array>;
+/** Resolve the package's primary model for both reconstruction modes. */
+export function read3mfRootModel(bytes: Uint8Array): string {
   try {
-    files = unzipSync(bytes);
-  } catch {
-    throw new MeshParseError('3MF parse failed — the file is not a valid zip archive.');
+    const pkg = read3mfPackage(bytes);
+    return pkg.modelXml(pkg.rootPath)!;
+  } catch (error) {
+    if (error instanceof ThreeMfImportError) throw new MeshParseError(error.message);
+    throw error;
   }
-  const modelName = Object.keys(files).find((n) => n.toLowerCase().endsWith('.model'));
-  if (!modelName) throw new MeshParseError('3MF parse failed — no 3D/*.model part in the archive.');
-  const xml = new TextDecoder().decode(files[modelName]);
+}
+
+export function parse3mf(bytes: Uint8Array): TriangleSoup {
+  const xml = read3mfRootModel(bytes);
   const unit = /<model[^>]*\sunit="([a-z]+)"/i.exec(xml)?.[1] ?? 'millimeter';
   const unitScale = UNIT_TO_MM[unit] ?? 1;
   const out: number[] = [];

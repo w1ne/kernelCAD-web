@@ -30,9 +30,11 @@ when_to_use: >-
   every other part is loaded from its own facets with lib.fromSTL and flagged
   reconstruct.assembly.part-unsupported, and coaxial / planar-contact /
   clearance relationships are measured and reported, never made into mates.
-  3MF vertices and build placements use the model's declared unit. Rebuilt
-  dimensions and placements are in millimetres. The result's sourceName
-  field keeps each decoded 3MF object label, including punctuation.
+  For 3MF, reconstruction reads the primary model identified by the package
+  StartPart relationship. Vertices and build placements use that model's
+  declared unit. Rebuilt dimensions and placements are in millimetres. The
+  result's sourceName field keeps each decoded 3MF object label, including
+  punctuation.
 ---
 
 ```typescript

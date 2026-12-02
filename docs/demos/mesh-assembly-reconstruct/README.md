@@ -74,3 +74,14 @@ editable solids measure 40 × 36 × 30 mm and 16 × 5.8 × 5.8 mm.
 - [Fixture generator](./3mf-names-fixture.mts) and [measured evidence](./3mf-units-evidence.json).
 - Replay with Node.js 24 and FFmpeg using `node --import tsx docs/demos/mesh-assembly-reconstruct/make-3mf-units-demo.mts`.
 - The frame shows an OCCT cross-section at Z = 15 mm from the locally rebuilt solids.
+
+## Selecting the primary 3MF model
+
+[Watch the primary model replay](./3mf-primary-model.mp4). The fixture adds a
+second model at `3D/3dmodel.model`, then points the package's StartPart
+relationship at `3D/primary.model`. With `assembly: true`, `mesh_to_features`
+rebuilds the guide and pin from the primary model. The replay shows their
+OCCT cross-section and measured dimensions in millimetres.
+
+- [Fixture generator](./3mf-names-fixture.mts) and [measured evidence](./3mf-primary-model-evidence.json).
+- Replay from the repository root with Node.js and FFmpeg using `node --import tsx docs/demos/mesh-assembly-reconstruct/make-3mf-primary-model-demo.mts`.

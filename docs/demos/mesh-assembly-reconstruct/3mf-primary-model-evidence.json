@@ -1,0 +1,66 @@
+{
+  "archive": {
+    "sha256": "477c561747c48df6d2367c77a12389565dbce3ecd86f360344d69fce31dc18e6",
+    "models": [
+      "3D/3dmodel.model",
+      "3D/primary.model"
+    ],
+    "startPart": "/3D/primary.model"
+  },
+  "args": {
+    "format": "3mf",
+    "assembly": true
+  },
+  "sectionZ": 15,
+  "parts": [
+    {
+      "name": "guide_Seat",
+      "sourceName": "Guide & Seat",
+      "dimensionsMm": [
+        40,
+        36,
+        30
+      ],
+      "minMm": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "pin_s_Tip_6_mm",
+      "sourceName": "Pin's Tip <6 mm>",
+      "dimensionsMm": [
+        16,
+        5.8,
+        5.8
+      ],
+      "minMm": [
+        30,
+        7.095,
+        12.102
+      ]
+    }
+  ],
+  "fidelity": {
+    "verdict": "faithful",
+    "volumeIoU": 0.9977027438761501,
+    "maxDeviationMm": 0.005397575161192835,
+    "rmsMm": 0.0026530436876124894,
+    "worstPart": "pin_s_Tip_6_mm",
+    "worstDeviationPart": "pin_s_Tip_6_mm",
+    "parametricParts": 2,
+    "meshFallbackParts": 0,
+    "measuredParts": 2
+  },
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "secondsPerFrame": 4,
+    "crf": 24,
+    "codec": "H.264",
+    "pixelFormat": "yuv420p",
+    "sha256": "3bee019dd6a9d10855e2b213d49b3aa7e21783d954a94a1332480e02bb805845"
+  }
+}

@@ -22,6 +22,25 @@ export function withMixedAttributeQuotes(archive: Uint8Array): Uint8Array {
   return zipSync(files, { mtime: new Date(2000, 0, 1) });
 }
 
+export function withAlternate3mfPayload(archive: Uint8Array): Uint8Array {
+  const files = unzipSync(archive);
+  const canonicalPath = '3D/3dmodel.model';
+  const primaryPath = '3D/primary.model';
+  const primary = files[canonicalPath];
+  const xml = strFromU8(primary);
+  const relationships = strFromU8(files['_rels/.rels']);
+  assert(xml.includes('unit="centimeter"') && xml.includes('name="Guide &amp; Seat"'));
+  assert(relationships.includes(`Target="/${canonicalPath}"`));
+  const alternate = xml.replace('unit="centimeter"', 'unit="millimeter"')
+    .replaceAll('name="Guide &amp; Seat"', 'name="Alternate guide"');
+  return zipSync({
+    ...files,
+    '_rels/.rels': strToU8(relationships.replace(`Target="/${canonicalPath}"`, `Target="/${primaryPath}"`)),
+    [canonicalPath]: strToU8(alternate),
+    [primaryPath]: primary,
+  }, { mtime: new Date(2000, 0, 1) });
+}
+
 export async function exportNamed3mfFixture() {
   const fileName = 'blind-bore-fixture.kcad.ts';
   const code = await readFile(new URL(fileName, import.meta.url), 'utf8');

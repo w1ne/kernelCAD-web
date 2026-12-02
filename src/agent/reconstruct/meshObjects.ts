@@ -9,9 +9,8 @@
 // component transforms applied, so every part keeps its placement in the
 // build frame. Pure TypeScript, like `meshIO.ts`.
 
-import { unzipSync } from 'fflate';
 import { attribute, XML_TAG_ATTRIBUTES } from '../../kernel/backends/occt/import3mfPackage';
-import { MeshParseError, type MeshFormat, type TriangleSoup } from './meshIO';
+import { MeshParseError, read3mfRootModel, type MeshFormat, type TriangleSoup } from './meshIO';
 
 export interface NamedSoup {
   /** Object label from the source file. */
@@ -205,15 +204,7 @@ function flatten(defs: Map<string, ObjectDef>, id: string, transform: Affine, ou
 }
 
 function split3mf(bytes: Uint8Array): Array<{ sourceName: string; soup: TriangleSoup }> {
-  let files: Record<string, Uint8Array>;
-  try {
-    files = unzipSync(bytes);
-  } catch {
-    throw new MeshParseError('3MF parse failed — the file is not a valid zip archive.');
-  }
-  const modelName = Object.keys(files).find((n) => n.toLowerCase().endsWith('.model'));
-  if (!modelName) throw new MeshParseError('3MF parse failed — no 3D/*.model part in the archive.');
-  const xml = new TextDecoder().decode(files[modelName]);
+  const xml = read3mfRootModel(bytes);
   const modelTag = new RegExp(String.raw`<model\b(${XML_TAG_ATTRIBUTES})>`, 'i').exec(xml)?.[1] ?? '';
   const unit = attribute(modelTag, 'unit') ?? 'millimeter';
   const scale = UNIT_TO_MM[unit] ?? 1;

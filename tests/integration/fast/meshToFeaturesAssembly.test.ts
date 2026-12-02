@@ -17,14 +17,14 @@ import { OBJ_ZIP_ENTRY } from '../../../src/kernel/export/meshFormats';
 import { runAndExport } from '../../../src/agent/script-runtime/export';
 import { runScript } from '../../../src/composition/runScript';
 import { lowerScriptScene } from '../../../src/agent/script-runtime/checkInterference';
-import { parseStl, type TriangleSoup } from '../../../src/agent/reconstruct/meshIO';
+import { parse3mf, parseStl, type TriangleSoup } from '../../../src/agent/reconstruct/meshIO';
 import { blobSoup, boxSoup } from '../../unit/reconstruct/testMeshes';
 import { detectInterferences } from '../../../src/modeling/runtime/detectInterferences';
 import { detectCylindricalHoles } from '../../../src/kernel/backends/occt/holeDetection';
 import { MAX_ASSEMBLY_OBJECTS, meshToFeaturesAssembly } from '../../../src/agent/mcp/tools/meshToFeaturesAssembly';
 import { occtReconstructionEvaluator } from '../../../src/agent/mcp/tools/meshToFeatures';
 import { soupToBinaryStl } from '../../../src/agent/reconstruct/meshObjects';
-import { exportNamed3mfFixture, withMixedAttributeQuotes } from '../../../docs/demos/mesh-assembly-reconstruct/3mf-names-fixture.mts';
+import { exportNamed3mfFixture, withAlternate3mfPayload, withMixedAttributeQuotes } from '../../../docs/demos/mesh-assembly-reconstruct/3mf-names-fixture.mts';
 
 const init = initOcct();
 
@@ -110,6 +110,26 @@ const coaxialOf = (r: Result) => r.relationships!.find((x) => x.kind === 'coaxia
 const clearanceOf = (r: Result) => r.relationships!.find((x) => x.kind === 'clearance');
 
 describe('mesh_to_features assembly mode', () => {
+  it('rebuilds the 3MF StartPart even when another build is stored at the canonical path first', async () => {
+    const bytes = withAlternate3mfPayload(await exportNamed3mfFixture());
+    const rebuilt = await call({ data: b64(bytes), format: '3mf', assembly: true });
+    expect(rebuilt.ok, rebuilt.error).toBe(true);
+    expect(rebuilt.fidelity?.verdict).toBe('faithful');
+    expect(rebuilt.parts!.map(({ sourceName, status }) => [sourceName, status])).toEqual([
+      ['Guide & Seat', 'parametric'],
+      ["Pin's Tip <6 mm>", 'parametric'],
+    ]);
+    const volumes = await partVolumes(rebuilt.script!);
+    expect(volumes.guide_Seat).toBeCloseTo(40 * 36 * 30 - Math.PI * 3 ** 2 * 10, 2);
+  });
+
+  it('reads the same primary mesh in the single-part 3MF path', async () => {
+    const original = await exportNamed3mfFixture();
+    const selected = parse3mf(withAlternate3mfPayload(original));
+    expect(selected.unit).toBe('centimeter');
+    expect(selected.positions).toEqual(parse3mf(original).positions);
+  });
+
   it('preserves labels and dimensions when a centimetre 3MF mixes attribute quotes', async () => {
     const bytes = withMixedAttributeQuotes(await exportNamed3mfFixture());
     const rebuilt = await call({ data: b64(bytes), format: '3mf', assembly: true });
