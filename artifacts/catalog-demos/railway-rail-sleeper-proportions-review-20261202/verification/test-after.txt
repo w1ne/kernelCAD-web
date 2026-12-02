@@ -1,0 +1,11 @@
+
+ RUN  v4.0.18 /data/worktrees/legacy-migrated/kernelcad-catalog-2000
+
+ ✓ tests/integration/catalog/railSleeperProportions.test.ts (1 test) 1741ms
+     ✓ is a long narrow beam with two standard-gauge rail seats, each with pad, shoulders, insulators and clips  1389ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  09:35:36
+   Duration  11.19s (transform 7.52s, setup 130ms, import 9.17s, tests 1.74s, environment 0ms)
+

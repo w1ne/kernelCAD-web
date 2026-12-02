@@ -1,0 +1,2 @@
+Assembly validates clean (15 parts, 0 joints).
+validate exit 0
