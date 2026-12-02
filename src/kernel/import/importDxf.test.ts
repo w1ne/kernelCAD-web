@@ -687,13 +687,18 @@ describe('importDxfText — entities', () => {
     ))).toThrow(/spline boundary edge has no control points/);
   });
 
-  it('refuses HATCH paths outside the XY plane', () => {
+  it.each([
+    { elevation: 5, normal: [0, 0, 1], diagnostic: /only a zero-elevation XY boundary/ },
+    { elevation: 5, normal: [0, 0, -1], diagnostic: /only a zero-elevation XY boundary/ },
+    { elevation: 0, normal: [1, 0, 0], diagnostic: /extrusion direction .* is not \+Z or -Z/ },
+  ])('refuses HATCH paths outside the XY plane (elevation $elevation, normal $normal)', ({ elevation, normal, diagnostic }) => {
     const text = entities(
       [0, 'HATCH'], [100, 'AcDbEntity'], [8, '0'], [100, 'AcDbHatch'],
-      [10, 0], [20, 0], [30, 5], [210, 0], [220, 0], [230, 1], [2, 'SOLID'], [70, 1], [71, 0],
+      [10, 0], [20, 0], [30, elevation], [210, normal[0]], [220, normal[1]], [230, normal[2]],
+      [2, 'SOLID'], [70, 1], [71, 0],
       [91, 1], [92, 3],
     );
-    expect(() => importDxfText(text)).toThrow(/only a zero-elevation XY boundary/);
+    expect(() => importDxfText(text)).toThrow(diagnostic);
   });
 
   it('reads a closed LWPOLYLINE as one region with exact area', () => {

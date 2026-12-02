@@ -198,6 +198,8 @@ export interface PartsLib {
    * sketch with its inner paths as holes. Elliptic-arc HATCH edges that end
    * off the ellipse axes, fit-point-only spline edges, crossing and
    * out-of-plane hatches are refused.
+   * Zero-elevation HATCH boundaries support both Z normals. A -Z normal
+   * reflects the stored profile across world X = 0, including curved holes.
    * Full and partial planar ellipses and supported splines are exact rational
    * NURBS geometry; periodic and unclamped knot vectors are clamped exactly.
    * A cubic SPLINE with fit points only is interpolated through its fit

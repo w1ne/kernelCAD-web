@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
 //
 // DXF Object Coordinate System for 2D entities. ARC, CIRCLE, LWPOLYLINE and
-// POLYLINE store coordinates in the OCS of their extrusion direction
+// POLYLINE and HATCH store coordinates in the OCS of their extrusion direction
 // (group codes 210/220/230, default +Z). For -Z the arbitrary-axis algorithm
 // gives OCS X = -WCS X and OCS Y = WCS Y, so the stored profile is a mirror
 // image. CAD tools write such entities for mirrored and flipped-view
@@ -25,8 +25,7 @@ export function ocsSign(body: readonly Pair[], entity: string, line: number): 1 
   return nz < 0 ? -1 : 1;
 }
 
-/** Mirror OCS segments into world X when the extrusion direction is -Z. A
- *  mirror reverses the turning direction, so each bulge changes sign. */
+/** Mirror OCS segments into world X for -Z, including arc direction and NURBS poles. */
 export function mirrorSegments(segments: ImportSegment[], sign: 1 | -1): ImportSegment[] {
   if (sign === 1) return segments;
   return segments.map(seg => ({
@@ -34,5 +33,11 @@ export function mirrorSegments(segments: ImportSegment[], sign: 1 | -1): ImportS
     x0: -seg.x0,
     x1: -seg.x1,
     ...(seg.bulge === undefined ? {} : { bulge: -seg.bulge }),
+    ...(seg.nurbs === undefined ? {} : {
+      nurbs: {
+        ...seg.nurbs,
+        controlPoints: seg.nurbs.controlPoints.map(([x, y]) => [-x, y] as const),
+      },
+    }),
   }));
 }

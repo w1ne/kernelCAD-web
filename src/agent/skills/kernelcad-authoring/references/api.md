@@ -309,8 +309,8 @@ lib.fromPLY(path: string, opts?: {
 // point, insertion point, rotation and scale; an arc under a non-uniform
 // block scale becomes an exact rational elliptical arc. External-reference
 // blocks fail with a named diagnostic.
-// ARC, CIRCLE, LWPOLYLINE and POLYLINE with extrusion direction (0, 0, -1) are
-// mirrored from their object coordinates into world X; other directions fail.
+// ARC, CIRCLE, LWPOLYLINE, POLYLINE and zero-elevation HATCH with extrusion
+// direction (0, 0, -1) negate object X to obtain world X. Directions off Z fail.
 const profiles: Sketch[] = await lib.fromDXF('plate.dxf', { units: 'mm' });
 const [outline, ...holes] = profiles;
 let plate = outline.extrude(3);

@@ -37,7 +37,9 @@ return gasket.extrude(2);
 ```
 
 This import path accepts zero-elevation XY boundaries with extrusion
-direction `+Z`. Edges that do not join end to end, crossing or touching paths
+direction `+Z` or `-Z`. With `-Z`, the importer negates the stored X
+coordinate for every path, including curved edges and holes.
+Edges that do not join end to end, crossing or touching paths
 and out-of-plane hatches are refused rather than guessed. DXF readers disagree
 whether elliptic-arc edge angles (group codes 50/51) are angles or ellipse
 parameters, so an elliptic-arc edge is accepted only where both readings give
@@ -50,3 +52,5 @@ imports an edge-path bracket plate with a slot and two round holes;
 imports a plate with a spline edge, an elliptic hole and a half-ellipse hole.
 See the [local verification demo](../../docs/demos/dxf-hatch-polyline-import/README.md)
 for the one-path DXF fixture, invocation and measured solid result.
+The [negative-Z demo](../../docs/demos/dxf-hatch-negative-z/README.md) shows a
+reflected plate with one round and one elliptical through-hole.

@@ -38,6 +38,7 @@
 
 import { reverseSegment, sampleNurbs, type ImportFace, type ImportSegment } from './contourAssembly';
 import { ellipseArcSegments } from './dxfEllipse';
+import { mirrorSegments, ocsSign } from './dxfOcs';
 import { DxfParseError, entityVector, get, num, polylineSegments, type EntityBlock, type Pair, type PolyVertex } from './dxfPairs';
 import { clampSpline, validateKnotDomain, validateKnotOrder, validateSplineContinuity } from './dxfSplineClamp';
 
@@ -60,19 +61,16 @@ function hatchPathCount(b: EntityBlock): { pathCountIndex: number; pathCount: nu
   return { pathCountIndex, pathCount };
 }
 
-function validateHatchPlane(b: EntityBlock, pathCountIndex: number): void {
+function hatchOcsSign(b: EntityBlock, pathCountIndex: number): 1 | -1 {
   const header = b.body.slice(0, pathCountIndex);
   const elevation = entityVector(header, 'HATCH', [10, 20, 30], [0, 0, 0]);
-  const extrusion = entityVector(header, 'HATCH', [210, 220, 230], [0, 0, 1]);
-  const zeroVector = (vector: number[]) => vector.every(value => Math.abs(value) <= 1e-9);
-  const positiveZ = Math.abs(extrusion[0]) <= 1e-9 && Math.abs(extrusion[1]) <= 1e-9 &&
-    Math.abs(extrusion[2] - 1) <= 1e-9;
-  if (!zeroVector(elevation) || !positiveZ) {
+  if (elevation.some(value => Math.abs(value) > 1e-9)) {
     throw new DxfParseError(
       'unsupported-entity',
-      `HATCH at line ${b.line}: only a zero-elevation XY boundary with extrusion direction +Z can become a 2D Sketch.`,
+      `HATCH at line ${b.line}: only a zero-elevation XY boundary can become a 2D Sketch.`,
     );
   }
+  return ocsSign(header, 'HATCH', b.line);
 }
 
 type HatchPolylinePath = { pairs: Pair[]; vertexCount: number; hasBulges: number; nextIndex: number };
@@ -526,20 +524,20 @@ function hatchFaces(b: EntityBlock, loops: readonly ImportSegment[][], style: 0 
 /** Import a HATCH whose boundary paths are closed planar polylines or edge chains. */
 export function hatchSegments(b: EntityBlock, scale: number): HatchSegments {
   const { pathCountIndex, pathCount } = hatchPathCount(b);
-  validateHatchPlane(b, pathCountIndex);
+  const sign = hatchOcsSign(b, pathCountIndex);
   const loops: ImportSegment[][] = [];
   let index = pathCountIndex + 1;
   for (let k = 0; k < pathCount; k++) {
     if (!isPolylinePath(b, index)) {
       const { loop, nextIndex } = hatchEdgePath(b, index, scale);
-      loops.push(loop);
+      loops.push(mirrorSegments(loop, sign));
       index = nextIndex;
       continue;
     }
     const { pairs, vertexCount, hasBulges, nextIndex } = hatchPolylinePath(b, index);
     const { vertices, hasBulgeValue } = hatchPolylineVertices(b, pairs, scale);
     validateHatchVertices(b, vertices, vertexCount, hasBulges, hasBulgeValue);
-    loops.push(polylineSegments(vertices, true, 'HATCH', b.line));
+    loops.push(mirrorSegments(polylineSegments(vertices, true, 'HATCH', b.line), sign));
     index = nextIndex;
   }
   const faces = hatchFaces(b, loops, hatchStyle(b, index));
