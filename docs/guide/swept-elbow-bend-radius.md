@@ -7,7 +7,7 @@ one solid instead of the unsewn shell that `transitionMode: 'round'` can leave
 for a curved profile.
 
 ```ts
-// 90° circular elbow: 30 mm legs, 6 mm centreline bend radius, Ø8 tube.
+// 90° solid elbow: 30 mm legs, 6 mm centreline bend radius, Ø8 section.
 return path().circle(0, 0, 4).sweep(
   [[0, 0, 0], [30, 0, 0], [30, 30, 0]],
   { bendRadius: 6 },
@@ -26,6 +26,26 @@ Use `bendRadius` instead of `transitionMode: 'round'` when the profile is round
 or otherwise curved. A round corner on a sharp polyline is refused with
 `feature.sweep.invalid-result` because OCCT does not sew its tangent-arc faces
 to the straight runs for those profiles.
+
+## Sweep a hollow section
+
+Subtract the inside of the tube in the sketch, then sweep the annular region.
+Both ends have an 8 mm outside diameter, a 6 mm bore, and a 1 mm wall.
+
+```ts
+const outer = path().circle(0, 0, 4);
+const bore = path().circle(0, 0, 3);
+const section = await outer.subtract(bore);
+return section.sweep([[0, 0, 0], [30, 0, 0], [30, 30, 0]], { bendRadius: 6 });
+```
+
+For `spine: 'polyline'` and `spine: 'smooth'`, the section can be a single
+connected region with multiple enclosed openings. Use one sweep per region
+for disconnected profiles. Keep enough bend clearance for the whole section
+to travel along the rail without touching itself. The exact helical sweep is
+documented for single-loop thread and groove sections.
+
+[Local hollow-elbow workflow and measured result](../demos/sweep-hollow-profile/README.md).
 
 ## Contract
 
