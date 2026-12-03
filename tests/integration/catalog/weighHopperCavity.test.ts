@@ -59,8 +59,12 @@ it.each([0.65, 1, 1.35])('keeps the receiving cavity open down to the closed gat
     const pad = parts.get(`hopper-mount-${i}`)!;
     expect(leg.max[2]).toBeCloseTo(cell.min[2], 3);
     expect(cell.max[2]).toBeCloseTo(pad.min[2], 3);
-    const weld: [number, number, number] = [x * scale, Math.sign(y) * 195 * scale, 245.5 * scale];
-    expect(containsPoint(pad, weld)).toBe(true);
-    expect(containsPoint(parts.get('hopper-transition'), weld)).toBe(true);
+    const padSide: [number, number, number] = [x * scale, Math.sign(y) * 196.4 * scale, 245.5 * scale];
+    const wallSide: [number, number, number] = [x * scale, Math.sign(y) * 196 * scale, 245.5 * scale];
+    const taper = parts.get('hopper-transition');
+    expect(containsPoint(pad, padSide)).toBe(true);
+    expect(containsPoint(taper, padSide)).toBe(false);
+    expect(containsPoint(pad, wallSide)).toBe(false);
+    expect(containsPoint(taper, wallSide)).toBe(true);
   }
 }, 120_000);

@@ -2,7 +2,8 @@
 
 The [before preview](before.png) shows a solid gold top. The [corrected
 preview](after.png) shows a gold rim around the empty steel bin. The
-[overhead view](cavity.png) reveals the tapered liner and closed slide blade.
+[overhead view](cavity.png) and the [native top view](native-top.png) reveal
+the tapered liner and closed slide blade.
 The [underside view](outlet.png) shows the rectangular outlet above the floor
 and the load-cell mounts at the tops of the legs.
 
@@ -35,11 +36,14 @@ npx tsx scripts/renderCatalogPreviews.ts weigh-hopper
 npx tsx scripts/rebuildCatalogEntries.ts industrial-plant/weigh-hopper
 npx tsx scripts/checkChangedCatalogPreviews.ts --base 01892e49734bb2dbb55d1eaf4348a04dab07dfa4
 npx vitest run tests/integration/catalog/weighHopperCavity.test.ts
+node dist/cli/index.js interference --json catalog/kits/industrial-plant/weigh-hopper.kcad.ts
+node dist/cli/index.js render inspect catalog/kits/industrial-plant/weigh-hopper.kcad.ts /tmp/hopper-native \
+  --width 512 --height 512 --views front,right,top,iso --no-watermark --screenshot-timeout 12000
 ```
 
 The [capture source](capture.ts) exports both revisions through the catalog GLB
 pipeline. The corrected source SHA-256 is
-`05cc6a7284b51513dcce7fd72ea8044a80e5000ec2cbf7014110b6647bbe8d82`.
+`581b860773f943feb03ad8de1cd29a000a312ce8a038eb43e3542b5abb52903c`.
 The original and corrected catalog views use 35° yaw and 22° pitch. The cavity
 and underside views use 66° and −24° pitch. The scale comparison uses the same
 0.95 m framing for both views. The H.264 recording is 1024 × 512 pixels at
@@ -51,6 +55,9 @@ checks where rays first meet solid geometry from the mouth and outlet at
 scales 0.65, 1, and 1.35. It also checks the tapered wall, support seating,
 outlet clearance, overall envelope, and triangle budget. On the original
 model, all three cases hit the lid at 581.3 mm before reaching the gate.
+The [native interference check](interference.json) reports zero penetrating
+pairs across 34 comparisons of the 25 parts at default scale. The four support
+pads follow the sloping exterior so their faces seat against the wall.
 The named materials and presets pass the structural quality gate for this
 asset. The before/after renders and measurements describe local scene
 geometry. The demo is a replay of local exports.

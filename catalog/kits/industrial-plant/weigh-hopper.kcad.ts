@@ -48,12 +48,14 @@ const sleeve = (
 const taperTop = 270;
 const taperBottom = 94;
 const taperHeight = taperTop - taperBottom;
+const taperFractionAt = (z: number) => (z - taperBottom) / taperHeight;
+const taperDepthAt = (z: number) => throat[1] + (bin[1] - throat[1]) * taperFractionAt(z);
 const taper = (inset: number, runout: number) => {
   const section = (z: number) => {
-    const fraction = (z - taperBottom) / taperHeight;
+    const fraction = taperFractionAt(z);
     return insetProfile(
       throat[0] + (bin[0] - throat[0]) * fraction,
-      throat[1] + (bin[1] - throat[1]) * fraction,
+      taperDepthAt(z),
       throat[2] + (bin[2] - throat[2]) * fraction,
       inset,
     );
@@ -85,13 +87,21 @@ for (const side of [-1, 1]) {
 add('slide-gate', box(197, 100, 6, true).translate(39, 0, 84).color(steel));
 add('outlet', sleeve([138, 108, 18], throat, 46, 28).color(safetyPaint));
 
-// The support pads seat on the taper's outer wall without entering the cavity.
+// The inner face of each support pad follows the slope of the hopper wall.
+const mountBottom = 235;
+const mountTop = 246;
 for (const [i, [x, y]] of [[-156, -207], [-156, 207], [156, -207], [156, 207]].entries()) {
   const side = Math.sign(y);
+  const mount = prismFront([
+    [side * taperDepthAt(mountBottom) / 2, mountBottom],
+    [side * 234, mountBottom],
+    [side * 234, mountTop],
+    [side * taperDepthAt(mountTop) / 2, mountTop],
+  ], x - 27, x + 27);
   add(`foot-${i}`, box(84, 56, 18, true).translate(x, y, 9).color(safetyPaint));
   add(`support-leg-${i}`, box(30, 26, 192, true).translate(x, y, 114).color(steel));
   add(`load-cell-${i}`, box(42, 30, 25, true).translate(x, y, 222.5).color(steel));
-  add(`hopper-mount-${i}`, box(54, 40, 11, true).translate(x, side * 214, 240.5).color(safetyPaint));
+  add(`hopper-mount-${i}`, mount.color(safetyPaint));
 }
 
 return p.model();
