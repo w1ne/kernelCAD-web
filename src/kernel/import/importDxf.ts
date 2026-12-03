@@ -610,8 +610,8 @@ function validateOcsElevation(b: EntityBlock, code: number, field: string): void
   }
 }
 
-function planarPolylineSign(b: EntityBlock, standalone: boolean): 1 | -1 {
-  if (standalone) validateOcsElevation(b, b.type === 'LWPOLYLINE' ? 38 : 30, 'elevation');
+function planarPolylineSign(b: EntityBlock): 1 | -1 {
+  validateOcsElevation(b, b.type === 'LWPOLYLINE' ? 38 : 30, 'elevation');
   return ocsSign(b.body, b.type, b.line);
 }
 
@@ -625,7 +625,7 @@ function planarPolylineSign(b: EntityBlock, standalone: boolean): 1 | -1 {
  */
 function segmentsForSimpleEntity(
   b: EntityBlock,
-  { scale, tolerance, stack }: ReadContext,
+  { scale, tolerance }: ReadContext,
 ): { closed: ImportSegment[][]; open: ImportSegment[]; faces?: ImportFace[] } | null {
   switch (b.type) {
     case 'SPLINE':
@@ -633,15 +633,17 @@ function segmentsForSimpleEntity(
     case 'LINE':
       return { closed: [], open: [lineSegment(b, scale)] };
     case 'ARC':
+      validateOcsElevation(b, 30, 'center Z');
       return { closed: [], open: mirrorSegments(arcSegments(b.body, b.line, scale), ocsSign(b.body, b.type, b.line)) };
     case 'CIRCLE':
+      validateOcsElevation(b, 30, 'center Z');
       return { closed: [mirrorSegments(circleSegments(b.body, b.line, scale), ocsSign(b.body, b.type, b.line))], open: [] };
     case 'ELLIPSE':
       return ellipseSegments(b, scale);
     case 'HATCH':
       return hatchSegments(b, scale);
     case 'LWPOLYLINE': {
-      const sign = planarPolylineSign(b, stack.length === 0);
+      const sign = planarPolylineSign(b);
       const verts = lwpolylineVertices(b.body, b.line, scale);
       const flags = get(b.body, 70);
       const isClosed = flags !== undefined && (Number(flags.value.trim()) & 1) === 1;
@@ -714,7 +716,7 @@ function consumePolyline(blocks: readonly EntityBlock[], i: number, ctx: ReadCon
     throw new DxfParseError('malformed-entity', `POLYLINE at line ${b.line}: 3D polyline vertex sequence is missing SEQEND.`);
   }
   const isClosed = (flagVal & 1) === 1;
-  const sign = is3d ? 1 : planarPolylineSign(b, ctx.stack.length === 0);
+  const sign = is3d ? 1 : planarPolylineSign(b);
   const segs = mirrorSegments(polylineSegments(verts, isClosed, 'POLYLINE', b.line), sign);
   return { closed: isClosed ? [segs] : [], open: isClosed ? [] : segs, nextIndex: j - 1 };
 }
@@ -757,9 +759,6 @@ function collectEntities(blocks: readonly EntityBlock[], ctx: ReadContext, note:
   const out: Collected = { closed: [], open: [], faces: [], ignoredEntities: [] };
   for (let i = 0; i < blocks.length; i++) {
     const b = blocks[i];
-    // Inside a block, OCS elevation is local to the definition. Only standalone
-    // entities have a world-XY constraint that can be checked here.
-    if (ctx.stack.length === 0 && (b.type === 'ARC' || b.type === 'CIRCLE')) validateOcsElevation(b, 30, 'center Z');
     const simple = segmentsForSimpleEntity(b, ctx);
     if (simple) {
       out.closed.push(...simple.closed);

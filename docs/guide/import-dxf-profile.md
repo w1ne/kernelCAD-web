@@ -41,6 +41,16 @@ inside block definitions, export the boundary as a planar 2D polyline.
 The [mounting-plate replay](../demos/dxf-flat-3d-polyline/README.md)
 shows the import and extrusion of a five-sided outline with two bores.
 
+Block definitions and `INSERT` references must also lie at Z = 0. A
+non-zero insertion Z on `INSERT`, a non-zero base-point Z on `BLOCK`, or a
+raised `ARC`, `CIRCLE`, `LWPOLYLINE`, or legacy 2D `POLYLINE` inside a block
+is refused with a diagnostic that names the block and the stored Z. Before,
+these values were silently flattened, so a raised block or internal curve
+imported as a plausible flat profile. Zero-elevation block imports, including
+nested blocks and MINSERT grids, are unchanged. The
+[block-elevation replay](../demos/dxf-block-elevation/README.md) shows both
+diagnostics and the plate imported from the flat drawing.
+
 The importer returns `Sketch[]`, ordered by enclosed area. A drawing does not
 tell us whether an inner loop is a hole or a separate part, so the script
 chooses how to use each profile:

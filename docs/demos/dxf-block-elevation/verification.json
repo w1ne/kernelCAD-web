@@ -1,0 +1,72 @@
+{
+  "scope": "Local DXF block-elevation diagnostics and OCCT B-rep replay",
+  "invocation": "node --import tsx docs/demos/dxf-block-elevation/capture.mts",
+  "sha256": {
+    "drawing": "0c148ddd47768a392597b6d3863d6c84aae923c9b43024e26b19c20be264c909",
+    "model": "1734ae54be41271c190dae95d6192df986177ce40de3a1997e8ea4cec2c7a4ae",
+    "capture": "813561f73afde8d58e9446024bc4833eb7578b3475fcbe0009b2165230bd7b41",
+    "video": "b5b70726ab78fb978730c63a4867b2a1182d849882fa8ed2f6b885eb02540664"
+  },
+  "refusals": [
+    {
+      "name": "raised-insert.dxf",
+      "diagnostic": "INSERT at line 77: insertion point Z 5 leaves the XY plane. Flatten the block reference to Z=0 in the source tool.",
+      "sha256": "d952716dbbc46e7ec897e71a931d692adbb80a3d6458fc0753b891d502be9245"
+    },
+    {
+      "name": "raised-hole.dxf",
+      "diagnostic": "CIRCLE at line 55: center Z 6 in object coordinates puts the curve outside the XY plane. Flatten the profile to Z=0 in the source tool.",
+      "sha256": "9b1b71893b485503877b8549b60fdc4eba2521b7db94d46223e74a6048ea00b5"
+    }
+  ],
+  "measurements": {
+    "validBrep": true,
+    "solids": 1,
+    "boundsMm": {
+      "min": [
+        100,
+        50,
+        0
+      ],
+      "max": [
+        120,
+        60,
+        3
+      ]
+    },
+    "volumeMm3": 562.3008881569223,
+    "analyticVolumeMm3": 562.3008881569224
+  },
+  "meshSettings": {
+    "tolerance": 0.02,
+    "angularTolerance": 0.15
+  },
+  "renderSettings": {
+    "size": 540,
+    "background": "#20343f",
+    "yawDeg": 18,
+    "pitchDeg": 56
+  },
+  "videoSettings": {
+    "width": 1280,
+    "height": 720,
+    "secondsPerCard": 4,
+    "fps": 24,
+    "crf": 21
+  },
+  "probe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1"
+      }
+    ],
+    "format": {
+      "duration": "12.000000"
+    }
+  }
+}

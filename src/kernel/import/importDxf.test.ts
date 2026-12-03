@@ -965,6 +965,66 @@ describe('importDxfText — INSERT block references', () => {
     expect(b.xs[1]).toBeCloseTo(5, 9);
   });
 
+  it('refuses an INSERT whose insertion point leaves the XY plane', () => {
+    const e = failure(() => importDxfText(drawing(
+      block('SQ', [0, 0], ...SQUARE_10x5),
+      [[0, 'INSERT'], [2, 'SQ'], [10, 0], [20, 0], [30, 5]],
+    )));
+    expect(e.reason).toBe('unsupported-entity');
+    expect(e.message).toMatch(/INSERT at line \d+: insertion point Z 5 leaves the XY plane/);
+  });
+
+  it('refuses a block whose base point leaves the XY plane', () => {
+    const e = failure(() => importDxfText(drawing(
+      [
+        [0, 'BLOCK'], [8, '0'], [2, 'SQ'], [70, 0], [10, 0], [20, 0], [30, 5], [3, 'SQ'],
+        ...SQUARE_10x5,
+        [0, 'ENDBLK'], [8, '0'],
+      ],
+      [[0, 'INSERT'], [2, 'SQ'], [10, 0], [20, 0]],
+    )));
+    expect(e.reason).toBe('unsupported-entity');
+    expect(e.message).toMatch(/block "SQ" base point Z 5 leaves the XY plane/);
+  });
+
+  it('refuses a block-local polyline elevation that would be flattened', () => {
+    const e = failure(() => importDxfText(drawing(
+      block('SQ', [0, 0],
+        [0, 'LWPOLYLINE'], [90, 4], [70, 1], [38, 6],
+        [10, 0], [20, 0],
+        [10, 10], [20, 0],
+        [10, 10], [20, 10],
+        [10, 0], [20, 10]),
+      [[0, 'INSERT'], [2, 'SQ'], [10, 0], [20, 0]],
+    )));
+    expect(e.reason).toBe('unsupported-entity');
+    expect(e.message).toMatch(/LWPOLYLINE at line \d+: elevation 6 in object coordinates/);
+  });
+
+  it('refuses a block-local circle centre that leaves the XY plane', () => {
+    const e = failure(() => importDxfText(drawing(
+      block('C', [0, 0], [0, 'CIRCLE'], [10, 0], [20, 0], [30, 6], [40, 2]),
+      [[0, 'INSERT'], [2, 'C'], [10, 0], [20, 0]],
+    )));
+    expect(e.reason).toBe('unsupported-entity');
+    expect(e.message).toMatch(/CIRCLE at line \d+: center Z 6 in object coordinates/);
+  });
+
+  it('refuses a block-local legacy polyline elevation that would be flattened', () => {
+    const e = failure(() => importDxfText(drawing(
+      block('P', [0, 0],
+        [0, 'POLYLINE'], [70, 1], [30, 4],
+        [0, 'VERTEX'], [10, 0], [20, 0],
+        [0, 'VERTEX'], [10, 10], [20, 0],
+        [0, 'VERTEX'], [10, 10], [20, 10],
+        [0, 'VERTEX'], [10, 0], [20, 10],
+        [0, 'SEQEND']),
+      [[0, 'INSERT'], [2, 'P'], [10, 0], [20, 0]],
+    )));
+    expect(e.reason).toBe('unsupported-entity');
+    expect(e.message).toMatch(/POLYLINE at line \d+: elevation 4 in object coordinates/);
+  });
+
   it('flips the bulge direction when a negative X scale mirrors the block', () => {
     // Without the flip the mirrored arc bows inward and the area becomes
     // 100 - segment instead of 100 + segment.
