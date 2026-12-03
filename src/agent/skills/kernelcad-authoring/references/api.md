@@ -314,8 +314,8 @@ lib.fromPLY(path: string, opts?: {
 // blocks fail with a named diagnostic.
 // ARC, CIRCLE, LWPOLYLINE, 2D POLYLINE and zero-elevation HATCH with extrusion
 // direction (0, 0, -1) negate object X to obtain world X. Directions off Z fail.
-// Standalone straight 3D POLYLINE vertices are already in world coordinates
-// and must all lie at Z = 0. Meshes and 3D POLYLINE inside blocks are refused.
+// Straight 3D POLYLINE vertices must all lie at Z = 0 in model space or in
+// the block definition. A flat INSERT places the block vertices in world XY.
 const profiles: Sketch[] = await lib.fromDXF('plate.dxf', { units: 'mm' });
 const [outline, ...holes] = profiles;
 let plate = outline.extrude(3);
