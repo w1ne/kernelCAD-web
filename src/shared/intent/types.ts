@@ -208,9 +208,9 @@ export type FeatureKind =
   //   and multi-section sweep (BRepOffsetAPI_MakePipeShell).
   | 'curve3d'
   | 'variableSweep'
-  // NURBS Slice C: Coons patch from 4 boundary curves (BRepOffsetAPI_MakeFilling
-  //   per 2026-05-18 audit) and quintic Hermite transition curve (degree-5
-  //   nurbsCurve via JS-side Bezier control-point math).
+  // NURBS Slice C: filled surface from a closed loop of 3+ boundary curves
+  //   (BRepOffsetAPI_MakeFilling per 2026-05-18 audit) and quintic Hermite
+  //   transition curve (degree-5 nurbsCurve via JS-side Bezier control-point math).
   | 'surfaceFromBoundary'
   | 'hermiteG2'
   // W3 — face authoring: emboss text onto a target face (raise or recess

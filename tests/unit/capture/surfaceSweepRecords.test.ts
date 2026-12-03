@@ -97,7 +97,7 @@ describe('surface and sweep capture records', () => {
           code: 'feature.surface-from-boundary.corner-mismatch',
           severity: 'error',
           message: 'surfaceFromBoundary: curve[0].end (10,0,0) does not match curve[1].start (99,99,99) within 1e-6 mm.',
-          hint: 'surfaceFromBoundary requires adjacent boundary curves to share endpoints within 1e-6 mm (c1.end == c2.start, c2.end == c3.start, c3.end == c4.start, c4.end == c1.start). Snap the endpoints or rebuild the boundary curves so they form a closed loop.',
+          hint: 'surfaceFromBoundary requires adjacent boundary curves to share endpoints within 1e-6 mm: each curve must start where the previous one ends, and the last must end at the first. Snap the endpoints or rebuild the boundary curves so they form a closed loop.',
         },
       ],
     });

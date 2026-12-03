@@ -98,12 +98,13 @@ not have this failure mode.
 Do NOT fake a curved contour with a single long arc — the chord bulge is visible
 in the top view. Do NOT use lineTo for organic curves — the SSIM score tanks.
 
-## Rule 5 — 4-bounded patches → surfaceFromBoundary
+## Rule 5 — bounded patches → surfaceFromBoundary
 
-If a body section is bounded by exactly 4 curves (top edge + 2 sides + bottom
-edge of a sculpted panel), USE `surfaceFromBoundary([top, right, bottom, left])`
-to get a Coons patch. Do NOT approximate with extrude +
-boolean trim; the resulting surface is faceted, not smooth, and SSIM detects it.
+If a body section is bounded by a closed loop of 3 or more curves (top edge + 2
+sides + bottom edge of a sculpted panel, a triangular blend, or a five-sided
+transition), USE `surfaceFromBoundary([top, right, bottom, left])` to get a
+filled NURBS patch. Do NOT approximate with extrude + boolean trim; the
+resulting surface is faceted, not smooth, and SSIM detects it.
 
 ## Rule 6 — Glossy products → named finish
 

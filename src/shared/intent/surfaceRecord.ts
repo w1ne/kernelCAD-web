@@ -39,23 +39,27 @@ export interface SurfaceFromCurvesData {
   sectionIds: FeatureId[];
 }
 
+/** One continuity grade per boundary edge, in loop order. */
+export type BoundaryContinuity = 'C0' | 'C1' | 'C2';
+
 /**
- * Data payload for `surfaceFromBoundary([c1, c2, c3, c4])` — a Coons patch
- * filling the interior of 4 boundary curves. Lowers to OCCT's
+ * Data payload for `surfaceFromBoundary(curves)` — a filled surface closing
+ * the interior of a loop of 3 or more boundary curves. Lowers to OCCT's
  * `BRepOffsetAPI_MakeFilling` (audited 2026-05-18; the plan's
  * `BRepFill_Filling` name is not exposed in this bundle, but
  * `BRepOffsetAPI_MakeFilling` is the same algorithm under a different name).
  *
- * `curveIds[0]` = bottom, `curveIds[1]` = right, `curveIds[2]` = top,
- * `curveIds[3]` = left. The capture-time corner-coincidence check requires
- * `curve[i].end ≈ curve[(i+1)%4].start` within 1e-6 mm.
+ * `curveIds` are in walk order. The capture-time corner-coincidence check
+ * requires `curve[i].end ≈ curve[(i+1)%N].start` within 1e-6 mm for an
+ * N-curve loop, and `continuity` carries one grade per curve.
  */
 export interface CoonsPatchData {
   kind: 'coonsPatch';
-  curveIds: [FeatureId, FeatureId, FeatureId, FeatureId];
+  /** At least 3 boundary curves, in loop (walk) order. */
+  curveIds: FeatureId[];
   /** Per-edge continuity flag, in the same order as `curveIds`. Maps to
    *  `GeomAbs_C0 | GeomAbs_C1 | GeomAbs_C2` at lower time. */
-  continuity: ['C0' | 'C1' | 'C2', 'C0' | 'C1' | 'C2', 'C0' | 'C1' | 'C2', 'C0' | 'C1' | 'C2'];
+  continuity: BoundaryContinuity[];
   /** Sampling density per boundary curve (NbPtsOnCur on
    *  `BRepOffsetAPI_MakeFilling`). Defaults to 15 when absent. */
   sampling?: number;

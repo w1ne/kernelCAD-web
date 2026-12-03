@@ -249,7 +249,7 @@ NURBS curves and surfaces, plus the evaluators for measuring them before they be
 | `surfaceIntersection(a: Shape \| Surface, b: Shape \| Surface) => Promise<Curve3D[]>` | Exact surface–surface or face–face intersection. |
 | `nurbsSurface({ controls, degree, weights?, knots?, periodic? }) => Surface` | Build a NURBS surface from an explicit control net + degree. |
 | `surfaceFromCurves(sections: Sketch[]) => Surface` | Skin a NURBS surface through 2+ closed Sketch cross-sections in declaration order. |
-| `surfaceFromBoundary(curves: [Curve3D, Curve3D, Curve3D, Curve3D], opts?: { continuity?: "C0" \| "C1" \| "C2" \| ("C0" \| "C1" \| "C2")[]; sampling?: number }) => Surface` | Build the shipped filling surface: one NURBS face through 4 boundary curves. |
+| `surfaceFromBoundary(curves: Curve3D[], opts?: { continuity?: "C0" \| "C1" \| "C2" \| ("C0" \| "C1" \| "C2")[]; sampling?: number }) => Surface` | Build the shipped filling surface: one NURBS face through a closed loop of 3 or more boundary curves, with `Add_1` per boundary. |
 | `sew(surfaces: Surface[], opts?: { tolerance?: number; requireClosed?: boolean }) => Shape` | Stitch N surfaces into a shell or closed solid. |
 | `Shape.thicken(t: Editable<number>) => Shape` | Solidify an open shell returned by `sew([...])` or `surface.toShape()`. |
 | `Surface.thicken(t: Editable<number>) => Shape` | Offset both sides of this surface by `t` mm and return the closed solid Shape. |
