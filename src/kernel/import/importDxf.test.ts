@@ -224,7 +224,21 @@ function periodicSquareSpline(weights?: readonly number[]): Array<[number, strin
   ];
 }
 
+const TRIANGULAR_SOLID: Array<[number, number]> = [
+  [10, 4], [20, 1], [11, 8], [21, 1], [12, 8], [22, 4], [13, 8], [23, 4],
+];
+
 describe('importDxfText — entities', () => {
+  it.each<{ fields: Array<[number, number]>; diagnostic: RegExp; label: string }>([
+    { fields: [[33, 5]], diagnostic: /SOLID at line \d+: corner 4 Z 5/, label: 'a raised corner' },
+    { fields: [[39, -2]], diagnostic: /SOLID at line \d+: thickness -2/, label: 'nonzero thickness' },
+    { fields: [[210, 1], [230, 0]], diagnostic: /SOLID at line \d+: extrusion direction/, label: 'a tilted plane' },
+  ])('refuses a SOLID with $label', ({ fields, diagnostic }) => {
+    const e = failure(() => importDxfText(entities([0, 'SOLID'], ...fields, ...TRIANGULAR_SOLID)));
+    expect(e.reason).toBe('unsupported-entity');
+    expect(e.message).toMatch(diagnostic);
+  });
+
   it('skips paper-space entities before interpreting their geometry', () => {
     const result = importDxfText(entities(
       [0, 'INSERT'], [67, 1], [66, 1], [2, 'LAYOUT_TITLE'],
@@ -921,6 +935,16 @@ describe('importDxfText — INSERT block references', () => {
   const theta = 4 * Math.atan(0.5);
   const radius = 5 / Math.sin(theta / 2);
   const BULGE_SEGMENT_AREA = (radius * radius / 2) * (theta - Math.sin(theta));
+
+  it('places a triangular SOLID in a block with three distinct boundary edges', () => {
+    const r = importDxfText(drawing(
+      block('GUSSET', [4, 1], [0, 'SOLID'], ...TRIANGULAR_SOLID),
+      [[0, 'INSERT'], [2, 'GUSSET'], [10, 20], [20, 30], [41, 2]],
+    ));
+    expect(r.regions).toHaveLength(1);
+    expect(r.regions[0]).toMatchObject({ areaMm2: 12, segmentCount: 3 });
+    expect(bounds(r)).toEqual({ xs: [20, 28], ys: [30, 33] });
+  });
 
   it('places block geometry at the insertion point with rotation and uniform scale', () => {
     // (x, y) -> 2 * rot90(x, y) + (100, 50): the 10 x 5 square becomes 10 x 20.

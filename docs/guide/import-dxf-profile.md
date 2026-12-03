@@ -43,6 +43,13 @@ shows import and extrusion from model space. The
 [block replay](../demos/dxf-block-flat-3d-polyline/README.md) shows a
 rotated, scaled mounting plate with two through-bores.
 
+A DXF `SOLID` can describe a filled triangle or quadrilateral. Its corners
+must lie at Z = 0 and its thickness must be zero. KernelCAD imports each
+outline as a closed profile, including SOLIDs inside flat blocks. The
+extrusion direction can be `+Z` or `-Z`. The
+[SOLID mounting-plate replay](../demos/dxf-flat-solid/README.md) shows a
+mirrored trapezoid extruded with two through-bores.
+
 Block definitions and `INSERT` references must also lie at Z = 0. A
 non-zero insertion Z on `INSERT`, a non-zero base-point Z on `BLOCK`, or a
 raised `ARC`, `CIRCLE`, `LWPOLYLINE`, or legacy 2D `POLYLINE` inside a block

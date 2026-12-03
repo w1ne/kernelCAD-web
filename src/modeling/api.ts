@@ -197,6 +197,8 @@ export interface PartsLib {
    * An omitted HATCH spline control-point weight defaults to 1.
    * Straight 3D POLYLINE vertices must lie at Z = 0 in model space or in
    * their block definition. Flat INSERTs place block polylines in world XY.
+   * A triangular or quadrilateral SOLID becomes one profile if its corners
+   * lie in XY and its thickness is zero. Both Z normals are supported.
    * A multi-path HATCH keeps its declared holes, so each filled area is ONE
    * sketch with its inner paths as holes. Partial elliptic arcs with
    * off-axis endpoints are resolved by boundary closure. Ambiguous arcs,

@@ -316,6 +316,8 @@ lib.fromPLY(path: string, opts?: {
 // direction (0, 0, -1) negate object X to obtain world X. Directions off Z fail.
 // Straight 3D POLYLINE vertices must all lie at Z = 0 in model space or in
 // the block definition. A flat INSERT places the block vertices in world XY.
+// Each flat, zero-thickness DXF SOLID is a triangular or quadrilateral
+// profile. The extrusion direction may be +Z or -Z.
 const profiles: Sketch[] = await lib.fromDXF('plate.dxf', { units: 'mm' });
 const [outline, ...holes] = profiles;
 let plate = outline.extrude(3);
