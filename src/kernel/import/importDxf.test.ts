@@ -937,6 +937,38 @@ describe('importDxfText — INSERT block references', () => {
     expect(b.ys[1]).toBeCloseTo(70, 9);
   });
 
+  function placed3dPolyline(flags: number, vertexZ = 0): string {
+    return drawing(
+      block('TRIANGLE', [4, 1],
+        [0, 'POLYLINE'], [70, flags], [230, -1],
+        [0, 'VERTEX'], [70, 32], [10, 4], [20, 1], [30, 0],
+        [0, 'VERTEX'], [70, 32], [10, 8], [20, 1], [30, vertexZ],
+        [0, 'VERTEX'], [70, 32], [10, 8], [20, 4], [30, 0],
+        [0, 'SEQEND'],
+        [0, 'LINE'], [10, 8], [20, 4], [11, 4], [21, 1]),
+      [[0, 'INSERT'], [2, 'TRIANGLE'], [10, 20], [20, 30], [41, 2]],
+    );
+  }
+
+  it('joins a flat open 3D POLYLINE to a LINE in the same block', () => {
+    const r = importDxfText(placed3dPolyline(8));
+    expect(r.regions).toHaveLength(1);
+    expect(r.regions[0].areaMm2).toBeCloseTo(12, 9);
+    expect(bounds(r)).toEqual({ xs: [20, 28], ys: [30, 33] });
+  });
+
+  it('rejects a raised 3D POLYLINE vertex inside a flat block', () => {
+    const e = failure(() => importDxfText(placed3dPolyline(8, 6)));
+    expect(e.reason).toBe('unsupported-entity');
+    expect(e.message).toMatch(/3D POLYLINE VERTEX at line \d+: world Z 6 leaves the XY plane/);
+  });
+
+  it.each([10, 12])('rejects a fitted 3D POLYLINE with flags %i inside a flat block', flags => {
+    const e = failure(() => importDxfText(placed3dPolyline(flags)));
+    expect(e.reason).toBe('unsupported-entity');
+    expect(e.message).toMatch(/POLYLINE at line \d+: 3D polyline profiles must use straight segments/);
+  });
+
   it('keeps a HATCH hole inside its profile when the block is inserted with a non-uniform scale', () => {
     const r = importDxfText(drawing(
       block('GASKET', [0, 0],

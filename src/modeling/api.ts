@@ -195,7 +195,8 @@ export interface PartsLib {
    * planar SPLINE entities with control points and knots. HATCH bulges and
    * arc edges map to exact arcs, elliptic-arc and spline edges to exact NURBS.
    * An omitted HATCH spline control-point weight defaults to 1.
-   * Standalone straight 3D POLYLINE vertices must lie in world XY at Z = 0.
+   * Straight 3D POLYLINE vertices must lie at Z = 0 in model space or in
+   * their block definition. Flat INSERTs place block polylines in world XY.
    * A multi-path HATCH keeps its declared holes, so each filled area is ONE
    * sketch with its inner paths as holes. Partial elliptic arcs with
    * off-axis endpoints are resolved by boundary closure. Ambiguous arcs,

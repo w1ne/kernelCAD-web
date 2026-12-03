@@ -15,8 +15,8 @@
 //   ARC         centre/radius/start+end angle -> exact bulge arc
 //   CIRCLE      -> two exact 180° bulge arcs
 //   LWPOLYLINE  vertices with optional per-vertex BULGE (group code 42)
-//   POLYLINE    a header plus VERTEX children; standalone straight 3D polylines
-//               are supported when their vertices are in world XY
+//   POLYLINE    a header plus VERTEX children; straight 3D polylines use
+//               Z = 0 coordinates in model space or in their block definition
 //   HATCH       closed planar polyline boundary paths; nested paths become holes
 //               and islands per the hatch style (dxfHatch.ts); pattern styling
 //               is ignored
@@ -669,7 +669,7 @@ function objectPolylineVertex(vertex: EntityBlock, scale: number): PolyVertex {
   };
 }
 
-function consumePolyline(blocks: readonly EntityBlock[], i: number, ctx: ReadContext): { closed: ImportSegment[][]; open: ImportSegment[]; nextIndex: number } {
+function consumePolyline(blocks: readonly EntityBlock[], i: number, scale: number): { closed: ImportSegment[][]; open: ImportSegment[]; nextIndex: number } {
   const b = blocks[i];
   const flags = get(b.body, 70);
   const flagVal = flags ? num(flags, 'POLYLINE', 70) : 0;
@@ -680,18 +680,18 @@ function consumePolyline(blocks: readonly EntityBlock[], i: number, ctx: ReadCon
       `POLYLINE at line ${b.line}: flags=${flagVal} marks it as a mesh. Export its planar boundary as a polyline in the source tool.`,
     );
   }
-  if (is3d && (ctx.stack.length > 0 || (flagVal & (2 | 4)) !== 0)) {
+  if (is3d && (flagVal & (2 | 4)) !== 0) {
     throw new DxfParseError(
       'unsupported-entity',
-      `POLYLINE at line ${b.line}: 3D polyline profiles must be standalone straight segments. ` +
-        'Export the planar boundary as a 2D polyline or a standalone straight 3D polyline.',
+      `POLYLINE at line ${b.line}: 3D polyline profiles must use straight segments. ` +
+        'Export the planar boundary as a 2D polyline or a straight 3D polyline.',
     );
   }
   const verts: PolyVertex[] = [];
   const readVertex = is3d ? worldXYPolylineVertex : objectPolylineVertex;
   let j = i + 1;
   for (; j < blocks.length && blocks[j].type === 'VERTEX'; j++) {
-    verts.push(readVertex(blocks[j], ctx.scale));
+    verts.push(readVertex(blocks[j], scale));
   }
   if (blocks[j]?.type === 'SEQEND') j++;
   else if (is3d) {
@@ -749,7 +749,7 @@ function collectEntities(blocks: readonly EntityBlock[], ctx: ReadContext, note:
       continue;
     }
     if (b.type === 'POLYLINE') {
-      const consumed = consumePolyline(blocks, i, ctx);
+      const consumed = consumePolyline(blocks, i, ctx.scale);
       out.closed.push(...consumed.closed);
       out.open.push(...consumed.open);
       i = consumed.nextIndex;

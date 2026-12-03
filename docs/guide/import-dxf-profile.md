@@ -33,13 +33,15 @@ cutout sits off the sketch plane, set its elevation to zero in the source
 drawing before re-exporting. The [slotted plate replay](../demos/dxf-2d-polyline-elevation/README.md)
 shows both diagnostics and the solid made from the corrected profile.
 
-A straight 3D `POLYLINE` in model space can form a profile when every
-vertex is at world Z = 0. The importer keeps the vertex coordinates in
-world XY. Its edges can close a loop on their own or join other model-space
-edges. Raised vertices produce a diagnostic. For meshes or 3D polylines
-inside block definitions, export the boundary as a planar 2D polyline.
+A straight 3D `POLYLINE` can form a profile when every vertex lies at
+Z = 0 in model space or in its block definition. A flat `INSERT` maps
+block vertices into world XY using its base point, rotation, scale, and
+placement. A polyline's edges can close a loop on their own or join other
+edges. Raised vertices, fitted 3D curves, and meshes produce diagnostics.
 The [mounting-plate replay](../demos/dxf-flat-3d-polyline/README.md)
-shows the import and extrusion of a five-sided outline with two bores.
+shows import and extrusion from model space. The
+[block replay](../demos/dxf-block-flat-3d-polyline/README.md) shows a
+rotated, scaled mounting plate with two through-bores.
 
 Block definitions and `INSERT` references must also lie at Z = 0. A
 non-zero insertion Z on `INSERT`, a non-zero base-point Z on `BLOCK`, or a
