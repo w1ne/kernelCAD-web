@@ -1,0 +1,12 @@
+Regression at 9ef4e7c76, before support was added
+
+npx vitest run src/modeling/parts/fromVectorFormats.test.ts -t 'flat 3D polyline mounting plate from a rotated, scaled block'
+KernelError: lib.fromDXF: examples/interoperability/dxf-block-flat-3d-polyline/mounting-plate.dxf — POLYLINE at line 35: 3D polyline profiles must be standalone straight segments. Export the planar boundary as a 2D polyline or a standalone straight 3D polyline.
+ Test Files  1 failed (1)
+      Tests  1 failed | 47 skipped (48)
+
+Focused suite with support at 0ced80bdc
+
+npx vitest run src/kernel/import/importDxf.test.ts src/kernel/import/dxfBinary.test.ts src/modeling/parts/fromVectorFormats.test.ts tests/integration/modeling/rib.test.ts --reporter=dot
+ Test Files  4 passed (4)
+      Tests  163 passed (163)
