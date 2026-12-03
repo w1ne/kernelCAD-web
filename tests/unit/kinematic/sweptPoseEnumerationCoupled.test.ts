@@ -61,9 +61,9 @@ describe('enumeratePoses range boundaries', () => {
     );
   });
 
-  it('uses explicit pose samples independently of range options', () => {
+  it('uses explicit pose samples independently of joint and range options', () => {
     const samples = [{ input: 2 }, { input: 0 }];
-    const { poses } = enumeratePoses(gearPair(), { samples, range: [2, 0, 1] });
+    const { poses } = enumeratePoses(gearPair(), { samples, joint: 'missing', range: [2, 0, 1] });
     expect(poses).toEqual(samples);
   });
 });
