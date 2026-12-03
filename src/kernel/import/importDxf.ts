@@ -17,6 +17,7 @@
 //   LWPOLYLINE  vertices with optional per-vertex BULGE (group code 42)
 //   POLYLINE    a header plus VERTEX children; straight 3D polylines use
 //               Z = 0 coordinates in model space or in their block definition
+//   SOLID       a flat, zero-thickness triangular or quadrilateral profile
 //   HATCH       closed planar polyline boundary paths; nested paths become holes
 //               and islands per the hatch style (dxfHatch.ts); pattern styling
 //               is ignored
@@ -30,7 +31,7 @@
 //               placed by an exact affine map (dxfInsert.ts); arcs under a
 //               non-uniform scale become exact rational elliptical arcs
 //
-// ARC, CIRCLE, LWPOLYLINE, 2D POLYLINE and HATCH coordinates are in the
+// ARC, CIRCLE, LWPOLYLINE, 2D POLYLINE, SOLID and HATCH coordinates are in the
 // Object Coordinate System of their extrusion direction: -Z is mirrored into
 // world X, and a direction off the Z axis is refused (dxfOcs.ts).
 //
@@ -41,7 +42,7 @@
 //
 // WHAT WE REFUSE, AND WHY IT IS A REFUSAL
 // ---------------------------------------
-// Non-XY ELLIPSE, external-reference blocks, 3DFACE, SOLID and anything
+// Non-XY entities, external-reference blocks, 3DFACE and anything
 // unrecognised are refused: each carries profile geometry, so skipping it
 // would hand back a profile missing a piece with no indication. HATCH is
 // accepted with planar closed polyline paths and edge paths of line,
@@ -602,6 +603,31 @@ function planarPolylineSign(b: EntityBlock): 1 | -1 {
   return ocsSign(b.body, b.type, b.line);
 }
 
+function solidSegments(b: EntityBlock, scale: number): ImportSegment[] {
+  const thicknessPair = get(b.body, 39);
+  const thickness = thicknessPair ? num(thicknessPair, b.type, 39) : 0;
+  if (thickness !== 0) {
+    throw new DxfParseError(
+      'unsupported-entity',
+      `SOLID at line ${b.line}: thickness ${thickness} puts geometry outside the XY plane. ` +
+        'Set thickness to zero in the source tool.',
+    );
+  }
+  const sign = ocsSign(b.body, b.type, b.line);
+  // DXF stores the last two corners in reverse perimeter order.
+  const vertices = [0, 1, 3, 2].map(index => {
+    validateOcsElevation(b, 30 + index, `corner ${index + 1} Z`);
+    const coordinate = (code: number) => num(require(b.body, code, b.type, b.line), b.type, code) * scale;
+    return { x: coordinate(10 + index), y: coordinate(20 + index), bulge: 0 };
+  });
+  // A triangle repeats the third corner as its fourth corner in the file.
+  if (vertices[2].x === vertices[3].x && vertices[2].y === vertices[3].y) vertices.pop();
+  if (new Set(vertices.map(({ x, y }) => `${x},${y}`)).size !== vertices.length) {
+    throw new DxfParseError('malformed-entity', `SOLID at line ${b.line}: the outline repeats a corner.`);
+  }
+  return mirrorSegments(polylineSegments(vertices, true, b.type, b.line), sign);
+}
+
 /**
  * Parse DXF text into closed regions.
  *
@@ -627,6 +653,8 @@ function segmentsForSimpleEntity(
       return { closed: [mirrorSegments(circleSegments(b.body, b.line, scale), ocsSign(b.body, b.type, b.line))], open: [] };
     case 'ELLIPSE':
       return ellipseSegments(b, scale);
+    case 'SOLID':
+      return { closed: [solidSegments(b, scale)], open: [] };
     case 'HATCH':
       return hatchSegments(b, scale);
     case 'LWPOLYLINE': {
@@ -714,8 +742,8 @@ function throwUnsupportedEntity(b: EntityBlock): never {
     default:
       throw new DxfParseError(
         'unsupported-entity',
-    `${b.type} at line ${b.line}: unsupported DXF entity. kernelCAD reads LINE, ARC, CIRCLE, planar ELLIPSE, ` +
-          'LWPOLYLINE, POLYLINE, INSERT, closed polyline HATCH boundaries, and clamped continuous planar SPLINE for 2D profiles; anything else is refused rather than dropped, ' +
+      `${b.type} at line ${b.line}: unsupported DXF entity. kernelCAD reads LINE, ARC, CIRCLE, planar ELLIPSE, ` +
+      'LWPOLYLINE, POLYLINE, planar SOLID, INSERT, closed HATCH boundaries, and continuous planar SPLINE for 2D profiles; anything else is refused rather than dropped, ' +
           'because a dropped entity leaves a hole in the profile with no indication.',
       );
   }
