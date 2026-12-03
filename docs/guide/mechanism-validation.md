@@ -80,7 +80,9 @@ This walk is not the physics pose sweep. A physics sample starts each mate it do
 
 `kinematic.checkSweptCollision(arm, { joint, range })` samples one joint's declared travel and refines measured changes between clear and overlapping poses. Each overlap row in `result.walks[]` includes the measured worst volume and pose, its overlap stretches, and their remaining bisection widths. The volume cutoff and sample step are included in the same report. A short overlap with no state change at a sampled pose can still be missed; a pose listed in `unknown` was not measured and is never clear.
 
-The range `[lower, upper, step]` includes both limits. For example, `[0, 25, 15]` requests coarse positions at 0°, 15° and 25° for a revolute joint. The final interval may be shorter than the requested step, and refinement uses that interval's actual width. The [hinge stop replay](../demos/swept-inclusive-stop-1680/README.md) shows a collision at the upper limit.
+The range `[start, end, step]` includes both limits. For example, `[0, 25, 15]` requests coarse positions at 0°, 15° and 25° for a revolute joint. The final interval may be shorter than the requested step, and refinement uses that interval's actual width. The [hinge stop replay](../demos/swept-inclusive-stop-1680/README.md) shows a collision at the upper limit.
+
+Use three finite numbers in degrees or millimetres and a nonzero step directed toward the end. For example, `[25, 0, -15]` checks 25°, 10° and 0° in that order. Equal bounds check one pose. A malformed range returns `feature.invalid-args` through `verify({ check: 'swept-collision' })`. The [range validation replay](../demos/swept-range-input-1680/README.md) shows the error and the corrected sweep on the same hinge.
 
 Each refinement probe checks every pair at that pose. A clear measurement can split a pair's overlap into separate stretches anywhere in a coarse step. The [slider stop replay](../demos/swept-measured-clear-gap-1680/README.md) shows two rail overlaps separated by a measured clear pose, with the remaining bracket width at each end.
 

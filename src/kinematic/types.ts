@@ -102,8 +102,9 @@ export interface SweptCollisionOpts {
    *  string only; the type position is widened in a follow-up slice once
    *  the Query DSL ships — see workstream notes.) */
   readonly joint?: string;
-  /** Inclusive [lo, hi, step] in joint-native units (deg or mm).
-   *  The final sample is hi even when the last interval is shorter than step. */
+  /** Inclusive [start, end, step] in joint-native units (deg or mm).
+   *  Values must be finite and the nonzero step must run toward end.
+   *  The final sample is end even when the last interval is shorter than the step. */
   readonly range?: readonly [number, number, number];
   /** Explicit pose enumeration that overrides joint/range. */
   readonly samples?: ReadonlyArray<NumericPoses>;

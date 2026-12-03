@@ -42,8 +42,28 @@ describe('enumeratePoses range boundaries', () => {
     { range: [0, 0.3, 0.1] as const, expected: [0, 0.1, 0.2, 0.3] },
     { range: [2, 2.5, 1] as const, expected: [2, 2.5] },
     { range: [2, 2, 1] as const, expected: [2] },
+    { range: [2.5, 0, -1] as const, expected: [2.5, 1.5, 0.5, 0] },
+    { range: [2, 2, -1] as const, expected: [2] },
   ])('checks both limits exactly once for $range', ({ range, expected }) => {
     const { poses } = enumeratePoses(gearPair(), { joint: 'input', range });
     expect(poses.map((pose) => pose.input)).toEqual(expected);
+  });
+
+  it.each([
+    { range: [2, 0, 1] as const },
+    { range: [0, 2, -1] as const },
+    { range: [0, 2, 0] as const },
+    { range: [0, Infinity, 1] as const },
+    { range: [0, 2, NaN] as const },
+  ])('rejects invalid bounds or step in $range', ({ range }) => {
+    expect(() => enumeratePoses(gearPair(), { joint: 'input', range })).toThrow(
+      expect.objectContaining({ code: 'feature.invalid-args' }),
+    );
+  });
+
+  it('uses explicit pose samples independently of range options', () => {
+    const samples = [{ input: 2 }, { input: 0 }];
+    const { poses } = enumeratePoses(gearPair(), { samples, range: [2, 0, 1] });
+    expect(poses).toEqual(samples);
   });
 });

@@ -1292,7 +1292,7 @@
           },
           "minItems": 3,
           "maxItems": 3,
-          "description": "check:'swept-collision' — [lower, upper, step] in joint-native units."
+          "description": "check:'swept-collision' — inclusive [start, end, step] in degrees or mm. Use finite values and a nonzero step toward end."
         },
         "collision_tolerance_mm3": {
           "type": "number",
