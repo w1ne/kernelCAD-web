@@ -13,6 +13,12 @@ drawing that contains geometry only in a sheet layout. The
 [mounting-plate replay](../demos/dxf-model-space/README.md) shows a mixed
 drawing imported and extruded into a single part.
 
+For `LINE` contours, both endpoints must lie in world XY at Z = 0. If an
+endpoint is off the plane, the importer reports the entity and its source
+location. Correct the elevation in the original drawing before re-exporting.
+The [LINE elevation replay](../demos/dxf-line-elevation/README.md) shows the
+diagnostic and the resulting solid after the endpoint is corrected.
+
 The importer returns `Sketch[]`, ordered by enclosed area. A drawing does not
 tell us whether an inner loop is a hole or a separate part, so the script
 chooses how to use each profile:

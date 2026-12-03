@@ -11,7 +11,7 @@
 //
 // WHAT WE READ
 // ------------
-//   LINE        straight segment
+//   LINE        straight segment with both endpoints in world XY
 //   ARC         centre/radius/start+end angle -> exact bulge arc
 //   CIRCLE      -> two exact 180° bulge arcs
 //   LWPOLYLINE  vertices with optional per-vertex BULGE (group code 42)
@@ -253,15 +253,22 @@ function modelSpaceEntities(blocks: readonly EntityBlock[]) {
 }
 
 function isPaperSpaceEntity(b: EntityBlock): boolean {
+  return Number(entityPair(b.body, 67)?.value) === 1;
+}
+
+/** Group 102 wraps application data whose codes can overlap entity fields. */
+function entityPair(body: readonly Pair[], code: number): Pair | undefined {
   let applicationDepth = 0;
-  for (const pair of b.body) {
-    if (pair.code === 67 && applicationDepth === 0) return Number(pair.value) === 1;
-    if (pair.code !== 102) continue;
+  for (const pair of body) {
+    if (pair.code !== 102) {
+      if (pair.code === code && applicationDepth === 0) return pair;
+      continue;
+    }
     const marker = pair.value.trim();
     if (marker.startsWith('{')) applicationDepth++;
     else if (marker === '}' && applicationDepth > 0) applicationDepth--;
   }
-  return false;
+  return undefined;
 }
 
 interface SplineDefinition {
@@ -571,6 +578,24 @@ function lwpolylineVertices(body: readonly Pair[], line: number, s: number): Pol
   return verts;
 }
 
+function lineSegment(b: EntityBlock, scale: number): ImportSegment {
+  const start = entityPair(b.body, 30);
+  const end = entityPair(b.body, 31);
+  const startZ = start ? num(start, 'LINE', 30) : 0;
+  const endZ = end ? num(end, 'LINE', 31) : 0;
+  if (Math.max(Math.abs(startZ), Math.abs(endZ)) > 1e-9) {
+    throw new DxfParseError(
+      'unsupported-entity',
+      `LINE at line ${b.line}: start/end Z values (${startZ}, ${endZ}) leave the XY plane. ` +
+        'Flatten the profile to Z=0 in the source tool.',
+    );
+  }
+  const x0 = num(require(b.body, 10, 'LINE', b.line), 'LINE', 10) * scale;
+  const y0 = num(require(b.body, 20, 'LINE', b.line), 'LINE', 20) * scale;
+  const x1 = num(require(b.body, 11, 'LINE', b.line), 'LINE', 11) * scale;
+  const y1 = num(require(b.body, 21, 'LINE', b.line), 'LINE', 21) * scale;
+  return { x0, y0, x1, y1, source: `LINE (line ${b.line})` };
+}
 
 /**
  * Parse DXF text into closed regions.
@@ -588,13 +613,8 @@ function segmentsForSimpleEntity(
   switch (b.type) {
     case 'SPLINE':
       return splineSegments(b, scale, tolerance);
-    case 'LINE': {
-      const x0 = num(require(b.body, 10, 'LINE', b.line), 'LINE', 10) * scale;
-      const y0 = num(require(b.body, 20, 'LINE', b.line), 'LINE', 20) * scale;
-      const x1 = num(require(b.body, 11, 'LINE', b.line), 'LINE', 11) * scale;
-      const y1 = num(require(b.body, 21, 'LINE', b.line), 'LINE', 21) * scale;
-      return { closed: [], open: [{ x0, y0, x1, y1, source: `LINE (line ${b.line})` }] };
-    }
+    case 'LINE':
+      return { closed: [], open: [lineSegment(b, scale)] };
     case 'ARC':
       return { closed: [], open: mirrorSegments(arcSegments(b.body, b.line, scale), ocsSign(b.body, b.type, b.line)) };
     case 'CIRCLE':
