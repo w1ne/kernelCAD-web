@@ -598,13 +598,13 @@ function lineSegment(b: EntityBlock, scale: number): ImportSegment {
   return { x0, y0, x1, y1, source: `LINE (line ${b.line})` };
 }
 
-function validateCircularElevation(b: EntityBlock): void {
-  const center = entityPair(b.body, 30);
-  const z = center ? num(center, b.type, 30) : 0;
+function validateOcsElevation(b: EntityBlock, code: number, field: string): void {
+  const pair = entityPair(b.body, code);
+  const z = pair ? num(pair, b.type, code) : 0;
   if (Math.abs(z) > 1e-9) {
     throw new DxfParseError(
       'unsupported-entity',
-      `${b.type} at line ${b.line}: center Z ${z} in object coordinates puts the curve outside the XY plane. ` +
+      `${b.type} at line ${b.line}: ${field} ${z} in object coordinates puts the curve outside the XY plane. ` +
         'Flatten the profile to Z=0 in the source tool.',
     );
   }
@@ -698,6 +698,7 @@ function consumePolyline(blocks: readonly EntityBlock[], i: number, ctx: ReadCon
         'Export the planar boundary as a 2D polyline or a standalone straight 3D polyline.',
     );
   }
+  if (!is3d && ctx.stack.length === 0) validateOcsElevation(b, 30, 'elevation');
   const verts: PolyVertex[] = [];
   const readVertex = is3d ? worldXYPolylineVertex : objectPolylineVertex;
   let j = i + 1;
@@ -752,9 +753,12 @@ function collectEntities(blocks: readonly EntityBlock[], ctx: ReadContext, note:
   const out: Collected = { closed: [], open: [], faces: [], ignoredEntities: [] };
   for (let i = 0; i < blocks.length; i++) {
     const b = blocks[i];
-    // Inside a block, center Z is local to the definition. Only standalone
+    // Inside a block, OCS elevation is local to the definition. Only standalone
     // entities have a world-XY constraint that can be checked here.
-    if (ctx.stack.length === 0 && (b.type === 'ARC' || b.type === 'CIRCLE')) validateCircularElevation(b);
+    if (ctx.stack.length === 0) {
+      if (b.type === 'ARC' || b.type === 'CIRCLE') validateOcsElevation(b, 30, 'center Z');
+      if (b.type === 'LWPOLYLINE') validateOcsElevation(b, 38, 'elevation');
+    }
     const simple = segmentsForSimpleEntity(b, ctx.scale, ctx.tolerance);
     if (simple) {
       out.closed.push(...simple.closed);
