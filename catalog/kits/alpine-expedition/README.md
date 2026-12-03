@@ -73,3 +73,5 @@ for the original source workflow and the [quality promotion handoff](../../../ar
 for refreshed materials, presets, silhouettes, previews, local checks and the
 inspected MP4. Local checks do not establish deployed behavior or physical
 acceptance.
+
+The snow-wall shovel uses an angled shaft that overlaps its blade and grip. Its scene-prop connectivity is checked at scale 0.75, 1 and 1.25, including both material presets. This does not establish strength or manufacturing readiness.
