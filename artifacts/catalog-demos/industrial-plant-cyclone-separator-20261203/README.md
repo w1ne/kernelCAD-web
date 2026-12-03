@@ -4,6 +4,8 @@ The [original preview](before.png) shows a capped round nozzle. From [above](bef
 
 The [12-second MP4](demo.mp4) replays local GLB exports from the original and corrected catalog source. It shows the two models from the inlet side, compares their plan views, then applies the `weathered` preset and changes scale to 0.80. The last comparison uses fixed framing. The [capture source](capture.ts) pins the original revision and records the camera and H.264 settings (1,024 × 512 at 24 fps).
 
+The [native inspection bundle](native/manifest.json) records four orthographic views. The [left view](native/channels/rgb/left.png) shows the rectangular opening and the [top view](native/channels/rgb/top.png) shows its offset. The [native interference check](native/interference.json) found zero penetrations at the default scale.
+
 ## Five-preview audit
 
 Reviewed the checked-in color previews at `dff1e9550af446f489302f98d0e370177dcf4b3d`. Searches found no open issue or PR targeting these five assets.
@@ -30,4 +32,6 @@ npx tsx scripts/rebuildCatalogEntries.ts industrial-plant/cyclone-separator
 npx tsx scripts/checkChangedCatalogPreviews.ts --base dff1e9550
 npx tsx scripts/buildCatalogPages.ts /tmp/kernelcad-cyclone-catalog-pages
 node dist/cli/index.js interference --json catalog/kits/industrial-plant/cyclone-separator.kcad.ts
+node dist/cli/index.js render inspect catalog/kits/industrial-plant/cyclone-separator.kcad.ts /tmp/kernelcad-cyclone-native \
+  --width 512 --height 512 --views front,left,top,iso --no-watermark --screenshot-timeout 12000
 ```
