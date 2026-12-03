@@ -342,8 +342,7 @@ function bindResolvedLoads(
       return undefined;
     }
     const moment = l.momentNmm ?? [0, 0, 0];
-    const hasMoment = Math.hypot(moment[0], moment[1], moment[2]) > 1e-12;
-    const nodalForces = l.pointMm === undefined || !hasMoment
+    const nodalForces = l.pointMm === undefined
       ? undefined
       : equivalentRemoteLoad(
           bind.nodes.map((id) => ({ id, at: meshed.mesh.nodes.get(id)! })),
@@ -351,7 +350,7 @@ function bindResolvedLoads(
           l.force,
           moment,
         );
-    if (l.pointMm !== undefined && hasMoment && nodalForces === undefined) {
+    if (l.pointMm !== undefined && nodalForces === undefined) {
       diagnostics.push(
         diag(
           'fea.study.load-unresolved',
