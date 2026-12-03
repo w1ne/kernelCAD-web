@@ -858,6 +858,37 @@ describe('importDxfText — entities', () => {
     expect(r.regions).toHaveLength(1);
     expect(r.regions[0].areaMm2).toBeCloseTo(12, 9);
   });
+
+  it('joins a flat open 3D POLYLINE to a LINE in world coordinates', () => {
+    const r = importDxfText(entities(
+      [0, 'POLYLINE'], [70, 8], [230, -1],
+      [0, 'VERTEX'], [70, 32], [10, 4], [20, 1], [30, 0],
+      [0, 'VERTEX'], [70, 32], [10, 8], [20, 1], [30, 0],
+      [0, 'VERTEX'], [70, 32], [10, 8], [20, 4], [30, 0],
+      [0, 'SEQEND'],
+      [0, 'LINE'], [10, 8], [20, 4], [11, 4], [21, 1],
+    ));
+    expect(r.regions).toHaveLength(1);
+    expect(r.regions[0].areaMm2).toBeCloseTo(6, 9);
+  });
+
+  it('rejects a 3D POLYLINE with a raised vertex even when its XY contour closes', () => {
+    const e = failure(() => importDxfText(entities(
+      [0, 'POLYLINE'], [70, 9],
+      [0, 'VERTEX'], [70, 32], [10, 0], [20, 0], [30, 0],
+      [0, 'VERTEX'], [70, 32], [10, 4], [20, 0], [102, '{APP'], [30, 0], [102, '}'], [30, 6],
+      [0, 'VERTEX'], [70, 32], [10, 4], [20, 3], [30, 0],
+      [0, 'SEQEND'],
+    )));
+    expect(e.reason).toBe('unsupported-entity');
+    expect(e.message).toMatch(/3D POLYLINE VERTEX at line \d+: world Z 6 leaves the XY plane/);
+  });
+
+  it.each([17, 64])('keeps mesh POLYLINE flags %i out of sketch import', flags => {
+    const e = failure(() => importDxfText(entities([0, 'POLYLINE'], [70, flags], [0, 'SEQEND'])));
+    expect(e.reason).toBe('unsupported-entity');
+    expect(e.message).toContain(`flags=${flags} marks it as a mesh`);
+  });
 });
 
 describe('importDxfText — INSERT block references', () => {

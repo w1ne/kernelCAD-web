@@ -232,6 +232,33 @@ async function lower(session: CaptureSession, id: string): Promise<OcctBackend> 
 }
 
 describe('lib.fromDXF — round trip to a solid', () => {
+  it('extrudes a world-XY 3D polyline mounting plate with two through-bores', async () => {
+    const session = new CaptureSession();
+    const api = createModelingApi({ session, scriptDir: process.cwd() });
+    const [outline, ...bores] = await api.lib.fromDXF(
+      'examples/interoperability/dxf-flat-3d-polyline/mounting-plate.dxf',
+    );
+    expect(bores).toHaveLength(2);
+    const solid = outline.extrude(4).subtract(bores[0].extrude(4)).subtract(bores[1].extrude(4));
+    const backend = await lower(session, solid.id);
+    const shape = backend.getReplicadShape();
+
+    expect(isValidShape(getOC(), shape.wrapped)).toBe(true);
+    expect(backend.solidComponents()).toHaveLength(1);
+    const caps = shape.faces.filter(face => face.geomType === 'PLANE' && Math.abs(face.normalAt().z) > 0.99);
+    expect(caps).toHaveLength(2);
+    for (const cap of caps) {
+      expect(cap.clone().outerWire().edges).toHaveLength(5);
+      const perimeters = cap.innerWires().map(wire => wire.edges.reduce((sum, edge) => sum + edge.length, 0));
+      expect(perimeters.sort((a, b) => a - b)).toEqual([expect.closeTo(6 * Math.PI, 5), expect.closeTo(8 * Math.PI, 5)]);
+    }
+    expect(backend.volume()).toBeCloseTo((52 * 33 - 17 * 14 / 2 - 25 * Math.PI) * 4, 5);
+    expect(backend.boundingBox()).toMatchObject({
+      min: [expect.closeTo(12, 6), expect.closeTo(7, 6), expect.closeTo(0, 6)],
+      max: [expect.closeTo(64, 6), expect.closeTo(40, 6), expect.closeTo(4, 6)],
+    });
+  });
+
   it('extrudes an XY circular-contour plate with a round end and two through-bores', async () => {
     const session = new CaptureSession();
     const api = createModelingApi({ session, scriptDir: process.cwd() });
