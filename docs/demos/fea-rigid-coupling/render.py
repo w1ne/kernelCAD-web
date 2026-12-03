@@ -68,8 +68,8 @@ for i,name in enumerate(['distributed','rigid']):
     label='Distributed wrench' if name=='distributed' else 'Ideal rigid interface'
     fig.text(.08+.49*i,.805,label,fontsize=20,weight='bold')
     maximum=proof['cases'][name]['summary']['maxDisplacementMm']
-    fig.text(.08+.49*i,.22,f'Maximum structural displacement: {maximum:.6f} mm',fontsize=15)
-cax=fig.add_axes([.28,.145,.44,.025]);fig.colorbar(plt.cm.ScalarMappable(norm=norm,cmap='viridis'),cax=cax,orientation='horizontal',label='Displacement magnitude (mm)')
+    fig.text(.08+.49*i,.245,f'Maximum structural displacement: {maximum:.6f} mm',fontsize=15)
+cax=fig.add_axes([.28,.185,.44,.025]);fig.colorbar(plt.cm.ScalarMappable(norm=norm,cmap='viridis'),cax=cax,orientation='horizontal',label='Displacement magnitude (mm)')
 fig.text(.04,.09,'Deformation magnified 20×. Stress remains mesh-limited; neither boundary is a measured physical interface.',fontsize=13)
 fig.savefig(out/'02_result.png');plt.close(fig)
 
