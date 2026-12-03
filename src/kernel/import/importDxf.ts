@@ -670,6 +670,16 @@ function worldXYPolylineVertex(vertex: EntityBlock, scale: number): PolyVertex {
   return { x: coordinate(10) * scale, y: coordinate(20) * scale, bulge: 0 };
 }
 
+function objectPolylineVertex(vertex: EntityBlock, scale: number): PolyVertex {
+  const { body, line } = vertex;
+  const bulge = get(body, 42);
+  return {
+    x: num(require(body, 10, 'VERTEX', line), 'VERTEX', 10) * scale,
+    y: num(require(body, 20, 'VERTEX', line), 'VERTEX', 20) * scale,
+    bulge: bulge ? num(bulge, 'VERTEX', 42) : 0,
+  };
+}
+
 function consumePolyline(blocks: readonly EntityBlock[], i: number, ctx: ReadContext): { closed: ImportSegment[][]; open: ImportSegment[]; nextIndex: number } {
   const b = blocks[i];
   const flags = entityPair(b.body, 70);
@@ -689,20 +699,10 @@ function consumePolyline(blocks: readonly EntityBlock[], i: number, ctx: ReadCon
     );
   }
   const verts: PolyVertex[] = [];
+  const readVertex = is3d ? worldXYPolylineVertex : objectPolylineVertex;
   let j = i + 1;
   for (; j < blocks.length && blocks[j].type === 'VERTEX'; j++) {
-    const vertex = blocks[j];
-    if (is3d) {
-      verts.push(worldXYPolylineVertex(vertex, ctx.scale));
-      continue;
-    }
-    const vb = vertex.body;
-    const bulge = get(vb, 42);
-    verts.push({
-      x: num(require(vb, 10, 'VERTEX', vertex.line), 'VERTEX', 10) * ctx.scale,
-      y: num(require(vb, 20, 'VERTEX', vertex.line), 'VERTEX', 20) * ctx.scale,
-      bulge: bulge ? num(bulge, 'VERTEX', 42) : 0,
-    });
+    verts.push(readVertex(blocks[j], ctx.scale));
   }
   if (blocks[j]?.type === 'SEQEND') j++;
   else if (is3d) {
