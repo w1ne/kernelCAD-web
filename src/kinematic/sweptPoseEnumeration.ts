@@ -107,9 +107,9 @@ export function enumeratePoses(
         `enumeratePoses: unknown joint '${jointName}' — not a revolute/prismatic joint or articulated mate on the supplied assembly.`,
       );
     }
-    const [lo, hi, step] = range ?? defaultRange(joint);
-    if (isSparse(joint.kind, [lo, hi, step])) sparseJoints.push(jointName);
-    walks.push(sampleJointRange(jointName, lo, hi, step));
+    const [start, end, step] = range ?? defaultRange(joint);
+    if (isSparse(joint.kind, [start, end, step])) sparseJoints.push(jointName);
+    walks.push(sampleJointRange(jointName, start, end, step));
   }
 
   return { poses: walks.flat(), sparseJoints, walks };
@@ -118,27 +118,31 @@ export function enumeratePoses(
 function validateRange(range: unknown): void {
   if (range === undefined) return;
   if (Array.isArray(range) && range.length === 3) {
-    const [lower, upper, step] = range;
-    if ([lower, upper, step].every(Number.isFinite) && lower <= upper && step > 0) return;
+    const [start, end, step] = range;
+    if (
+      [start, end, step].every(Number.isFinite) &&
+      step !== 0 &&
+      (start === end || (end > start) === (step > 0))
+    ) return;
   }
   invalidArgs({
     api: 'kinematic.checkSweptCollision(arm, opts)',
     path: 'opts.range',
     got: range,
-    requires: 'three finite numbers [lower, upper, step] with lower <= upper and step > 0',
+    requires: 'three finite numbers [start, end, step] with a nonzero step toward end',
     unit: 'deg or mm',
     example: 'await kinematic.checkSweptCollision(arm, { range: [0, 25, 5] })',
   });
 }
 
-function sampleJointRange(jointName: string, lo: number, hi: number, step: number): NumericPoses[] {
-  const intervals = (hi - lo) / step;
+function sampleJointRange(jointName: string, start: number, end: number, step: number): NumericPoses[] {
+  const intervals = (end - start) / step;
   const count = Math.floor(intervals) + 1;
-  const walk = Array.from({ length: count }, (_, i) => ({ [jointName]: lo + i * step }));
-  if (hi > lo) {
+  const walk = Array.from({ length: count }, (_, i) => ({ [jointName]: start + i * step }));
+  if (end !== start) {
     const last = walk.length - 1;
-    const endpoint = { [jointName]: hi };
-    // Use the exact upper limit even when rounding put a grid sample
+    const endpoint = { [jointName]: end };
+    // Use the exact end pose even when rounding put a grid sample
     // just short of it. Otherwise measure the shorter final interval.
     if (last > 0 && intervals - last <= Number.EPSILON * intervals) walk[last] = endpoint;
     else walk.push(endpoint);
@@ -149,15 +153,15 @@ function sampleJointRange(jointName: string, lo: number, hi: number, step: numbe
 /**
  * Sparse-density predicate. Per D3 the safe floor for the swept walk is
  * 36 samples for a revolute joint and 25 for a prismatic. Sample count is
- * `(hi - lo) / step` — endpoint inclusivity adds one but the floor check
+ * `(end - start) / step` — endpoint inclusivity adds one but the floor check
  * compares against the bare ratio per spec.
  */
 export function isSparse(
   kind: 'revolute' | 'prismatic',
   range: readonly [number, number, number],
 ): boolean {
-  const [lo, hi, step] = range;
-  const samples = (hi - lo) / step;
+  const [start, end, step] = range;
+  const samples = (end - start) / step;
   const floor = kind === 'revolute' ? REVOLUTE_SAFE_FLOOR : PRISMATIC_SAFE_FLOOR;
   return samples < floor;
 }

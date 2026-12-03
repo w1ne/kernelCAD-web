@@ -22,7 +22,7 @@ describe('verify swept-collision range input', () => {
       ok: false,
       source: 'local',
       errorCode: 'feature.invalid-args',
-      error: expect.stringContaining('[lower, upper, step]'),
+      error: expect.stringContaining('[start, end, step]'),
     });
   });
 
@@ -35,6 +35,19 @@ describe('verify swept-collision range input', () => {
         pose: { swing: 25 },
         contacts: [{ partA: 'bar', partB: 'pin', volumeMm3: expect.closeTo(6, 6) }],
       }],
+    });
+  });
+
+  it('walks an explicit descending range through its final pose', async () => {
+    const result = await callMcpTool('verify', { ...request, range: [25, 0, -15] });
+    expect(result).toMatchObject({
+      ok: false,
+      posesSampled: 3,
+      collidingPoses: [{
+        pose: { swing: 25 },
+        contacts: [{ partA: 'bar', partB: 'pin', volumeMm3: expect.closeTo(6, 6) }],
+      }],
+      walks: [{ from: 25, to: 0, step: -15 }],
     });
   });
 });

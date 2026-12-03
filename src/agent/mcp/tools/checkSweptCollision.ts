@@ -23,7 +23,7 @@ export interface CheckSweptCollisionInput extends EvaluateInput {
   assembly?: string;
   /** Joint name to sweep; omit to sweep every declared joint. */
   joint?: string;
-  /** Inclusive [lower, upper, step] in joint-native units (deg or mm). */
+  /** Inclusive [start, end, step] in joint-native units (deg or mm). */
   range?: [number, number, number];
   /** BREP boolean-intersection tolerance for pair contact (mm^3). */
   collision_tolerance_mm3?: number;

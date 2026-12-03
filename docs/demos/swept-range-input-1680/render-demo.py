@@ -47,7 +47,7 @@ old_ok = str(old_result['ok']).lower()
 before = frame('Baseline · local MCP replay', old, f'ok: {old_ok}',
                f'{old_result["posesSampled"]} poses checked', 'Hinge stop fixture')
 refusal = frame('With range validation · local MCP replay', rejected, rejected['result']['errorCode'],
-                'Use lower ≤ upper and a positive step.', 'The range was rejected before pose enumeration.')
+                'Use a nonzero step toward the end pose.', 'The range was rejected before pose enumeration.')
 pair = f'{contact["partA"]} / {contact["partB"]}'
 after = frame('Corrected input · local MCP replay', corrected, f'Collision at {hit["pose"]["swing"]}°',
               f'{pair} · {contact["volumeMm3"]:g} mm³ measured overlap',

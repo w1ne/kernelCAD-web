@@ -31,6 +31,7 @@ try {
   const zeroStep = await verify([0, 25, 0]);
   const corrected = await verify([0, 25, 15]);
   const fixedPose = await verify([25, 25, 15]);
+  const descending = baseline ? undefined : await verify([25, 0, -15]);
 
   if (baseline) {
     assert.ok(reversed.result?.ok && reversed.result.posesSampled === 0);
@@ -48,6 +49,14 @@ try {
     const contact = hit?.contacts.find(({ partA, partB }) => partA === 'bar' && partB === 'pin');
     assert.ok(contact?.volumeMm3 !== undefined && Math.abs(contact.volumeMm3 - 6) < 1e-6);
   }
+  if (descending) {
+    const { result } = descending;
+    assert.ok(result && 'posesSampled' in result && !result.ok);
+    assert.ok(fixedPose.result && 'collidingPoses' in fixedPose.result);
+    assert.equal(result.posesSampled, 3);
+    assert.equal(result.walks?.[0]?.to, 0);
+    assert.deepEqual(result.collidingPoses, fixedPose.result.collidingPoses);
+  }
 
   const hash = async (path: string) => createHash('sha256').update(await readFile(path)).digest('hex');
   const evidence = {
@@ -64,6 +73,7 @@ try {
     zeroStep,
     corrected,
     fixedPose,
+    descending,
   };
   const filename = baseline ? 'baseline.json' : 'verification.json';
   await writeFile(new URL(filename, import.meta.url), `${JSON.stringify(evidence, null, 2)}\n`);

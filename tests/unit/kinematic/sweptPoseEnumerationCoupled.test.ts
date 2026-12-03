@@ -42,6 +42,8 @@ describe('enumeratePoses range boundaries', () => {
     { range: [0, 0.3, 0.1] as const, expected: [0, 0.1, 0.2, 0.3] },
     { range: [2, 2.5, 1] as const, expected: [2, 2.5] },
     { range: [2, 2, 1] as const, expected: [2] },
+    { range: [2.5, 0, -1] as const, expected: [2.5, 1.5, 0.5, 0] },
+    { range: [2, 2, -1] as const, expected: [2] },
   ])('checks both limits exactly once for $range', ({ range, expected }) => {
     const { poses } = enumeratePoses(gearPair(), { joint: 'input', range });
     expect(poses.map((pose) => pose.input)).toEqual(expected);
