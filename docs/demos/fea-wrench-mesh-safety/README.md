@@ -2,7 +2,7 @@
 
 This recorded local demonstration covers two numerical fixes in KernelCAD's native FEA path. It does not show a deployment, a material qualification or a hardware test.
 
-[Watch the 17-second demonstration](native_fea_wrench_mesh_validation.mp4)
+[Watch the 22-second demonstration](native_fea_wrench_mesh_validation.mp4)
 
 ![Recorded regression results](preview.png)
 
@@ -23,7 +23,7 @@ python docs/demos/fea-wrench-mesh-safety/render_demo.py \
   /tmp/fea-wrench-mesh-demo /tmp/fea-wrench-mesh-video
 ```
 
-The renderer requires NumPy, Matplotlib, FFmpeg and ffprobe. It replays saved numerical outputs and does not synthesize a solver trajectory. `recorded_inputs.tar.xz` contains the exact recorded generic geometry, before/after meshes, native drivers and receipt used for the included video. `render_receipt.json` records its hashes and encoding invocation.
+The renderer requires NumPy, Matplotlib, FFmpeg and ffprobe. It replays saved numerical outputs and does not synthesize a solver trajectory. `recorded_inputs.tar.xz` contains the exact recorded generic geometry, before/after meshes, native drivers and receipt used for the included video. `render_receipt.json` records its hashes, encoding invocation and measured ffprobe duration. The included file contains 528 frames at 24 fps and lasts 22.0 seconds; duration is measured from the encoded file, not inferred from slide timings.
 
 ## Validation
 

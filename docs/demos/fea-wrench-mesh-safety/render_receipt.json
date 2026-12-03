@@ -46,5 +46,22 @@
   "resolution": [
     1600,
     900
-  ]
+  ],
+  "durationMeasurement": {
+    "tool": "ffprobe",
+    "command": [
+      "ffprobe",
+      "-v",
+      "error",
+      "-show_entries",
+      "format=duration:stream=codec_name,width,height,avg_frame_rate,nb_frames,duration",
+      "-of",
+      "json",
+      "docs/demos/fea-wrench-mesh-safety/native_fea_wrench_mesh_validation.mp4"
+    ],
+    "formatDurationSeconds": 22.0,
+    "streamDurationSeconds": 22.0,
+    "frameCount": 528,
+    "averageFrameRate": "24/1"
+  }
 }
