@@ -1,0 +1,10 @@
+{
+  "originalAndRevisedPairReportsIdentical": true,
+  "originalPartCount": 23,
+  "revisedPartCount": 25,
+  "originalComparedPairs": 25,
+  "revisedComparedPairs": 29,
+  "originalPenetratingPairs": 25,
+  "revisedPenetratingPairs": 25,
+  "saddlePenetratingPairs": []
+}

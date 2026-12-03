@@ -12,6 +12,12 @@ bin taper to the closed slide gate. Scale changes the bin, outlet and supports
 together. The [weigh-hopper demo](../../../artifacts/catalog-demos/industrial-plant-weigh-hopper-20261203/README.md)
 shows the cavity, underside and a smaller `weathered` variant.
 
+Open the [steam header manifold](steam-header-manifold.kcad.ts) in Studio with
+`?catalog=industrial-plant/steam-header-manifold`. View it from the front to
+see both steel saddles seat the header on the painted skid. The
+[steam header demo](../../../artifacts/catalog-demos/industrial-plant-steam-header-saddles-20261203/README.md)
+shows the supports at default scale and with the `weathered` preset at scale 0.80.
+
 The Nov 29 horizontal-pressure-vessel review corrects the buried service gauge
 into an externally mounted dial with separate steel case, light dial, glass
 rim, pointer and stem. Its [review bundle](../../../artifacts/catalog-demos/industrial-plant-horizontal-pressure-vessel-gauge-material-review-20261129/README.md)

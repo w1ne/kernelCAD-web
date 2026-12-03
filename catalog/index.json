@@ -147832,7 +147832,7 @@
       "id": "steam-header-manifold",
       "kit": "industrial-plant",
       "title": "Steam header manifold",
-      "description": "Steam distribution header with five branch risers, isolation wheels and a raised pressure gauge. Controls: overall scale, steel, safety paint, gauge glass.",
+      "description": "Steam distribution header seated on two steel saddles above a painted skid, with five branch risers, isolation wheels and a raised pressure gauge. Controls: overall scale, steel, safety paint, gauge glass.",
       "category": "prop",
       "origin": "base",
       "tags": [
@@ -147851,7 +147851,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/steam-header-manifold.kcad.ts",
       "preview": "/assets/industrial-plant-steam-header-manifold.png",
-      "sourceSha256": "bd40a6cbfb0a7c7e9de39c78708f74f2a19b66cd1d3659eb64e7de7a9a49ef95",
+      "sourceSha256": "047835b72660aa9291de8d787197ed9e9323699c43a96be1e246754f8e5f4362",
       "triangleBudget": 1400,
       "params": [
         {
@@ -147893,7 +147893,7 @@
         }
       },
       "stats": {
-        "triangles": 980,
+        "triangles": 1124,
         "sizeM": [
           0.92,
           0.3738,
@@ -147921,6 +147921,8 @@
           "color": "#6e7d84",
           "parts": [
             "main-header",
+            "header-saddle-left",
+            "header-saddle-right",
             "branch-0",
             "branch-flange-0",
             "valve-body-0",
