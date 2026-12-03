@@ -1,0 +1,68 @@
+{
+  "scope": "Local DXF import, extrusion and OCCT B-rep validation",
+  "invocation": "node --import tsx docs/demos/dxf-flat-3d-polyline/capture.mts",
+  "sha256": {
+    "examples/interoperability/dxf-flat-3d-polyline/mounting-plate.dxf": "009604b262e5b189648b17b11931c3be54c712f01bdc22cba4aba1f3d65c5d31",
+    "examples/interoperability/dxf-flat-3d-polyline/import-mounting-plate.kcad.ts": "bde21888a505875c9609bbada3428b23fd1bbb264d7d2b662444c002097ecd6b",
+    "docs/demos/dxf-flat-3d-polyline/capture.mts": "a1c4a50cf17a9102b3ff719c8372be196c971651d82808d911841b066741eeb6",
+    "docs/demos/dxf-flat-3d-polyline/demo.mp4": "b2cd6c23dda439fdfa424c0ac3016bbaca39269a1d7302827d2773860510c94d"
+  },
+  "measurements": {
+    "validBrep": true,
+    "solids": 1,
+    "boundsMm": {
+      "min": [
+        12,
+        7,
+        0
+      ],
+      "max": [
+        63.99999999999999,
+        40,
+        4
+      ]
+    },
+    "boresPerCap": [
+      2,
+      2
+    ],
+    "outerEdgesPerCap": [
+      5,
+      5
+    ],
+    "volumeMm3": 6073.84073464102,
+    "analyticVolumeMm3": 6073.84073464102
+  },
+  "meshSettings": {
+    "tolerance": 0.02,
+    "angularTolerance": 0.15
+  },
+  "renderSettings": {
+    "size": 530,
+    "background": "#20343f",
+    "yawDeg": 25,
+    "pitchDeg": 49
+  },
+  "settings": {
+    "width": 1280,
+    "height": 720,
+    "secondsPerCard": 5,
+    "fps": 24,
+    "crf": 21
+  },
+  "probe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1"
+      }
+    ],
+    "format": {
+      "duration": "10.000000"
+    }
+  }
+}

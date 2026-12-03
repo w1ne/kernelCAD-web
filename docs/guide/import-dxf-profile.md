@@ -26,6 +26,14 @@ in the original drawing before re-exporting. The
 [circular profile replay](../demos/dxf-circular-elevation/README.md) shows
 both diagnostics and the resulting plate with its round end and two bores.
 
+A straight 3D `POLYLINE` in model space can form a profile when every
+vertex is at world Z = 0. The importer keeps the vertex coordinates in
+world XY. Its edges can close a loop on their own or join other model-space
+edges. Raised vertices produce a diagnostic. For meshes or 3D polylines
+inside block definitions, export the boundary as a planar 2D polyline.
+The [mounting-plate replay](../demos/dxf-flat-3d-polyline/README.md)
+shows the import and extrusion of a five-sided outline with two bores.
+
 The importer returns `Sketch[]`, ordered by enclosed area. A drawing does not
 tell us whether an inner loop is a hole or a separate part, so the script
 chooses how to use each profile:

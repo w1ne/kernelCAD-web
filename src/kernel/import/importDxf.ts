@@ -15,7 +15,8 @@
 //   ARC         centre/radius/start+end angle -> exact bulge arc
 //   CIRCLE      -> two exact 180° bulge arcs
 //   LWPOLYLINE  vertices with optional per-vertex BULGE (group code 42)
-//   POLYLINE    the pre-R13 form: a header entity plus VERTEX children
+//   POLYLINE    a header plus VERTEX children; standalone straight 3D polylines
+//               are supported when their vertices are in world XY
 //   HATCH       closed planar polyline boundary paths; nested paths become holes
 //               and islands per the hatch style (dxfHatch.ts); pattern styling
 //               is ignored
@@ -29,9 +30,9 @@
 //               placed by an exact affine map (dxfInsert.ts); arcs under a
 //               non-uniform scale become exact rational elliptical arcs
 //
-// ARC, CIRCLE, LWPOLYLINE, POLYLINE and HATCH coordinates are in the Object
-// Coordinate System of their extrusion direction: -Z is mirrored into world
-// X, and a direction off the Z axis is refused (dxfOcs.ts).
+// ARC, CIRCLE, LWPOLYLINE, 2D POLYLINE and HATCH coordinates are in the
+// Object Coordinate System of their extrusion direction: -Z is mirrored into
+// world X, and a direction off the Z axis is refused (dxfOcs.ts).
 //
 // The bulge on a polyline vertex is `tan(includedAngle / 4)` — the same
 // number, same sign convention, that `SketchCommand.bulgeArc` carries. It is
@@ -647,32 +648,69 @@ function segmentsForSimpleEntity(
   }
 }
 
-function consumePolyline(blocks: readonly EntityBlock[], i: number, scale: number): { closed: ImportSegment[][]; open: ImportSegment[]; nextIndex: number } {
-  const b = blocks[i];
-  // Pre-R13 form: the vertices are sibling VERTEX entities that follow,
-  // terminated by SEQEND. Consume them here and skip past.
-  const flags = get(b.body, 70);
-  const flagVal = flags === undefined ? 0 : Number(flags.value.trim());
-  if ((flagVal & 8) !== 0 || (flagVal & 64) !== 0) {
+function worldXYPolylineVertex(vertex: EntityBlock, scale: number): PolyVertex {
+  const coordinate = (code: number) => {
+    const pair = entityPair(vertex.body, code);
+    if (!pair) {
+      throw new DxfParseError('malformed-entity', `3D POLYLINE VERTEX at line ${vertex.line}: required group code ${code} is missing.`);
+    }
+    return num(pair, '3D POLYLINE VERTEX', code);
+  };
+  const z = coordinate(30);
+  if (Math.abs(z) > 1e-9) {
     throw new DxfParseError(
       'unsupported-entity',
-      `POLYLINE at line ${b.line}: flags=${flagVal} marks it as a 3D polyline or polygon mesh. ` +
-        'Only planar 2D polylines can become a Sketch; flatten it in the source tool.',
+      `3D POLYLINE VERTEX at line ${vertex.line}: world Z ${z} leaves the XY plane. Flatten the profile to Z=0 in the source tool.`,
+    );
+  }
+  const bulge = entityPair(vertex.body, 42);
+  if (bulge && num(bulge, '3D POLYLINE VERTEX', 42) !== 0) {
+    throw new DxfParseError('malformed-entity', `3D POLYLINE VERTEX at line ${vertex.line}: straight 3D polyline segments cannot have a bulge.`);
+  }
+  return { x: coordinate(10) * scale, y: coordinate(20) * scale, bulge: 0 };
+}
+
+function consumePolyline(blocks: readonly EntityBlock[], i: number, ctx: ReadContext): { closed: ImportSegment[][]; open: ImportSegment[]; nextIndex: number } {
+  const b = blocks[i];
+  const flags = entityPair(b.body, 70);
+  const flagVal = flags ? num(flags, 'POLYLINE', 70) : 0;
+  const is3d = (flagVal & 8) !== 0;
+  if ((flagVal & (16 | 64)) !== 0) {
+    throw new DxfParseError(
+      'unsupported-entity',
+      `POLYLINE at line ${b.line}: flags=${flagVal} marks it as a mesh. Export its planar boundary as a polyline in the source tool.`,
+    );
+  }
+  if (is3d && (ctx.stack.length > 0 || (flagVal & (2 | 4)) !== 0)) {
+    throw new DxfParseError(
+      'unsupported-entity',
+      `POLYLINE at line ${b.line}: 3D polyline profiles must be standalone straight segments. ` +
+        'Export the planar boundary as a 2D polyline or a standalone straight 3D polyline.',
     );
   }
   const verts: PolyVertex[] = [];
   let j = i + 1;
   for (; j < blocks.length && blocks[j].type === 'VERTEX'; j++) {
-    const vb = blocks[j].body;
+    const vertex = blocks[j];
+    if (is3d) {
+      verts.push(worldXYPolylineVertex(vertex, ctx.scale));
+      continue;
+    }
+    const vb = vertex.body;
+    const bulge = get(vb, 42);
     verts.push({
-      x: num(require(vb, 10, 'VERTEX', blocks[j].line), 'VERTEX', 10) * scale,
-      y: num(require(vb, 20, 'VERTEX', blocks[j].line), 'VERTEX', 20) * scale,
-      bulge: get(vb, 42) ? num(get(vb, 42) as Pair, 'VERTEX', 42) : 0,
+      x: num(require(vb, 10, 'VERTEX', vertex.line), 'VERTEX', 10) * ctx.scale,
+      y: num(require(vb, 20, 'VERTEX', vertex.line), 'VERTEX', 20) * ctx.scale,
+      bulge: bulge ? num(bulge, 'VERTEX', 42) : 0,
     });
   }
-  if (j < blocks.length && blocks[j].type === 'SEQEND') j++;
+  if (blocks[j]?.type === 'SEQEND') j++;
+  else if (is3d) {
+    throw new DxfParseError('malformed-entity', `POLYLINE at line ${b.line}: 3D polyline vertex sequence is missing SEQEND.`);
+  }
   const isClosed = (flagVal & 1) === 1;
-  const segs = mirrorSegments(polylineSegments(verts, isClosed, 'POLYLINE', b.line), ocsSign(b.body, b.type, b.line));
+  const sign = is3d ? 1 : ocsSign(b.body, b.type, b.line);
+  const segs = mirrorSegments(polylineSegments(verts, isClosed, 'POLYLINE', b.line), sign);
   return { closed: isClosed ? [segs] : [], open: isClosed ? [] : segs, nextIndex: j - 1 };
 }
 
@@ -725,7 +763,7 @@ function collectEntities(blocks: readonly EntityBlock[], ctx: ReadContext, note:
       continue;
     }
     if (b.type === 'POLYLINE') {
-      const consumed = consumePolyline(blocks, i, ctx.scale);
+      const consumed = consumePolyline(blocks, i, ctx);
       out.closed.push(...consumed.closed);
       out.open.push(...consumed.open);
       i = consumed.nextIndex;
