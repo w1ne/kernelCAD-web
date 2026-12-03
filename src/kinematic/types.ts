@@ -96,11 +96,9 @@ export interface MountingHoleResult extends KinematicResultBase {
 // ===== checkSweptCollision =====
 
 export interface SweptCollisionOpts {
-  /** Joint or articulated mate name to sweep (the only driven joint; on a
-   *  closed loop the loop solver poses the rest). Omit to walk every
-   *  joint-graph joint and every articulated mate with limits. (v1 accepts
-   *  string only; the type position is widened in a follow-up slice once
-   *  the Query DSL ships — see workstream notes.) */
+  /** Name of a joint or mate that supports a scalar sweep (the loop solver
+   *  poses the rest on a closed loop). Omit to walk supported joints and
+   *  independent articulated mates with declared limits. */
   readonly joint?: string;
   /** Inclusive [start, end, step] in joint-native units (deg or mm).
    *  Values must be finite and the nonzero step must run toward end.

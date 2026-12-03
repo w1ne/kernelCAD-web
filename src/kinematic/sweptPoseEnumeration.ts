@@ -91,7 +91,7 @@ export function enumeratePoses(
   // Branch 2/3: pick which joints we walk. The default walk covers every
   // joint-graph joint and every independent articulated mate that declares
   // limits.
-  const targets: string[] = opts?.joint
+  const targets = opts?.joint !== undefined
     ? [opts.joint]
     : all
         .filter((j) => !driven.has(j.name) && (jointNames.has(j.name) || j.limits !== undefined))
@@ -101,11 +101,14 @@ export function enumeratePoses(
   const sparseJoints: string[] = [];
   for (const jointName of targets) {
     const joint = all.find((j) => j.name === jointName);
-    if (!joint) {
-      if (arm.__joints().some((j) => j.name === jointName)) continue; // fixed / ball: no scalar sweep
-      throw new Error(
-        `enumeratePoses: unknown joint '${jointName}' — not a revolute/prismatic joint or articulated mate on the supplied assembly.`,
-      );
+    if (joint === undefined) {
+      invalidArgs({
+        api: 'kinematic.checkSweptCollision(arm, opts)',
+        path: 'opts.joint',
+        got: jointName,
+        requires: 'the name of a revolute or prismatic joint, or a revolute, prismatic, cylindrical, or pin-slot mate on this assembly',
+        example: 'await kinematic.checkSweptCollision(arm)',
+      });
     }
     const [start, end, step] = range ?? defaultRange(joint);
     if (isSparse(joint.kind, [start, end, step])) sparseJoints.push(jointName);
