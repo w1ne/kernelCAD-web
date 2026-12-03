@@ -34,7 +34,7 @@ export const geometryAuthoringToolEntries: ToolRegistryEntry[] = [
       description:
         'Use this when you need an organic, freeform, or swept shape — a body shell, panel, fairing, ergonomic curve, lens, or sculpted form — authored as a NURBS Surface into the user\'s .kcad.ts, OR when you need to finish surfaces into a watertight solid or taper faces for moldability. One authoring/finishing path, selected by `kind`:\n' +
         "- 'nurbs' — insert a nurbsSurface(...) / surfaceFromCurves(...) call. Pass either { controls, degree, weights?, knots?, periodic? } for direct construction, OR { section_sketch_ids } for skinning. Weights are honored: supply rational weights to build exact circles/cylinders/spheres/conics (the surface becomes rational); omit weights for a non-rational surface.\n" +
-        "- 'boundary' — insert a surfaceFromBoundary([c1,c2,c3,c4], opts?) call: one NURBS face through 4 boundary Curve3D refs (bottom, right, top, left in loop order; adjacent endpoints must coincide within 1e-6 mm).\n" +
+        "- 'boundary' — insert a surfaceFromBoundary([c1,c2,...], opts?) call: one NURBS filled face through a closed loop of 3 or more boundary Curve3D refs, in walk order (each curve starts where the previous one ends within 1e-6 mm).\n" +
         "- 'trim' — insert a `<surface>.trimTo(<by>)` or `<surface>.split(<by>)` call. Pass `surface_binding` (the Surface variable name), `by_binding` (the cutter Surface variable name; Shape/Curve3D cutters are deferred to a later slice), and `op: 'trim'` (keep the largest imprinted piece) or `op: 'split'` (return both halves as a `[Surface, Surface]` tuple).\n" +
         "- 'sew' — insert a `sew([s0, s1, ...], opts?)` call to stitch N surfaces into a closed watertight solid. Pass `surface_bindings` (array of Surface variable names). Use after trim/boundary to close patches into a solid: trim → sew → solid pipeline. Optional `tolerance` (mm, default 1e-6) and `require_closed` (emits feature.surface-sew.open-shell if result is not watertight).\n" +
         "- 'draft' — insert a `<shape>.draft(angleDeg, { face, neutralPlane?, pullDir? })` call to taper the selected face(s) for mold release. Pass `shape_binding`, `angle_deg` (0–90), and `face` (canonical name, label, or FaceQuery descriptor). Lowering emits feature.draft.failed on invalid geometry.\n" +
@@ -93,16 +93,15 @@ export const geometryAuthoringToolEntries: ToolRegistryEntry[] = [
           },
           curve_bindings: {
             type: 'array',
-            description: "kind:'boundary' — tuple of 4 existing Curve3D variable names (bottom, right, top, left) declared earlier in the source.",
+            description: "kind:'boundary' — array of 3 or more existing Curve3D variable names in walk order; each curve starts where the previous one ends and the last ends at the first.",
             items: { type: 'string' },
-            minItems: 4,
-            maxItems: 4,
+            minItems: 3,
           },
           continuity: {
-            description: "kind:'boundary' — continuity grade applied to every edge ('C0' | 'C1' | 'C2'), or an array of 4 grades (one per edge, bottom/right/top/left order). Default 'C0'.",
+            description: "kind:'boundary' — continuity grade applied to every edge ('C0' | 'C1' | 'C2'), or an array with one grade per boundary curve. Default 'C0'.",
             oneOf: [
               { type: 'string', enum: ['C0', 'C1', 'C2'] },
-              { type: 'array', items: { type: 'string', enum: ['C0', 'C1', 'C2'] }, minItems: 4, maxItems: 4 },
+              { type: 'array', items: { type: 'string', enum: ['C0', 'C1', 'C2'] }, minItems: 3 },
             ],
           },
           sampling: { type: 'integer', minimum: 1, description: "kind:'boundary' — points sampled along each boundary (default 15)." },

@@ -459,12 +459,12 @@ export class CaptureSession {
   }
 
   /**
-   * NURBS Slice C: capture a Coons-patch surface built from 4 boundary curves.
-   * The 4 `curveIds` must reference `curve3d` feature records already on the
-   * session, in walk order (bottom, right, top, left). Endpoint-coincidence
-   * is verified within 1e-6 mm via the curves' `pointAt(0)` / `pointAt(1)`
-   * (OCCT must be initialised, since the proxy evaluator lowers each curve
-   * lazily on first sample).
+   * NURBS Slice C: capture a filled surface built from a closed loop of 3 or
+   * more boundary curves. The `curveIds` must reference `curve3d` feature
+   * records already on the session, in walk order (each curve starts where the
+   * previous one ends). Endpoint-coincidence is verified within 1e-6 mm via
+   * the curves' `pointAt(0)` / `pointAt(1)` (OCCT must be initialised, since
+   * the proxy evaluator lowers each curve lazily on first sample).
    *
    * Validation diagnostics ride on the `SurfaceRecord.diagnostics` field
    * (mirrors the `addCurve3D` pattern of producing the record regardless of

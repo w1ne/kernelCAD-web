@@ -114,7 +114,7 @@ Each section's `t` is the spine's curve parameter, the same mapping as `Curve3D.
 
 ## Filling surfaces — surfaceFromBoundary (Slice C)
 
-`surfaceFromBoundary(curves, opts?)` builds the shipped filling surface: one NURBS face through 4 boundary `Curve3D`s. Use for the front face of an eyewear shell, an ergonomic palm rest, or any 4-bounded freeform panel.
+`surfaceFromBoundary(curves, opts?)` builds the shipped filling surface: one NURBS face through a closed loop of 3 or more boundary `Curve3D`s. Use for the front face of an eyewear shell, an ergonomic palm rest, a triangular blend, or any freeform panel with a bounded loop.
 
 ```ts
 const bottom = nurbsCurve([[0, 0, 0], [25, 0, 1], [50, 0, 0]]);
@@ -124,17 +124,17 @@ const left   = nurbsCurve([[0, 25, 0], [0, 12, 0.5], [0, 0, 0]]);
 const panel  = surfaceFromBoundary([bottom, right, top, left]).thicken(2);
 ```
 
-The 4 curves must be passed in exact loop order: `curves[0]` = bottom, `curves[1]` = right, `curves[2]` = top, `curves[3]` = left. Adjacent endpoints must coincide within 1e-6 mm — share the corner Vec3 across both meeting curves. `opts.continuity` accepts a single grade (`'C0' | 'C1' | 'C2'`) applied to all 4 edges or a length-4 array per edge; defaults to `'C0'`. `opts.sampling` is points along each edge (default 15).
+Pass the curves in exact loop order: each curve starts where the previous one ends, and the last ends at the first. Adjacent endpoints must coincide within 1e-6 mm — share the corner Vec3 across both meeting curves. The 4-curve bottom/right/top/left order is the historical case; a triangle passes 3 curves and a pentagon passes 5. `opts.continuity` accepts a single grade (`'C0' | 'C1' | 'C2'`) applied to every edge or an array with one grade per curve; defaults to `'C0'`. `opts.sampling` is points along each edge (default 15).
 
 The result is a `Surface` peer — chain `.thicken(t)` to get a closed solid or `.toShape()` to wrap as a zero-volume single-face shell for downstream face-aware features.
 
 ### surfaceFromBoundary diagnostic codes
 
 - `feature.surface-from-boundary.corner-mismatch` (error) — adjacent boundary endpoints don't coincide within 1e-6 mm. Hint: share the corner Vec3 across the two meeting curves' control nets.
-- `feature.surface-from-boundary.too-few-curves` (error) — fewer than 4 curves passed. Hint: build all 4 edges; a 3-sided patch is not supported.
-- `feature.surface-from-boundary.too-many-curves` (error) — more than 4 curves passed. Hint: collapse to 4 by stitching adjacent curves with `hermiteG2`.
-- `feature.surface-from-boundary.continuity-orphan` (error) — `opts.continuity` is an array but its length is not 4. Hint: pass a single grade or an array of 4 grades (one per edge).
-- `feature.surface-from-boundary.degenerate-patch` (error) — the fill failed to produce a face (typically because two opposite boundary curves overlap or the loop is non-planar at the corners). Hint: render the 4 input curves and check the loop is a closed quadrilateral with non-degenerate corners.
+- `feature.surface-from-boundary.too-few-curves` (error) — fewer than 3 curves passed. Hint: pass a closed loop of at least 3 edges.
+- `feature.surface-from-boundary.too-many-curves` (error) — more than 64 curves passed in one patch. Hint: split the loop into adjacent patches.
+- `feature.surface-from-boundary.continuity-orphan` (error) — `opts.continuity` is an array but its length does not match the curve count. Hint: pass a single grade or one grade per curve.
+- `feature.surface-from-boundary.degenerate-patch` (error) — the fill failed to produce a face (typically because two opposite boundary curves overlap or the loop is non-planar at the corners). Hint: render the input curves and check the loop is a closed boundary with non-degenerate corners.
 
 ## Quintic Hermite transitions — hermiteG2 (Slice C)
 

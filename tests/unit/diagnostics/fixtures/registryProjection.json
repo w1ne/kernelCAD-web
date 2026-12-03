@@ -1538,21 +1538,21 @@
       }
     },
     "feature.surface-from-boundary.corner-mismatch": {
-      "template": "surfaceFromBoundary requires adjacent boundary curves to share endpoints within 1e-6 mm (c1.end == c2.start, c2.end == c3.start, c3.end == c4.start, c4.end == c1.start). Snap the endpoints or rebuild the boundary curves so they form a closed loop.",
+      "template": "surfaceFromBoundary requires adjacent boundary curves to share endpoints within 1e-6 mm: each curve must start where the previous one ends, and the last must end at the first. Snap the endpoints or rebuild the boundary curves so they form a closed loop.",
       "nextAction": {
         "kind": "fix-arg",
         "field": "curveRefs"
       }
     },
     "feature.surface-from-boundary.too-few-curves": {
-      "template": "surfaceFromBoundary requires exactly 4 boundary curves. Pass an array of 4 Curve3D refs in walk order (bottom, right, top, left).",
+      "template": "surfaceFromBoundary requires at least 3 boundary curves. Pass a closed loop of 3 or more Curve3D refs in walk order (each curve starts where the previous one ends).",
       "nextAction": {
         "kind": "fix-arg",
         "field": "curveRefs"
       }
     },
     "feature.surface-from-boundary.too-many-curves": {
-      "template": "surfaceFromBoundary requires exactly 4 boundary curves. Pass an array of 4 Curve3D refs in walk order — if the loop has more than 4 sides, split the patch into adjacent quads.",
+      "template": "surfaceFromBoundary accepts at most 64 boundary curves in one filled patch. Split a larger loop into adjacent patches.",
       "nextAction": {
         "kind": "fix-arg",
         "field": "curveRefs"
@@ -1569,7 +1569,7 @@
       "template": "BRepOffsetAPI_MakeFilling could not produce a face. The boundary curves are likely coincident, self-intersecting, or topologically invalid. Inspect the curve sequence with inspect({ of: 'features' }) and visualize each Curve3D before retrying.",
       "nextAction": {
         "kind": "rewrite-feature",
-        "guidance": "rebuild the 4 boundary curves so they form a non-self-intersecting closed loop, then retry surfaceFromBoundary"
+        "guidance": "rebuild the boundary curves so they form a non-self-intersecting closed loop, then retry surfaceFromBoundary"
       }
     },
     "feature.surface-trim.no-intersection": {
@@ -3089,7 +3089,7 @@
     },
     "feature.surface-from-boundary.degenerate-patch": {
       "kind": "rewrite-feature",
-      "guidance": "rebuild the 4 boundary curves so they form a non-self-intersecting closed loop, then retry surfaceFromBoundary"
+      "guidance": "rebuild the boundary curves so they form a non-self-intersecting closed loop, then retry surfaceFromBoundary"
     },
     "feature.surface-trim.no-intersection": {
       "kind": "fix-arg",

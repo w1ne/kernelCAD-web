@@ -59,13 +59,33 @@ describe('add_surface_from_boundary MCP tool', () => {
     expect(r.error).toMatch(/"missing" is not declared/);
   });
 
-  it('rejects a continuity array whose length is not 4', async () => {
+  it('inserts and evaluates a five-curve filled surface', async () => {
+    const code = [
+      'const c1 = nurbsCurve([[0, 0, 0], [30, 0, 0]], { degree: 1 });',
+      'const c2 = nurbsCurve([[30, 0, 0], [40, 15, 0]], { degree: 1 });',
+      'const c3 = nurbsCurve([[40, 15, 0], [15, 30, 0]], { degree: 1 });',
+      'const c4 = nurbsCurve([[15, 30, 0], [-10, 15, 0]], { degree: 1 });',
+      'const c5 = nurbsCurve([[-10, 15, 0], [0, 0, 0]], { degree: 1 });',
+      'return box(10, 10, 5);',
+    ].join('\n');
+    const r = await addSurfaceFromBoundaryTool({
+      code,
+      curve_bindings: ['c1', 'c2', 'c3', 'c4', 'c5'],
+      continuity: ['C0', 'C0', 'C0', 'C0', 'C0'],
+      binding_name: 'pentagonPatch',
+    });
+    expect(r.ok).toBe(true);
+    expect(r.new_code).toContain('const pentagonPatch = surfaceFromBoundary([c1, c2, c3, c4, c5], { continuity: ["C0","C0","C0","C0","C0"] });');
+    expect(r.diagnostics?.filter(d => d.severity === 'error') ?? []).toEqual([]);
+  });
+
+  it('rejects a continuity array whose length does not match the loop', async () => {
     const r = await addSurfaceFromBoundaryTool({
       code: SEED_CODE,
       curve_bindings: ['bottom', 'right', 'top', 'left'],
       continuity: ['C0', 'C1', 'C2'] as Array<'C0' | 'C1' | 'C2'>,
     });
     expect(r.ok).toBe(false);
-    expect(r.error).toMatch(/continuity array must be length 4/);
+    expect(r.error).toMatch(/continuity array must have one grade per curve; got 3 for 4 curves/);
   });
 });
