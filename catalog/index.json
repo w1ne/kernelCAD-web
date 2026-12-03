@@ -291768,7 +291768,7 @@
       "id": "portable-ventilation-fan",
       "kit": "shipyard",
       "title": "Portable ventilation fan",
-      "description": "Axial ventilation fan in a square carry frame with a circular hub, four broad blades, and a floor stand. Editable yard-finish and component-material colors; includes fresh-coat and weathered-yard presets.",
+      "description": "Portable axial fan with an open circular duct, four pitched aluminum blades recessed between two grilles, a rear motor, and a square carry frame with rubber feet and a raised handle. Edit the overall scale, frame paint, grille steel and impeller aluminum, or choose fresh-coat and weathered-yard presets.",
       "category": "prop",
       "origin": "base",
       "tags": [
@@ -291791,7 +291791,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/shipyard/portable-ventilation-fan.kcad.ts",
       "preview": "/assets/shipyard-portable-ventilation-fan.png",
-      "sourceSha256": "63676ed4aa054a89cc6170fae39d80ec805d427ca95d57e86085ee326b5954cb",
+      "sourceSha256": "c1706d2e9dd32f7439ac80e2b23533225b2579c6d8d5b506d27717a5de1285ec",
       "triangleBudget": 1800,
       "params": [
         {
@@ -291807,31 +291807,39 @@
           "name": "yardPaint",
           "type": "color",
           "default": "#708984",
-          "label": "Yard finish"
+          "label": "Frame and shroud paint"
         },
         {
           "name": "structuralSteel",
           "type": "color",
-          "default": "#b6c1c4",
-          "label": "Structural steel"
+          "default": "#52636a",
+          "label": "Grille and structural steel"
+        },
+        {
+          "name": "impellerAluminum",
+          "type": "color",
+          "default": "#e3b769",
+          "label": "Impeller aluminum"
         }
       ],
       "presets": {
         "fresh-coat": {
           "yardPaint": "#8a9e9a",
-          "structuralSteel": "#d0d7d8"
+          "structuralSteel": "#414f56",
+          "impellerAluminum": "#bac9d0"
         },
         "weathered-yard": {
           "yardPaint": "#5d726e",
-          "structuralSteel": "#828d91"
+          "structuralSteel": "#828d91",
+          "impellerAluminum": "#ae8a56"
         }
       },
       "stats": {
-        "triangles": 332,
+        "triangles": 1512,
         "sizeM": [
-          1.18,
-          1.415,
-          0.83
+          0.49,
+          0.566,
+          0.274
         ],
         "minUpM": 0,
         "materials": 1
@@ -291841,26 +291849,65 @@
           "name": "yardPaint",
           "color": "#708984",
           "parts": [
-            "fan-frame",
-            "fan-blade-0",
-            "fan-blade-1",
-            "fan-blade-2",
-            "fan-blade-3"
+            "fan-shroud",
+            "rear-motor",
+            "skid--185",
+            "skid-185",
+            "upper-brace--75",
+            "upper-brace-75"
           ],
           "param": "yardPaint"
         },
         {
           "name": "structuralSteel",
-          "color": "#b6c1c4",
+          "color": "#52636a",
           "parts": [
+            "front-grille-ring-92",
+            "front-grille-ring-142",
+            "front-grille-ring-189",
+            "front-grille-spoke-45",
+            "front-grille-spoke-135",
+            "front-grille-spoke-225",
+            "front-grille-spoke-315",
+            "rear-grille-ring-92",
+            "rear-grille-ring-142",
+            "rear-grille-ring-189",
+            "rear-grille-spoke-45",
+            "rear-grille-spoke-135",
+            "rear-grille-spoke-225",
+            "rear-grille-spoke-315",
             "fan-hub",
-            "stand-leg-0",
-            "stand-leg-1",
-            "stand-leg-2",
-            "stand-leg-3",
+            "motor-shaft",
+            "motor-bracket-45",
+            "motor-bracket-135",
+            "motor-bracket-225",
+            "motor-bracket-315",
+            "handle-post--75",
+            "handle-post-75",
             "carry-handle"
           ],
           "param": "structuralSteel"
+        },
+        {
+          "name": "impellerAluminum",
+          "color": "#e3b769",
+          "parts": [
+            "fan-blade-0",
+            "fan-blade-1",
+            "fan-blade-2",
+            "fan-blade-3"
+          ],
+          "param": "impellerAluminum"
+        },
+        {
+          "name": "foot--185--112",
+          "color": "#252c2e",
+          "parts": [
+            "foot--185--112",
+            "foot--185-112",
+            "foot-185--112",
+            "foot-185-112"
+          ]
         }
       ]
     },

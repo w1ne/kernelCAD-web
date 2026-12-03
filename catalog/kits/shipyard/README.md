@@ -46,6 +46,13 @@ four material-named controls and three presets.
 
 ## Preview and verification
 
+The portable ventilation fan shows an open circular duct, four pitched
+blades recessed between the grilles, and a rear motor supported inside the
+square carry frame. The
+[ventilation fan handoff](../../../artifacts/catalog-demos/shipyard-portable-ventilation-fan-20261202/README.md)
+includes the geometry regression, before and after previews, and a preset
+demonstration.
+
 The [shipyard quality-promotion bundle](../../../artifacts/catalog-demos/shipyard-quality-20261104/README.md) contains the source generator, catalog and preview checks, material variant, and inspected MP4 walkthrough.
 
 The [turnover-cradle material review](../../../artifacts/catalog-demos/shipyard-hull-panel-turnover-cradle-material-review-20261111/README.md)
