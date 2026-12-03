@@ -26,6 +26,7 @@ import { KernelError } from '../../shared/intent/kernelError';
 
 let tmpDir: string;
 const LINE_PLATE_PATH = 'examples/interoperability/dxf-line-elevation/mounting-plate.dxf';
+const CIRCULAR_PLATE_PATH = 'examples/interoperability/dxf-circular-elevation/bearing-plate.dxf';
 
 /** A 10 x 5 mm closed LWPOLYLINE with no header, so `$INSUNITS` is absent. */
 const PLATE_DXF = [
@@ -231,6 +232,26 @@ async function lower(session: CaptureSession, id: string): Promise<OcctBackend> 
 }
 
 describe('lib.fromDXF — round trip to a solid', () => {
+  it('extrudes an XY circular-contour plate with a round end and two through-bores', async () => {
+    const session = new CaptureSession();
+    const api = createModelingApi({ session, scriptDir: process.cwd() });
+    const [outline, ...bores] = await api.lib.fromDXF(CIRCULAR_PLATE_PATH);
+    expect(bores).toHaveLength(2);
+    const solid = outline.extrude(3).subtract(bores[0].extrude(3)).subtract(bores[1].extrude(3));
+    const backend = await lower(session, solid.id);
+    const shape = backend.getReplicadShape();
+
+    expect(isValidShape(getOC(), shape.wrapped)).toBe(true);
+    expect(backend.solidComponents()).toHaveLength(1);
+    const caps = shape.faces.filter(face => face.geomType === 'PLANE' && Math.abs(face.normalAt().z) > 0.99);
+    expect(caps.map(cap => cap.innerWires().length)).toEqual([2, 2]);
+    expect(backend.volume()).toBeCloseTo((46 * 30 + (15 ** 2 / 2 - 2 * 3 ** 2) * Math.PI) * 3, 5);
+    expect(backend.boundingBox()).toMatchObject({
+      min: [expect.closeTo(0, 6), expect.closeTo(0, 6), expect.closeTo(0, 6)],
+      max: [expect.closeTo(61, 6), expect.closeTo(30, 6), expect.closeTo(3, 6)],
+    });
+  });
+
   it('extrudes an XY LINE plate with application data and two through-holes', async () => {
     const session = new CaptureSession();
     const api = createModelingApi({ session, scriptDir: process.cwd() });
@@ -948,6 +969,23 @@ describe('lib.fromDXF / lib.fromSVG — failures surface as actionable KernelErr
     const e = await failure(() => api.lib.fromDXF(name, { units: 'mm' }));
     expect(e.message).toMatch(/LINE at line 5:.*XY plane/);
     expect(e.message).toContain(`start/end Z values ${elevations}`);
+    expect(e.hint).toMatch(/kernel-failed\.lib\.fromDXF\.unsupported-entity/);
+  });
+
+  it.each([
+    ['ARC', '30\n0\n40\n15\n', '6'],
+    ['CIRCLE', '30\n0\n40\n3\n210\n', '-6'],
+  ])('rejects a DXF circular-contour plate with off-plane %s geometry', async (entity, fields, elevation) => {
+    const plate = readFileSync(CIRCULAR_PLATE_PATH, 'utf8');
+    const offPlane = plate.replace(fields, fields.replace('30\n0\n', `30\n${elevation}\n`));
+    expect(offPlane).not.toBe(plate);
+    const name = `bearing-plate-raised-${entity}.dxf`;
+    writeFileSync(join(tmpDir, name), offPlane);
+
+    const api = createModelingApi({ session: new CaptureSession(), scriptDir: tmpDir });
+    const e = await failure(() => api.lib.fromDXF(name));
+    expect(e.message).toMatch(new RegExp(`${entity} at line \\d+:.*XY plane`));
+    expect(e.message).toContain(`center Z ${elevation}`);
     expect(e.hint).toMatch(/kernel-failed\.lib\.fromDXF\.unsupported-entity/);
   });
 
