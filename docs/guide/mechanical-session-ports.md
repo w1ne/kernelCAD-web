@@ -56,6 +56,30 @@ Hinge position/velocity units are rad and rad/s. Slide units are m and m/s. Free
 
 An MJCF accelerometer outputs site-local specific force in m/s². It reads approximately zero during free fall and approximately 9.81 m/s² along the supported vertical axis at rest in this fixture. A gyro outputs site-local angular velocity in rad/s. Device adapters must explicitly convert to their device input units and use the authored site rotation. Accelerometer tilt alone includes motion acceleration and need not equal geometric body pitch.
 
+## Inspect compiled limits
+
+`compiledJointStates()` returns scalar joint names, mate names, `qposAdr`, live
+`qpos`, compiled `range`, and the compiled per-joint `limited` flag. A joint can
+retain a nonzero range with `limited=false`. Compiler-resolved `auto` and inherited
+defaults are reflected in the flag. Global solver disableflags are separate: a
+compiled `limited=true` does not mean that limit constraints are globally enabled.
+
+The reader uses `mjModel.jnt_limited` when the binding supports its boolean view.
+For MuJoCo 3.9 WASM builds that cannot expose that view, it reads the actual
+compiled flags through the official `mj_printModel` API. Missing, malformed, or
+unsupported inspection fails explicitly. It does not infer a flag from XML or a
+range. The temporary virtual file is removed after inspection, including errors.
+
+Validated joint flags are cached for the session's owned compiled model. The
+session has no public joint-limit mutation API; compile a new session when those
+flags change. Each call still reads current positions and ranges. Inspection does
+not advance the simulation. The internal `readCompiledBooleanFlags` helper also
+supports `actuator_forcelimited`, with the same distinction between per-actuator
+force limits and global actuation disableflags.
+
+See the [MuJoCo 3.9 compiled model fields](https://mujoco.readthedocs.io/en/3.9.0/APIreference/APItypes.html)
+and [official model inspection API](https://mujoco.readthedocs.io/en/3.9.0/APIreference/APIfunctions.html#mj-printmodel).
+
 ## Reproducible example and evidence
 
 [The example MJCF](../../examples/physics/two-wheel-mechanical-port.xml) contains three free rigid bodies, wheel/ground contact, and a named IMU site. Its declared test assumptions are:
