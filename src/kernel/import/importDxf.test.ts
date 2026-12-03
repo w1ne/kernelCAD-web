@@ -974,6 +974,27 @@ describe('importDxfText — INSERT block references', () => {
     expect(e.message).toMatch(/INSERT at line \d+: insertion point Z 5 leaves the XY plane/);
   });
 
+  it('refuses a raised INSERT even when application data gives a zero Z', () => {
+    const e = failure(() => importDxfText(drawing(
+      block('SQ', [0, 0], ...SQUARE_10x5),
+      [[0, 'INSERT'], [102, '{PLACEMENT_NOTE'], [10, 0], [20, 0], [30, 0], [102, '}'],
+        [2, 'SQ'], [10, 100], [20, 50], [30, 5]],
+    )));
+    expect(e.reason).toBe('unsupported-entity');
+    expect(e.message).toMatch(/INSERT at line \d+: insertion point Z 5 leaves the XY plane/);
+  });
+
+  it('places a flat INSERT from its own tags with a named application-data closer', () => {
+    const r = importDxfText(drawing(
+      block('SQ', [0, 0], ...SQUARE_10x5),
+      [[0, 'INSERT'], [102, '{PLACEMENT_NOTE'], [10, 0], [20, 0], [30, 0], [102, 'PLACEMENT_NOTE}'],
+        [2, 'SQ'], [10, 100], [20, 50], [30, 0]],
+    ));
+    expect(r.regions).toHaveLength(1);
+    expect(r.regions[0].areaMm2).toBeCloseTo(50, 9);
+    expect(bounds(r)).toEqual({ xs: [100, 110], ys: [50, 55] });
+  });
+
   it('refuses a block whose base point leaves the XY plane', () => {
     const e = failure(() => importDxfText(drawing(
       [

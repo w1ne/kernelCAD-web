@@ -51,6 +51,12 @@ nested blocks and MINSERT grids, are unchanged. The
 [block-elevation replay](../demos/dxf-block-elevation/README.md) shows both
 diagnostics and the plate imported from the flat drawing.
 
+Application-defined records delimited by group `102` do not supply profile
+coordinates, placement, or other entity fields. A flat `INSERT` uses its
+own XY location. A raised `INSERT` still reports its actual Z, even when
+its application data contains a point with Z = 0. See the
+[application-data replay](../demos/dxf-application-data/README.md).
+
 The importer returns `Sketch[]`, ordered by enclosed area. A drawing does not
 tell us whether an inner loop is a hole or a separate part, so the script
 chooses how to use each profile:

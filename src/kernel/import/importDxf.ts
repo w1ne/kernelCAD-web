@@ -70,7 +70,7 @@ import { fitPointSpline, validateSplinePlanarity } from './dxfSplineFit';
 import { mirrorSegments, ocsSign } from './dxfOcs';
 import { blockDefinitions, placeInsert, resolveInsertBlock, skipAttributes, type BlockDefinition } from './dxfInsert';
 import { hatchSegments } from './dxfHatch';
-import { DxfParseError, get, num, polylineSegments, require, values, type EntityBlock, type Pair, type PolyVertex } from './dxfPairs';
+import { applicationDataEnd, DxfParseError, get, num, polylineSegments, require, values, type EntityBlock, type Pair, type PolyVertex } from './dxfPairs';
 import { isBinaryDxf, parseBinaryDxf } from './dxfBinary';
 
 export { DxfParseError, type DxfParseFailure } from './dxfPairs';
@@ -212,6 +212,8 @@ function sectionBlocks(pairs: readonly Pair[], section: string): EntityBlock[] |
       if (type === 'ENDSEC') break;
       current = { type, body: [], line: p.line };
       blocks.push(current);
+    } else if (current && p.code === 102 && p.value.trim().startsWith('{')) {
+      i = applicationDataEnd(pairs, i, current.type);
     } else if (current) {
       current.body.push(p);
     }
@@ -254,22 +256,7 @@ function modelSpaceEntities(blocks: readonly EntityBlock[]) {
 }
 
 function isPaperSpaceEntity(b: EntityBlock): boolean {
-  return Number(entityPair(b.body, 67)?.value) === 1;
-}
-
-/** Group 102 wraps application data whose codes can overlap entity fields. */
-function entityPair(body: readonly Pair[], code: number): Pair | undefined {
-  let applicationDepth = 0;
-  for (const pair of body) {
-    if (pair.code !== 102) {
-      if (pair.code === code && applicationDepth === 0) return pair;
-      continue;
-    }
-    const marker = pair.value.trim();
-    if (marker.startsWith('{')) applicationDepth++;
-    else if (marker === '}' && applicationDepth > 0) applicationDepth--;
-  }
-  return undefined;
+  return Number(get(b.body, 67)?.value) === 1;
 }
 
 interface SplineDefinition {
@@ -580,8 +567,8 @@ function lwpolylineVertices(body: readonly Pair[], line: number, s: number): Pol
 }
 
 function lineSegment(b: EntityBlock, scale: number): ImportSegment {
-  const start = entityPair(b.body, 30);
-  const end = entityPair(b.body, 31);
+  const start = get(b.body, 30);
+  const end = get(b.body, 31);
   const startZ = start ? num(start, 'LINE', 30) : 0;
   const endZ = end ? num(end, 'LINE', 31) : 0;
   if (Math.max(Math.abs(startZ), Math.abs(endZ)) > 1e-9) {
@@ -599,7 +586,7 @@ function lineSegment(b: EntityBlock, scale: number): ImportSegment {
 }
 
 function validateOcsElevation(b: EntityBlock, code: number, field: string): void {
-  const pair = entityPair(b.body, code);
+  const pair = get(b.body, code);
   const z = pair ? num(pair, b.type, code) : 0;
   if (Math.abs(z) > 1e-9) {
     throw new DxfParseError(
@@ -656,13 +643,8 @@ function segmentsForSimpleEntity(
 }
 
 function worldXYPolylineVertex(vertex: EntityBlock, scale: number): PolyVertex {
-  const coordinate = (code: number) => {
-    const pair = entityPair(vertex.body, code);
-    if (!pair) {
-      throw new DxfParseError('malformed-entity', `3D POLYLINE VERTEX at line ${vertex.line}: required group code ${code} is missing.`);
-    }
-    return num(pair, '3D POLYLINE VERTEX', code);
-  };
+  const entity = '3D POLYLINE VERTEX';
+  const coordinate = (code: number) => num(require(vertex.body, code, entity, vertex.line), entity, code);
   const z = coordinate(30);
   if (Math.abs(z) > 1e-9) {
     throw new DxfParseError(
@@ -670,7 +652,7 @@ function worldXYPolylineVertex(vertex: EntityBlock, scale: number): PolyVertex {
       `3D POLYLINE VERTEX at line ${vertex.line}: world Z ${z} leaves the XY plane. Flatten the profile to Z=0 in the source tool.`,
     );
   }
-  const bulge = entityPair(vertex.body, 42);
+  const bulge = get(vertex.body, 42);
   if (bulge && num(bulge, '3D POLYLINE VERTEX', 42) !== 0) {
     throw new DxfParseError('malformed-entity', `3D POLYLINE VERTEX at line ${vertex.line}: straight 3D polyline segments cannot have a bulge.`);
   }
@@ -689,7 +671,7 @@ function objectPolylineVertex(vertex: EntityBlock, scale: number): PolyVertex {
 
 function consumePolyline(blocks: readonly EntityBlock[], i: number, ctx: ReadContext): { closed: ImportSegment[][]; open: ImportSegment[]; nextIndex: number } {
   const b = blocks[i];
-  const flags = entityPair(b.body, 70);
+  const flags = get(b.body, 70);
   const flagVal = flags ? num(flags, 'POLYLINE', 70) : 0;
   const is3d = (flagVal & 8) !== 0;
   if ((flagVal & (16 | 64)) !== 0) {

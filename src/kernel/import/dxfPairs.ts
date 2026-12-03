@@ -31,6 +31,24 @@ export interface Pair {
   line: number;
 }
 
+/** Skip a group 102 record before entity readers interpret the remaining pairs. */
+export function applicationDataEnd(pairs: readonly Pair[], start: number, entity: string): number {
+  const opening = pairs[start];
+  const closers = [`${opening.value.trim().slice(1)}}`];
+  for (let i = start + 1; i < pairs.length; i++) {
+    const pair = pairs[i];
+    if (pair.code === 0) break;
+    if (pair.code !== 102) continue;
+    const marker = pair.value.trim();
+    if (marker.startsWith('{')) closers.push(`${marker.slice(1)}}`);
+    else if (marker === '}' || marker === closers[closers.length - 1]) {
+      closers.pop();
+      if (closers.length === 0) return i;
+    }
+  }
+  throw new DxfParseError('malformed-entity', `${entity} at line ${opening.line}: unclosed group 102 application data.`);
+}
+
 export function num(p: Pair, entity: string, code: number): number {
   const v = Number(p.value.trim());
   if (!Number.isFinite(v)) {
@@ -71,7 +89,7 @@ export function entityVector(body: readonly Pair[], entity: string, codes: reado
 /** One `0/<TYPE>` entity and the pairs that follow it. */
 export interface EntityBlock {
   type: string;
-  /** Pairs AFTER the `0/<TYPE>` pair, up to the next `0`. */
+  /** Pairs after `0/<TYPE>` and before the next `0`, excluding application data. */
   body: Pair[];
   line: number;
 }

@@ -7,6 +7,15 @@ import { importDxfBytes } from './importDxf';
 
 const SENTINEL = Buffer.from('AutoCAD Binary DXF\r\n\x1a\0', 'ascii');
 
+function pair(code: number, value: string | number): Uint8Array {
+  const codeBytes = Buffer.alloc(2);
+  codeBytes.writeUInt16LE(code);
+  if (typeof value === 'string') return Buffer.concat([codeBytes, Buffer.from(`${value}\0`, 'ascii')]);
+  const double = Buffer.alloc(8);
+  double.writeDoubleLE(value);
+  return Buffer.concat([codeBytes, double]);
+}
+
 describe('binary DXF group/value decoding', () => {
   it('reads pre-R13 one-byte group codes and their extended-code escape', () => {
     const bytes = Buffer.concat([
@@ -64,11 +73,6 @@ describe('binary DXF group/value decoding', () => {
   });
 
   it('maps geometry diagnostics back to the original binary byte offset', () => {
-    const pair = (code: number, value: string): Uint8Array => {
-      const codeBytes = Buffer.alloc(2);
-      codeBytes.writeUInt16LE(code);
-      return Buffer.concat([codeBytes, Buffer.from(`${value}\0`, 'ascii')]);
-    };
     const bytes = Buffer.concat([
       SENTINEL,
       pair(0, 'SECTION'), pair(2, 'ENTITIES'), pair(0, 'HELIX'),
@@ -76,5 +80,25 @@ describe('binary DXF group/value decoding', () => {
     ]);
 
     expect(() => importDxfBytes(bytes)).toThrow(/HELIX at byte offset 43: unsupported DXF entity/);
+  });
+
+  it('reads the circle radius outside application data and reports its original byte offset', () => {
+    const bytes = Buffer.concat([
+      SENTINEL, pair(0, 'SECTION'), pair(2, 'ENTITIES'), pair(0, 'CIRCLE'),
+      pair(102, '{NOTE'), pair(40, 2), pair(102, '}'),
+      pair(10, 5), pair(20, 6), pair(40, -1), pair(0, 'ENDSEC'), pair(0, 'EOF'),
+    ]);
+
+    expect(() => importDxfBytes(bytes)).toThrow(/CIRCLE at byte offset 43: radius must be > 0, got -1/);
+  });
+
+  it('reports an unclosed application group before the next binary entity', () => {
+    const bytes = Buffer.concat([
+      SENTINEL, pair(0, 'SECTION'), pair(2, 'ENTITIES'), pair(0, 'CIRCLE'),
+      pair(102, '{NOTE'), pair(40, 2),
+      pair(0, 'CIRCLE'), pair(10, 5), pair(20, 6), pair(40, 1), pair(0, 'ENDSEC'), pair(0, 'EOF'),
+    ]);
+
+    expect(() => importDxfBytes(bytes)).toThrow(/CIRCLE at byte offset 52: unclosed group 102 application data/);
   });
 });
