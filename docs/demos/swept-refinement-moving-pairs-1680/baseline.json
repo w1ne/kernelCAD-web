@@ -1,0 +1,231 @@
+{
+  "scope": "local kernelCAD engine replay",
+  "mode": "baseline",
+  "sourceSha256": {
+    "docs/demos/swept-refinement-moving-pairs-1680/coupled-arms.kcad.ts": "287e4b03fd9d7f007e4211bff91a3aa448763b017a94fc491c86fee3cad6161b",
+    "src/kinematic/sweptOverlapRefine.ts": "8897d65ab956ff48e84b42e68db2fde8e2c2fe31f0c84ad5869f644140a9e827",
+    "src/kinematic/checkSweptCollision.ts": "5165763447e79db206cb4fd1a18c11772d2c8c6fc00c4225de874b9c5adcb719"
+  },
+  "request": {
+    "check": "swept-collision",
+    "file": "docs/demos/swept-refinement-moving-pairs-1680/coupled-arms.kcad.ts",
+    "joint": "input",
+    "range": [
+      0,
+      90,
+      90
+    ]
+  },
+  "sweep": {
+    "ok": false,
+    "source": "local",
+    "posesSampled": 2,
+    "collidingPoses": [
+      {
+        "pose": {
+          "input": 90
+        },
+        "contacts": [
+          {
+            "partA": "input",
+            "partB": "input-stop",
+            "volumeMm3": 47.999999999999986
+          }
+        ]
+      }
+    ],
+    "walks": [
+      {
+        "joint": "input",
+        "from": 0,
+        "to": 90,
+        "step": 90,
+        "collisionToleranceMm3": 0.01,
+        "samples": 2,
+        "refineRounds": 6,
+        "refinementSamples": 6,
+        "movingPairs": 4,
+        "fixedPairs": 6,
+        "overlaps": [
+          {
+            "partA": "input",
+            "partB": "input-stop",
+            "stretches": [
+              {
+                "start": 71.71875,
+                "end": 90,
+                "startResolution": 1.40625,
+                "endResolution": 0,
+                "startsAtFirstSample": false,
+                "endsAtLastSample": true
+              }
+            ],
+            "worstVolumeMm3": 47.999999999999986,
+            "worstPose": {
+              "input": 90
+            },
+            "overlapBounds": {
+              "min": [
+                -1.4999999999999996,
+                10,
+                0
+              ],
+              "max": [
+                1.5000000000000009,
+                14,
+                4
+              ]
+            },
+            "witness": [
+              -1.4999999999999993,
+              10,
+              0
+            ]
+          }
+        ],
+        "unknown": [],
+        "clearNote": "Overlap state uses volume > 0.01 mm³; reported resolution is the final bisection bracket at that threshold, not a bound on sub-threshold geometric slivers. Pairs not listed in overlaps did not exceed the cutoff at any position checked (step 90). An overlap shorter than one step with no state change at a sample can be missed; positions in unknown were not measured. 6 pair(s) keep their relative pose along the walk and are left to the static interference check."
+      }
+    ],
+    "diagnostics": [
+      {
+        "code": "kinematic.collision.swept.sample-density-warning",
+        "severity": "warn",
+        "message": "Sample density on joint 'input' is below the safe floor for the joint type (range=[0, 90, 90]). The swept-collision result may miss mid-range collisions.",
+        "hint": "Sample density below the safe floor (revolute < 36 samples or prismatic < 25 samples across the requested range). The result may miss mid-range collisions. Tighten opts.range step, or extend the range to span more of the joint limits.",
+        "nextAction": {
+          "kind": "fix-arg",
+          "field": "opts.range"
+        },
+        "element": "input",
+        "source": "local"
+      },
+      {
+        "code": "kinematic.collision.swept",
+        "severity": "error",
+        "message": "Swept-collision sweep found 1 pose(s) at which two parts interpenetrate (first: input ↔ input-stop at input=90). Inspect result.collidingPoses for the full list.",
+        "hint": "Swept-collision found one or more poses at which two parts interpenetrate. Inspect result.collidingPoses[] for (pose, contacts[]) pairs; narrow joint limits, reshape the colliding parts, or insert clearance and re-run checkSweptCollision.",
+        "nextAction": {
+          "kind": "rewrite-feature",
+          "guidance": "narrow joint limits or reshape parts to eliminate the listed colliding poses"
+        },
+        "source": "local",
+        "poseContext": {
+          "input": 90
+        },
+        "element": "input"
+      }
+    ]
+  },
+  "controlRequest": {
+    "check": "swept-collision",
+    "file": "docs/demos/swept-refinement-moving-pairs-1680/coupled-arms.kcad.ts",
+    "joint": "input",
+    "range": [
+      45,
+      45,
+      1
+    ]
+  },
+  "control": {
+    "ok": false,
+    "source": "local",
+    "posesSampled": 1,
+    "collidingPoses": [
+      {
+        "pose": {
+          "input": 45
+        },
+        "contacts": [
+          {
+            "partA": "output",
+            "partB": "output-stop",
+            "volumeMm3": 48
+          }
+        ]
+      }
+    ],
+    "walks": [
+      {
+        "joint": "input",
+        "from": 45,
+        "to": 45,
+        "step": 1,
+        "collisionToleranceMm3": 0.01,
+        "samples": 1,
+        "refineRounds": 6,
+        "refinementSamples": 0,
+        "movingPairs": 10,
+        "fixedPairs": 0,
+        "overlaps": [
+          {
+            "partA": "output",
+            "partB": "output-stop",
+            "stretches": [
+              {
+                "start": 45,
+                "end": 45,
+                "startResolution": 0,
+                "endResolution": 0,
+                "startsAtFirstSample": true,
+                "endsAtLastSample": true
+              }
+            ],
+            "worstVolumeMm3": 48,
+            "worstPose": {
+              "input": 45
+            },
+            "overlapBounds": {
+              "min": [
+                26,
+                -1.4999999999999987,
+                0
+              ],
+              "max": [
+                30,
+                1.5000000000000018,
+                4
+              ]
+            },
+            "witness": [
+              30,
+              -1.4999999999999987,
+              0
+            ]
+          }
+        ],
+        "unknown": [],
+        "clearNote": "Overlap state uses volume > 0.01 mm³; reported resolution is the final bisection bracket at that threshold, not a bound on sub-threshold geometric slivers. Pairs not listed in overlaps did not exceed the cutoff at any position checked (step 1). An overlap shorter than one step with no state change at a sample can be missed; positions in unknown were not measured."
+      }
+    ],
+    "diagnostics": [
+      {
+        "code": "kinematic.collision.swept.sample-density-warning",
+        "severity": "warn",
+        "message": "Sample density on joint 'input' is below the safe floor for the joint type (range=[45, 45, 1]). The swept-collision result may miss mid-range collisions.",
+        "hint": "Sample density below the safe floor (revolute < 36 samples or prismatic < 25 samples across the requested range). The result may miss mid-range collisions. Tighten opts.range step, or extend the range to span more of the joint limits.",
+        "nextAction": {
+          "kind": "fix-arg",
+          "field": "opts.range"
+        },
+        "element": "input",
+        "source": "local"
+      },
+      {
+        "code": "kinematic.collision.swept",
+        "severity": "error",
+        "message": "Swept-collision sweep found 1 pose(s) at which two parts interpenetrate (first: output ↔ output-stop at input=45). Inspect result.collidingPoses for the full list.",
+        "hint": "Swept-collision found one or more poses at which two parts interpenetrate. Inspect result.collidingPoses[] for (pose, contacts[]) pairs; narrow joint limits, reshape the colliding parts, or insert clearance and re-run checkSweptCollision.",
+        "nextAction": {
+          "kind": "rewrite-feature",
+          "guidance": "narrow joint limits or reshape parts to eliminate the listed colliding poses"
+        },
+        "source": "local",
+        "poseContext": {
+          "input": 45
+        },
+        "element": "input"
+      }
+    ]
+  }
+}
