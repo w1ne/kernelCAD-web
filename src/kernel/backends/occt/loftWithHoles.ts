@@ -15,6 +15,7 @@
 
 import { getOC } from 'replicad';
 import type { SketchCommand } from '../../../shared/capture/sketchCommand';
+import { invalidArgs } from '../../../shared/intent/invalidArgs';
 import { KernelError } from '../../../shared/intent/kernelError';
 import type { OcctBackend } from './occtBackend';
 import { isValidShape } from './booleanRecovery';
@@ -65,20 +66,24 @@ export function loftHoledSketches(req: HoledLoftRequest): OcctBackend | undefine
   const counts = loopSets.map((loops) => loops?.length ?? 1);
   const loopCount = counts[0];
   if (counts.some((count) => count !== loopCount)) {
-    throw new KernelError(
-      'feature.invalid-args',
-      `Sketch.loft: sections have different closed-loop counts (${counts.join(', ')}).`,
-      undefined,
-      'Each section is one outer boundary followed by its hole loops, and holes are matched by position between sections. Give every section the same outer loop and the same hole count, or remove the holes.',
-    );
+    invalidArgs({
+      api: 'Sketch.loft(other, opts)',
+      path: 'sections',
+      gotText: `closed-loop counts ${counts.join(', ')}`,
+      requires: 'the same number of closed loops in every section (outer boundary first, then holes)',
+      example: 'lower.loft(upper, { spacing: 40 })  // both sections: outer loop + one hole',
+      hint: 'Each section is one outer boundary followed by its hole loops, and holes are matched by position between sections. Give every section the same outer loop and the same hole count, or remove the holes.',
+    });
   }
   if (req.opts.startPoint !== undefined || req.opts.endPoint !== undefined) {
-    throw new KernelError(
-      'feature.invalid-args',
-      'Sketch.loft: holed sections cannot terminate at startPoint or endPoint.',
-      undefined,
-      'Loft the holed wall between sections without point terminations, or loft a solid profile and cut the bore afterwards.',
-    );
+    invalidArgs({
+      api: 'Sketch.loft(other, { startPoint | endPoint })',
+      path: 'opts.startPoint / opts.endPoint',
+      gotText: 'a point termination on a section with holes',
+      requires: 'holed sections to end on a section plane, not a point',
+      example: 'lower.loft(upper, { spacing: 40 })  // no startPoint/endPoint',
+      hint: 'Loft the holed wall between sections without point terminations, or loft a solid profile and cut the bore afterwards.',
+    });
   }
 
   const sections = orderSectionHoles(loopSets as SketchCommand[][][]);

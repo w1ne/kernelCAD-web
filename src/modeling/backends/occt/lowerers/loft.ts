@@ -4,7 +4,7 @@ import type { ShapeBackend } from '../../../../kernel/backends/backend';
 import { OcctBackend } from '../../../../kernel/backends/occt/occtBackend';
 import { loftSegmentedFromSketches, loftSkinContinuityShortfalls } from '../../../../kernel/backends/occt/segmentedLoft';
 import { HINT_TEMPLATES } from '../../../../shared/diagnostics/registry';
-import { invalidArgs } from '../../../../shared/intent/invalidArgs';
+import { invalidArgs, invalidArgsText } from '../../../../shared/intent/invalidArgs';
 import { isCurve3DMetadata } from '../../../../shared/intent/curve3dRecord';
 import type { FeatureRecord } from '../../../../shared/intent/featureRecord';
 import { lowerCurve3D } from '../curve3dLowerer';
@@ -143,8 +143,14 @@ async function buildRailGuidedLoft(
       code: 'feature.invalid-args',
       featureId: r.id,
       severity: 'error',
-      message: 'loft: rail-guided lofts do not support sections with holes.',
-      hint: 'Loft the outer wall without rails and cut each hole as a separate lofted bore, or remove opts.rails.',
+      ...invalidArgsText({
+        api: 'Sketch.loft(other, { rails })',
+        path: 'sections',
+        gotText: 'a section with an outer loop plus holes',
+        requires: 'one closed loop per section when rails guide the loft',
+        example: 'lower.loft(upper, { spacing: 40 })  // remove rails to loft a holed section',
+        hint: 'Loft the outer wall without rails and cut each hole as a separate lofted bore, or remove opts.rails.',
+      }),
     });
     return undefined;
   }

@@ -83,7 +83,8 @@ return lower.loft(upper, { spacing: 10 });
     const errors = model.diagnostics.filter((d) => d.severity === 'error');
     expect(errors).toHaveLength(1);
     expect(errors[0].code).toBe('feature.invalid-args');
-    expect(errors[0].message).toMatch(/different closed-loop counts \(2, 1\)/);
+    expect(errors[0].message).toMatch(/closed-loop counts 2, 1/);
+    expect(errors[0].message).toMatch(/the same number of closed loops/);
     expect(model.rootShape).toBeUndefined();
   }, 120_000);
 
@@ -97,7 +98,7 @@ return lower.loft(upper, { spacing: 20, startPoint: [0, 0, -5] });
     const errors = model.diagnostics.filter((d) => d.severity === 'error');
     expect(errors).toHaveLength(1);
     expect(errors[0].code).toBe('feature.invalid-args');
-    expect(errors[0].message).toMatch(/cannot terminate at startPoint or endPoint/);
+    expect(errors[0].message).toMatch(/holed sections to end on a section plane/);
   }, 120_000);
 
   it('refuses holes in a rail-guided loft instead of dropping them', async () => {
@@ -111,6 +112,6 @@ return lower.loft(upper, { spacing: 40, rails: [rail] });
     const errors = model.diagnostics.filter((d) => d.severity === 'error');
     expect(errors).toHaveLength(1);
     expect(errors[0].code).toBe('feature.invalid-args');
-    expect(errors[0].message).toMatch(/rail-guided lofts do not support sections with holes/);
+    expect(errors[0].message).toMatch(/requires one closed loop per section when rails guide the loft/);
   }, 120_000);
 });
