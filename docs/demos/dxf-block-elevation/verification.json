@@ -4,18 +4,18 @@
   "sha256": {
     "drawing": "0c148ddd47768a392597b6d3863d6c84aae923c9b43024e26b19c20be264c909",
     "model": "1734ae54be41271c190dae95d6192df986177ce40de3a1997e8ea4cec2c7a4ae",
-    "capture": "02bfbb30d803d275db12e218d773d62cd385074d139fe4a037ec835453414129",
+    "capture": "813561f73afde8d58e9446024bc4833eb7578b3475fcbe0009b2165230bd7b41",
     "video": "b5b70726ab78fb978730c63a4867b2a1182d849882fa8ed2f6b885eb02540664"
   },
   "refusals": [
     {
       "name": "raised-insert.dxf",
-      "diagnostic": "lib.fromDXF: /data/worktrees/hermes-kernelcad-web-qa-20261110/.tmp/dxf-block-elevation-replay-DgUrGx/raised-insert.dxf — INSERT at line 77: insertion point Z 5 leaves the XY plane. Flatten the block reference to Z=0 in the source tool.",
+      "diagnostic": "INSERT at line 77: insertion point Z 5 leaves the XY plane. Flatten the block reference to Z=0 in the source tool.",
       "sha256": "d952716dbbc46e7ec897e71a931d692adbb80a3d6458fc0753b891d502be9245"
     },
     {
       "name": "raised-hole.dxf",
-      "diagnostic": "lib.fromDXF: /data/worktrees/hermes-kernelcad-web-qa-20261110/.tmp/dxf-block-elevation-replay-DgUrGx/raised-hole.dxf — CIRCLE at line 55: center Z 6 in object coordinates puts the curve outside the XY plane. Flatten the profile to Z=0 in the source tool.",
+      "diagnostic": "CIRCLE at line 55: center Z 6 in object coordinates puts the curve outside the XY plane. Flatten the profile to Z=0 in the source tool.",
       "sha256": "9b1b71893b485503877b8549b60fdc4eba2521b7db94d46223e74a6048ea00b5"
     }
   ],

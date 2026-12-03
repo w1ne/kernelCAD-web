@@ -50,7 +50,7 @@ try {
       code: code.replace('mounting-plate.dxf', name), fileName, scriptDir: work, kernel: 'occt',
     }), (error: unknown) => {
       if (!(error instanceof Error)) return false;
-      diagnostic = error.message.split('\n')[0] ?? '';
+      diagnostic = (error.message.split('\n')[0] ?? '').replace(/^lib\.fromDXF: .*? — /, '');
       return diagnostic.length > 0;
     });
     refusals.push({ name, diagnostic, sha256: sha256(raised) });
