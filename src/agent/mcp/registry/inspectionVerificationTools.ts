@@ -197,7 +197,7 @@ const verifyToolEntry: ToolRegistryEntry = {
         fixtures: { type: 'array', uniqueItems: true, items: { type: 'string', minLength: 1 }, description: "check:'assembly-path' with stability:true — declared base/fixture part names, stable from step 1. Default: the lowest part(s) along gravity." },
         contact_tolerance_mm: { type: 'number', minimum: 0, description: "check:'assembly-path' with stability:true — surface distance at or below which parts count as touching (default 0.05 mm)." },
         joint: { type: 'string', description: "check:'swept-collision' — joint to sweep; omit to sweep every declared joint. check:'joint-range' — revolute or prismatic joint to measure; omit to measure every one. check:'static-hold' — joint to evaluate; omit to evaluate every joint with a declared actuator." },
-        range: { type: 'array', items: { type: 'number' }, minItems: 3, maxItems: 3, description: "check:'swept-collision' — [lower, upper, step] in joint-native units." },
+        range: { type: 'array', items: { type: 'number' }, minItems: 3, maxItems: 3, description: "check:'swept-collision' — inclusive [lower, upper, step] in degrees or mm. Use finite values with lower <= upper and step > 0." },
         collision_tolerance_mm3: { type: 'number', description: "check:'swept-collision' — BREP intersection volume tolerance (mm^3)." },
         clearance_mm: { type: 'number', minimum: 0, description: "check:'joint-range' — surface clearance the suggested stop protects, mm (default 0.3)." },
         search: { type: 'array', items: { type: 'number' }, minItems: 2, maxItems: 2, description: "check:'joint-range' — [min, max] search window in the joint's units. Overrides authored limits. A joint with no finite window is unknown, not clear." },

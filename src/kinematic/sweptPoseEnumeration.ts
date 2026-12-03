@@ -17,6 +17,7 @@
 // kinematic.collision.swept.sample-density-warning per entry.
 
 import type { Assembly } from '../modeling/capture/assembly';
+import { invalidArgs } from '../shared/intent/invalidArgs';
 import type { NumericPoses, SweptCollisionOpts } from './types';
 
 /** D3: safe-floor sample counts per joint kind. Below this the swept loop
@@ -79,6 +80,8 @@ export function enumeratePoses(
     return { poses, sparseJoints: [], walks: [poses] };
   }
 
+  const range = opts?.range;
+  validateRange(range);
   const all = sweepables(arm);
   const jointNames = new Set(arm.__joints().map((j) => j.name));
   // A coupleMates driven mate follows its source, so walking it alone holds
@@ -104,7 +107,7 @@ export function enumeratePoses(
         `enumeratePoses: unknown joint '${jointName}' — not a revolute/prismatic joint or articulated mate on the supplied assembly.`,
       );
     }
-    const [lo, hi, step] = opts?.range ?? defaultRange(joint);
+    const [lo, hi, step] = range ?? defaultRange(joint);
     if (isSparse(joint.kind, [lo, hi, step])) sparseJoints.push(jointName);
     walks.push(sampleJointRange(jointName, lo, hi, step));
   }
@@ -112,11 +115,27 @@ export function enumeratePoses(
   return { poses: walks.flat(), sparseJoints, walks };
 }
 
+function validateRange(range: unknown): void {
+  if (range === undefined) return;
+  if (Array.isArray(range) && range.length === 3) {
+    const [lower, upper, step] = range;
+    if ([lower, upper, step].every(Number.isFinite) && lower <= upper && step > 0) return;
+  }
+  invalidArgs({
+    api: 'kinematic.checkSweptCollision(arm, opts)',
+    path: 'opts.range',
+    got: range,
+    requires: 'three finite numbers [lower, upper, step] with lower <= upper and step > 0',
+    unit: 'deg or mm',
+    example: 'await kinematic.checkSweptCollision(arm, { range: [0, 25, 5] })',
+  });
+}
+
 function sampleJointRange(jointName: string, lo: number, hi: number, step: number): NumericPoses[] {
   const intervals = (hi - lo) / step;
   const count = Math.floor(intervals) + 1;
   const walk = Array.from({ length: count }, (_, i) => ({ [jointName]: lo + i * step }));
-  if (hi > lo && step > 0) {
+  if (hi > lo) {
     const last = walk.length - 1;
     const endpoint = { [jointName]: hi };
     // Use the exact upper limit even when rounding put a grid sample
@@ -138,7 +157,6 @@ export function isSparse(
   range: readonly [number, number, number],
 ): boolean {
   const [lo, hi, step] = range;
-  if (step <= 0) return true; // degenerate input is treated as sparse
   const samples = (hi - lo) / step;
   const floor = kind === 'revolute' ? REVOLUTE_SAFE_FLOOR : PRISMATIC_SAFE_FLOOR;
   return samples < floor;
