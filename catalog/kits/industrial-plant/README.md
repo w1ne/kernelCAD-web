@@ -6,6 +6,12 @@ The [industrial plant wave demo bundle](../../../artifacts/catalog-demos/industr
 
 The [2026-11-17 bridge crane material review](../../../artifacts/catalog-demos/industrial-plant-bridge-crane-hoist-motor-material-review-20261117/README.md) records the hoist-motor control correction, its before/after preview and regression evidence.
 
+Open the [weigh hopper](weigh-hopper.kcad.ts) in Studio with
+`?catalog=industrial-plant/weigh-hopper`. View it from above to see the empty
+bin taper to the closed slide gate. Scale changes the bin, outlet and supports
+together. The [weigh-hopper demo](../../../artifacts/catalog-demos/industrial-plant-weigh-hopper-20261203/README.md)
+shows the cavity, underside and a smaller `weathered` variant.
+
 The Nov 29 horizontal-pressure-vessel review corrects the buried service gauge
 into an externally mounted dial with separate steel case, light dial, glass
 rim, pointer and stem. Its [review bundle](../../../artifacts/catalog-demos/industrial-plant-horizontal-pressure-vessel-gauge-material-review-20261129/README.md)
@@ -171,7 +177,7 @@ fresh catalog index and inspected MP4. The branch is not deployed.
 | `screw-conveyor` | Screw conveyor | Inclined screw conveyor with an enclosed tube, drive gearbox, feed hopper and support saddles. | scale · steel · safety paint |
 | `bucket-elevator` | Bucket elevator | Bucket elevator with a tall casing, front inspection cutaway showing the contained bucket belt, boot housing, head pulley cover and service ladder. | scale · steel · safety paint · belt rubber · bucket polymer |
 | `vibratory-feeder` | Vibratory feeder | Vibratory feeder with a wide feed pan, coil supports, drive unit and hopper transition. | scale · steel · safety paint |
-| `weigh-hopper` | Weigh hopper | Batch weigh hopper with a broad upper bin, load-cell supports, tapered rectangular discharge chute and outlet gate. | scale · steel · safety paint · wear liner |
+| `weigh-hopper` | Weigh hopper | Open-top batch weigh hopper with a tapered wear-lined cavity, four load-cell mounts and a closed discharge slide gate. | scale · steel · safety paint · wear liner |
 | `bulk-loading-spout` | Bulk loading spout | Bulk loading spout with a telescoping outlet meeting a flexible rubber dust skirt, overhead frame and hoist motor. | scale · steel · safety paint · dust skirt rubber |
 | `palletizer-robot-cell` | Palletizer robot cell | Guarded static palletizing cell with an articulated robot, mesh fence and gate, roller infeed, and timber pallet loaded with cartons. | scale · concrete · steel · safety paint · carton |
 | `bridge-crane` | Bridge crane | Double-girder top-running bridge crane in one runway bay at about real size: columns with corbels, runway beams and rails, end trucks, box girders, walkway, crab trolley with hoist drum, rope falls, hook block and pendant. | scale · girder · building · hoist · hook |
