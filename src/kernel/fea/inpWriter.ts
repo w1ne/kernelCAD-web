@@ -30,6 +30,7 @@
 //    MPa and displacements in mm with no conversion anywhere.
 
 import type { FeaJobSpec, FeaNodeSet } from './types';
+import { resolveRigidLoadCouplings, type FeaRigidLoadCoupling } from './rigidCoupling';
 
 /**
  * Permutation from gmsh tet10 local order to CalculiX C3D10 local order.
@@ -162,6 +163,7 @@ function cloadLines(job: FeaJobSpec, load: FeaJobSpec['loads'][number]): string[
  * would read as a pass. Refusing is the only honest option.
  */
 export function writeInp(job: FeaJobSpec): string {
+  const rigid = resolveRigidLoadCouplings(job);
   const lines: string[] = [];
   lines.push('** kernelCAD linear static study — units: mm / N / MPa');
 
@@ -170,6 +172,14 @@ export function writeInp(job: FeaJobSpec): string {
   for (const id of ids) {
     const [x, y, z] = job.mesh.nodes.get(id)!;
     lines.push(`${id}, ${x.toFixed(6)}, ${y.toFixed(6)}, ${z.toFixed(6)}`);
+  }
+
+  if (rigid.length > 0) {
+    lines.push('*NODE, NSET=KC_RIGID_REFS');
+    for (const c of rigid) {
+      lines.push(`${c.referenceNode}, ${c.pointMm.map(num).join(', ')}`);
+      lines.push(`${c.rotationNode}, 0, 0, 0`);
+    }
   }
 
   lines.push('*ELEMENT, TYPE=C3D10, ELSET=EALL');
@@ -196,6 +206,9 @@ export function writeInp(job: FeaJobSpec): string {
     lines.push(...nsetLines(load.set));
   }
 
+  for (const c of rigid) {
+    lines.push(`*RIGID BODY, NSET=${job.loads[c.loadIndex].set.name}, REF NODE=${c.referenceNode}, ROT NODE=${c.rotationNode}`);
+  }
   lines.push('*MATERIAL, NAME=KCMAT');
   lines.push('*ELASTIC');
   lines.push(`${num(job.material.E)}, ${num(job.material.nu)}`);
@@ -206,13 +219,31 @@ export function writeInp(job: FeaJobSpec): string {
   lines.push('*BOUNDARY');
   lines.push(`${job.fixed.name}, 1, 3, 0.0`);
   lines.push('*CLOAD');
-  for (const load of job.loads) lines.push(...cloadLines(job, load));
-  lines.push('*NODE FILE');
+  const byLoad = new Map(rigid.map(c => [c.loadIndex, c]));
+  for (const [i, load] of job.loads.entries()) {
+    const coupling = byLoad.get(i);
+    lines.push(...(coupling === undefined ? cloadLines(job, load) : rigidCloadLines(load, coupling)));
+  }
+  lines.push(rigid.length > 0 ? '*NODE FILE, NSET=NALL' : '*NODE FILE');
   lines.push('U');
   lines.push('*EL FILE');
   lines.push('S, ERR');
   lines.push(`*NODE PRINT, NSET=${job.fixed.name}, TOTALS=ONLY`);
   lines.push('RF');
+  if (rigid.length > 0) {
+    lines.push('*NODE PRINT, NSET=KC_RIGID_REFS');
+    lines.push('U');
+  }
   lines.push('*END STEP');
   return lines.join('\n') + '\n';
+}
+
+/** CalculiX rotation-node translational DOFs represent radians; their loads
+ * represent N·mm moments, not ordinary forces at the dummy coordinates. */
+function rigidCloadLines(load: FeaJobSpec['loads'][number], c: FeaRigidLoadCoupling): string[] {
+  const out: string[] = [];
+  for (const [node, vector] of [[c.referenceNode, load.force], [c.rotationNode, load.momentNmm ?? [0, 0, 0]]] as const) {
+    for (let k = 0; k < 3; k++) if (vector[k] !== 0) out.push(`${node}, ${k + 1}, ${num(vector[k])}`);
+  }
+  return out;
 }

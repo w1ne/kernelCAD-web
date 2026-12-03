@@ -500,6 +500,11 @@ export function solveInProcessFeaStudy(
 ): InProcessSolveResult {
   const diagnostics: CompilerDiagnostic[] = [];
   const study = opts.paramTable !== undefined ? resolveStudyParams(declared, opts.paramTable) : declared;
+  if (study.loads.some(load => load.coupling === 'rigid')) {
+    diagnostics.push(diag('fea.solver.unavailable', 'error',
+      "Rigid remote-load coupling requires native CalculiX. The in-process voxel backend cannot impose it; no distributed substitute was solved.", owner));
+    return { ok: false, diagnostics: withNextActions(diagnostics) };
+  }
   const material = resolveFeaMaterial(study.material);
   if (!material.ok) {
     diagnostics.push(diag('feature.invalid-args', 'error', material.message, owner));

@@ -33,6 +33,7 @@ import { maxOf } from './maxOf';
 import { LOW_QUALITY_SICN, meshStep } from './gmshDriver';
 import { writeInp } from './inpWriter';
 import { equivalentRemoteLoad } from './remoteLoad';
+import { resolveRigidLoadCouplings, rigidCouplingSummary } from './rigidCoupling';
 import { resolveStudyParams } from './studyParams';
 import { supportZone, type SupportZone } from './supportZone';
 import { detectFeaToolchain, runBounded, type FeaToolchain } from './toolchain';
@@ -247,6 +248,7 @@ interface ResolvedLoadFace {
   faces: ReturnType<typeof resolveSelector>['faces'];
   pointMm?: readonly [number, number, number];
   momentNmm?: readonly [number, number, number];
+  coupling?: 'distributed' | 'rigid';
   fromMotion?: MotionPartLoadSample;
 }
 
@@ -293,14 +295,23 @@ async function writeBrepAndResolveFaces(
       name: load.name,
       force: load.force,
       faces: r.faces,
-      ...(load.pointMm !== undefined ? { pointMm: load.pointMm } : {}),
-      ...(load.momentNmm !== undefined ? { momentNmm: load.momentNmm } : {}),
-      ...(load.fromMotion !== undefined ? { fromMotion: load.fromMotion } : {}),
+      ...remoteFields(load),
     });
   }
   return { brepPath, fixedFaces, loadFaces };
 }
 
+
+type RemoteFields = Pick<FeaResolvedLoad, 'pointMm' | 'momentNmm' | 'fromMotion' | 'coupling'>;
+
+function remoteFields(load: RemoteFields): RemoteFields {
+  return {
+    ...(load.pointMm !== undefined ? { pointMm: load.pointMm } : {}),
+    ...(load.momentNmm !== undefined ? { momentNmm: load.momentNmm } : {}),
+    ...(load.fromMotion !== undefined ? { fromMotion: load.fromMotion } : {}),
+    ...(load.coupling !== undefined ? { coupling: load.coupling } : {}),
+  };
+}
 
 /** Bind resolved load faces to meshed node sets and turn a remote wrench into
  *  equivalent nodal forces. Returns undefined after pushing a diagnostic. */
@@ -342,7 +353,7 @@ function bindResolvedLoads(
       return undefined;
     }
     const moment = l.momentNmm ?? [0, 0, 0];
-    const nodalForces = l.pointMm === undefined
+    const nodalForces = l.pointMm === undefined || l.coupling === 'rigid'
       ? undefined
       : equivalentRemoteLoad(
           bind.nodes.map((id) => ({ id, at: meshed.mesh.nodes.get(id)! })),
@@ -350,7 +361,7 @@ function bindResolvedLoads(
           l.force,
           moment,
         );
-    if (l.pointMm !== undefined && nodalForces === undefined) {
+    if (l.pointMm !== undefined && l.coupling !== 'rigid' && nodalForces === undefined) {
       diagnostics.push(
         diag(
           'fea.study.load-unresolved',
@@ -366,11 +377,15 @@ function bindResolvedLoads(
       force: l.force,
       set: { name: `NLOAD${i}`, nodes: bind.nodes },
       tris: bind.tris,
-      ...(l.pointMm !== undefined ? { pointMm: l.pointMm } : {}),
-      ...(l.momentNmm !== undefined ? { momentNmm: l.momentNmm } : {}),
+      ...remoteFields(l),
       ...(nodalForces !== undefined ? { nodalForces } : {}),
-      ...(l.fromMotion !== undefined ? { fromMotion: l.fromMotion } : {}),
     });
+  }
+  try {
+    resolveRigidLoadCouplings({ mesh: meshed.mesh, fixed: { name: 'NFIXED', nodes: fixedBind.nodes }, loads });
+  } catch (e) {
+    diagnostics.push(diag('fea.study.load-unresolved', 'error', (e as Error).message, owner));
+    return undefined;
   }
   return loads;
 }
@@ -769,6 +784,7 @@ export function computeFeaSummary(
     [0, 0, 0],
   );
   const fromMotion = loads.find((l) => l.fromMotion !== undefined)?.fromMotion;
+  const rigid = rigidCouplingSummary({ mesh: meshed.mesh, fixed: { name: 'NFIXED', nodes: [] }, loads }, dat);
 
   const maxErr = governingError(fields, support.include, maxVm);
   const trust = trustFrom(meshed.mesh.quality, meshed.mesh.elements.length, maxErr);
@@ -776,6 +792,7 @@ export function computeFeaSummary(
 
   const summary: FeaSummary = {
     study: study.name,
+    ...(rigid.length > 0 ? { rigidCouplings: rigid } : {}),
     material: { name: material.name, ...material.props },
     maxVonMisesMPa: maxVm,
     maxVonMisesAt: coordOf(maxVmNode),
@@ -927,6 +944,12 @@ export async function runFeaStudy(
     return { ok: false, diagnostics: withNextActions(diagnostics), artifacts };
   }
   const { fields, dat } = fieldsAndDat;
+  try {
+    rigidCouplingSummary({ mesh: meshed.mesh, fixed: { name: 'NFIXED', nodes: fixedBind.nodes }, loads }, dat);
+  } catch (e) {
+    diagnostics.push(diag('fea.study.load-unresolved', 'error', (e as Error).message, owner));
+    return { ok: false, diagnostics: withNextActions(diagnostics), artifacts };
+  }
   const zone = supportZone(
     { nodes: meshed.mesh.nodes, elements: meshed.mesh.elements, skinTris: labelled.flatMap(srf => srf.tris) },
     fixedBind.tris,

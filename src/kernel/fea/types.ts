@@ -75,6 +75,9 @@ export interface FeaResolvedLoad {
   /** Remote wrench this load came from, in the shape frame. */
   pointMm?: readonly [number, number, number];
   momentNmm?: readonly [number, number, number];
+  /** Explicit rigid transfer changes patch stiffness and uses independent
+   * reference/rotation nodes. Default distributed preserves only the wrench. */
+  coupling?: 'distributed' | 'rigid';
   /** Explicit nodal forces from a remote wrench. When present the deck writer
    *  uses them instead of a uniform traction; the resultant is still `force`. */
   nodalForces?: readonly { readonly node: number; readonly force: readonly [number, number, number] }[];
@@ -107,6 +110,11 @@ export interface FeaDatResult {
    *  load as an equilibrium check — the cheapest proof the model solved the
    *  problem that was posed. */
   totalReactionForce?: readonly [number, number, number];
+  /** Explicit NODE PRINT U records, including ideal-rigid reference DOFs. */
+  nodeDisplacements?: readonly {
+    node: number;
+    displacement: readonly [number, number, number];
+  }[];
 }
 
 /** One high-stress region of the part. */
@@ -121,7 +129,20 @@ export interface FeaHotSpot {
   safetyFactor: number;
 }
 
+export interface FeaRigidCouplingSummary {
+  load: string;
+  pointMm: readonly [number, number, number];
+  coupledNodeCount: number;
+  referenceNode: number;
+  rotationNode: number;
+  referenceDisplacementMm: readonly [number, number, number];
+  rotationRad: readonly [number, number, number];
+  assumption: string;
+}
+
 export interface FeaSummary {
+  /** Opt-in ideal rigid interfaces; absent for the default distributed path. */
+  rigidCouplings?: readonly FeaRigidCouplingSummary[];
   study: string;
   /** Which solver produced the numbers: CalculiX on a gmsh tet mesh (absent
    *  on older summaries), or the in-process voxel solver used when that
