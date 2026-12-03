@@ -1016,11 +1016,13 @@ export class Shape {
    * @param angleDeg  Draft angle in degrees. Must be in (0, 90).
    *                  Positive = taper outward from the pull direction.
    * @param opts.face      Face(s) to draft. Accepts a canonical name
-   *                       (`'front'`, `'top'`, …), a face label, or a
-   *                       `FaceSelector` query. Same selector shape as
-   *                       `.shell()` and `.hole()`.
-   * @param opts.neutralPlane  The planar face where the drafted face keeps
-   *                       its original position (the "parting line"), named
+   *                       (`'front'`, `'top'`, …), a face label, a
+   *                       `FaceSelector` query, or an array of those to
+   *                       taper several faces in one feature. The faces share
+   *                       one pull direction and one neutral plane, so the
+   *                       result matches tapering them one by one.
+   * @param opts.neutralPlane  The planar face where the drafted faces keep
+   *                       their original position (the "parting line"), named
    *                       by a canonical face name or a face label. It is
    *                       resolved on the base solid and used exactly there;
    *                       an unknown or non-planar name fails with
@@ -1029,15 +1031,19 @@ export class Shape {
    *                       direction. The lowerer passes it to
    *                       `BRepOffsetAPI_DraftAngle`.
    * @param opts.pullDir   Pull (demoulding) direction as a unit [x, y, z]
-   *                       vector. Defaults to the face normal at lower time
-   *                       when not supplied.
+   *                       vector. Defaults to a direction derived from the
+   *                       first selected face at lower time when not supplied.
    *
    * Lowering errors emit `feature.draft.failed` (Task 7).
    */
   draft(
     angleDeg: Editable<number>,
     opts: {
-      face: FaceSelector | CanonicalFace | string;
+      face:
+        | FaceSelector
+        | CanonicalFace
+        | string
+        | readonly (FaceSelector | CanonicalFace | string)[];
       neutralPlane?: CanonicalFace | string;
       pullDir?: [number, number, number];
     },
