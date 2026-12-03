@@ -25,6 +25,7 @@ import { OcctLowerer } from '../backends/occt/occtLowerer';
 import { KernelError } from '../../shared/intent/kernelError';
 
 let tmpDir: string;
+const LINE_PLATE_PATH = 'examples/interoperability/dxf-line-elevation/mounting-plate.dxf';
 
 /** A 10 x 5 mm closed LWPOLYLINE with no header, so `$INSUNITS` is absent. */
 const PLATE_DXF = [
@@ -230,6 +231,27 @@ async function lower(session: CaptureSession, id: string): Promise<OcctBackend> 
 }
 
 describe('lib.fromDXF — round trip to a solid', () => {
+  it('extrudes an XY LINE plate with its clipped corner and two through-holes', async () => {
+    const session = new CaptureSession();
+    const api = createModelingApi({ session, scriptDir: process.cwd() });
+    const profiles = await api.lib.fromDXF(LINE_PLATE_PATH, { units: 'mm' });
+    expect(profiles).toHaveLength(3);
+    const [outline, firstBore, secondBore] = profiles;
+    const solid = outline.extrude(3).subtract(firstBore.extrude(3)).subtract(secondBore.extrude(3));
+    const backend = await lower(session, solid.id);
+    const shape = backend.getReplicadShape();
+    expect(isValidShape(getOC(), shape.wrapped)).toBe(true);
+    expect(backend.solidComponents()).toHaveLength(1);
+    const caps = shape.faces.filter(face => face.geomType === 'PLANE' && Math.abs(face.normalAt().z) > 0.99);
+    expect(caps).toHaveLength(2);
+    for (const cap of caps) expect(cap.innerWires()).toHaveLength(2);
+    expect(backend.volume()).toBeCloseTo((64 * 36 - 50 - 18 * Math.PI) * 3, 5);
+    expect(backend.boundingBox()).toMatchObject({
+      min: [expect.closeTo(0, 6), expect.closeTo(0, 6), expect.closeTo(0, 6)],
+      max: [expect.closeTo(64, 6), expect.closeTo(36, 6), expect.closeTo(3, 6)],
+    });
+  });
+
   it('extrudes the model-space plate and bore from a drawing with a paper-space border and title block', async () => {
     const session = new CaptureSession();
     const api = createModelingApi({ session, scriptDir: process.cwd() });
@@ -915,6 +937,17 @@ describe('lib.fromDXF / lib.fromSVG — failures surface as actionable KernelErr
     const api = createModelingApi({ session: new CaptureSession(), scriptDir: tmpDir });
     const e = await failure(() => api.lib.fromDXF('nonplanar-ellipse.dxf'));
     expect(e.message).toMatch(/ELLIPSE at line \d+: only ellipses in the XY plane are supported/);
+  });
+
+  it.each([30, 31])('rejects a raised DXF LINE plate endpoint in group %i', async group => {
+    // Break one corner in 3D while leaving its projected XY contour closed.
+    const plate = readFileSync(LINE_PLATE_PATH, 'utf8');
+    const name = `plate-raised-${group}.dxf`;
+    writeFileSync(join(tmpDir, name), plate.replace(`\n${group}\n0\n`, `\n${group}\n6\n`));
+    const api = createModelingApi({ session: new CaptureSession(), scriptDir: tmpDir });
+    const e = await failure(() => api.lib.fromDXF(name, { units: 'mm' }));
+    expect(e.message).toMatch(/LINE at line 5:.*XY plane/);
+    expect(e.hint).toMatch(/kernel-failed\.lib\.fromDXF\.unsupported-entity/);
   });
 
   it('an empty file is refused rather than yielding an empty sketch list', async () => {
