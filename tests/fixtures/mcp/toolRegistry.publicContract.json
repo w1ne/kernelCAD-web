@@ -1296,7 +1296,8 @@
         },
         "collision_tolerance_mm3": {
           "type": "number",
-          "description": "check:'swept-collision' — BREP intersection volume tolerance (mm^3)."
+          "minimum": 0,
+          "description": "check:'swept-collision' — finite overlap volume cutoff in mm³ (default 0.01). Reports volumes strictly above the cutoff."
         },
         "clearance_mm": {
           "type": "number",
