@@ -11,7 +11,7 @@
 //
 // WHAT WE READ
 // ------------
-//   LINE        straight segment
+//   LINE        straight segment with both endpoints in world XY
 //   ARC         centre/radius/start+end angle -> exact bulge arc
 //   CIRCLE      -> two exact 180° bulge arcs
 //   LWPOLYLINE  vertices with optional per-vertex BULGE (group code 42)
@@ -69,7 +69,7 @@ import { fitPointSpline, validateSplinePlanarity } from './dxfSplineFit';
 import { mirrorSegments, ocsSign } from './dxfOcs';
 import { blockDefinitions, placeInsert, resolveInsertBlock, skipAttributes, type BlockDefinition } from './dxfInsert';
 import { hatchSegments } from './dxfHatch';
-import { DxfParseError, get, num, polylineSegments, require, values, type EntityBlock, type Pair, type PolyVertex } from './dxfPairs';
+import { DxfParseError, entityVector, get, num, polylineSegments, require, values, type EntityBlock, type Pair, type PolyVertex } from './dxfPairs';
 import { isBinaryDxf, parseBinaryDxf } from './dxfBinary';
 
 export { DxfParseError, type DxfParseFailure } from './dxfPairs';
@@ -571,6 +571,21 @@ function lwpolylineVertices(body: readonly Pair[], line: number, s: number): Pol
   return verts;
 }
 
+function lineSegment(b: EntityBlock, scale: number): ImportSegment {
+  const [startZ, endZ] = entityVector(b.body, 'LINE', [30, 31], [0, 0]);
+  if (Math.max(Math.abs(startZ), Math.abs(endZ)) > 1e-9) {
+    throw new DxfParseError(
+      'unsupported-entity',
+      `LINE at line ${b.line}: start/end Z values (${startZ}, ${endZ}) leave the XY plane. ` +
+        'Flatten the profile to Z=0 in the source tool.',
+    );
+  }
+  const x0 = num(require(b.body, 10, 'LINE', b.line), 'LINE', 10) * scale;
+  const y0 = num(require(b.body, 20, 'LINE', b.line), 'LINE', 20) * scale;
+  const x1 = num(require(b.body, 11, 'LINE', b.line), 'LINE', 11) * scale;
+  const y1 = num(require(b.body, 21, 'LINE', b.line), 'LINE', 21) * scale;
+  return { x0, y0, x1, y1, source: `LINE (line ${b.line})` };
+}
 
 /**
  * Parse DXF text into closed regions.
@@ -588,13 +603,8 @@ function segmentsForSimpleEntity(
   switch (b.type) {
     case 'SPLINE':
       return splineSegments(b, scale, tolerance);
-    case 'LINE': {
-      const x0 = num(require(b.body, 10, 'LINE', b.line), 'LINE', 10) * scale;
-      const y0 = num(require(b.body, 20, 'LINE', b.line), 'LINE', 20) * scale;
-      const x1 = num(require(b.body, 11, 'LINE', b.line), 'LINE', 11) * scale;
-      const y1 = num(require(b.body, 21, 'LINE', b.line), 'LINE', 21) * scale;
-      return { closed: [], open: [{ x0, y0, x1, y1, source: `LINE (line ${b.line})` }] };
-    }
+    case 'LINE':
+      return { closed: [], open: [lineSegment(b, scale)] };
     case 'ARC':
       return { closed: [], open: mirrorSegments(arcSegments(b.body, b.line, scale), ocsSign(b.body, b.type, b.line)) };
     case 'CIRCLE':
