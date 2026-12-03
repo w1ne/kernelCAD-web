@@ -25,6 +25,8 @@ export interface BlockDefinition {
   name: string;
   /** Base point in source units (not yet scaled to mm). */
   base: [number, number];
+  /** Base-point Z in source units. A 2D profile importer cannot place it. */
+  baseZ: number;
   flags: number;
   entities: EntityBlock[];
 }
@@ -51,6 +53,7 @@ export function blockDefinitions(section: readonly EntityBlock[] | null): Map<st
       current = {
         name,
         base: [optionalNumber(b, 10, 0), optionalNumber(b, 20, 0)],
+        baseZ: optionalNumber(b, 30, 0),
         flags: flags ? num(flags, 'BLOCK', 70) : 0,
         entities: [],
       };
@@ -100,6 +103,21 @@ export function resolveInsertBlock(
 
 /** Place the already-read block geometry once per INSERT (or MINSERT) copy. */
 export function placeInsert(b: EntityBlock, def: BlockDefinition, inner: PlacedSegments, scale: number): PlacedSegments {
+  const insertionZ = optionalNumber(b, 30, 0);
+  if (Math.abs(insertionZ) > 1e-9) {
+    throw new DxfParseError(
+      'unsupported-entity',
+      `INSERT at line ${b.line}: insertion point Z ${insertionZ} leaves the XY plane. ` +
+        'Flatten the block reference to Z=0 in the source tool.',
+    );
+  }
+  if (Math.abs(def.baseZ) > 1e-9) {
+    throw new DxfParseError(
+      'unsupported-entity',
+      `block "${def.name}" base point Z ${def.baseZ} leaves the XY plane. ` +
+        'Flatten the block definition to Z=0 in the source tool.',
+    );
+  }
   const p = insertParameters(b);
   const uniform = Math.abs(Math.abs(p.sx) - Math.abs(p.sy)) <= 1e-12 * Math.max(Math.abs(p.sx), Math.abs(p.sy));
   const reshape = (loop: ImportSegment[]) => (uniform ? loop : loop.flatMap(arcAsNurbs));
