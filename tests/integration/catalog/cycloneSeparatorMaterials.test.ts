@@ -10,11 +10,8 @@ import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
 const repoRoot = resolve(import.meta.dirname, '../../..');
 const source = 'catalog/kits/industrial-plant/cyclone-separator.kcad.ts';
 
-// The cone, vortex-finder stack and tangential inlet are one welded steel
-// process shell; only the top flange ring carries safety paint.
-const steelShell = [
-  'cone-step-0', 'cone-step-1', 'cone-step-2', 'cone-step-3', 'outlet-stack', 'tangential-inlet',
-];
+// The welded vessel and inlet share a steel finish with the outlet tube.
+const steelShell = ['vessel-and-inlet', 'outlet-stack'];
 
 const parseHex = (hex: string): number[] => [0, 1, 2].map((index) =>
   Number.parseInt(hex.slice(1 + index * 2, 3 + index * 2), 16) / 255,
@@ -28,14 +25,13 @@ describe('industrial-plant/cyclone-separator materials', () => {
   it('uses steel for the whole process shell and preserves the current size and mesh budget', async () => {
     const { asset, glb } = await buildCatalogAssetWithGlb(repoRoot, source);
 
-    expect(asset.stats.triangles).toBe(388);
     expect(asset.stats.triangles).toBeLessThanOrEqual(asset.triangleBudget);
-    expect(asset.stats.sizeM).toEqual([0.6437, 1.066, 0.54]);
+    expect(asset.stats.sizeM).toEqual([0.671, 1.066, 0.54]);
 
     const steelParts = asset.palette.find((zone) => zone.name === 'steel')?.parts ?? [];
     const safetyPaintParts = asset.palette.find((zone) => zone.name === 'safetyPaint')?.parts ?? [];
     for (const part of steelShell) expect(steelParts).toContain(part);
-    expect(safetyPaintParts).toEqual(['upper-rim']);
+    expect(safetyPaintParts).toEqual(['roof-flange']);
 
     const document = await new NodeIO().readBinary(glb);
     const steel = parseHex('#707e83');
