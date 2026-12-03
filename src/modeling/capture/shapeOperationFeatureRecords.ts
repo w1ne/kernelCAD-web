@@ -67,7 +67,12 @@ export interface ScalarEdgeFeatureOpts {
 }
 
 export interface DraftFeatureOpts {
-  face: ShapeOperationFaceSelector | string;
+  /** One face, or several faces tapered together about one pull direction and
+   *  one neutral plane. Extra faces record as `face_2`, `face_3`, … */
+  face:
+    | ShapeOperationFaceSelector
+    | string
+    | readonly (ShapeOperationFaceSelector | string)[];
   neutralPlane?: string;
   pullDir?: [number, number, number];
 }
@@ -394,16 +399,21 @@ export function buildDraftFeatureSpec(
   angleDeg: Editable<number>,
   opts: DraftFeatureOpts,
 ): ShapeOperationFeatureSpec {
-  const faceSelector = typeof opts.face === 'string' || (typeof opts.face === 'object' && opts.face !== null && !('face' in opts.face))
-    ? { face: opts.face }
-    : (opts.face as { face: ShapeOperationFaceSelector | string });
-  const ref = buildEdgeFeatureRef(baseId, faceSelector);
+  const faces = Array.isArray(opts.face) ? [...opts.face] : [opts.face];
   const inputs: Record<string, FeatureRef> = {
     base: { kind: 'feature', id: baseId },
   };
-  if (ref.key === 'face') inputs.face = ref.value;
+  faces.forEach((face, index) => {
+    const key = index === 0 ? 'face' : `face_${index + 1}`;
+    inputs[key] = buildFaceInputRef(baseId, face as ShapeOperationFaceSelector);
+  });
 
-  const neutralPlane = opts.neutralPlane ?? (typeof opts.face === 'string' ? opts.face : '');
+  // Keep the single-face default record byte-identical: the first face name is
+  // stored as a hint only, and the lowerer still derives the plane when it
+  // equals the drafted face. A multi-face call always derives unless the
+  // caller names a plane, because there is no single drafted face to reuse.
+  const neutralPlane = opts.neutralPlane
+    ?? (faces.length === 1 && typeof faces[0] === 'string' ? faces[0] : '');
   const metadata: FeatureMetadata = {
     neutralPlane,
     ...(opts.pullDir !== undefined ? { pullDir: opts.pullDir } : {}),

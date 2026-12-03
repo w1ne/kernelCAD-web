@@ -693,16 +693,20 @@ shape, not a copy.
 //   bore.offsetFaces({ ofSurfaceType: 'CYLINDER' }, 1)              // Ø10 bore -> Ø8
 //   box(40, 30, 10).moveFaces(kc.q.face(kc.q.createdBy(plateId)), [0, 0, -1])
 // Draft — taper faces for mold release (Slice E). angleDeg: 0–90.
-// neutralPlane names the PLANAR face where the drafted face keeps its original
+// face accepts one selector or an array; every selected face shares one pull
+// direction and one neutral plane, so the result matches tapering them in turn.
+// neutralPlane names the PLANAR face where the drafted faces keep their original
 // position: a canonical face name or a face label. It is honored exactly there
 // (box(40, 30, 20).draft(10, { face: 'front', neutralPlane: 'top' }) keeps the
 // top edge fixed); omit it to derive the plane at the body extent opposite the
 // pull direction. An unknown or non-planar neutralPlane fails with
 // feature.invalid-args; a plane parallel to the drafted face fails with
-// feature.draft.failed. pullDir defaults to the face-derived demoulding axis.
+// feature.draft.failed. pullDir defaults to the direction derived from the
+// first selected face.
 // Any key other than face, neutralPlane and pullDir throws feature.invalid-args
 // (e.g. pullDirection is not pullDir).
-.draft(angleDeg: Editable<number>, opts: { face: FaceSelector | string; neutralPlane?: string; pullDir?: [number, number, number] }): Shape
+.draft(angleDeg: Editable<number>, opts: { face: FaceSelector | string | (FaceSelector | string)[]; neutralPlane?: string; pullDir?: [number, number, number] }): Shape
+//   box(40, 30, 20).draft(2, { face: ['front', 'back', 'left', 'right'], neutralPlane: 'bottom', pullDir: [0, 0, 1] })
 
 // Lattice infill (TPMS) — LAST step of a body chain; the result is a mesh solid.
 // type: 'gyroid' | 'schwarzP' | 'diamond' | 'neovius' (default gyroid);

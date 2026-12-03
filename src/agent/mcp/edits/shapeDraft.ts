@@ -18,9 +18,10 @@ export interface ShapeDraftInput {
   angle_deg: number;
   /**
    * Face selector — canonical name, user label, or FaceQuery descriptor string.
-   * Passed verbatim to the runtime `.draft(angle, { face })` call.
+   * Pass an array to taper several faces together in one feature; every face
+   * shares the pull direction and neutral plane.
    */
-  face: string;
+  face: string | string[];
   /**
    * Parting-line face. Defaults to `face` at lower time if omitted.
    * Accepted as a canonical name or label string.
@@ -75,9 +76,18 @@ function angleError(angle: number): string | undefined {
   return undefined;
 }
 
-function faceError(face: string): string | undefined {
-  if (typeof face !== 'string' || face.length === 0) {
-    return 'shape_draft: face must be a non-empty string (canonical name, label, or FaceQuery descriptor).';
+function faceError(face: string | string[]): string | undefined {
+  if (typeof face === 'string') {
+    return face.length === 0
+      ? 'shape_draft: face must be a non-empty string (canonical name, label, or FaceQuery descriptor).'
+      : undefined;
+  }
+  if (!Array.isArray(face) || face.length === 0) {
+    return 'shape_draft: face must be a non-empty string or a non-empty array of non-empty strings.';
+  }
+  const bad = face.find((f) => typeof f !== 'string' || f.length === 0);
+  if (bad !== undefined) {
+    return `shape_draft: every face in the array must be a non-empty string; got ${JSON.stringify(bad)}.`;
   }
   return undefined;
 }

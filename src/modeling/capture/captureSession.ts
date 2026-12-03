@@ -1089,7 +1089,10 @@ export class CaptureSession {
     base: Shape,
     angleDeg: Editable<number>,
     opts: {
-      face: import('./proxy').FaceSelector | string;
+      face:
+        | import('./proxy').FaceSelector
+        | string
+        | readonly (import('./proxy').FaceSelector | string)[];
       neutralPlane?: string;
       pullDir?: [number, number, number];
     },
@@ -1099,7 +1102,10 @@ export class CaptureSession {
       base.id,
       angleDeg,
       opts as {
-        face: ShapeOperationFaceSelector | string;
+        face:
+          | ShapeOperationFaceSelector
+          | string
+          | readonly (ShapeOperationFaceSelector | string)[];
         neutralPlane?: string;
         pullDir?: [number, number, number];
       },

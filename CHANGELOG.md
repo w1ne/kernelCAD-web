@@ -1,5 +1,7 @@
 # Unreleased
 
+- `Shape.draft(angleDeg, { face, ... })` accepts an array of faces and tapers them in one feature about one pull direction and one neutral plane. Before, `face` took a single selector and an array was rejected as a malformed FaceQuery, so a moulded box needed one `.draft()` call per wall. On a 40 x 30 x 20 box, drafting `['front', 'back', 'left', 'right']` 5 degrees about the bottom plane with pull +Z shrinks the top face by 1.750 mm per side to 36.500 x 26.500 mm, and the solid from 24000 mm3 to 21631.963 mm3, matching the analytic integral and the same volume as four single-face calls in one valid B-rep. The faces share the pull direction; the first selected face derives it when `pullDir` is omitted. See the [multi-face draft demo](docs/demos/draft-multiple-faces/README.md).
+
 - `lib.fromDXF` preserves partial elliptical HATCH edges with off-axis endpoints when one angle interpretation closes the boundary. See the [elliptical segment demo](docs/demos/dxf-hatch-elliptic-segment/README.md).
 
 - `lib.fromDXF` places zero-elevation HATCH boundaries with a −Z extrusion direction in world XY, preserving the curved outline and holes. See the [local demo](docs/demos/dxf-hatch-negative-z/README.md).

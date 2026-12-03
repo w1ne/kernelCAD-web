@@ -56,6 +56,17 @@ describe('shapeDraftEdit validation', () => {
     });
   });
 
+  it('rejects an empty or malformed face array', () => {
+    expect(shapeDraftEdit(base({ face: [] }))).toEqual({
+      ok: false,
+      error: 'shape_draft: face must be a non-empty string or a non-empty array of non-empty strings.',
+    });
+    expect(shapeDraftEdit(base({ face: ['front', ''] }))).toEqual({
+      ok: false,
+      error: 'shape_draft: every face in the array must be a non-empty string; got "".',
+    });
+  });
+
   it('rejects a malformed pull_dir', () => {
     expect(shapeDraftEdit(base({ pull_dir: [1, 2] as [number, number, number] }))).toEqual({
       ok: false,
@@ -103,6 +114,18 @@ describe('shapeDraftEdit emission', () => {
         'const _drafted_2 = body.draft(1, { face: "top" });',
         'const draftedBody = _drafted_2.draft(0, { face: "FaceQuery.descriptor", neutralPlane: "bottom", pullDir: [0,0,-1] });',
         'return draftedBody;',
+      ].join('\n'),
+    });
+  });
+
+  it('emits an array face selector for a multi-face draft', () => {
+    const r = shapeDraftEdit({ code: 'const a = box(1, 1, 1);\nreturn a;', shape_binding: 'a', angle_deg: 3, face: ['front', 'back'] });
+    expect(r).toEqual({
+      ok: true,
+      new_code: [
+        'const a = box(1, 1, 1);',
+        'const _drafted_1 = a.draft(3, { face: ["front","back"] });',
+        'return _drafted_1;',
       ].join('\n'),
     });
   });
