@@ -1,0 +1,50 @@
+{
+  "scope": "Replay of recorded native helper outputs; scientific diagrams use exact saved data. No synthetic solver trajectory.",
+  "inputReceiptSha256": "2380e76cb60bc51754cf0930671385744847ec110318ed5ce85dcff6bb94aceb",
+  "renderer": "render_demo.py",
+  "ffmpegCommand": [
+    "ffmpeg",
+    "-y",
+    "-loglevel",
+    "error",
+    "-f",
+    "concat",
+    "-safe",
+    "0",
+    "-i",
+    "/workspace/scratch/739861f3deb5/kernelcad_fea_fix_demo/rendered/frames.txt",
+    "-vf",
+    "fps=24,format=yuv420p",
+    "-c:v",
+    "libx264",
+    "-crf",
+    "20",
+    "-movflags",
+    "+faststart",
+    "/workspace/scratch/739861f3deb5/kernelcad_fea_fix_demo/rendered/native_fea_wrench_mesh_validation.mp4"
+  ],
+  "frames": [
+    {
+      "file": "01_remote_wrench.png",
+      "sha256": "5c0eb9efd2c889f27f87de790172ceb417730d84c48413c138d2f1d3725530f9"
+    },
+    {
+      "file": "02_curved_mesh.png",
+      "sha256": "c31c9d954e9c8962ce0d1a594a305e25a5a2a85e881ec24f7ed67ab16800a673"
+    },
+    {
+      "file": "03_validation.png",
+      "sha256": "b734485467594a6e7504ec37ed7759a0e2eedfea410067ac9dfff19acbf2c850"
+    }
+  ],
+  "video": {
+    "file": "native_fea_wrench_mesh_validation.mp4",
+    "bytes": 349435,
+    "sha256": "affca686428999a0e8c3a0af8aa19449a57126e804dca7d72c581bfc14ad5a65"
+  },
+  "durationSeconds": 22.0,
+  "resolution": [
+    1600,
+    900
+  ]
+}
