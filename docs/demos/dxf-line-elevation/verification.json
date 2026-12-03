@@ -1,0 +1,66 @@
+{
+  "scope": "Local DXF diagnostic and OCCT B-rep replay",
+  "invocation": "node --import tsx docs/demos/dxf-line-elevation/capture.mts",
+  "sourceSha256": {
+    "dxf": "a3d212f70554e87e291c032a1e06fe1b18a69b70faf5c24164a89be00e405bdc",
+    "raisedDxf": "87ad793e67c86641fe519f7d2a657332892aee09741caa27f9d41abc3c61816e",
+    "model": "578133145ab8ee63842b301bc62d65401052d9a6ddd8401a66a4daa41e5ac5e7",
+    "capture": "9a38d39eff001c4b49df81b68dc36b695feae718dc87d063cc4e97b93527d7d8"
+  },
+  "refusal": "LINE at line 5: start/end Z values (0, 6) leave the XY plane.",
+  "measurements": {
+    "validBrep": true,
+    "solids": 1,
+    "boundsMm": {
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        63.99999999999999,
+        36,
+        3
+      ]
+    },
+    "holesPerCap": [
+      2,
+      2
+    ],
+    "volumeMm3": 6592.35399670615,
+    "analyticVolumeMm3": 6592.3539967061515
+  },
+  "meshSettings": {
+    "tolerance": 0.02,
+    "angularTolerance": 0.15
+  },
+  "renderSettings": {
+    "size": 530,
+    "background": "#20343f",
+    "yawDeg": 25,
+    "pitchDeg": 49
+  },
+  "settings": {
+    "width": 1280,
+    "height": 720,
+    "secondsPerCard": 5,
+    "fps": 24,
+    "crf": 21
+  },
+  "videoSha256": "a8c839e3e6c9330bf38bc5856c1a5b6d2a24ca25ed5ddc1aa33b552e8b83350f",
+  "probe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1"
+      }
+    ],
+    "format": {
+      "duration": "10.000000"
+    }
+  }
+}
