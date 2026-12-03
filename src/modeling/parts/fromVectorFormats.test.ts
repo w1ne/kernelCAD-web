@@ -231,7 +231,7 @@ async function lower(session: CaptureSession, id: string): Promise<OcctBackend> 
 }
 
 describe('lib.fromDXF — round trip to a solid', () => {
-  it('extrudes an XY LINE plate with its clipped corner and two through-holes', async () => {
+  it('extrudes an XY LINE plate with application data and two through-holes', async () => {
     const session = new CaptureSession();
     const api = createModelingApi({ session, scriptDir: process.cwd() });
     const profiles = await api.lib.fromDXF(LINE_PLATE_PATH, { units: 'mm' });
@@ -939,7 +939,7 @@ describe('lib.fromDXF / lib.fromSVG — failures surface as actionable KernelErr
     expect(e.message).toMatch(/ELLIPSE at line \d+: only ellipses in the XY plane are supported/);
   });
 
-  it.each([30, 31])('rejects a raised DXF LINE plate endpoint in group %i', async group => {
+  it.each([[30, '(6, 0)'], [31, '(0, 6)']])('rejects a raised DXF LINE plate endpoint in group %i', async (group, elevations) => {
     // Break one corner in 3D while leaving its projected XY contour closed.
     const plate = readFileSync(LINE_PLATE_PATH, 'utf8');
     const name = `plate-raised-${group}.dxf`;
@@ -947,6 +947,7 @@ describe('lib.fromDXF / lib.fromSVG — failures surface as actionable KernelErr
     const api = createModelingApi({ session: new CaptureSession(), scriptDir: tmpDir });
     const e = await failure(() => api.lib.fromDXF(name, { units: 'mm' }));
     expect(e.message).toMatch(/LINE at line 5:.*XY plane/);
+    expect(e.message).toContain(`start/end Z values ${elevations}`);
     expect(e.hint).toMatch(/kernel-failed\.lib\.fromDXF\.unsupported-entity/);
   });
 

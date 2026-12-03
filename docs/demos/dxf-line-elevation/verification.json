@@ -2,10 +2,10 @@
   "scope": "Local DXF diagnostic and OCCT B-rep replay",
   "invocation": "node --import tsx docs/demos/dxf-line-elevation/capture.mts",
   "sourceSha256": {
-    "dxf": "948a3895c4d8b592a60eb4c70c7f86bf20ff5d0b53f4d08a935e7b32bcbdcf18",
-    "raisedDxf": "6a66e951006c25b044b50d14c5a4d7172b9776522c3df3aa027bf582355423d6",
+    "dxf": "a3d212f70554e87e291c032a1e06fe1b18a69b70faf5c24164a89be00e405bdc",
+    "raisedDxf": "87ad793e67c86641fe519f7d2a657332892aee09741caa27f9d41abc3c61816e",
     "model": "578133145ab8ee63842b301bc62d65401052d9a6ddd8401a66a4daa41e5ac5e7",
-    "capture": "36fe064436ceb4996520481f74b3e9056ed13cc09bbd2b66fe1e1dc6c3bd6032"
+    "capture": "9a38d39eff001c4b49df81b68dc36b695feae718dc87d063cc4e97b93527d7d8"
   },
   "refusal": "LINE at line 5: start/end Z values (0, 6) leave the XY plane.",
   "measurements": {

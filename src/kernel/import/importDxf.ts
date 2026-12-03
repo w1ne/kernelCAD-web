@@ -69,7 +69,7 @@ import { fitPointSpline, validateSplinePlanarity } from './dxfSplineFit';
 import { mirrorSegments, ocsSign } from './dxfOcs';
 import { blockDefinitions, placeInsert, resolveInsertBlock, skipAttributes, type BlockDefinition } from './dxfInsert';
 import { hatchSegments } from './dxfHatch';
-import { DxfParseError, entityVector, get, num, polylineSegments, require, values, type EntityBlock, type Pair, type PolyVertex } from './dxfPairs';
+import { DxfParseError, get, num, polylineSegments, require, values, type EntityBlock, type Pair, type PolyVertex } from './dxfPairs';
 import { isBinaryDxf, parseBinaryDxf } from './dxfBinary';
 
 export { DxfParseError, type DxfParseFailure } from './dxfPairs';
@@ -253,15 +253,22 @@ function modelSpaceEntities(blocks: readonly EntityBlock[]) {
 }
 
 function isPaperSpaceEntity(b: EntityBlock): boolean {
+  return Number(entityPair(b.body, 67)?.value) === 1;
+}
+
+/** Group 102 wraps application data whose codes can overlap entity fields. */
+function entityPair(body: readonly Pair[], code: number): Pair | undefined {
   let applicationDepth = 0;
-  for (const pair of b.body) {
-    if (pair.code === 67 && applicationDepth === 0) return Number(pair.value) === 1;
-    if (pair.code !== 102) continue;
+  for (const pair of body) {
+    if (pair.code !== 102) {
+      if (pair.code === code && applicationDepth === 0) return pair;
+      continue;
+    }
     const marker = pair.value.trim();
     if (marker.startsWith('{')) applicationDepth++;
     else if (marker === '}' && applicationDepth > 0) applicationDepth--;
   }
-  return false;
+  return undefined;
 }
 
 interface SplineDefinition {
@@ -572,7 +579,10 @@ function lwpolylineVertices(body: readonly Pair[], line: number, s: number): Pol
 }
 
 function lineSegment(b: EntityBlock, scale: number): ImportSegment {
-  const [startZ, endZ] = entityVector(b.body, 'LINE', [30, 31], [0, 0]);
+  const start = entityPair(b.body, 30);
+  const end = entityPair(b.body, 31);
+  const startZ = start ? num(start, 'LINE', 30) : 0;
+  const endZ = end ? num(end, 'LINE', 31) : 0;
   if (Math.max(Math.abs(startZ), Math.abs(endZ)) > 1e-9) {
     throw new DxfParseError(
       'unsupported-entity',

@@ -25,7 +25,9 @@ node --import tsx docs/demos/dxf-line-elevation/capture.mts
 ```
 
 The regression raises the start and end separately. Both cases imported
-successfully before the fix. Run it alongside the planar control.
+successfully before the fix. The planar control also includes application
+data that reuses the endpoint group codes and still produces the measured
+solid.
 
 ```sh
 npx vitest run src/modeling/parts/fromVectorFormats.test.ts -t 'LINE plate'

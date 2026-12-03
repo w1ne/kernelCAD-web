@@ -52,7 +52,7 @@ try {
   }), (error: unknown) => {
     if (!(error instanceof Error)) return false;
     refusal = error.message.match(/LINE at line 5:.*XY plane\./)?.[0] ?? '';
-    return refusal.length > 0;
+    return refusal.includes('Z values (0, 6)');
   });
 
   const result = await buildModel({ code, fileName: model, scriptDir: fixtureDir, kernel: 'occt' });
