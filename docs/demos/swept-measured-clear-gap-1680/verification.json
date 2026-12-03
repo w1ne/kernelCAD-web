@@ -1,0 +1,219 @@
+{
+  "scope": "local kernelCAD engine replay",
+  "entrypoint": "verify",
+  "modelSha256": "23289ba9024bcfef94b10922c0420952c9246e0c5ccd6eee2cb622c7595c6712",
+  "refineSourceSha256": "8897d65ab956ff48e84b42e68db2fde8e2c2fe31f0c84ad5869f644140a9e827",
+  "request": {
+    "check": "swept-collision",
+    "file": "docs/demos/swept-measured-clear-gap-1680/slider-stops.kcad.ts",
+    "joint": "slide",
+    "range": [
+      0,
+      30,
+      30
+    ]
+  },
+  "sweep": {
+    "ok": false,
+    "source": "local",
+    "posesSampled": 2,
+    "collidingPoses": [
+      {
+        "pose": {
+          "slide": 0
+        },
+        "contacts": [
+          {
+            "partA": "rail",
+            "partB": "slider",
+            "volumeMm3": 15.999999999999996
+          }
+        ]
+      },
+      {
+        "pose": {
+          "slide": 30
+        },
+        "contacts": [
+          {
+            "partA": "slider",
+            "partB": "side-stop",
+            "volumeMm3": 15.999999999999996
+          }
+        ]
+      }
+    ],
+    "walks": [
+      {
+        "joint": "slide",
+        "from": 0,
+        "to": 30,
+        "step": 30,
+        "collisionToleranceMm3": 0.01,
+        "samples": 2,
+        "refineRounds": 6,
+        "refinementSamples": 12,
+        "movingPairs": 2,
+        "fixedPairs": 1,
+        "overlaps": [
+          {
+            "partA": "rail",
+            "partB": "slider",
+            "stretches": [
+              {
+                "start": 0,
+                "end": 0,
+                "startResolution": 0,
+                "endResolution": 7.5,
+                "startsAtFirstSample": true,
+                "endsAtLastSample": false
+              },
+              {
+                "start": 15,
+                "end": 15.9375,
+                "startResolution": 3.75,
+                "endResolution": 0.46875,
+                "startsAtFirstSample": false,
+                "endsAtLastSample": false
+              }
+            ],
+            "worstVolumeMm3": 15.999999999999996,
+            "worstPose": {
+              "slide": 0
+            },
+            "overlapBounds": {
+              "min": [
+                0,
+                0,
+                4
+              ],
+              "max": [
+                1,
+                4,
+                8
+              ]
+            },
+            "witness": [
+              1,
+              0,
+              4
+            ]
+          },
+          {
+            "partA": "slider",
+            "partB": "side-stop",
+            "stretches": [
+              {
+                "start": 11.25,
+                "end": 30,
+                "startResolution": 0.46875,
+                "endResolution": 0,
+                "startsAtFirstSample": false,
+                "endsAtLastSample": true
+              }
+            ],
+            "worstVolumeMm3": 15.999999999999996,
+            "worstPose": {
+              "slide": 30
+            },
+            "overlapBounds": {
+              "min": [
+                30,
+                6,
+                4
+              ],
+              "max": [
+                32,
+                8,
+                8
+              ]
+            },
+            "witness": [
+              30,
+              8,
+              4
+            ]
+          }
+        ],
+        "unknown": [],
+        "clearNote": "Overlap state uses volume > 0.01 mm³; reported resolution is the final bisection bracket at that threshold, not a bound on sub-threshold geometric slivers. Pairs not listed in overlaps did not exceed the cutoff at any position checked (step 30). An overlap shorter than one step with no state change at a sample can be missed; positions in unknown were not measured. 1 pair(s) keep their relative pose along the walk and are left to the static interference check."
+      }
+    ],
+    "diagnostics": [
+      {
+        "code": "kinematic.collision.swept.sample-density-warning",
+        "severity": "warn",
+        "message": "Sample density on joint 'slide' is below the safe floor for the joint type (range=[0, 30, 30]). The swept-collision result may miss mid-range collisions.",
+        "hint": "Sample density below the safe floor (revolute < 36 samples or prismatic < 25 samples across the requested range). The result may miss mid-range collisions. Tighten opts.range step, or extend the range to span more of the joint limits.",
+        "nextAction": {
+          "kind": "fix-arg",
+          "field": "opts.range"
+        },
+        "element": "slide",
+        "source": "local"
+      },
+      {
+        "code": "kinematic.collision.swept",
+        "severity": "error",
+        "message": "Swept-collision sweep found 2 pose(s) at which two parts interpenetrate (first: rail ↔ slider at slide=0). Inspect result.collidingPoses for the full list.",
+        "hint": "Swept-collision found one or more poses at which two parts interpenetrate. Inspect result.collidingPoses[] for (pose, contacts[]) pairs; narrow joint limits, reshape the colliding parts, or insert clearance and re-run checkSweptCollision.",
+        "nextAction": {
+          "kind": "rewrite-feature",
+          "guidance": "narrow joint limits or reshape parts to eliminate the listed colliding poses"
+        },
+        "source": "local",
+        "poseContext": {
+          "slide": 0
+        },
+        "element": "slide"
+      }
+    ]
+  },
+  "controlRequest": {
+    "check": "swept-collision",
+    "file": "docs/demos/swept-measured-clear-gap-1680/slider-stops.kcad.ts",
+    "joint": "slide",
+    "range": [
+      7.5,
+      7.5,
+      1
+    ]
+  },
+  "control": {
+    "ok": true,
+    "source": "local",
+    "posesSampled": 1,
+    "collidingPoses": [],
+    "walks": [
+      {
+        "joint": "slide",
+        "from": 7.5,
+        "to": 7.5,
+        "step": 1,
+        "collisionToleranceMm3": 0.01,
+        "samples": 1,
+        "refineRounds": 6,
+        "refinementSamples": 0,
+        "movingPairs": 3,
+        "fixedPairs": 0,
+        "overlaps": [],
+        "unknown": [],
+        "clearNote": "Overlap state uses volume > 0.01 mm³; reported resolution is the final bisection bracket at that threshold, not a bound on sub-threshold geometric slivers. Pairs not listed in overlaps did not exceed the cutoff at any position checked (step 1). An overlap shorter than one step with no state change at a sample can be missed; positions in unknown were not measured."
+      }
+    ],
+    "diagnostics": [
+      {
+        "code": "kinematic.collision.swept.sample-density-warning",
+        "severity": "warn",
+        "message": "Sample density on joint 'slide' is below the safe floor for the joint type (range=[7.5, 7.5, 1]). The swept-collision result may miss mid-range collisions.",
+        "hint": "Sample density below the safe floor (revolute < 36 samples or prismatic < 25 samples across the requested range). The result may miss mid-range collisions. Tighten opts.range step, or extend the range to span more of the joint limits.",
+        "nextAction": {
+          "kind": "fix-arg",
+          "field": "opts.range"
+        },
+        "element": "slide",
+        "source": "local"
+      }
+    ]
+  }
+}

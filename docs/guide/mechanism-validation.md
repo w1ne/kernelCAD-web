@@ -82,6 +82,8 @@ This walk is not the physics pose sweep. A physics sample starts each mate it do
 
 The range `[lower, upper, step]` includes both limits. For example, `[0, 25, 15]` requests coarse positions at 0°, 15° and 25° for a revolute joint. The final interval may be shorter than the requested step, and refinement uses that interval's actual width. The [hinge stop replay](../demos/swept-inclusive-stop-1680/README.md) shows a collision at the upper limit.
 
+Each refinement probe checks every pair at that pose. A clear measurement can split a pair's overlap into separate stretches anywhere in a coarse step. The [slider stop replay](../demos/swept-measured-clear-gap-1680/README.md) shows two rail overlaps separated by a measured clear pose, with the remaining bracket width at each end.
+
 For a joint-range walk, `collidingPoses` lists overlaps from the coarse samples and adds the worst measured pose and volume for each moving pair found only during refinement. `posesSampled` counts the coarse samples, and `walks[].refinementSamples` counts the refinement probes. An explicit `samples` list retains every measured contact. A pair is left to the static interference check when its relative pose stays unchanged across the complete measured walk and that pair has no failed exact check. If a requested pose or pair is unknown, the sweep keeps any measured collision visible.
 
 When OCCT returns a topological vertex for the exact common B-rep, `witness` is a point on that shared region in world coordinates. It may be on the boundary. `overlapBounds` is the shared region's axis-aligned bounding box and is separate from the witness; its midpoint is not guaranteed to lie inside a non-convex overlap. Some mesh or vertexless common shapes omit `witness`.
