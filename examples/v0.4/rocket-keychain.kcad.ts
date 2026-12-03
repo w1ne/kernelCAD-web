@@ -13,8 +13,7 @@
 // - the fin leading edges use the solved -32 degree angle
 // - body stations are dimensioned as literal Y coordinates
 //
-// Current runtime params are symbolic ParamRefs. This demo intentionally keeps
-// dependent geometry literal so no script expression performs ParamRef math.
+// Body thickness controls the extrusion and keeps both porthole rings seated.
 
 const thickness = param('thickness', 3, { min: 2, max: 5, label: 'Body thickness', unit: 'mm', step: 0.5 });
 // Solved constraint dimensions:
