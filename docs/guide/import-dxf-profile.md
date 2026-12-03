@@ -26,6 +26,13 @@ in the original drawing before re-exporting. The
 [circular profile replay](../demos/dxf-circular-elevation/README.md) shows
 both diagnostics and the resulting plate with its round end and two bores.
 
+Standalone `LWPOLYLINE` and legacy 2D `POLYLINE` entities need zero
+elevation, stored in group `38` or in group `30` on the `POLYLINE` header,
+respectively. An omitted elevation is treated as zero. If an outline or
+cutout sits off the sketch plane, set its elevation to zero in the source
+drawing before re-exporting. The [slotted plate replay](../demos/dxf-2d-polyline-elevation/README.md)
+shows both diagnostics and the solid made from the corrected profile.
+
 A straight 3D `POLYLINE` in model space can form a profile when every
 vertex is at world Z = 0. The importer keeps the vertex coordinates in
 world XY. Its edges can close a loop on their own or join other model-space

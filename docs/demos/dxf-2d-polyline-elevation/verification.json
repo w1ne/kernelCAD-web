@@ -1,0 +1,86 @@
+{
+  "scope": "Local DXF diagnostics and OCCT B-rep replay",
+  "invocation": "node --import tsx docs/demos/dxf-2d-polyline-elevation/capture.mts",
+  "sha256": {
+    "drawing": "cf3407fcba279069ed4158f8de1c558889b38149931b74ddc68d741d18ec6104",
+    "model": "1ce4a8dc12ef11effe8c6c4515b222505f4087b5d099b5b23ee9ceaa0f871e07",
+    "capture": "cce6179b75a6b24293a86710ced8977b6396b9ad25ec19179d1986dbaced7576",
+    "video": "72c097690901e8559b536676580c497dfc127fd96f2035dd3ecc1425dc4e5143"
+  },
+  "refusals": [
+    {
+      "name": "raised-lwpolyline.dxf",
+      "group": 38,
+      "elevation": 6,
+      "diagnostic": "LWPOLYLINE at line 19: elevation 6 in object coordinates puts the curve outside the XY plane.",
+      "sha256": "fd2da9ae4dea809eb76009432c87a63ce53538b1ee0eef32ad923f8ddebfa96a"
+    },
+    {
+      "name": "raised-polyline.dxf",
+      "group": 30,
+      "elevation": -4,
+      "diagnostic": "POLYLINE at line 53: elevation -4 in object coordinates puts the curve outside the XY plane.",
+      "sha256": "ca8c40e75a12843c63635dc06623d5d1eb25dc8f3284b57bccf5bbe6700542cb"
+    }
+  ],
+  "measurements": {
+    "validBrep": true,
+    "solids": 1,
+    "boundsMm": {
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        56,
+        31.999999999999996,
+        3
+      ]
+    },
+    "openingPerimetersMm": [
+      [
+        18.84955592153875,
+        46.84955592153875
+      ],
+      [
+        18.84955592153875,
+        46.84955592153875
+      ]
+    ],
+    "volumeMm3": 4858.3539967061515,
+    "analyticVolumeMm3": 4858.3539967061515
+  },
+  "meshSettings": {
+    "tolerance": 0.02,
+    "angularTolerance": 0.15
+  },
+  "renderSettings": {
+    "size": 540,
+    "background": "#20343f",
+    "yawDeg": 18,
+    "pitchDeg": 56
+  },
+  "videoSettings": {
+    "width": 1280,
+    "height": 720,
+    "secondsPerCard": 4,
+    "fps": 24,
+    "crf": 21
+  },
+  "probe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1"
+      }
+    ],
+    "format": {
+      "duration": "12.000000"
+    }
+  }
+}
