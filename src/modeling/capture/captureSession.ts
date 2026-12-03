@@ -79,8 +79,8 @@ import {
 import type { SheetMetalBeadOpts } from '../sheetMetalBead';
 import {
   buildFaceInputRef,
+  type DraftFaceInput,
   type ShapeOperationEdgeSelector,
-  type ShapeOperationFaceSelector,
 } from './shapeOperationFeatureRecords';
 import {
   validateConnectorManifest,
@@ -1088,28 +1088,9 @@ export class CaptureSession {
   draftFeature(
     base: Shape,
     angleDeg: Editable<number>,
-    opts: {
-      face:
-        | import('./proxy').FaceSelector
-        | string
-        | readonly (import('./proxy').FaceSelector | string)[];
-      neutralPlane?: string;
-      pullDir?: [number, number, number];
-    },
+    opts: { face: DraftFaceInput; neutralPlane?: string; pullDir?: [number, number, number] },
   ): Shape {
-    return this.createShape(createDraftFeatureCaptureSpec(
-      this.records,
-      base.id,
-      angleDeg,
-      opts as {
-        face:
-          | ShapeOperationFaceSelector
-          | string
-          | readonly (ShapeOperationFaceSelector | string)[];
-        neutralPlane?: string;
-        pullDir?: [number, number, number];
-      },
-    ));
+    return this.createShape(createDraftFeatureCaptureSpec(this.records, base.id, angleDeg, opts));
   }
 
   variableEdgeFeature(

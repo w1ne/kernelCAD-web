@@ -2672,8 +2672,14 @@
           "description": "kind:'draft' — draft angle in degrees [0, 90]. The face is tapered outward by this angle relative to the pull direction."
         },
         "face": {
-          "type": "string",
-          "description": "kind:'draft' — face selector for the face(s) to taper. Accepts a canonical name (top/bottom/front/back/left/right), a user label declared via faceLabels, or a FaceQuery descriptor string."
+          "type": [
+            "string",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "kind:'draft' — face selector(s) to taper. A canonical name (top/bottom/front/back/left/right), a user label declared via faceLabels, a FaceQuery descriptor string, or an array of those to taper several faces in one feature with one pull direction and neutral plane."
         },
         "neutral_plane": {
           "type": "string",

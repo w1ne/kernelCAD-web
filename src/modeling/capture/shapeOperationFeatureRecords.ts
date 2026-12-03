@@ -66,13 +66,15 @@ export interface ScalarEdgeFeatureOpts {
   extraFaces?: readonly (ShapeOperationFaceSelector | string)[];
 }
 
+export type DraftFaceInput =
+  | ShapeOperationFaceSelector
+  | string
+  | readonly (ShapeOperationFaceSelector | string)[];
+
 export interface DraftFeatureOpts {
   /** One face, or several faces tapered together about one pull direction and
    *  one neutral plane. Extra faces record as `face_2`, `face_3`, … */
-  face:
-    | ShapeOperationFaceSelector
-    | string
-    | readonly (ShapeOperationFaceSelector | string)[];
+  face: DraftFaceInput;
   neutralPlane?: string;
   pullDir?: [number, number, number];
 }
