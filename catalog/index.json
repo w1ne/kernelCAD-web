@@ -148685,7 +148685,7 @@
       "id": "weigh-hopper",
       "kit": "industrial-plant",
       "title": "Weigh hopper",
-      "description": "Batch weigh hopper with a broad upper bin, load-cell supports, tapered rectangular discharge chute and outlet gate. Controls: overall scale, steel, safety paint, wear liner.",
+      "description": "Open-top batch weigh hopper with a tapered wear-lined cavity, four load-cell mounts and a closed discharge slide gate. Controls: overall scale, steel, safety paint, wear liner.",
       "category": "prop",
       "origin": "base",
       "tags": [
@@ -148704,7 +148704,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/weigh-hopper.kcad.ts",
       "preview": "/assets/industrial-plant-weigh-hopper.png",
-      "sourceSha256": "1152aa7679f9a191514232a46ac0ca622de12f3dd76c1320187de18c655065de",
+      "sourceSha256": "05cc6a7284b51513dcce7fd72ea8044a80e5000ec2cbf7014110b6647bbe8d82",
       "triangleBudget": 1400,
       "params": [
         {
@@ -148746,7 +148746,7 @@
         }
       },
       "stats": {
-        "triangles": 236,
+        "triangles": 612,
         "sizeM": [
           0.5616,
           0.5813,
@@ -148761,10 +148761,15 @@
           "color": "#748089",
           "parts": [
             "upper-bin",
+            "slide-gate",
             "support-leg-0",
+            "load-cell-0",
             "support-leg-1",
+            "load-cell-1",
             "support-leg-2",
-            "support-leg-3"
+            "load-cell-2",
+            "support-leg-3",
+            "load-cell-3"
           ],
           "param": "steel"
         },
@@ -148773,12 +148778,19 @@
           "color": "#e0a747",
           "parts": [
             "top-rim",
+            "gate-upper-flange",
+            "gate-lower-flange",
+            "gate-rail--1",
+            "gate-rail-1",
             "outlet",
             "foot-0",
+            "hopper-mount-0",
             "foot-1",
+            "hopper-mount-1",
             "foot-2",
+            "hopper-mount-2",
             "foot-3",
-            "slide-gate"
+            "hopper-mount-3"
           ],
           "param": "safetyPaint"
         },
