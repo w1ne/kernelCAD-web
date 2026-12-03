@@ -40,7 +40,7 @@ export interface PairState {
   readonly unknownPairs: ReadonlyMap<string, { readonly a: string; readonly b: string }>;
   readonly unknownReason?: string;
   /** Relative pose key per BRep pair (the overlap memo's key). A pair whose
-   *  key is the same at every measured sample keeps its place on the walk. */
+   *  key is the same at every coarse and refined pose counts as fixed. */
   readonly poseKeys?: ReadonlyMap<string, string>;
 }
 
@@ -88,49 +88,34 @@ export async function refineWalk<S>(
   rounds: number = DEFAULT_REFINE_ROUNDS,
   collisionToleranceMm3: number = DEFAULT_COLLISION_TOLERANCE_MM3,
 ): Promise<SweptWalkReport> {
-  const fixed = findFixedPairs(samples);
-  if (fixed.keys.size > 0) samples = samples.map((s) => withoutPairs(s, fixed.keys));
-  const worst = new Map<string, Worst>();
+  // Keep the measurements from every probe. A coupled joint can make a full
+  // turn between coarse samples and change a pair's pose only at a probe.
+  const points: SweepPoint[] = samples.map((s) => ({ ...s, coarse: true }));
+  const refinementSamples = await refineBrackets(samples, async (value, seed) => {
+    const measured = await measure(value, seed);
+    const state = measured?.state ?? {
+      hits: new Map(),
+      unknownPairs: new Map(),
+      unknownReason: 'joint closure could not reach the refinement pose',
+    };
+    points.push({ ...state, value });
+    return measured;
+  }, rounds);
+  const fixed = findFixedPairs(points);
+  const worst = worstHits(points, fixed.keys);
   const unknown: SweptUnknownPose[] = [];
-  const noteHits = (state: PairState, value: number): void => {
-    for (const [key, hit] of state.hits) {
-      if (fixed.keys.has(key)) continue;
-      const prev = worst.get(key);
-      if (prev === undefined || hit.volumeMm3 > prev.hit.volumeMm3) worst.set(key, { hit, value });
-    }
-  };
-  const noteUnknown = (state: PairState, value: number): void => {
-    if (state.unknownReason !== undefined) {
-      unknown.push({ pose: { [joint]: value }, reason: state.unknownReason });
-    } else if (state.unknownPairs.size > 0) {
+  for (const { value, unknownReason, unknownPairs } of points) {
+    if (unknownReason !== undefined) {
+      unknown.push({ pose: { [joint]: value }, reason: unknownReason });
+    } else if (unknownPairs.size > 0) {
       unknown.push({
         pose: { [joint]: value },
         reason: 'exact interference check failed',
-        pairs: [...state.unknownPairs.values()].map((p) => ({ partA: p.a, partB: p.b })),
+        pairs: [...unknownPairs.values()].map((p) => ({ partA: p.a, partB: p.b })),
       });
     }
-  };
-  for (const s of samples) {
-    noteHits(s, s.value);
-    noteUnknown(s, s.value);
   }
 
-  // Each bracket probe measures every pair. Keep these positions together
-  // so a measured clear pose can split a stretch anywhere in the walk.
-  const points: SweepPoint[] = samples.map((s) => ({ ...s, coarse: true }));
-  const measureAndKeep: MeasureAt<S> = async (value, seed) => {
-    const measured = await measure(value, seed);
-    if (measured === undefined) {
-      unknown.push({ pose: { [joint]: value }, reason: 'joint closure could not reach the refinement pose' });
-    } else {
-      const { state } = measured;
-      points.push({ ...state, value });
-      noteHits(state, value);
-      noteUnknown(state, value);
-    }
-    return measured;
-  };
-  const refinementSamples = await refineBrackets(samples, measureAndKeep, rounds);
   const from = samples[0]?.value ?? Number.NaN;
   const to = samples.at(-1)?.value ?? Number.NaN;
   if (to < from) points.sort((a, b) => b.value - a.value);
@@ -157,9 +142,21 @@ export async function refineWalk<S>(
       'An overlap shorter than one step with no state change at a sample can be missed; ' +
       'positions in unknown were not measured.' +
       (fixed.keys.size > 0
-        ? ` ${fixed.keys.size} pair(s) keep their relative pose along the walk and are left to the static interference check.`
+        ? ` ${fixed.keys.size} pair(s) keep their relative pose at all sampled and refined positions and are left to the static interference check.`
         : ''),
   };
+}
+
+function worstHits(points: ReadonlyArray<SweepPoint>, fixed: ReadonlySet<string>): Map<string, Worst> {
+  const worst = new Map<string, Worst>();
+  for (const { hits, value } of points) {
+    for (const [key, hit] of hits) {
+      if (fixed.has(key)) continue;
+      const previous = worst.get(key);
+      if (previous === undefined || hit.volumeMm3 > previous.hit.volumeMm3) worst.set(key, { hit, value });
+    }
+  }
+  return worst;
 }
 
 /** Bisect every coarse step where a pair changes state. */
@@ -192,20 +189,15 @@ export function findFixedPairs(samples: ReadonlyArray<PairState>): FixedPairAnal
   const keyed = maps as ReadonlyArray<ReadonlyMap<string, string>>;
   if (keyed.length === 0) return { keys: new Set() };
   const [first, ...rest] = keyed;
-  const total = new Set(keyed.flatMap((k) => [...k.keys()])).size;
-  if (rest.length === 0) return { keys: new Set(), total };
+  const pairs = new Set<string>();
+  for (const map of keyed) for (const pair of map.keys()) pairs.add(pair);
+  if (rest.length === 0) return { keys: new Set(), total: pairs.size };
   const keys = new Set<string>();
   for (const [pair, pose] of first) {
     if (samples.some((sample) => sample.unknownReason !== undefined || sample.unknownPairs.has(pair))) continue;
     if (rest.every((k) => k.get(pair) === pose)) keys.add(pair);
   }
-  return { keys, total };
-}
-
-/** A fixed pair's overlap is the static check's finding. A failed exact
- *  check stays in `unknown`: it is not a clear result for any check. */
-function withoutPairs<T extends PairState>(state: T, drop: ReadonlySet<string>): T {
-  return { ...state, hits: new Map([...state.hits].filter(([key]) => !drop.has(key))) };
+  return { keys, total: pairs.size };
 }
 
 /** Bisect one bracket where `key` changes state. The lower end (walk
