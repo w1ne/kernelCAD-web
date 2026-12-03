@@ -597,6 +597,18 @@ function lineSegment(b: EntityBlock, scale: number): ImportSegment {
   return { x0, y0, x1, y1, source: `LINE (line ${b.line})` };
 }
 
+function validateCircularElevation(b: EntityBlock): void {
+  const center = entityPair(b.body, 30);
+  const z = center ? num(center, b.type, 30) : 0;
+  if (Math.abs(z) > 1e-9) {
+    throw new DxfParseError(
+      'unsupported-entity',
+      `${b.type} at line ${b.line}: center Z ${z} in object coordinates puts the curve outside the XY plane. ` +
+        'Flatten the profile to Z=0 in the source tool.',
+    );
+  }
+}
+
 /**
  * Parse DXF text into closed regions.
  *
@@ -702,6 +714,9 @@ function collectEntities(blocks: readonly EntityBlock[], ctx: ReadContext, note:
   const out: Collected = { closed: [], open: [], faces: [], ignoredEntities: [] };
   for (let i = 0; i < blocks.length; i++) {
     const b = blocks[i];
+    // Inside a block, center Z is local to the definition. Only standalone
+    // entities have a world-XY constraint that can be checked here.
+    if (ctx.stack.length === 0 && (b.type === 'ARC' || b.type === 'CIRCLE')) validateCircularElevation(b);
     const simple = segmentsForSimpleEntity(b, ctx.scale, ctx.tolerance);
     if (simple) {
       out.closed.push(...simple.closed);
