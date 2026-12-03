@@ -31,12 +31,12 @@ p.part('support-skid', box(920, 310, skidTop, true).translate(0, 0, skidTop / 2)
 p.part('main-header', headerCylinder(828, -414).scale(scale).color(steel));
 
 // Use the header profile as the cutter so the two seats follow its underside.
-const saddle = prismFront([
+const buildSaddle = () => prismFront([
   [-56, skidTop], [56, skidTop], [56, 44], [31, 56], [31, 125],
   [48, 145], [48, 177], [-48, 177], [-48, 145], [-31, 125], [-31, 56], [-56, 44],
 ], -24, 24).subtract(headerCylinder(50, -25));
 for (const [side, x] of [['left', -265], ['right', 265]] as const) {
-  p.part(`header-saddle-${side}`, saddle.translate(x, 0, 0).scale(scale).color(steel));
+  p.part(`header-saddle-${side}`, buildSaddle().translate(x, 0, 0).scale(scale).color(steel));
 }
 
 p.part('branch-0', cylinder(180.6, 20, 10).translate(-349.6, 0, 193.2).scale(scale).color(steel));
