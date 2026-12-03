@@ -108,7 +108,7 @@ export interface SweptCollisionOpts {
   readonly range?: readonly [number, number, number];
   /** Explicit pose enumeration that overrides joint/range. */
   readonly samples?: ReadonlyArray<NumericPoses>;
-  /** Interference tolerance in mm^3 (default 0.01). */
+  /** Finite, nonnegative overlap volume cutoff in mm³ (default 0.01). */
   readonly collisionToleranceMm3?: number;
   /** Pairs to skip during interference detection. */
   readonly ignored?: ReadonlySet<string>;

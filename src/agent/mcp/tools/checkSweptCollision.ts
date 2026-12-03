@@ -25,7 +25,7 @@ export interface CheckSweptCollisionInput extends EvaluateInput {
   joint?: string;
   /** Inclusive [start, end, step] in joint-native units (deg or mm). */
   range?: [number, number, number];
-  /** BREP boolean-intersection tolerance for pair contact (mm^3). */
+  /** Finite, nonnegative overlap volume cutoff in mm³ (default 0.01). */
   collision_tolerance_mm3?: number;
 }
 

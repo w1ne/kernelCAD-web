@@ -47,6 +47,7 @@ import { proxyPairsNeedingExactConfirm } from '../modeling/runtime/convexHullBro
 import { initOcct, OcctBackend } from '../kernel/backends/occt/occtBackend';
 import { isMeshBackend } from '../kernel/backends/meshBackend';
 import { isSceneBackend, type SceneBackend } from '../kernel/backends/sceneBackend';
+import { invalidArgs } from '../shared/intent/invalidArgs';
 import {
   DIAGNOSTIC_REGISTRY,
   type DiagnosticCode,
@@ -99,6 +100,17 @@ export async function checkSweptCollision(
   arm: Assembly,
   opts?: SweptCollisionOpts,
 ): Promise<SweptCollisionResult> {
+  const cutoff = opts?.collisionToleranceMm3;
+  if (cutoff !== undefined && (!Number.isFinite(cutoff) || cutoff < 0)) {
+    invalidArgs({
+      api: 'kinematic.checkSweptCollision(arm, opts)',
+      path: 'opts.collisionToleranceMm3',
+      got: cutoff,
+      requires: 'a finite nonnegative number',
+      unit: 'mm³',
+      example: 'await kinematic.checkSweptCollision(arm, { collisionToleranceMm3: 0.01 })',
+    });
+  }
   const diagnostics: KinematicDiagnostic[] = [];
 
   const { poses, sparseJoints, walks } = enumeratePoses(arm, opts);
@@ -122,7 +134,7 @@ export async function checkSweptCollision(
     };
   }
 
-  const epsilon = opts?.collisionToleranceMm3 ?? DEFAULT_COLLISION_TOLERANCE_MM3;
+  const epsilon = cutoff ?? DEFAULT_COLLISION_TOLERANCE_MM3;
   const { collidingPoses, posesSampled, loopDiagnostics, reports, unknownPoses } =
     await sweepWalks(arm, walks, epsilon, refineOptions(opts));
   diagnostics.push(...loopDiagnostics);
