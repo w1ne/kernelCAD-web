@@ -1,0 +1,21 @@
+{
+  "renderedFromActualNativeFields": true,
+  "temporalSimulationClaim": false,
+  "deformationMagnification": 20,
+  "nativeProofSha256": "2baf423a96a6a7c4265cd62cefaf90d777fef4e6964dd9e4736a8b9f4de77191",
+  "nativeInputs": {
+    "distributed": "b05f9297f8e30e31c58386db45264528ad71f8853e940f8d6c405e676c8369ec",
+    "rigid": "012483f094adca55084de8ed391eb38e30b974af9d0aebac7d6aebc4a763db0f"
+  },
+  "video": {
+    "file": "demo.mp4",
+    "bytes": 203433,
+    "sha256": "b5c423e0f480b95b84331eb4606e95a33980b484dc0bda1d5c8c76d2eb9ba0c0",
+    "durationSeconds": 18.0,
+    "fps": "24/1",
+    "frames": "432",
+    "width": 1600,
+    "height": 900
+  },
+  "posterSha256": "c513924fa383438921bae2d6cf8aad2771e8739694964f5f7215d5bd80bebc54"
+}
