@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: CC0-1.0
-// Steam distribution header with five branch risers, isolation wheels and a raised pressure gauge.
+// Steam distribution header with five branch risers and two saddles that seat it on a skid.
 meta({
   name: 'steam-header-manifold',
   license: 'CC0-1.0',
   title: 'Steam header manifold',
-  description: 'Steam distribution header with five branch risers, isolation wheels and a raised pressure gauge. Controls: overall scale, steel, safety paint, gauge glass.',
+  description: 'Steam distribution header seated on two steel saddles above a painted skid, with five branch risers, isolation wheels and a raised pressure gauge. Controls: overall scale, steel, safety paint, gauge glass.',
   tags: ['industrial plant', 'factory', 'process equipment', 'low poly', 'CC0'],
   kit: 'industrial-plant',
   category: 'prop',
@@ -22,8 +22,23 @@ presets({
   highVisibility: { safetyPaint: '#f5c640' },
 });
 const p = assembly('steam-header-manifold');
-p.part('support-skid', box(920, 310, 34, true).translate(0, 0, 17).scale(scale).color(safetyPaint));
-p.part('main-header', cylinder(828, 42, 10).rotate([0, 1, 0], 90).translate(-414, 0, 193.2).scale(scale).color(steel));
+const skidTop = 34;
+const headerAxisZ = 193.2;
+const headerCylinder = (length: number, x: number) =>
+  cylinder(length, 42, 10).rotateY(90).translate(x, 0, headerAxisZ);
+
+p.part('support-skid', box(920, 310, skidTop, true).translate(0, 0, skidTop / 2).scale(scale).color(safetyPaint));
+p.part('main-header', headerCylinder(828, -414).scale(scale).color(steel));
+
+// Use the header profile as the cutter so the two seats follow its underside.
+const buildSaddle = () => prismFront([
+  [-56, skidTop], [56, skidTop], [56, 44], [31, 56], [31, 125],
+  [48, 145], [48, 177], [-48, 177], [-48, 145], [-31, 125], [-31, 56], [-56, 44],
+], -24, 24).subtract(headerCylinder(50, -25));
+for (const [side, x] of [['left', -265], ['right', 265]] as const) {
+  p.part(`header-saddle-${side}`, buildSaddle().translate(x, 0, 0).scale(scale).color(steel));
+}
+
 p.part('branch-0', cylinder(180.6, 20, 10).translate(-349.6, 0, 193.2).scale(scale).color(steel));
 p.part('branch-flange-0', cylinder(18, 40, 10).translate(-349.6, 0, 344.4).scale(scale).color(steel));
 p.part('valve-body-0', cylinder(62, 32, 10).translate(-349.6, 0, 281.4).scale(scale).color(steel));
