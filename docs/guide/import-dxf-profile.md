@@ -19,6 +19,13 @@ location. Correct the elevation in the original drawing before re-exporting.
 The [LINE elevation replay](../demos/dxf-line-elevation/README.md) shows the
 diagnostic and the resulting solid after the endpoint is corrected.
 
+Standalone `ARC` and `CIRCLE` entities also need their center at Z = 0.
+An elevated arc can look connected to its neighboring edges in a top view,
+and an elevated circle can look like a through-hole. Correct the elevation
+in the original drawing before re-exporting. The
+[circular profile replay](../demos/dxf-circular-elevation/README.md) shows
+both diagnostics and the resulting plate with its round end and two bores.
+
 The importer returns `Sketch[]`, ordered by enclosed area. A drawing does not
 tell us whether an inner loop is a hole or a separate part, so the script
 chooses how to use each profile:

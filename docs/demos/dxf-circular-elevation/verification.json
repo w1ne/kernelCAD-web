@@ -1,0 +1,76 @@
+{
+  "scope": "Local DXF diagnostics and OCCT B-rep replay",
+  "invocation": "node --import tsx docs/demos/dxf-circular-elevation/capture.mts",
+  "sha256": {
+    "drawing": "a4e6e6615f5f266ba417a6a931d50b84d2577cc5abb0df041c5948706be0b2a4",
+    "model": "311c7941450f39e415f98c3724d064d69a06c46cc5575db1d4c35c5d3fec1492",
+    "capture": "785e4b50295600a8ec164433ea48027a1be5963da1f62fbbf5e9bad0b5fc2f4b",
+    "video": "97a6f2b82733d0af9cf4d8be2bb3ce3376ed8b75acc94eef568287798c7bcee4"
+  },
+  "refusals": [
+    {
+      "name": "raised-arc.dxf",
+      "diagnostic": "ARC at line 31: center Z 6 in object coordinates puts the curve outside the XY plane.",
+      "sha256": "a9f0dcd8ffae73fed031bbb9e50de7bde07acefb85f0148fd1018e6ef607d90c"
+    },
+    {
+      "name": "raised-circle.dxf",
+      "diagnostic": "CIRCLE at line 97: center Z -6 in object coordinates puts the curve outside the XY plane.",
+      "sha256": "f1e5483d260c7b0cb2336c0f20d02579e8ad6d24e9fee62fd5d72b825078e4f0"
+    }
+  ],
+  "measurements": {
+    "validBrep": true,
+    "solids": 1,
+    "boundsMm": {
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        61,
+        30,
+        3
+      ]
+    },
+    "boresPerCap": [
+      2,
+      2
+    ],
+    "volumeMm3": 5030.6415172927045,
+    "analyticVolumeMm3": 5030.641517292706
+  },
+  "meshSettings": {
+    "tolerance": 0.02,
+    "angularTolerance": 0.15
+  },
+  "renderSettings": {
+    "size": 530,
+    "background": "#20343f",
+    "yawDeg": 25,
+    "pitchDeg": 49
+  },
+  "settings": {
+    "width": 1280,
+    "height": 720,
+    "secondsPerCard": 4,
+    "fps": 24,
+    "crf": 21
+  },
+  "probe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1"
+      }
+    ],
+    "format": {
+      "duration": "12.000000"
+    }
+  }
+}
