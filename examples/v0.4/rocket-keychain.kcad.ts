@@ -13,11 +13,9 @@
 // - the fin leading edges use the solved -32 degree angle
 // - body stations are dimensioned as literal Y coordinates
 //
-// Current runtime params are symbolic ParamRefs. This demo intentionally keeps
-// dependent geometry literal so no script expression performs ParamRef math.
+// Body thickness controls the extrusion and keeps both porthole rings seated.
 
-const thickness = 3;
-const topZ = 3;
+const thickness = param('thickness', 3, { min: 2, max: 5, label: 'Body thickness', unit: 'mm', step: 0.5 });
 // Solved constraint dimensions:
 // axis_bottom=(0,-55), axis_top=(0,70)
 // nose=(0,58), shoulders=(+/-18,34), booster sides=(+/-30,-6)
@@ -56,10 +54,10 @@ const portholeOpening = cylinder(8, 5.5)
   .translate(0, 24, -1);
 const outerPortholeRing = cylinder(1.2, 10)
   .subtract(cylinder(3.2, 7.2).translate(0, 0, -1))
-  .translate(0, 24, topZ);
+  .translate(0, 24, thickness);
 const innerPortholeLip = cylinder(1.6, 6.8)
   .subtract(cylinder(3.6, 5.5).translate(0, 0, -1))
-  .translate(0, 24, topZ);
+  .translate(0, 24, thickness);
 
 // The keyring hole uses a literal radius because its position and scale are
 // part of the solved sketch story, not an independent runtime expression.
