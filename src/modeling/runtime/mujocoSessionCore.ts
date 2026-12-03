@@ -243,6 +243,7 @@ export class MujocoSession {
     private readonly jointOrder: readonly { mjcfName: string; mateName: string }[];
     private disposed = false;
     private stepFailure: string | undefined;
+    private compiledJointLimitFlags: readonly boolean[] | undefined;
 
     constructor(
         mujoco: MujocoModule,
@@ -641,13 +642,17 @@ export class MujocoSession {
      * independent of global constraint disableflags. If the WASM bool
      * view is unavailable, the official compiled-model inspection API
      * supplies the flag; unsupported or malformed inspection fails.
+     * Flags are cached for this owned compiled model. The session exposes
+     * no joint-limit mutation; recompile into a new session to change them.
+     * Positions and ranges are read afresh on every call.
      */
     compiledJointStates(): CompiledJointState[] {
         this.assertAlive();
         const njnt = modelCount(this.model, 'njnt');
         const qpos = this.data.qpos as ArrayLike<number>;
         const mateByJoint = new Map(this.jointOrder.map((joint) => [joint.mjcfName, joint.mateName]));
-        const limitFlags = readCompiledJointLimitFlags(this.mujoco, this.model, njnt);
+        const limitFlags = this.compiledJointLimitFlags
+            ??= readCompiledJointLimitFlags(this.mujoco, this.model, njnt);
         const out: CompiledJointState[] = [];
         for (let id = 0; id < njnt; id++) {
             const type = modelAt(this.model.jnt_type, id);

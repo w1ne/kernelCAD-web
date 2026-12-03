@@ -5,6 +5,7 @@ import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { loadMujocoSession } from './mujocoSession';
+import { createMujocoSession } from './mujocoSessionCore';
 import { readCompiledJointLimitFlags } from './mujocoJointLimits';
 
 const BODIES = ['floating', 'off', 'on', 'automatic', 'inherited'];
@@ -32,7 +33,7 @@ describe('compiled MuJoCo joint limits (real WASM)', () => {
             expect(session.njnt).toBe(5); // Includes the preceding free joint.
             expect(joints.map(({ name, mate, qposAdr, limited, range }) => ({ name, mate, qposAdr, limited, range })))
                 .toEqual(NAMES.map((name, i) => ({ name, mate: `mate_${name}`, qposAdr: 7 + i, limited: [false, true, true, false][i], range: [-0.25, 0.25] })));
-            const pose = session.getQpos();
+            const pose = [...session.getQpos()];
             for (const joint of joints) pose[joint.qposAdr] = 0.5;
             session.setPose(pose);
             session.stepFixed(100, 0.001);
@@ -52,7 +53,7 @@ describe('compiled MuJoCo joint limits (real WASM)', () => {
         try {
             const joints = session.compiledJointStates();
             expect(joints.map((joint) => joint.limited)).toEqual([false, true, true, false]);
-            const pose = session.getQpos();
+            const pose = [...session.getQpos()];
             for (const joint of joints) pose[joint.qposAdr] = 0.5;
             session.setPose(pose);
             session.stepFixed(100, 0.001);
@@ -72,6 +73,34 @@ describe('compiled limit inspection fallback', () => {
             wasmBinary: await readFile(join(directory, 'mujoco.wasm')),
             print: () => undefined, printErr: () => undefined,
         });
+    });
+
+    it('inspects once per compiled model while each position observation stays live', () => {
+        let prints = 0;
+        const api = Object.create(mujoco);
+        api.mj_printModel = (model: unknown, filename: string) => {
+            prints++;
+            mujoco.mj_printModel(model, filename);
+        };
+        const first = createMujocoSession(api, modelXml(), BODIES, JOINTS);
+        const second = createMujocoSession(api, modelXml(), BODIES, JOINTS);
+        try {
+            expect(prints).toBe(0);
+            expect(first.compiledJointStates()[0].limited).toBe(false);
+            expect(prints).toBe(1);
+            const pose = [...first.getQpos()];
+            pose[7] = 0.45;
+            first.setPose(pose);
+            first.stepFixed(2, 0.001);
+            expect(first.compiledJointStates()[0]).toMatchObject({ limited: false, qpos: 0.45 });
+            expect(first.timeSeconds).toBeCloseTo(0.002, 12);
+            expect(prints).toBe(1);
+            expect(second.compiledJointStates()[0]).toMatchObject({ limited: false, qpos: 0 });
+            expect(prints).toBe(2);
+        } finally {
+            first.dispose();
+            second.dispose();
+        }
     });
 
     it.each(['NaN', 'Infinity', 'unknown', '2'])('rejects %s instead of guessing from a retained range and removes the VFS file', (badFlag) => {
