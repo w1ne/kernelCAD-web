@@ -57,7 +57,6 @@ import { forwardKinematics, jointGraphHasLoops, type NumericPoses as FullPoses }
 import {
   DEFAULT_REFINE_ROUNDS,
   DEFAULT_COLLISION_TOLERANCE_MM3,
-  findFixedPairs,
   pairKey,
   refineWalk,
   type MeasureAt,
@@ -229,15 +228,15 @@ async function sweepWalks(
     const joint = refine === undefined ? undefined : singleJoint(walk);
     const run = await walkSamples(ctx, walk, continuation, joint);
     posesSampled += run.posesSampled;
-    const fixedPairs = joint === undefined ? new Set<string>() : findFixedPairs(run.samples).keys;
-    const coarseCollisions = withoutFixedContacts(run.collidingPoses, fixedPairs);
-    collidingPoses.push(...coarseCollisions);
     unknownPoses.push(...run.unknownPoses);
     if (run.stop !== undefined) loopDiagnostics.push(run.stop);
     if (joint !== undefined && refine !== undefined) {
       const report = await refineSweptWalk(ctx, joint, run.samples, refine);
       reports.push(report);
-      collidingPoses.push(...refinementOnlyCollisions(joint, coarseCollisions, report.overlaps));
+      const coarseCollisions = withoutFixedContacts(run.collidingPoses, report);
+      collidingPoses.push(...coarseCollisions, ...refinementOnlyCollisions(joint, coarseCollisions, report.overlaps));
+    } else {
+      collidingPoses.push(...run.collidingPoses);
     }
   }
   loopDiagnostics.unshift(...continuation.advisories());
@@ -321,12 +320,13 @@ function contactsOf(state: PairState): SweptCollisionContact[] {
  *  a joint sweep. Keep a pose only when a changing pair still collides. */
 function withoutFixedContacts(
   poses: ReadonlyArray<SweptCollidingPose>,
-  fixedPairs: ReadonlySet<string>,
-): SweptCollidingPose[] {
-  if (fixedPairs.size === 0) return [...poses];
+  report: SweptWalkReport,
+): ReadonlyArray<SweptCollidingPose> {
+  if (!report.fixedPairs) return poses;
+  const sweptPairs = new Set(report.overlaps.map(({ partA, partB }) => pairKey(partA, partB)));
   const filtered: SweptCollidingPose[] = [];
   for (const pose of poses) {
-    const contacts = pose.contacts.filter((contact) => !fixedPairs.has(pairKey(contact.partA, contact.partB)));
+    const contacts = pose.contacts.filter(({ partA, partB }) => sweptPairs.has(pairKey(partA, partB)));
     if (contacts.length > 0) filtered.push({ ...pose, contacts });
   }
   return filtered;

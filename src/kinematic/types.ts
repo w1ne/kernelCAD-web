@@ -187,8 +187,8 @@ export interface SweptWalkReport {
   /** Part pairs whose relative pose changes along the walk; these are the
    *  pairs the report covers. Absent when the walk carried no pose keys. */
   readonly movingPairs?: number;
-  /** Pairs with a known unchanged relative pose across the complete measured
-   *  walk and no exact-check failure. They are left to the static check. */
+  /** Pairs with a known unchanged relative pose at all coarse and refined
+   *  positions and no exact-check failure. They are left to the static check. */
   readonly fixedPairs?: number;
   readonly overlaps: ReadonlyArray<SweptOverlapPair>;
   readonly unknown: ReadonlyArray<SweptUnknownPose>;
