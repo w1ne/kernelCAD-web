@@ -143023,7 +143023,7 @@
       "id": "cyclone-separator",
       "kit": "industrial-plant",
       "title": "Cyclone separator",
-      "description": "Cyclone separator with a tangential inlet, tall outlet stack and a segmented dust hopper. Controls: overall scale, steel, safety paint.",
+      "description": "Cyclone separator with an open rectangular tangential inlet, a central outlet tube that extends into the chamber, and an open tapered dust discharge. Controls: overall scale, steel, safety paint.",
       "category": "prop",
       "origin": "base",
       "tags": [
@@ -143042,7 +143042,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/cyclone-separator.kcad.ts",
       "preview": "/assets/industrial-plant-cyclone-separator.png",
-      "sourceSha256": "2d56c44b7a373ff786e38fa7559a331f5c444b20eced425b7a6f91aafb6c3e34",
+      "sourceSha256": "61aeb725d8265929f6b0f033af5a715a34b2de8f0222115a63fa7596fb16c5f0",
       "triangleBudget": 1400,
       "params": [
         {
@@ -143077,9 +143077,9 @@
         }
       },
       "stats": {
-        "triangles": 388,
+        "triangles": 512,
         "sizeM": [
-          0.6437,
+          0.671,
           1.066,
           0.54
         ],
@@ -143091,16 +143091,11 @@
           "name": "steel",
           "color": "#707e83",
           "parts": [
-            "barrel",
-            "cone-step-0",
-            "cone-step-1",
-            "cone-step-2",
-            "cone-step-3",
+            "vessel-and-inlet",
             "outlet-stack",
-            "tangential-inlet",
             "leg-0",
-            "leg-1",
-            "leg-2"
+            "leg-120",
+            "leg-240"
           ],
           "param": "steel"
         },
@@ -143108,7 +143103,7 @@
           "name": "safetyPaint",
           "color": "#e0a648",
           "parts": [
-            "upper-rim"
+            "roof-flange"
           ],
           "param": "safetyPaint"
         }
