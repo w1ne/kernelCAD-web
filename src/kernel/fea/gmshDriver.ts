@@ -28,7 +28,7 @@ import type { FeaMesh, FeaSurface, FeaTet10 } from './types';
 export { LOW_QUALITY_SICN };
 
 const DRIVER_PY = String.raw`
-import json, sys
+import json, math, sys
 import gmsh
 
 geometry_path, out_path, mesh_size, min_size = sys.argv[1], sys.argv[2], float(sys.argv[3]), float(sys.argv[4])
@@ -52,12 +52,15 @@ try:
 
     gmsh.option.setNumber("Mesh.MeshSizeMax", mesh_size)
     gmsh.option.setNumber("Mesh.MeshSizeMin", min_size)
-    gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 0)
+    gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 10)
     gmsh.option.setNumber("Mesh.ElementOrder", 2)
     gmsh.option.setNumber("Mesh.SecondOrderIncomplete", 0)
     gmsh.option.setNumber("Mesh.Optimize", 1)
     gmsh.option.setNumber("Mesh.OptimizeNetgen", 0)
     gmsh.model.mesh.generate(3)
+    # Curved quadratic edges can invert otherwise valid linear tetrahedra.
+    gmsh.option.setNumber("Mesh.HighOrderThresholdMin", 0.15)
+    gmsh.model.mesh.optimize("HighOrder")
 
     node_tags, coords, _ = gmsh.model.mesh.getNodes()
     nodes = []
@@ -72,6 +75,14 @@ try:
             elements.append([int(t)] + [int(x) for x in enodes[10 * i:10 * i + 10]])
     if len(elements) == 0:
         raise RuntimeError("gmsh produced no 10-node tetrahedra")
+
+    integration_points, _ = gmsh.model.mesh.getIntegrationPoints(11, "Gauss4")
+    _, determinants, _ = gmsh.model.mesh.getJacobians(11, integration_points)
+    scaled = gmsh.model.mesh.getElementQualities([e[0] for e in elements], "minSJ")
+    if (len(determinants) == 0 or len(scaled) == 0
+            or any(not math.isfinite(float(v)) or v <= 0 for v in determinants)
+            or any(not math.isfinite(float(v)) or v <= 0 for v in scaled)):
+        raise RuntimeError("quadratic tetrahedral mesh has nonfinite or nonpositive Jacobians after high-order optimization")
 
     qualities = gmsh.model.mesh.getElementQualities([e[0] for e in elements], "minSICN")
     qualities = [float(q) for q in qualities]

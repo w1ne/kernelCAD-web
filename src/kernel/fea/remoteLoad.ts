@@ -48,8 +48,9 @@ function solve(A: number[][], b: number[]): number[] | undefined {
  * Equivalent nodal forces for `force` (N) and `moment` (N·mm) about
  * `pointMm`, distributed over `nodes` (mm). Returns undefined when the node
  * set cannot represent the wrench (an empty set or all nodes collinear).
- * A pure force keeps the existing uniform split, so force-only decks are
- * byte-identical to before.
+ * A pure force keeps the uniform split only when its line of action passes
+ * through the node centroid. Otherwise the remote point needs a force couple
+ * even when the requested moment about that point is zero.
  */
 export function equivalentRemoteLoad(
   nodes: readonly RemoteLoadNode[],
@@ -60,7 +61,19 @@ export function equivalentRemoteLoad(
   if (nodes.length === 0) return undefined;
   if (norm(moment) <= 1e-12) {
     const n = nodes.length;
-    return nodes.map((node) => ({ node: node.id, force: [force[0] / n, force[1] / n, force[2] / n] as const }));
+    const offset = nodes.reduce((sum, node) => [
+      sum[0] + (node.at[0] - pointMm[0]) / n,
+      sum[1] + (node.at[1] - pointMm[1]) / n,
+      sum[2] + (node.at[2] - pointMm[2]) / n,
+    ] as [number, number, number], [0, 0, 0] as [number, number, number]);
+    const uniformMoment: [number, number, number] = [
+      offset[1] * force[2] - offset[2] * force[1],
+      offset[2] * force[0] - offset[0] * force[2],
+      offset[0] * force[1] - offset[1] * force[0],
+    ];
+    if (norm(uniformMoment) <= 1e-12) {
+      return nodes.map((node) => ({ node: node.id, force: [force[0] / n, force[1] / n, force[2] / n] as const }));
+    }
   }
   const r = nodes.map((node): Vec3 => [
     node.at[0] - pointMm[0],

@@ -1,0 +1,163 @@
+{
+  "scope": "Recorded local native helper validation; no deployment or hardware claim",
+  "baselineCommit": "cd5f071d0d22fd63bf69c761047efaf22fcd4880",
+  "node": "v24.22.2",
+  "gmshVersion": "4.15.2",
+  "inputStepSha256": "2980232eb6883295ad561720cf8dc67573b29f3e291a3a0ff94961dc336e4188",
+  "remoteForce": {
+    "nodes": [
+      {
+        "id": 1,
+        "at": [
+          -1,
+          -1,
+          0
+        ]
+      },
+      {
+        "id": 2,
+        "at": [
+          1,
+          -1,
+          0
+        ]
+      },
+      {
+        "id": 3,
+        "at": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "id": 4,
+        "at": [
+          -1,
+          1,
+          0
+        ]
+      }
+    ],
+    "pointMm": [
+      0,
+      0,
+      10
+    ],
+    "forceN": [
+      10,
+      0,
+      0
+    ],
+    "momentNmm": [
+      0,
+      0,
+      0
+    ],
+    "before": {
+      "loads": [
+        {
+          "node": 1,
+          "force": [
+            2.5,
+            0,
+            0
+          ]
+        },
+        {
+          "node": 2,
+          "force": [
+            2.5,
+            0,
+            0
+          ]
+        },
+        {
+          "node": 3,
+          "force": [
+            2.5,
+            0,
+            0
+          ]
+        },
+        {
+          "node": 4,
+          "force": [
+            2.5,
+            0,
+            0
+          ]
+        }
+      ],
+      "resultant": [
+        10,
+        0,
+        0,
+        0,
+        -100,
+        0
+      ]
+    },
+    "after": {
+      "loads": [
+        {
+          "node": 1,
+          "force": [
+            2.5,
+            0,
+            25.00000000000009
+          ]
+        },
+        {
+          "node": 2,
+          "force": [
+            2.5,
+            0,
+            -25.00000000000009
+          ]
+        },
+        {
+          "node": 3,
+          "force": [
+            2.5,
+            0,
+            -25.00000000000009
+          ]
+        },
+        {
+          "node": 4,
+          "force": [
+            2.5,
+            0,
+            25.00000000000009
+          ]
+        }
+      ],
+      "resultant": [
+        10,
+        0,
+        0,
+        0,
+        3.552713678800501e-13,
+        0
+      ]
+    }
+  },
+  "quadraticMesh": {
+    "requestedSizeMm": 3,
+    "before": {
+      "samples": 11297,
+      "minJacobian": -0.542327030334383,
+      "minScaledJacobian": -0.7498997776670583
+    },
+    "after": {
+      "samples": 21659,
+      "minJacobian": 0.12279323926940144,
+      "minScaledJacobian": 0.46584827244962806
+    }
+  },
+  "sourceSha256": {
+    "remoteLoad": "4122e0fb313ae3034851d65759adf92e750992e5303cf32895cf17276111781e",
+    "gmshDriver": "87e25d6e2f50ee5be0bc8684014a6576f6b36b270874865d121312a11722aa72"
+  }
+}
