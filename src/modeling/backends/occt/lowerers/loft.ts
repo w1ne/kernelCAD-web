@@ -9,6 +9,8 @@ import { isCurve3DMetadata } from '../../../../shared/intent/curve3dRecord';
 import type { FeatureRecord } from '../../../../shared/intent/featureRecord';
 import { lowerCurve3D } from '../curve3dLowerer';
 import { lowerLoftWithRails, railHitsSections } from '../loftWithRailsLowerer';
+import { splitSketchLoops } from '../../../../kernel/backends/occt/sketchToDrawing';
+import { isKernelError } from '../../../../shared/intent/kernelError';
 import { emptyResultDiagnostic } from '../additiveNoOp';
 import { built, noShape, type LowerContext, type LowerOutcome } from './context';
 
@@ -132,6 +134,20 @@ async function buildRailGuidedLoft(
     });
     return undefined;
   }
+  if (sketches.some((sketch) => {
+    const commands = sketch.getSketchCommands();
+    return commands !== null && splitSketchLoops(commands).length > 1;
+  })) {
+    ctx.diagnostics.push({
+      target: 'export-occt',
+      code: 'feature.invalid-args',
+      featureId: r.id,
+      severity: 'error',
+      message: 'loft: rail-guided lofts do not support sections with holes.',
+      hint: 'Loft the outer wall without rails and cut each hole as a separate lofted bore, or remove opts.rails.',
+    });
+    return undefined;
+  }
   const railEdges = resolveLoftRails(ctx, r, railIds);
   if (railEdges === undefined) return undefined;
   return buildRailLoft(ctx, r, sketches, planes, railEdges);
@@ -178,6 +194,17 @@ function buildLoftFromSketches(
       twistCenter: meta?.twistCenter ?? [0, 0],
     });
   } catch (e) {
+    if (isKernelError(e)) {
+      ctx.diagnostics.push({
+        target: 'export-occt',
+        code: e.code,
+        featureId: r.id,
+        severity: 'error',
+        message: e.message,
+        hint: e.hint ?? 'Fix the loft sections or options named in the message, then rebuild.',
+      });
+      return undefined;
+    }
     const msg = e instanceof Error ? e.message : String(e);
     ctx.diagnostics.push({
       target: 'export-occt',

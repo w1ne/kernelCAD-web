@@ -1,0 +1,22 @@
+{
+  "modelScriptSha256": "caf0f25af046e44dabe6661509cf941f68a51645681478beeb134eb02c644d22",
+  "captureScriptSha256": "61e584fd71f8e07dc70a35462f6d558821ebdf5a772c9bdd33931392ca79a744",
+  "outputFeatureId": "loft_1",
+  "loftFeatureId": "loft_1",
+  "validBrep": true,
+  "measuredVolumeMm3": 12063.715789784805,
+  "analyticVolumeMm3": 12063.715789784805,
+  "relativeVolumeError": 0,
+  "triangleCount": 908,
+  "video": {
+    "file": "demo.mp4",
+    "sha256": "30a41c4fac8251ba61be1456784c1a54836f13cfc907cbe8b5621b8f41c6a968",
+    "durationSeconds": 10,
+    "sizeBytes": 93433,
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 720,
+    "avg_frame_rate": "20/1"
+  },
+  "scope": "Local model evaluation and OCCT B-rep measurement. No deployment, simulation, or hardware acceptance is claimed."
+}

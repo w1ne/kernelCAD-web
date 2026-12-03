@@ -1,0 +1,29 @@
+{
+  "invocation": "npx tsx docs/demos/loft-with-holes/capture-demo.mts",
+  "sourceScript": "examples/curves-surfacing/tapered-tube-loft.kcad.ts",
+  "renderer": "scripts/lib/glbSoftwareRender.ts using triangles meshed from the lowered OCCT B-rep",
+  "browser": "none; offline SVG + Sharp + FFmpeg capture",
+  "width": 1280,
+  "height": 720,
+  "fps": 20,
+  "durationSeconds": 10,
+  "encoding": {
+    "codec": "libx264",
+    "preset": "medium",
+    "crf": 26,
+    "pixelFormat": "yuv420p",
+    "fastStart": true
+  },
+  "model": {
+    "lowerOuterRadiusMm": 18,
+    "lowerBoreRadiusMm": 14,
+    "upperOuterRadiusMm": 10,
+    "upperBoreRadiusMm": 6,
+    "heightMm": 40
+  },
+  "validation": [
+    "OCCT B-rep validity",
+    "measured wall volume against 3840 * pi mm^3"
+  ],
+  "scope": "Local geometry validation only; no deployment, simulation, or hardware acceptance."
+}
