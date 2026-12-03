@@ -855,6 +855,13 @@ A `Sketch` is produced by `path()...close()`. All Sketch methods return a `Shape
   rails?: Curve3D[];
 }): Shape
 
+// Sections may carry holes (one outer loop plus inner loops, as produced by
+// the sketch booleans). The outer loops loft into the wall and each matching
+// hole loop lofts into a through-cutter, so a tapered tube is one feature.
+// Give every section the same loop count; holes are paired by position, not
+// by the reader's raw loop order. Holed sections cannot use startPoint /
+// endPoint, and rail-guided lofts reject holes (loft the wall, then cut).
+
 // Reflect this sketch's path across an axis, returning a new Sketch.
 // 'x' negates y-coords; 'y' negates x-coords; { axis, offset } reflects across a parallel axis.
 // Arc winding is inverted automatically. Labels are preserved. Reflection stays
@@ -928,7 +935,7 @@ const blade = root.loft(tip, {
 });
 ```
 
-**Rail-guided loft limitation.** `opts.rails` currently neither supports section rotation (any non-zero `twistDeg` or `rotationDeg` is rejected with a `feature.invalid-args` lowering error) nor applies `planes[].origin` to NURBS sections — use line/arc section sketches or drop the rails if you need either.
+**Rail-guided loft limitation.** `opts.rails` currently neither supports section rotation (any non-zero `twistDeg` or `rotationDeg` is rejected with a `feature.invalid-args` lowering error) nor applies `planes[].origin` to NURBS sections — use line/arc section sketches or drop the rails if you need either. Rails also reject sections with holes; loft the outer wall first, then cut each bore as its own lofted cutter.
 
 ### PathBuilder methods
 
