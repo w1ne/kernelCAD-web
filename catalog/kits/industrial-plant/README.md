@@ -12,6 +12,10 @@ bin taper to the closed slide gate. Scale changes the bin, outlet and supports
 together. The [weigh-hopper demo](../../../artifacts/catalog-demos/industrial-plant-weigh-hopper-20261203/README.md)
 shows the cavity, underside and a smaller `weathered` variant.
 
+The [screw conveyor](screw-conveyor.kcad.ts) has two support legs that reach
+the tube and their feet. The [support review](../../../artifacts/catalog-demos/industrial-plant-screw-conveyor-supports-20261204/README.md)
+shows the local before/after export and records other known limitations.
+
 Open the [steam header manifold](steam-header-manifold.kcad.ts) in Studio with
 `?catalog=industrial-plant/steam-header-manifold`. View it from the front to
 see both steel saddles seat the header on the painted skid. The
