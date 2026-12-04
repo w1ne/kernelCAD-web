@@ -147444,7 +147444,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/rooftop-air-handler.kcad.ts",
       "preview": "/assets/industrial-plant-rooftop-air-handler.png",
-      "sourceSha256": "a73db4bb9f898f22d95aadc176db905fb48ab420f0a2c2324d3c786abc7f6361",
+      "sourceSha256": "5a0e2e9157529aae8a218b27a68b6fcfd501d1de267565a55ee9f91c5f85eb33",
       "triangleBudget": 1400,
       "params": [
         {
@@ -147486,10 +147486,10 @@
         }
       },
       "stats": {
-        "triangles": 320,
+        "triangles": 644,
         "sizeM": [
           0.84,
-          0.4097,
+          0.3378,
           0.48
         ],
         "minUpM": 0,
@@ -147516,6 +147516,21 @@
             "inspection-door-1",
             "service-section-2",
             "inspection-door-2",
+            "fan-0-hub",
+            "fan-0-blade-0",
+            "fan-0-blade-1",
+            "fan-0-blade-2",
+            "fan-0-blade-3",
+            "fan-1-hub",
+            "fan-1-blade-0",
+            "fan-1-blade-1",
+            "fan-1-blade-2",
+            "fan-1-blade-3",
+            "fan-2-hub",
+            "fan-2-blade-0",
+            "fan-2-blade-1",
+            "fan-2-blade-2",
+            "fan-2-blade-3",
             "support-foot-0",
             "support-foot-1",
             "support-foot-2",

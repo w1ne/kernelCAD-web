@@ -1,0 +1,7 @@
+kernelcad: mesh-heavy command 'render' with a 2096 MB heap limit — re-executing with --max-old-space-size=8192
+kernelcad render: render surface = static-player (http://127.0.0.1:34365)
+browserType.connectOverCDP: Timeout 30000ms exceeded.
+Call log:
+  - <ws preparing> retrieving websocket url from http://127.0.0.1:9222
+  - <ws connecting> ws://127.0.0.1:9222/devtools/browser/f0421a3e-97e4-4bee-98a1-2b669fd5442d
+  - <ws connected> ws://127.0.0.1:9222/devtools/browser/f0421a3e-97e4-4bee-98a1-2b669fd5442d
