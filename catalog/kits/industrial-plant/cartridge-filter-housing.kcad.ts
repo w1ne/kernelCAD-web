@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: CC0-1.0
-// Vertical cartridge-filter vessel with a quick-access lid, inlet and outlet pipes and a drain.
+// Vertical cartridge-filter vessel with a quick-access lid, inlet and outlet pipes, a bottom drain and a lid davit.
 // The inlet and outlet nozzles are welded pressure parts, so they share the shell steel with
-// their flanges; safety paint marks only the lid clamp ring, stiffener band, legs and ladder rails.
+// their flanges; safety paint marks only the lid clamp ring, stiffener band, legs and lid davit.
 meta({
   name: 'cartridge-filter-housing',
   license: 'CC0-1.0',
   title: 'Cartridge filter housing',
-  description: 'Vertical cartridge-filter vessel with a quick-access lid, inlet and outlet pipes and a drain. Controls: overall scale, steel, safety paint.',
+  description: 'Vertical cartridge-filter vessel with a quick-access lid, inlet and outlet pipes, a bottom drain and a lid davit. Controls: overall scale, steel, safety paint.',
   tags: ['industrial plant', 'factory', 'process equipment', 'low poly', 'CC0'],
   kit: 'industrial-plant',
   category: 'prop',
@@ -35,14 +35,16 @@ p.part('foot-1', box(70, 56, 16, true).translate(-68.4, 118.5, 8).scale(scale).c
 p.part('support-leg-2', box(28, 28, 55, true).translate(-68.4, -118.5, 27.5).scale(scale).color(safetyPaint));
 p.part('foot-2', box(70, 56, 16, true).translate(-68.4, -118.5, 8).scale(scale).color(steel));
 p.part('side-nozzle', cylinder(133, 26.6, 10).rotate([0, 1, 0], 90).translate(108.3, 0, 347.2).scale(scale).color(steel));
+p.part('drain-pipe', cylinder(30, 12, 8).translate(0, 0, 25).scale(scale).color(steel));
+p.part('drain-valve', box(34, 34, 20, true).translate(0, 0, 15).scale(scale).color(safetyPaint));
 p.part('side-flange', cylinder(20, 45.6, 10).rotate([0, 1, 0], 90).translate(237, 0, 347.2).scale(scale).color(steel));
-p.part('ladder-left-rail', box(12, 12, 483.6, true).translate(207.1, -144.4, 303).scale(scale).color(safetyPaint));
-p.part('ladder-right-rail', box(12, 12, 483.6, true).translate(231.8, -144.4, 303).scale(scale).color(safetyPaint));
-p.part('ladder-rung-0', box(14, 18, 12, true).translate(219.5, -144.4, 55).scale(scale).color(steel));
-p.part('ladder-rung-1', box(14, 18, 12, true).translate(219.5, -144.4, 129.4).scale(scale).color(steel));
-p.part('ladder-rung-2', box(14, 18, 12, true).translate(219.5, -144.4, 203.8).scale(scale).color(steel));
-p.part('ladder-rung-3', box(14, 18, 12, true).translate(219.5, -144.4, 278.2).scale(scale).color(steel));
-p.part('ladder-rung-4', box(14, 18, 12, true).translate(219.5, -144.4, 352.6).scale(scale).color(steel));
-p.part('ladder-rung-5', box(14, 18, 12, true).translate(219.5, -144.4, 427).scale(scale).color(steel));
+// Lid davit: a post on two shell brackets carries an arm and hook over the lid,
+// so the quick-access lid can be lifted and swung clear for cartridge changes.
+p.part('davit-bracket-0', box(30, 38, 20, true).translate(0, -200, 380).scale(scale).color(steel));
+p.part('davit-bracket-1', box(30, 38, 20, true).translate(0, -200, 560).scale(scale).color(steel));
+p.part('davit-post', cylinder(410, 14, 10).translate(0, -232, 360).scale(scale).color(safetyPaint));
+p.part('davit-arm', box(24, 186, 24, true).translate(0, -153, 758).scale(scale).color(safetyPaint));
+p.part('davit-hook', cylinder(90, 5, 8).translate(0, -90, 656).scale(scale).color(steel));
+p.part('lid-lug', box(10, 30, 20, true).translate(0, -90, 666).scale(scale).color(steel));
 
 return p.model();

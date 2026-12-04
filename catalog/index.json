@@ -142236,7 +142236,7 @@
       "id": "cartridge-filter-housing",
       "kit": "industrial-plant",
       "title": "Cartridge filter housing",
-      "description": "Vertical cartridge-filter vessel with a quick-access lid, inlet and outlet pipes and a drain. Controls: overall scale, steel, safety paint.",
+      "description": "Vertical cartridge-filter vessel with a quick-access lid, inlet and outlet pipes, a bottom drain and a lid davit. Controls: overall scale, steel, safety paint.",
       "category": "prop",
       "origin": "base",
       "tags": [
@@ -142255,7 +142255,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/cartridge-filter-housing.kcad.ts",
       "preview": "/assets/industrial-plant-cartridge-filter-housing.png",
-      "sourceSha256": "1c0544de2963eb26593cafdc1f6cf545c811369bdad3da3878aed92dc55c6bde",
+      "sourceSha256": "ea46f33e6fff12ee11ff53ae64aaa8c6a03fefa072ca0b20ded97c37dcab7e2e",
       "triangleBudget": 1400,
       "params": [
         {
@@ -142290,11 +142290,11 @@
         }
       },
       "stats": {
-        "triangles": 476,
+        "triangles": 572,
         "sizeM": [
           0.4584,
-          0.71,
-          0.4028
+          0.77,
+          0.4474
         ],
         "minUpM": 0,
         "materials": 1
@@ -142311,13 +142311,12 @@
             "foot-1",
             "foot-2",
             "side-nozzle",
+            "drain-pipe",
             "side-flange",
-            "ladder-rung-0",
-            "ladder-rung-1",
-            "ladder-rung-2",
-            "ladder-rung-3",
-            "ladder-rung-4",
-            "ladder-rung-5"
+            "davit-bracket-0",
+            "davit-bracket-1",
+            "davit-hook",
+            "lid-lug"
           ],
           "param": "steel"
         },
@@ -142330,8 +142329,9 @@
             "support-leg-0",
             "support-leg-1",
             "support-leg-2",
-            "ladder-left-rail",
-            "ladder-right-rail"
+            "drain-valve",
+            "davit-post",
+            "davit-arm"
           ],
           "param": "safetyPaint"
         }

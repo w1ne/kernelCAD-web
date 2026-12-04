@@ -10,7 +10,7 @@ import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
 const repoRoot = resolve(import.meta.dirname, '../../..');
 const source = 'catalog/kits/industrial-plant/cartridge-filter-housing.kcad.ts';
 const pressureParts = ['shell', 'top-nozzle', 'side-nozzle', 'side-flange'];
-const paintedParts = ['roof-lip', 'stiffener-0', 'ladder-left-rail'];
+const paintedParts = ['roof-lip', 'stiffener-0', 'davit-post'];
 
 const parseHex = (hex: string): number[] => [0, 1, 2].map((index) =>
   Number.parseInt(hex.slice(1 + index * 2, 3 + index * 2), 16) / 255,
