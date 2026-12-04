@@ -64,7 +64,8 @@ export function lowerShell(ctx: LowerContext, r: FeatureRecord): LowerOutcome {
   if (faces === undefined) return finished(base);
   drainResolvedWarnings(r, ctx.diagnostics);
   try {
-    const shellResult = shellWithHistory(base, faces, thickness, r.metadata?.shellDirection === 'outward');
+    const outward = r.metadata?.shellDirection === 'outward';
+    const shellResult = shellWithHistory(base, faces, thickness, outward);
     const newMap = mergeEdgeFeatureHistory(base.historyMap, shellResult);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const wrapped = replicad.cast(shellResult.shape as any) as replicad.Shape3D;
@@ -74,7 +75,7 @@ export function lowerShell(ctx: LowerContext, r: FeatureRecord): LowerOutcome {
       return finished(base);
     }
     if (shellResult.strategy === 'offset-subtract') {
-      ctx.diagnostics.push(shellFallbackDiagnostic(r.id, thickness));
+      ctx.diagnostics.push(shellFallbackDiagnostic(r.id, thickness, outward));
     }
   } catch (e) {
     const msg = e instanceof Error ? e.message : 'non-Error C++ exception during Build';
@@ -133,7 +134,7 @@ function unchangedOpDiagnostic(featureId: string, op: 'shell' | 'draft', value: 
   };
 }
 
-function shellFallbackDiagnostic(featureId: string, thickness: number): CompilerDiagnostic {
+function shellFallbackDiagnostic(featureId: string, thickness: number, outward: boolean): CompilerDiagnostic {
   return {
     target: 'export-occt',
     code: 'feature.shell.boolean-fallback',
@@ -141,8 +142,10 @@ function shellFallbackDiagnostic(featureId: string, thickness: number): Compiler
     severity: 'info',
     message:
       `shell(${thickness}): every BRepOffsetAPI_MakeThickSolid join mode failed, so the ${thickness} mm wall was ` +
-      'built by offsetting the closed solid inward and subtracting it, then cutting the selected face open.',
-    hint: 'No action needed — the result is a valid hollow with the requested wall; check the rim at the open face reads as intended.',
+      (outward
+        ? 'built by offsetting the closed solid outward and subtracting the body, then cutting the selected face open.'
+        : 'built by offsetting the closed solid inward and subtracting it, then cutting the selected face open.'),
+    hint: `No action needed — the result is a valid ${outward ? 'outward wall' : 'hollow'} with the requested thickness; check the rim at the open face reads as intended.`,
     details: { strategy: 'offset-subtract', thickness },
   };
 }

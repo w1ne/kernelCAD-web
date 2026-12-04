@@ -1,0 +1,59 @@
+{
+  "recordedDate": "2026-12-04",
+  "scope": "Local OCCT recompute of the fixture; not deployed behavior or a printed part.",
+  "fixture": "rounded-fob-sleeve.kcad.ts",
+  "fixtureSha256": "bd6380294d1e54b4481431560393a8ba17a182eb07c79a633b811ebe064098e2",
+  "sleeve": {
+    "built": true,
+    "volumeMm3": 4178.348,
+    "solids": 1,
+    "valid": true,
+    "bboxMm": {
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        41,
+        31,
+        21
+      ]
+    },
+    "diagnostics": [
+      {
+        "code": "feature.shell.boolean-fallback",
+        "severity": "info"
+      }
+    ]
+  },
+  "refilled": {
+    "built": true,
+    "volumeMm3": 27519.197,
+    "solids": 1,
+    "valid": true,
+    "bboxMm": {
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        41,
+        31,
+        21
+      ]
+    },
+    "diagnostics": [
+      {
+        "code": "feature.shell.boolean-fallback",
+        "severity": "info"
+      }
+    ]
+  },
+  "analytic": {
+    "sleeveMm3": 4178.348,
+    "refilledMm3": 27519.197
+  },
+  "onDevelopBeforeChange": "feature.kernel-failed: every MakeThickSolid join mode failed and an outward shell had no fallback."
+}
