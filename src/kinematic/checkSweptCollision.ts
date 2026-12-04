@@ -419,11 +419,14 @@ async function sampleSweepPose(
       ...(p.witness === undefined ? {} : { witness: p.witness }),
     });
   }
-  const unknownPairs = new Map<string, { a: string; b: string }>();
-  // A pair whose mesh extraction failed stays unknown at every pose. Display
-  // mesh pairs that were measured cleanly are never listed here.
+  const unknownPairs = new Map<string, { a: string; b: string; unavailable?: boolean }>();
   for (const p of result.unconfirmedPairs ?? []) {
     unknownPairs.set(pairKey(p.a, p.b), { a: p.a, b: p.b });
+  }
+  // Mesh extraction and budget failures are returned separately from failed
+  // exact probes. Neither establishes clearance or proves a pair fixed.
+  for (const p of result.uncheckedPairs) {
+    unknownPairs.set(pairKey(p.a, p.b), { a: p.a, b: p.b, unavailable: true });
   }
   return { state: { hits, unknownPairs, poseKeys: pairPoseKeys(scene) } };
 }

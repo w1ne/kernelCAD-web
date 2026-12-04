@@ -33,11 +33,11 @@ export interface PairHit {
 }
 
 /** Pair results at one position. `unknownReason` set means nothing at this
- *  position was measured; `unknownPairs` lists single pairs whose exact
- *  check failed. */
+ *  position was measured; `unknownPairs` lists pairs whose interference
+ *  check failed or could not be performed. */
 export interface PairState {
   readonly hits: ReadonlyMap<string, PairHit>;
-  readonly unknownPairs: ReadonlyMap<string, { readonly a: string; readonly b: string }>;
+  readonly unknownPairs: ReadonlyMap<string, { readonly a: string; readonly b: string; readonly unavailable?: boolean }>;
   readonly unknownReason?: string;
   /** Relative pose key per BRep pair (the overlap memo's key). */
   readonly poseKeys?: ReadonlyMap<string, string>;
@@ -110,7 +110,9 @@ export async function refineWalk<S>(
     } else if (unknownPairs.size > 0) {
       unknown.push({
         pose: { [joint]: value },
-        reason: 'exact interference check failed',
+        reason: [...unknownPairs.values()].some((p) => p.unavailable)
+          ? 'interference check failed or was unavailable'
+          : 'exact interference check failed',
         pairs: [...unknownPairs.values()].map((p) => ({ partA: p.a, partB: p.b })),
       });
     }

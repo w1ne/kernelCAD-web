@@ -274,6 +274,30 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     }
   }, 60_000);
 
+  it('does not report clearance when a mesh pair was left unchecked', async () => {
+    const mocked = vi.mocked(interference.detectInterferences);
+    const actual = mocked.getMockImplementation()!;
+    mocked.mockImplementation((...args) => ({
+      ...actual(...args),
+      uncheckedPairs: [{ a: 'bar', b: 'base', reason: 'mesh-budget' }],
+      partial: true,
+    }));
+    try {
+      const swept = await checkSweptCollision(swingingBar(), { joint: 'swing', range: [0, 15, 15] });
+      expect(swept.ok).toBe(false);
+      expect(swept.walks![0].unknown).toEqual([
+        { pose: { swing: 0 }, reason: 'interference check failed or was unavailable', pairs: [{ partA: 'bar', partB: 'base' }] },
+        { pose: { swing: 15 }, reason: 'interference check failed or was unavailable', pairs: [{ partA: 'bar', partB: 'base' }] },
+      ]);
+      expect(swept.diagnostics.some((d) => d.code === 'kinematic.collision.swept.unmeasured')).toBe(true);
+      const explicit = await checkSweptCollision(swingingBar(), { samples: [{ swing: 0 }] });
+      expect(explicit.ok).toBe(false);
+      expect(explicit.diagnostics.some((d) => d.code === 'kinematic.collision.swept.unmeasured')).toBe(true);
+    } finally {
+      mocked.mockImplementation(actual);
+    }
+  }, 60_000);
+
   it('reports a loop-closure stop at a coarse pose as unknown', async () => {
     const originalStep = LoopContinuation.prototype.step;
     const lockupSpec = DIAGNOSTIC_REGISTRY['kinematic.loop.lockup'];
