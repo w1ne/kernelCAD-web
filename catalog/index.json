@@ -148065,7 +148065,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/vacuum-pump-unit.kcad.ts",
       "preview": "/assets/industrial-plant-vacuum-pump-unit.png",
-      "sourceSha256": "16e8e66be9c14280a767536e69e2a0dc38f549c09f91e8fafc972b9bdd19f261",
+      "sourceSha256": "9ba35b97eca95150b1d5d4801cf562057551a3eeb427a32f6618148b5a3f0f75",
       "triangleBudget": 1400,
       "params": [
         {
@@ -148107,7 +148107,7 @@
         }
       },
       "stats": {
-        "triangles": 336,
+        "triangles": 380,
         "sizeM": [
           0.64,
           0.3809,
@@ -148138,6 +148138,7 @@
           "parts": [
             "receiver",
             "vacuum-pump-head",
+            "pressure-gauge",
             "air-line"
           ],
           "param": "steel"
@@ -148146,7 +148147,7 @@
           "name": "gaugeGlass",
           "color": "#91c6c8",
           "parts": [
-            "pressure-gauge"
+            "pressure-gauge-lens"
           ],
           "param": "gaugeGlass"
         }
