@@ -408,7 +408,7 @@ function validateRecordBudget(header: PlyHeader, maxTriangles: number): void {
 function parseRecords(bytes: Uint8Array, header: PlyHeader, maxTriangles: number, tolerance: number): PolygonTriangleMesh {
   validateRecordBudget(header, maxTriangles);
   const reader = createRecordReader(bytes, header);
-  let vertices = new Float64Array();
+  let vertices: Float64Array = new Float64Array();
   let faces: { corners: number[][]; triangleCount: number } = { corners: [], triangleCount: 0 };
   for (const element of header.elements) {
     if (element === header.vertex) vertices = readVertices(element, header.vertexAxes, reader);
