@@ -183,7 +183,7 @@ fresh catalog index and inspected MP4. The branch is not deployed.
 | `shell-and-tube-exchanger` | Shell and tube heat exchanger | Horizontal shell-and-tube heat exchanger with tube sheets, saddle feet and paired process nozzles. | scale · steel · safety paint |
 | `plate-heat-exchanger` | Plate heat exchanger | Compact plate heat exchanger with a pack of cooling plates, tie bars and four connection ports. | scale · steel · safety paint |
 | `evaporative-cooling-tower` | Evaporative cooling tower | Industrial cooling tower with a broad basin, tapered-looking shell and rooftop fan assembly. | scale · steel · safety paint |
-| `flare-stack` | Flare stack | Braced flare stack with a service platform, ignition head and raised support frame. | scale · steel · safety paint |
+| `flare-stack` | Flare stack | Braced elevated flare stack with a flare tip, three pilot burners, side flare header inlet and a guarded service platform reached by a stack-mounted ladder. | scale · steel · safety paint · concrete · flare tip |
 | `process-water-silo` | Process water silo | Tall process silo with a roof cap, ring stiffeners, discharge hopper and four support legs. | scale · steel · safety paint |
 | `centrifugal-pump` | Centrifugal process pump | End-suction pump set at about real size: spiral volute with discharge neck and suction nozzle, bolted flanges, ribbed bearing frame, half-round coupling guard and finned TEFC motor on a drip-rim baseplate. | scale · casing · motor · base · metal |
 | `chemical-metering-skid` | Chemical metering skid | Chemical dosing skid with paired metering pumps, a shared manifold, gauges and a raised control box. | scale · steel · safety paint · gauge glass |

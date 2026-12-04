@@ -1,0 +1,42 @@
+
+ RUN  v4.0.18 /data/worktrees/legacy-migrated/kernelcad-catalog-2000
+
+ ❯ tests/integration/catalog/flareStackSupports.test.ts (3 tests | 3 failed) 1050ms
+   × carries the platform, ladder, braces and pilots on the stack at scale 0.65 344ms
+   × carries the platform, ladder, braces and pilots on the stack at scale 1 208ms
+   × carries the platform, ladder, braces and pilots on the stack at scale 1.35 194ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/catalog/flareStackSupports.test.ts > carries the platform, ladder, braces and pilots on the stack at scale 0.65
+ FAIL  tests/integration/catalog/flareStackSupports.test.ts > carries the platform, ladder, braces and pilots on the stack at scale 1
+ FAIL  tests/integration/catalog/flareStackSupports.test.ts > carries the platform, ladder, braces and pilots on the stack at scale 1.35
+AssertionError: expected [ 'base-plate', 'foundation', …(2) ] to deeply equal [ 'base-plate', 'foundation', …(2) ]
+
+- Expected
++ Received
+
+  [
+    "base-plate",
+    "foundation",
+-   true,
++   false,
+    true,
+  ]
+
+ ❯ tests/integration/catalog/flareStackSupports.test.ts:46:94
+     44|   for (const [a, b, point] of joints) {
+     45|     const scaled = point.map((v) => v * scale) as [number, number, num…
+     46|     expect([a, b, containsPoint(parts.get(a), scaled), containsPoint(p…
+       |                                                                                              ^
+     47|   }
+     48|   // The ladder rises through the deck opening as a handhold; the pilo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  17:35:46
+   Duration  11.05s (transform 7.62s, setup 131ms, import 9.61s, tests 1.05s, environment 0ms)
+

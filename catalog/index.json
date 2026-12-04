@@ -144046,7 +144046,7 @@
       "id": "flare-stack",
       "kit": "industrial-plant",
       "title": "Flare stack",
-      "description": "Braced flare stack with a service platform, ignition head and raised support frame. Controls: overall scale, steel, safety paint.",
+      "description": "Braced elevated flare stack with a flare tip, three pilot burners, side flare header inlet and a guarded service platform reached by a stack-mounted ladder. Controls: overall scale, steel, safety paint, concrete, flare tip.",
       "category": "structure",
       "origin": "base",
       "tags": [
@@ -144065,8 +144065,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/flare-stack.kcad.ts",
       "preview": "/assets/industrial-plant-flare-stack.png",
-      "sourceSha256": "7c2cdf65d74072ecbd8bf3501a6e08e8c96e1996ec8f569b2aaed8fe43db08ad",
-      "triangleBudget": 1400,
+      "sourceSha256": "30a95f369cb75358cfebe83e590a233c4be55ba56072284f89fe23a411a3e156",
+      "triangleBudget": 2400,
       "params": [
         {
           "name": "scale",
@@ -144088,62 +144088,98 @@
           "type": "color",
           "default": "#e7ac45",
           "label": "Safety paint"
+        },
+        {
+          "name": "concrete",
+          "type": "color",
+          "default": "#a8a59c",
+          "label": "Concrete plinth"
+        },
+        {
+          "name": "flareTip",
+          "type": "color",
+          "default": "#463a33",
+          "label": "Heat-darkened flare tip"
         }
       ],
       "presets": {
         "weathered": {
           "steel": "#575851",
-          "safetyPaint": "#9e722f"
+          "safetyPaint": "#9e722f",
+          "concrete": "#8a857a",
+          "flareTip": "#2c2420"
         },
         "highVisibility": {
           "safetyPaint": "#f5c640"
         }
       },
       "stats": {
-        "triangles": 380,
+        "triangles": 1964,
         "sizeM": [
-          0.56,
-          1.346,
-          0.56
+          0.47,
+          1.364,
+          0.42
         ],
         "minUpM": 0,
         "materials": 1
       },
       "palette": [
         {
-          "name": "safetyPaint",
-          "color": "#e7ac45",
+          "name": "concrete",
+          "color": "#a8a59c",
           "parts": [
-            "foundation",
-            "top-burner",
-            "platform-deck",
-            "brace-0",
-            "brace-1",
-            "brace-2",
-            "brace-3",
-            "ladder-rung-0",
-            "ladder-rung-1",
-            "ladder-rung-2",
-            "ladder-rung-3",
-            "ladder-rung-4",
-            "ladder-rung-5",
-            "ladder-rung-6",
-            "ladder-rung-7",
-            "ladder-rung-8"
+            "foundation"
           ],
-          "param": "safetyPaint"
+          "param": "concrete"
         },
         {
           "name": "steel",
           "color": "#697982",
           "parts": [
+            "base-plate",
             "stack",
-            "tip",
-            "platform-rail-back",
-            "ladder-rail-left",
-            "ladder-rail-right"
+            "inlet-header",
+            "inlet-flange",
+            "inlet-stand",
+            "pilot-line-0",
+            "pilot-nozzle-0",
+            "pilot-line-1",
+            "pilot-nozzle-1",
+            "pilot-line-2",
+            "pilot-nozzle-2",
+            "platform-deck",
+            "deck-knee-0",
+            "deck-knee-1",
+            "deck-knee-2",
+            "deck-knee-3",
+            "ladder-bracket-0",
+            "ladder-bracket-1",
+            "ladder-bracket-2"
           ],
           "param": "steel"
+        },
+        {
+          "name": "safetyPaint",
+          "color": "#e7ac45",
+          "parts": [
+            "brace-0",
+            "brace-1",
+            "brace-2",
+            "brace-3",
+            "guardrail",
+            "ladder"
+          ],
+          "param": "safetyPaint"
+        },
+        {
+          "name": "flareTip",
+          "color": "#463a33",
+          "parts": [
+            "tip-reducer",
+            "tip",
+            "tip-windshield"
+          ],
+          "param": "flareTip"
         }
       ]
     },
