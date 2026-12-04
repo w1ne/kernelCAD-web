@@ -365,6 +365,7 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
 
     expect(walk.fixedPairs).toBe(1);
     expect(walk.overlaps).toEqual([]);
+    expect(walk.clearNote).toContain('Pairs neither listed in overlaps nor assigned to the static interference check');
     expect(swept.collidingPoses).toEqual([]);
     expect(swept.ok).toBe(true);
     expect(swept.diagnostics.some((diagnostic) => diagnostic.code === 'kinematic.collision.swept')).toBe(false);

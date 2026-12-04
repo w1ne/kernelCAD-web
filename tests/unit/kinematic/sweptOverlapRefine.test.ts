@@ -365,6 +365,7 @@ describe('refineWalk (#1680)', () => {
     expect(report.fixedPairs).toBe(1);
     expect(report.overlaps.map((p) => p.partA)).toEqual(['pin']);
     expect(report.overlaps[0].worstVolumeMm3).toBeLessThan(50);
+    expect(report.clearNote).toContain('Pairs neither listed in overlaps nor assigned to the static interference check');
   });
 
   it('does not call a pair fixed from one measured sample', async () => {

@@ -5,6 +5,7 @@ from pathlib import Path
 import shlex
 import subprocess
 import tempfile
+import textwrap
 from PIL import Image, ImageDraw, ImageFont
 
 bundle = Path(__file__).resolve().parent
@@ -19,14 +20,20 @@ with tempfile.NamedTemporaryFile(mode='w', suffix='.test.ts', prefix='swept-repr
                   .replace("it.fails('reports a coupled moving pair", "it('reports a coupled moving pair")
                   .replace("it.fails('retains the aliased moving overlap", "it('retains the aliased moving overlap"))
     replay = Path(fixture.name)
+# Instrument the existing real-geometry control to capture the actual note.
+replay.write_text(replay.read_text().replace(
+    "expect(walk.clearNote).toContain('Pairs neither listed in overlaps nor assigned to the static interference check');",
+    "console.log('CAPTURED CLEAR NOTE:', walk.clearNote);\n    expect(walk.clearNote).toContain('Pairs neither listed in overlaps nor assigned to the static interference check');",
+))
 try:
     command = ['npx', 'vitest', 'run', str(replay.relative_to(root)), '-t',
-               'measures overlapping bar poses at both ends|reports an overlapping moving pair|reports the measured overlap when the full turn|full-turn endpoint overlaps in a joint tree|measures a coupled bar overlap|reports a coupled moving pair|measures both the moving and fixed overlaps|retains the aliased moving overlap',
+               'does not fail a sweep only because a fixed pair overlaps|measures overlapping bar poses at both ends|reports an overlapping moving pair|reports the measured overlap when the full turn|full-turn endpoint overlaps in a joint tree|measures a coupled bar overlap|reports a coupled moving pair|measures both the moving and fixed overlaps|retains the aliased moving overlap',
                '--reporter=verbose', '--no-color']
     result = subprocess.run(command, cwd=root, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     if (result.returncode != 1 or result.stdout.count('AssertionError: expected true to be false') != 4
-            or 'AssertionError: expected [] to deeply equal' not in result.stdout or '4 passed' not in result.stdout):
-        raise SystemExit('Reproduction did not show four controls and five false-clear failures.\n' + result.stdout)
+            or 'AssertionError: expected [] to deeply equal' not in result.stdout or '5 passed' not in result.stdout
+            or 'CAPTURED CLEAR NOTE:' not in result.stdout):
+        raise SystemExit('Reproduction did not show five controls, the note and five false-clear failures.\n' + result.stdout)
     (bundle / 'verification.txt').write_text(
         '$ python3 docs/demos/swept-full-turn-regression-1965/capture.py\n'
         '# The following Vitest command uses a temporary fixture removed after the run.\n'
@@ -62,22 +69,29 @@ with tempfile.TemporaryDirectory() as tmp:
                if line.lstrip().startswith(('✓ ', '× '))]
     markers = [line.lstrip()[0] for line in result.stdout.splitlines()
                if line.lstrip().startswith(('✓ ', '× '))]
-    if len(results) != 9 or markers.count('✓') != 4 or markers.count('×') != 5:
+    if len(results) != 10 or markers.count('✓') != 5 or markers.count('×') != 5:
         raise SystemExit('Unexpected Vitest result lines; cannot render the reproduction.')
     for index in range(2):
         lines = [f'{marker} {name}' for marker, name in zip(markers[index * 5:(index + 1) * 5],
                                                             results[index * 5:(index + 1) * 5])]
         frame(tmp / f'{index + 2}.png', 'Captured Vitest results (local run)', lines)
     assertion = next(line for line in result.stdout.splitlines() if line.startswith('AssertionError:'))
-    summary = next(line.strip() for line in result.stdout.splitlines() if '5 failed | 4 passed' in line)
+    summary = next(line.strip() for line in result.stdout.splitlines() if '5 failed | 5 passed' in line)
     frame(tmp / '4.png', 'Captured Vitest failure', [assertion, summary,
           'The range result says clear despite measured endpoint overlaps.',
           'Issue #1965 tracks this unresolved regression.'])
+    note = next(line.split('CAPTURED CLEAR NOTE: ', 1)[1] for line in result.stdout.splitlines()
+                if 'CAPTURED CLEAR NOTE: ' in line)
+    cutoff = note[note.index('Pairs neither'):note.index(' An overlap')]
+    frame(tmp / '5.png', 'Fixed-clamp control: captured walk note',
+          ['The fixed clamp overlaps the base; the moving sweep leaves it to static.'] +
+          textwrap.wrap(cutoff, width=75))
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-t', '5', '-i', str(tmp / '1.png'),
                     '-loop', '1', '-t', '5', '-i', str(tmp / '2.png'),
                     '-loop', '1', '-t', '5', '-i', str(tmp / '3.png'),
-                    '-loop', '1', '-t', '5', '-i', str(tmp / '4.png'), '-filter_complex',
-                    '[0:v][1:v][2:v][3:v]concat=n=4:v=1:a=0,format=yuv420p[v]', '-map', '[v]',
+                    '-loop', '1', '-t', '5', '-i', str(tmp / '4.png'),
+                    '-loop', '1', '-t', '5', '-i', str(tmp / '5.png'), '-filter_complex',
+                    '[0:v][1:v][2:v][3:v][4:v]concat=n=5:v=1:a=0,format=yuv420p[v]', '-map', '[v]',
                     '-r', '24', '-c:v', 'libx264', '-movflags', '+faststart', str(bundle / 'demo.mp4')], check=True)
 probe = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_name,width,height,pix_fmt,r_frame_rate,duration',
                         '-of', 'json', str(bundle / 'demo.mp4')], check=True, text=True, capture_output=True)
