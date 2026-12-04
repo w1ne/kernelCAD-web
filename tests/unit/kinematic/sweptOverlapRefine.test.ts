@@ -334,7 +334,7 @@ describe('refineWalk (#1680)', () => {
     const { measure } = measureFor(state);
     const report = await refineWalk('slide', 2.5, walk([0, 2.5, 5], state), measure);
     expect(report.overlaps).toEqual([]);
-    expect(report.clearNote).toContain('did not exceed the cutoff at any successfully measured position (step 2.5)');
+    expect(report.clearNote).toContain('did not exceed the cutoff at any position successfully measured for that pair (step 2.5)');
   });
 
   it('does not describe unknown positions or pairs as confirmed clear', async () => {
@@ -346,7 +346,23 @@ describe('refineWalk (#1680)', () => {
 
     expect(report.unknown).toHaveLength(2);
     expect(report.unknown[1].pairs).toEqual([{ partA: 'pin', partB: 'block' }]);
-    expect(report.clearNote).toContain('at any successfully measured position');
+    expect(report.clearNote).toContain('at any position successfully measured for that pair');
+    expect(report.clearNote).toContain('unknown positions or pairs have no confirmed clearance');
+  });
+
+  it('limits the cutoff claim to measurements of each pair when another pair fails', async () => {
+    const FAILED = pairKey('bearing', 'frame');
+    const state = (v: number): PairState => ({
+      hits: new Map(),
+      unknownPairs: v === 0 ? new Map([[FAILED, { a: 'bearing', b: 'frame' }]]) : new Map(),
+      poseKeys: new Map([[KEY, `pin@${v}`], [FAILED, `bearing@${v}`]]),
+    });
+    const { measure } = measureFor(state);
+    const report = await refineWalk('slide', 2.5, walk([0, 2.5], state), measure);
+
+    expect(report.overlaps).toEqual([]);
+    expect(report.unknown).toEqual([{ pose: { slide: 0 }, reason: 'exact interference check failed', pairs: [{ partA: 'bearing', partB: 'frame' }] }]);
+    expect(report.clearNote).toContain('at any position successfully measured for that pair');
     expect(report.clearNote).toContain('unknown positions or pairs have no confirmed clearance');
   });
 

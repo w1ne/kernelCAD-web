@@ -138,7 +138,7 @@ export async function refineWalk<S>(
     unknown,
     clearNote:
       `Overlap state uses volume > ${collisionToleranceMm3} mm³; reported resolution is the final bisection bracket at that threshold, not a bound on sub-threshold geometric slivers. ` +
-      `Pairs neither listed in overlaps nor assigned to the static interference check did not exceed the cutoff at any successfully measured position (step ${step}). ` +
+      `Pairs neither listed in overlaps nor assigned to the static interference check did not exceed the cutoff at any position successfully measured for that pair (step ${step}). ` +
       'An overlap shorter than one step with no state change at a sample can be missed; ' +
       'unknown positions or pairs have no confirmed clearance.' +
       (fixed.keys.size > 0
