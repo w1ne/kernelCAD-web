@@ -64,8 +64,8 @@ p.part('end-brace', unite([
 [[-1, 1, 0], [1, -1, 460]].forEach(([side, d, z0], i) => {
   const name = i ? 'b' : 'a';
   const y = (t) => d * (t - 210);
-  // Plate stringer, 10 mm thick toward the flight centre: foot on grade or set 3 mm into the mid landing,
-  // top end cut square against the landing front beam.
+  // 10 mm plate stringers 10-20 mm and 190-200 mm off the tower centreline: foot on grade or set 3 mm into
+  // the mid landing, top end cut square against the landing front beam.
   const stringer = (x) => path().moveTo(-40 / slope, 0).lineTo(425, 425 * slope + 40).lineTo(425, 425 * slope - 20)
     .lineTo(0, 0).close().extrude(10).rotateX(90).rotateZ(d > 0 ? 90 : 270).translate(x, d * -210, z0 && z0 - 3);
   [20, 200].forEach((x, k) => {
@@ -73,10 +73,10 @@ p.part('end-brace', unite([
       .scale(scale).color(steel));
   });
   for (let k = 1; k <= 7; k++) {
-    p.part(`tread-${name}-${k}`, box(172, 64, 12, true).translate(side * 105, y((k - 0.5) * going), z0 + k * rise - 6)
+    p.part(`tread-${name}-${k}`, box(176, 64, 12, true).translate(side * 105, y((k - 0.5) * going), z0 + k * rise - 6)
       .scale(scale).color(grating));
   }
-  // Handrails 160 mm above the nosing line on both stringers, each on three posts.
+  // Handrail centrelines 160 mm above the nosing line on both stringers, each on three posts.
   [15, 195].forEach((x, k) => {
     p.part(`handrail-${name}-${k}`, unite([
       strut(side * x, y(-20), z0 + rise - 20 * slope + rail, y(stair + 10), z0 + rise + (stair + 10) * slope + rail, 8),

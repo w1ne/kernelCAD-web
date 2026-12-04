@@ -54,13 +54,13 @@ it.each([0.65, 1, 1.35])('carries both flights and landings on the braced four-p
       const inner = sx * (x - 5);
       joints.push(
         [`stringer-${name}-${k}`, `${base ? 'top' : 'mid'}-front-beam`, [inner, y(422), base + 430]],
-        [`handrail-${name}-${k ? 1 : 0}`, `stringer-${name}-${k}`, [sx * (k ? 195 : 15), y(20), base + 20 * 57.5 / 60 + 12]],
+        [`handrail-${name}-${k ? 1 : 0}`, `stringer-${name}-${k}`, [sx * (k ? 195 : 15), y(20), base + 20 * 57.5 / 60 + 20]],
       );
       if (base) joints.push([`stringer-${name}-${k}`, 'mid-landing', [inner, y(-10), base - 2]]);
     });
     for (let k = 1; k <= 7; k++) {
       const z = base + k * 57.5 - 6, t = (k - 0.5) * 60;
-      joints.push([`tread-${name}-${k}`, `stringer-${name}-0`, [sx * 19.5, y(t), z]], [`tread-${name}-${k}`, `stringer-${name}-1`, [sx * 190.5, y(t), z]]);
+      joints.push([`tread-${name}-${k}`, `stringer-${name}-0`, [sx * 18.5, y(t), z]], [`tread-${name}-${k}`, `stringer-${name}-1`, [sx * 191.5, y(t), z]]);
     }
   });
   for (const [a, b, point] of joints) {
