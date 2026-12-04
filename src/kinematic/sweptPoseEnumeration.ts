@@ -29,6 +29,9 @@ export const PRISMATIC_SAFE_FLOOR = 25;
 const DEFAULT_REVOLUTE_STEP_DEG = 1;
 const DEFAULT_PRISMATIC_STEP_MM = 1;
 
+/** Limit allocation and exact collision work for one requested range. */
+const MAX_RANGE_POSES = 2000;
+
 /** Default limit fallback when a joint declares no limitsDeg/limitsMm. */
 const DEFAULT_REVOLUTE_LIMITS: readonly [number, number] = [-180, 180];
 const DEFAULT_PRISMATIC_LIMITS: readonly [number, number] = [0, 100];
@@ -141,13 +144,23 @@ function validateRange(range: unknown): void {
 function sampleJointRange(jointName: string, start: number, end: number, step: number): NumericPoses[] {
   const intervals = (end - start) / step;
   const count = Math.floor(intervals) + 1;
+  const endpointOnGrid = end === start || (count > 1 && intervals - (count - 1) <= Number.EPSILON * intervals);
+  if (!Number.isFinite(intervals) || count + (endpointOnGrid ? 0 : 1) > MAX_RANGE_POSES) {
+    invalidArgs({
+      api: 'kinematic.checkSweptCollision(arm, opts)',
+      path: 'opts.range',
+      got: [start, end, step],
+      requires: `a representable range of at most ${MAX_RANGE_POSES} coarse poses per joint; increase the step or narrow the range`,
+      example: 'await kinematic.checkSweptCollision(arm, { range: [0, 25, 5] })',
+    });
+  }
   const walk = Array.from({ length: count }, (_, i) => ({ [jointName]: start + i * step }));
   if (end !== start) {
     const last = walk.length - 1;
     const endpoint = { [jointName]: end };
     // Use the exact end pose even when rounding put a grid sample
     // just short of it. Otherwise measure the shorter final interval.
-    if (last > 0 && intervals - last <= Number.EPSILON * intervals) walk[last] = endpoint;
+    if (endpointOnGrid) walk[last] = endpoint;
     else walk.push(endpoint);
   }
   return walk;

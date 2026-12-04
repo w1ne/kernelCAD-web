@@ -86,6 +86,8 @@ The range `[start, end, step]` includes both limits. For example, `[0, 25, 15]` 
 
 Use three finite numbers in degrees or millimetres and a nonzero step directed toward the end. For example, `[25, 0, -15]` checks 25°, 10° and 0° in that order. Equal bounds check one pose. A malformed range returns `feature.invalid-args` through `verify({ check: 'swept-collision' })`. The [range validation replay](../demos/swept-range-input-1680/README.md) shows the error and the corrected sweep on the same hinge.
 
+A range may request at most 2,000 coarse poses per joint, including both endpoints. A denser range returns `feature.invalid-args`; increase its step or narrow the range. Explicit pose lists are separate from this range limit. The [range size replay](../demos/swept-range-budget-1680/README.md) shows a refusal and a corrected local sweep.
+
 `collisionToleranceMm3` (`collision_tolerance_mm3` in `verify`) must be a finite nonnegative number and defaults to 0.01 mm³. The check reports measured overlaps strictly above the cutoff. Zero reports any positive measured overlap. The [cutoff validation replay](../demos/swept-volume-cutoff-1680/README.md) shows an argument error and two valid cutoffs on the same hinge pose.
 
 Each refinement probe checks every pair at that pose. A clear measurement can split a pair's overlap into separate stretches anywhere in a coarse step. The [slider stop replay](../demos/swept-measured-clear-gap-1680/README.md) shows two rail overlaps separated by a measured clear pose, with the remaining bracket width at each end.
