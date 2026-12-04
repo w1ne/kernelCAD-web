@@ -25,7 +25,7 @@ vi.mock('../../../src/modeling/runtime/detectInterferences', async (importOrigin
 const START_DEG = 29.251;
 const END_DEG = 60.749;
 
-function swingingBar(opts: { fixedClamp?: boolean; stopPin?: boolean; limitsDeg?: [number, number]; coupled?: boolean } = {}) {
+function swingingBar(opts: { fixedClamp?: boolean; stopPin?: boolean; limitsDeg?: [number, number]; coupled?: boolean; couplingRatio?: number; driveLimit?: number } = {}) {
   const session = new CaptureSession();
   const kcad = createModelingApi({ session });
   const arm = kcad.assembly('swept-refine-hinge');
@@ -46,8 +46,8 @@ function swingingBar(opts: { fixedClamp?: boolean; stopPin?: boolean; limitsDeg?
     const axis = { type: 'axis' as const, origin: { kind: 'vec3' as const, value: [-50, 0, 0] as [number, number, number] }, axis: [0, 0, 1] as [number, number, number] };
     arm.part('driver', kcad.box(2, 2, 2).translate(-50, 0, 0)).connector('axis', axis);
     base.connector('driver', axis);
-    arm.mate('drive', 'base.driver', 'driver.axis', 'revolute', { limitsDeg: [0, 200] });
-    arm.coupleMates('swing', { source: 'drive', ratio: 4 });
+    arm.mate('drive', 'base.driver', 'driver.axis', 'revolute', { limitsDeg: [0, opts.driveLimit ?? 200] });
+    arm.coupleMates('swing', { source: 'drive', ratio: opts.couplingRatio ?? 4 });
   }
   // An unmated clamp sunk 1 mm into the base: it never moves relative to
   // the base, and the bar never reaches it.
@@ -448,6 +448,29 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     expect(swept.ok).toBe(false);
     expect(swept.collidingPoses.map((entry) => entry.pose.drive)).toEqual([11.25, 191.25]);
     expect(swept.walks![0].overlaps.some((pair) => [pair.partA, pair.partB].sort().join('/') === 'bar/base')).toBe(true);
+  }, 60_000);
+
+  it('reproduces coupled aliasing at the density warning threshold', async () => {
+    const arm = swingingBar({ limitsDeg: [0, 13050], coupled: true, couplingRatio: 36, driveLimit: 400 });
+    const explicit = await checkSweptCollision(arm, { samples: [{ drive: 1.25 }, { drive: 361.25 }] });
+    expect(explicit.collidingPoses.map(({ pose }) => pose.drive)).toEqual([1.25, 361.25]);
+
+    const swept = await checkSweptCollision(arm, { joint: 'drive', range: [1.25, 361.25, 10] });
+    expect(swept.posesSampled).toBe(37);
+    expect(swept.diagnostics.some(({ code }) => code === 'kinematic.collision.swept.sample-density-warning')).toBe(false);
+    expect(swept.ok).toBe(true);
+    expect(swept.collidingPoses).toEqual([]);
+    expect(swept.walks![0].clearNote).toContain('a successful sweep can omit measured moving collisions');
+  }, 60_000);
+
+  it.fails('retains the coupled collisions at the density warning threshold', async () => {
+    const arm = swingingBar({ limitsDeg: [0, 13050], coupled: true, couplingRatio: 36, driveLimit: 400 });
+    const swept = await checkSweptCollision(arm, { joint: 'drive', range: [1.25, 361.25, 10] });
+    expect(swept.ok).toBe(false);
+    expect(swept.collidingPoses).toHaveLength(37);
+    expect(swept.walks![0].overlaps.some(({ partA, partB }) =>
+      [partA, partB].sort().join('/') === 'bar/base',
+    )).toBe(true);
   }, 60_000);
 
   it('measures both the moving and fixed overlaps in the full-turn fixture', async () => {

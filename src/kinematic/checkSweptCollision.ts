@@ -90,8 +90,9 @@ function validateRefineRounds(rounds: number | undefined): void {
 
 /**
  * Sweep the assembly across declared joint range(s) and report poses at
- * which moving link-pairs collide. Pairs with a known fixed relative pose
- * are left to the static interference check. Explicit pose lists retain all
+ * which moving link-pairs collide. Pairs with matching sampled relative poses
+ * are left to the static interference check, even if they move between
+ * samples (#1965). Explicit pose lists retain all
  * measured contacts. Returns the empty-success envelope on an assembly with
  * no parts/joints (so the facade-shape gate keeps working).
  *
