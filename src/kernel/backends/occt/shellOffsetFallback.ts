@@ -49,6 +49,15 @@ export interface ShellFallbackResult {
   deletedEdges: Set<EdgeHash>;
 }
 
+/** A wall cut as `solid − cavity` (less any openings) holds at most
+ *  V(solid) − V(cavity). More than that means the boolean dropped part of
+ *  the cavity (a fuzzy recovery that kept a sliver of the body, say), so the
+ *  result is not the requested wall. */
+export function plausibleWallVolume(volume: number, solidVolume: number, cavityVolume: number): boolean {
+  if (!(volume > 0) || !(cavityVolume > 0) || !(solidVolume > cavityVolume)) return false;
+  return volume <= solidVolume - cavityVolume + solidVolume * 1e-6;
+}
+
 /** Smallest bbox extent of `shape`. */
 function minExtent(oc: OC, shape: unknown): number {
   const box = new oc.Bnd_Box_1();
@@ -73,7 +82,7 @@ function offsetClosed(
   bodyShape: unknown,
   offset: number,
   bodyVolume: number,
-): { solid: unknown; faceMap: Map<string, string[]> } | undefined {
+): { solid: unknown; volume: number; faceMap: Map<string, string[]> } | undefined {
   for (const intersection of [false, true]) {
     const builder = new oc.BRepOffsetAPI_MakeOffsetShape();
     const progress = new oc.Message_ProgressRange_1();
@@ -88,7 +97,7 @@ function offsetClosed(
       const v = volumeOf(oc, solid);
       const grew = offset > 0 ? v > bodyVolume : v < bodyVolume;
       if (!(v > 0) || !grew || !isValidShape(oc, solid)) continue;
-      return { solid, faceMap: offsetFaceMap(oc, bodyShape, builder) };
+      return { solid, volume: v, faceMap: offsetFaceMap(oc, bodyShape, builder) };
     } catch {
       // Raw OCCT exception: try the next join.
     } finally {
@@ -220,7 +229,7 @@ export function shellByOffsetSubtract(
     // No removed face: leave the outer skin untouched and cut the inward
     // offset out of it, producing a solid with a sealed internal cavity.
     if (removedFaces.length === 0) {
-      return cutClosedCavity(oc, bodyShape, offset.solid, bodyVolume);
+      return cutClosedCavity(oc, bodyShape, offset, bodyVolume);
     }
     const prisms: unknown[] = [];
     for (const removed of removedFaces) {
@@ -231,8 +240,7 @@ export function shellByOffsetSubtract(
     }
     const cutter = booleanShapesWithHistory(offset.solid, prisms, 'fuse');
     const cut = booleanShapesWithHistory(bodyShape, [cutter.shape], 'cut');
-    const volume = volumeOf(oc, cut.shape);
-    if (!(volume > 0) || !(volume < bodyVolume) || !isValidShape(oc, cut.shape)) return undefined;
+    if (!plausibleWallVolume(volumeOf(oc, cut.shape), bodyVolume, offset.volume) || !isValidShape(oc, cut.shape)) return undefined;
     return composeHistory(faceHashesOf(oc, bodyShape), cut, cutter, offset.faceMap, removedFaces.map(hashOf));
   } catch {
     return undefined;
@@ -248,14 +256,14 @@ function wrapOutward(
   removedFaces: readonly unknown[],
   thickness: number,
 ): ShellFallbackResult | undefined {
-  const offset = offsetClosed(oc, bodyShape, thickness, volumeOf(oc, bodyShape));
+  const bodyVolume = volumeOf(oc, bodyShape);
+  const offset = offsetClosed(oc, bodyShape, thickness, bodyVolume);
   if (!offset) return undefined;
   try {
     const prisms = removedFaces.map((removed) => openingPrism(oc, removed, outwardNormal(oc, removed), thickness));
     const cutter = booleanShapesWithHistory(bodyShape, prisms, 'fuse');
     const cut = booleanShapesWithHistory(offset.solid, [cutter.shape], 'cut');
-    const volume = volumeOf(oc, cut.shape);
-    if (!(volume > 0) || !(volume < volumeOf(oc, offset.solid)) || !isValidShape(oc, cut.shape)) return undefined;
+    if (!plausibleWallVolume(volumeOf(oc, cut.shape), offset.volume, bodyVolume) || !isValidShape(oc, cut.shape)) return undefined;
     return composeHistory(faceHashesOf(oc, bodyShape), cut, cutter, offset.faceMap, removedFaces.map(hashOf), true);
   } catch {
     return undefined;
@@ -279,13 +287,12 @@ function identityBoolean(shape: unknown): BooleanHistoryResult {
 function cutClosedCavity(
   oc: OC,
   bodyShape: unknown,
-  inner: unknown,
+  inner: { solid: unknown; volume: number },
   bodyVolume: number,
 ): ShellFallbackResult | undefined {
-  const cut = booleanShapesWithHistory(bodyShape, [inner], 'cut');
-  const volume = volumeOf(oc, cut.shape);
-  if (!(volume > 0) || !(volume < bodyVolume) || !isValidShape(oc, cut.shape)) return undefined;
-  return composeHistory(faceHashesOf(oc, bodyShape), cut, identityBoolean(inner), new Map(), []);
+  const cut = booleanShapesWithHistory(bodyShape, [inner.solid], 'cut');
+  if (!plausibleWallVolume(volumeOf(oc, cut.shape), bodyVolume, inner.volume) || !isValidShape(oc, cut.shape)) return undefined;
+  return composeHistory(faceHashesOf(oc, bodyShape), cut, identityBoolean(inner.solid), new Map(), []);
 }
 
 function faceHashesOf(oc: OC, shape: unknown): string[] {
