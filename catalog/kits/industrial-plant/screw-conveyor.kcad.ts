@@ -25,9 +25,9 @@ p.part('conveyor-tube', cylinder(810, 95, 12).rotate([0, 1, 0], 90).translate(-4
 p.part('drive-motor', cylinder(153.9, 74.1, 10).rotate([0, 1, 0], 90).translate(-530.6, 0, 243.6).translate(0, 0, 5.957).scale(scale).color(safetyPaint));
 p.part('feed-hopper', box(199.5, 199.5, 161.5, true).translate(-267.3, 0, 117.6).translate(0, 0, 5.957).scale(scale).color(safetyPaint));
 p.part('discharge-collar', box(72, 180.5, 171, true).translate(388.8, 0, 260.4).translate(0, 0, 5.957).scale(scale).color(safetyPaint));
-p.part('saddle-leg-0', box(30, 32, 126, true).rotate([0, 1, 0], -14).translate(-178.2, 0, 58.8).translate(0, 0, 5.957).scale(scale).color(steel));
-p.part('support-foot-0', box(115, 80, 18, true).translate(-178.2, 0, 9).translate(0, 0, 5.957).scale(scale).color(safetyPaint));
-p.part('saddle-leg-1', box(30, 32, 126, true).rotate([0, 1, 0], -14).translate(243, 0, 58.8).translate(0, 0, 5.957).scale(scale).color(steel));
-p.part('support-foot-1', box(115, 80, 18, true).translate(243, 0, 9).translate(0, 0, 5.957).scale(scale).color(safetyPaint));
+p.part('saddle-leg-0', box(30, 32, 160, true).rotate([0, 1, 0], -14).translate(-178.2, 0, 82).translate(0, 0, 5.957).scale(scale).color(steel));
+p.part('support-foot-0', box(115, 80, 18, true).translate(-178.2, 0, 9).scale(scale).color(safetyPaint));
+p.part('saddle-leg-1', box(30, 32, 160, true).rotate([0, 1, 0], -14).translate(243, 0, 82).translate(0, 0, 5.957).scale(scale).color(steel));
+p.part('support-foot-1', box(115, 80, 18, true).translate(243, 0, 9).scale(scale).color(safetyPaint));
 
 return p.model();
