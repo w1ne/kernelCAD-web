@@ -40,30 +40,3 @@ it.each([0.65, 1, 1.35])('carries the lid davit on shell brackets and shows the 
   expect(valve.max[1]).toBeLessThan(shell.min[1]);
   expect(valve.min[2]).toBeGreaterThan(0);
 }, 120_000);
-
-it.each([0.65, 1, 1.35])('carries the lid davit on shell brackets and shows the drain at scale %s', async (scale) => {
-  const { bytes, diagnostics } = await runAndExport({
-    code: sourceWithParamValues(source, { scale }, file), fileName: basename(file), scriptDir: dirname(file),
-    format: 'glb', options: { format: 'glb', style: 'lowpoly', lowpoly: { maxTriangles: 1400 } },
-  });
-  expect(diagnostics.filter(({ severity }) => severity === 'error')).toEqual([]);
-  const parts = await readConnectionParts(bytes);
-  expect([...parts.keys()].filter((name) => name.startsWith('ladder-'))).toEqual([]);
-  const shell = parts.get('shell')!, post = parts.get('davit-post')!, arm = parts.get('davit-arm')!;
-  const cap = parts.get('roof-cap')!, hook = parts.get('davit-hook')!;
-  for (const name of ['davit-bracket-0', 'davit-bracket-1']) {
-    const bracket = parts.get(name)!;
-    expect(bracket.max[1]).toBeGreaterThan(shell.min[1]);
-    expect(bracket.min[1]).toBeLessThan(post.max[1]);
-    expect(bracket.min[2]).toBeGreaterThanOrEqual(post.min[2]);
-  }
-  expect(arm.min[2]).toBeLessThan(post.max[2]);
-  expect(arm.min[2] - cap.max[2]).toBeGreaterThan(50 * scale);
-  expect(arm.max[1]).toBeGreaterThan(hook.min[1]);
-  expect(hook.min[2]).toBeLessThanOrEqual(cap.max[2] + 0.5);
-  expect(hook.max[2]).toBeGreaterThanOrEqual(arm.min[2] - 0.5);
-  const pipe = parts.get('drain-pipe')!, valve = parts.get('drain-valve')!;
-  expect(pipe.max[2]).toBeGreaterThanOrEqual(shell.min[2] - 0.5);
-  expect(valve.max[2]).toBeGreaterThanOrEqual(pipe.min[2] - 0.5);
-  expect(valve.min[2]).toBeGreaterThan(0);
-}, 120_000);
