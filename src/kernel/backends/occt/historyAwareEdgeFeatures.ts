@@ -367,7 +367,8 @@ export function discardOcctShape(shape: unknown): void {
 
 /**
  * Create a shelled (hollow) version of `body` by removing `facesToRemove` and
- * offsetting all remaining faces inward by `thickness`. Captures face/edge
+ * offsetting all remaining faces inward by `thickness`, or outward when
+ * `outward` is set (the body itself is then the cavity). Captures face/edge
  * evolution history from BRepOffsetAPI_MakeThickSolid.
  *
  * @throws {Error} If any face hash is not found on the body.
@@ -377,6 +378,7 @@ export function shellWithHistory(
   body: OcctBackend,
   facesToRemove: readonly { hash: FaceHash }[],
   thickness: number,
+  outward = false,
 ): EdgeFeatureHistoryResult {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const oc = getOC() as any;
@@ -418,11 +420,8 @@ export function shellWithHistory(
   // faces meet at sharp, non-tangent edges — a multi-station variableSweep,
   // a ruled loft, a union of stacked lofts — where the arc join cannot close
   // the offset: arc join with the intersection pass, then intersection join.
-  const strategies: ReadonlyArray<{ intersection: boolean; join: unknown }> = [
-    { intersection: false, join: oc.GeomAbs_JoinType.GeomAbs_Arc },
-    { intersection: true, join: oc.GeomAbs_JoinType.GeomAbs_Arc },
-    { intersection: true, join: oc.GeomAbs_JoinType.GeomAbs_Intersection },
-  ];
+  const strategies = shellJoinStrategies(oc, outward);
+  const offset = outward ? thickness : -thickness;
   // A closed shell keeps every face. MakeThickSolidByJoin with an empty
   // removal list returns the inward-offset solid alone (the cavity), not the
   // wall, so build the wall as body − inner offset instead.
@@ -439,7 +438,7 @@ export function shellWithHistory(
   const bodyVolume = shapeVolume(oc, bodyShape);
   try {
     for (const strategy of strategies) {
-      const built = buildThickSolid(oc, bodyShape, facesToRemoveList, thickness, strategy);
+      const built = buildThickSolid(oc, bodyShape, facesToRemoveList, offset, strategy);
       if (built === undefined) continue;
       const { builder, progress } = built;
       try {
@@ -447,7 +446,7 @@ export function shellWithHistory(
         // MakeThickSolid can report IsDone with a solid BRepCheck rejects
         // (cylinder(30, 20).fillet(4).shell(1.5, top): bad wire at the
         // blend seam). An invalid solid is a failed join mode, not a result.
-        if (!plausibleShellVolume(shapeVolume(oc, resultShape), bodyVolume, thickness) || !isValidShape(oc, resultShape)) {
+        if (!plausibleShellVolume(shapeVolume(oc, resultShape), bodyVolume, offset) || !isValidShape(oc, resultShape)) {
           discardOcctShape(resultShape);
           continue;
         }
@@ -466,6 +465,13 @@ export function shellWithHistory(
         progress.delete();
       }
     }
+    if (outward) {
+      throw new Error(
+        `shellWithHistory: BRepOffsetAPI_MakeThickSolid failed (thickness ${thickness}, outward); ` +
+          'intersection join, arc join, and arc join with intersection all failed to close the offset, ' +
+          'and an outward shell has no offset-and-subtract fallback',
+      );
+    }
     // Every join mode failed: hollow by offset-and-subtract instead.
     const fallback = shellByOffsetSubtract(bodyShape, removedFaces, thickness);
     if (fallback) return { ...fallback, strategy: 'offset-subtract' };
@@ -477,6 +483,20 @@ export function shellWithHistory(
   } finally {
     facesToRemoveList.delete();
   }
+}
+
+/**
+ * MakeThickSolid join modes in the order shellWithHistory tries them. An
+ * outward shell tries the intersection join first: it extends each face by
+ * the wall, so a sharp body edge stays a sharp outer edge, the mirror of the
+ * inward cavity's sharp corners. The arc join rounds every convex edge.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function shellJoinStrategies(oc: any, outward: boolean): ReadonlyArray<{ intersection: boolean; join: unknown }> {
+  const arc = { intersection: false, join: oc.GeomAbs_JoinType.GeomAbs_Arc };
+  const arcWithPass = { intersection: true, join: oc.GeomAbs_JoinType.GeomAbs_Arc };
+  const intersection = { intersection: true, join: oc.GeomAbs_JoinType.GeomAbs_Intersection };
+  return outward ? [intersection, arc, arcWithPass] : [arc, arcWithPass, intersection];
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -493,10 +513,10 @@ function shapeVolume(oc: any, shape: unknown): number {
 }
 
 /** A shell result must be a finite, positive-volume solid; an inward shell
- *  (thickness > 0) can only remove material. */
-function plausibleShellVolume(volume: number, bodyVolume: number, thickness: number): boolean {
+ *  (offset < 0) can only remove material. */
+function plausibleShellVolume(volume: number, bodyVolume: number, offset: number): boolean {
   if (!Number.isFinite(volume) || volume <= 0) return false;
-  if (thickness > 0 && Number.isFinite(bodyVolume) && volume > bodyVolume * (1 + 1e-6)) return false;
+  if (offset < 0 && Number.isFinite(bodyVolume) && volume > bodyVolume * (1 + 1e-6)) return false;
   // OCCT 8 can report IsDone and hand back the input unchanged when the offset
   // does not close (7.6 raised or left IsDone false); that is not a shell.
   if (Number.isFinite(bodyVolume) && Math.abs(volume - bodyVolume) <= bodyVolume * 1e-9) return false;
@@ -510,7 +530,7 @@ function buildThickSolid(
   oc: any,
   bodyShape: unknown,
   facesToRemoveList: unknown,
-  thickness: number,
+  offset: number,
   strategy: { intersection: boolean; join: unknown },
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
 ): { builder: any; progress: any } | undefined {
@@ -520,7 +540,7 @@ function buildThickSolid(
     builder.MakeThickSolidByJoin(
       bodyShape,
       facesToRemoveList,
-      -thickness,  // OCCT convention: negative offset = inward (hollow); mirrors Replicad's own shell() impl
+      offset,  // OCCT convention: negative offset = inward (hollow); mirrors Replicad's own shell() impl
       1e-3,
       oc.BRepOffset_Mode.BRepOffset_Skin,
       strategy.intersection,

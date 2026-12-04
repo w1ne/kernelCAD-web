@@ -35,7 +35,6 @@ describe('Shape.shell option keys', () => {
   it.each([
     ['faces', ['bottom']],
     ['enabled', false],
-    ['direction', 'outward'],
     ['thickness', 3],
   ])('rejects an unknown %s key and points at the face array', (key, value) => {
     const { session, shape } = block();
@@ -43,7 +42,7 @@ describe('Shape.shell option keys', () => {
     const err = caught(() => shape.shell(2, { face: 'top', [key]: value } as never));
     expect(err.code).toBe('feature.invalid-args');
     expect(err.message).toContain(`opts.${key}`);
-    expect(err.message).toContain("shell accepts only face");
+    expect(err.message).toContain("shell accepts only face, closed and direction");
     expect(err.message).toContain("{ face: ['top', 'bottom'] }");
     expect(err.message).toContain('Example:');
     expect(session.getRecords().length).toBe(before);
@@ -65,6 +64,32 @@ describe('Shape.shell option keys', () => {
     expect(record.inputs.face).toBeUndefined();
     // 40 x 30 x 10 block less a fully enclosed 36 x 26 x 6 cavity.
     expect((await result.lower()).volume()).toBeCloseTo(12000 - 5616, 0);
+  });
+
+  it.each(['sideways', 1, -1])('rejects an unknown direction %j', (direction) => {
+    const { session, shape } = block();
+    const before = session.getRecords().length;
+    const err = caught(() => shape.shell(2, { face: 'top', direction } as never));
+    expect(err.code).toBe('feature.invalid-args');
+    expect(err.message).toContain('opts.direction');
+    expect(err.message).toContain("'outward'");
+    expect(session.getRecords().length).toBe(before);
+  });
+
+  it('rejects an outward closed shell', () => {
+    const { shape } = block();
+    const err = caught(() => shape.shell(2, { closed: true, direction: 'outward' }));
+    expect(err.code).toBe('feature.invalid-args');
+    expect(err.message).toContain('opts.direction');
+    expect(err.message).toContain('needs a face to open');
+  });
+
+  it('records an outward shell in the feature metadata', () => {
+    const { session, shape } = block();
+    shape.shell(2, { face: 'top', direction: 'outward' });
+    expect(session.getRecords().at(-1)!.metadata).toEqual({ shellDirection: 'outward' });
+    shape.shell(2, { face: 'top', direction: 'inward' });
+    expect(session.getRecords().at(-1)!.metadata).toBeUndefined();
   });
 
   it('rejects face and closed together', () => {

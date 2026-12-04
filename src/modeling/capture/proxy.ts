@@ -995,19 +995,26 @@ export class Shape {
    * or more faces: `{ face: 'top' }` leaves a tray, and an array such as
    * `{ face: ['top', 'bottom'] }` leaves a sleeve open at both ends. Pass
    * `{ closed: true }` to keep every face and leave a sealed internal cavity.
-   * Any key other than `face` or `closed` (`faces`, `enabled`, `direction`)
-   * throws `feature.invalid-args`.
+   * `direction: 'outward'` keeps the body as the cavity and grows the wall
+   * outside it (each face offset by `thickness`, sharp edges stay sharp).
+   * Any other key (`faces`, `enabled`) throws `feature.invalid-args`.
    */
   shell(
     thickness: Editable<number>,
-    opts: { face?: FaceSelector | CanonicalFace | string | readonly (FaceSelector | CanonicalFace | string)[]; closed?: boolean },
+    opts: {
+      face?: FaceSelector | CanonicalFace | string | readonly (FaceSelector | CanonicalFace | string)[];
+      closed?: boolean;
+      direction?: 'inward' | 'outward';
+    },
   ): Shape {
     assertScalarEdgeValue('shell', 'thickness', thickness, this.id);
     const request = resolveShellRequest(opts, this.id);
     if (request.closed) return this.session.edgeFeature('shell', this, 'thickness', thickness);
     const list = request.faces;
-    return this.session.edgeFeature('shell', this, 'thickness', thickness, { face: list[0] },
-      list.length > 1 ? { extraFaces: list.slice(1) } : undefined);
+    return this.session.edgeFeature('shell', this, 'thickness', thickness, { face: list[0] }, {
+      ...(list.length > 1 ? { extraFaces: list.slice(1) } : {}),
+      ...(request.outward ? { shellOutward: true } : {}),
+    });
   }
 
   /**
