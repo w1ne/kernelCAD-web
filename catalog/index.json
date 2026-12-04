@@ -145062,7 +145062,7 @@
       "id": "industrial-stair-tower",
       "kit": "industrial-plant",
       "title": "Industrial stair tower",
-      "description": "Compact industrial stair tower with two landings, open treads, guard rails and cross braces. Controls: overall scale, steel, safety paint.",
+      "description": "Switchback stair tower on four braced corner posts: two flights of open grating treads on plate stringers climb from grade to a mid landing and back to a top landing, with handrails on both sides of each flight and guardrails round both landings. Controls: overall scale, steel, grating, safety paint.",
       "category": "structure",
       "origin": "base",
       "tags": [
@@ -145081,8 +145081,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/industrial-stair-tower.kcad.ts",
       "preview": "/assets/industrial-plant-industrial-stair-tower.png",
-      "sourceSha256": "4296b36437fa31c95ec7895d1e200f4e71424c15c5805f8454a53b7f50d8c85a",
-      "triangleBudget": 1400,
+      "sourceSha256": "bb48a364d415a1692b31e1e2247c2231f2a7f6cb82e04d07dd0cab15c385ee53",
+      "triangleBudget": 1800,
       "params": [
         {
           "name": "scale",
@@ -145100,6 +145100,12 @@
           "label": "Structural steel"
         },
         {
+          "name": "grating",
+          "type": "color",
+          "default": "#a9b0b2",
+          "label": "Galvanized grating"
+        },
+        {
           "name": "safetyPaint",
           "type": "color",
           "default": "#dfa747",
@@ -145109,6 +145115,7 @@
       "presets": {
         "weathered": {
           "steel": "#575851",
+          "grating": "#7d7f78",
           "safetyPaint": "#9e722f"
         },
         "highVisibility": {
@@ -145116,11 +145123,11 @@
         }
       },
       "stats": {
-        "triangles": 192,
+        "triangles": 1352,
         "sizeM": [
-          0.42,
-          0.92,
-          0.5828
+          0.49,
+          1.1,
+          0.78
         ],
         "minUpM": 0,
         "materials": 1
@@ -145130,29 +145137,71 @@
           "name": "steel",
           "color": "#738087",
           "parts": [
-            "tower-post--1",
-            "tower-post-1",
-            "stair-stringer-left",
-            "stair-stringer-right",
-            "upper-guard--1",
-            "upper-guard-1"
+            "post-0",
+            "base-plate-0",
+            "post-1",
+            "base-plate-1",
+            "post-2",
+            "base-plate-2",
+            "post-3",
+            "base-plate-3",
+            "girt-0-0",
+            "girt-0-1",
+            "side-brace-0-0",
+            "side-brace-0-1",
+            "girt-1-0",
+            "girt-1-1",
+            "side-brace-1-0",
+            "side-brace-1-1",
+            "end-brace",
+            "mid-front-beam",
+            "mid-rear-beam",
+            "top-front-beam",
+            "top-rear-beam",
+            "stringer-a-0",
+            "stringer-a-1",
+            "stringer-b-0",
+            "stringer-b-1"
           ],
           "param": "steel"
+        },
+        {
+          "name": "grating",
+          "color": "#a9b0b2",
+          "parts": [
+            "mid-landing",
+            "top-landing",
+            "tread-a-1",
+            "tread-a-2",
+            "tread-a-3",
+            "tread-a-4",
+            "tread-a-5",
+            "tread-a-6",
+            "tread-a-7",
+            "tread-b-1",
+            "tread-b-2",
+            "tread-b-3",
+            "tread-b-4",
+            "tread-b-5",
+            "tread-b-6",
+            "tread-b-7"
+          ],
+          "param": "grating"
         },
         {
           "name": "safetyPaint",
           "color": "#dfa747",
           "parts": [
-            "lower-landing",
-            "upper-landing",
-            "tread-0",
-            "tread-1",
-            "tread-2",
-            "tread-3",
-            "tread-4",
-            "tread-5",
-            "tread-6",
-            "cross-brace"
+            "handrail-a-0",
+            "handrail-a-1",
+            "handrail-b-0",
+            "handrail-b-1",
+            "mid-guard-rear",
+            "mid-guard-0",
+            "mid-guard-1",
+            "top-guard-rear",
+            "top-guard-0",
+            "top-guard-1"
           ],
           "param": "safetyPaint"
         }
