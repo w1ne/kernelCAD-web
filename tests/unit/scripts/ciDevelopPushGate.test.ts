@@ -69,6 +69,14 @@ describe('ci.yml develop push gate', () => {
     expect(jobs.test.if).toBe('always()');
     expect(jobs.test.name).toContain("'test (draft-light)'");
   });
+
+  it('runs every related-test shard and requires the complete matrix', () => {
+    expect(jobs['changed-tests'].strategy?.matrix?.shard).toEqual([1, 2, 3, 4]);
+    const runs = (jobs['changed-tests'].steps ?? []).map(s => s.run ?? '').join('\n');
+    expect(runs).toContain('--changed "origin/${{ github.base_ref }}" --passWithNoTests --shard=${{ matrix.shard }}/4');
+    const gate = (jobs.test.steps ?? []).map(s => s.run ?? '').join('\n');
+    expect(gate).toContain('[ "${{ needs.changed-tests.result }}" = "success" ]');
+  });
 });
 
 describe('draft related-test renderer setup', () => {
