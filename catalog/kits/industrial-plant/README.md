@@ -17,6 +17,11 @@ front-facing indicator lenses on its left door. The existing display-and-indicat
 glass control changes their color. The [indicator review](../../../artifacts/catalog-demos/industrial-plant-control-cabinet-indicators-20261204/README.md)
 shows the local before/after export and scale checks.
 
+The [process blower](process-blower.kcad.ts) has an open inlet and discharge
+leading into an illustrative hollow casing. Its [review bundle](../../../artifacts/catalog-demos/industrial-plant-process-blower-openings-20261204/README.md)
+contains the before/after previews and geometry checks. It is a scene prop,
+not an airflow or manufacturing model.
+
 The [screw conveyor](screw-conveyor.kcad.ts) has two support legs that reach
 the tube and their feet. The [support review](../../../artifacts/catalog-demos/industrial-plant-screw-conveyor-supports-20261204/README.md)
 shows the local before/after export and records other known limitations.
