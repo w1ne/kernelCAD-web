@@ -143811,7 +143811,7 @@
       "id": "electrical-control-cabinet",
       "kit": "industrial-plant",
       "title": "Electrical control cabinet",
-      "description": "Floor-standing control cabinet with twin doors, vent slots, indicator lamps and a plinth. Controls: overall scale, steel, safety paint, gauge glass.",
+      "description": "Floor-standing control cabinet with twin doors, vent details, front-facing indicator lenses and a plinth. Controls: overall scale, steel, safety paint, display and indicator glass.",
       "category": "prop",
       "origin": "base",
       "tags": [
@@ -143830,7 +143830,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/electrical-control-cabinet.kcad.ts",
       "preview": "/assets/industrial-plant-electrical-control-cabinet.png",
-      "sourceSha256": "801c352d1d34fb4fe314f3d92409341ec53d78b5ac915be6972ab51ed4f81e5c",
+      "sourceSha256": "03be8a404306faa85ed201276fabfac72285b978f7af7b04497869404d0976a6",
       "triangleBudget": 1400,
       "params": [
         {
@@ -143858,7 +143858,7 @@
           "name": "gaugeGlass",
           "type": "color",
           "default": "#91c6c8",
-          "label": "Gauge glass"
+          "label": "Display and indicator glass"
         }
       ],
       "presets": {
@@ -143872,11 +143872,11 @@
         }
       },
       "stats": {
-        "triangles": 264,
+        "triangles": 396,
         "sizeM": [
           0.473,
           0.768,
-          0.2673
+          0.2653
         ],
         "minUpM": 0,
         "materials": 1
@@ -143903,9 +143903,9 @@
             "handle-0",
             "door-1",
             "handle-1",
-            "indicator-0",
-            "indicator-1",
-            "indicator-2"
+            "indicator-bezel-0",
+            "indicator-bezel-1",
+            "indicator-bezel-2"
           ],
           "param": "steel"
         },
@@ -143913,7 +143913,10 @@
           "name": "gaugeGlass",
           "color": "#91c6c8",
           "parts": [
-            "display"
+            "display",
+            "indicator-lens-0",
+            "indicator-lens-1",
+            "indicator-lens-2"
           ],
           "param": "gaugeGlass"
         }
