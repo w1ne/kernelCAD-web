@@ -22,6 +22,18 @@ function isValidSolid(shape: unknown): boolean {
   }
 }
 
+/** BRepGProp volume with its sign: negative means the solid is inside-out. */
+function signedVolume(shape: unknown): number {
+  const oc = getOC() as any;
+  const props = new oc.GProp_GProps_1();
+  try {
+    oc.BRepGProp.VolumeProperties_1(shape, props, false, false, false);
+    return props.Mass();
+  } finally {
+    props.delete?.();
+  }
+}
+
 function hoodFixture() {
   const session = new CaptureSession();
   const kcad = createModelingApi({ session });
@@ -96,5 +108,39 @@ describe('thicken validity (roadster G2 hood)', () => {
     const area = shell.surfaceArea();
     expect(solid.volume()).toBeLessThan(area * 5 * 5);
     expect(solid.volume()).toBeGreaterThan(area * 5 * 0.2);
+  }, 120_000);
+});
+
+describe('thicken orientation (10 x 10 mm patch, t = 2 mm)', () => {
+  beforeAll(async () => { await initOcct(); });
+
+  function plateFixture() {
+    const session = new CaptureSession();
+    const kcad = createModelingApi({ session });
+    const patch = kcad.nurbsSurface({
+      controls: [[[0, 0, 0], [0, 10, 0]], [[10, 0, 0], [10, 10, 0]]],
+      degree: { u: 1, v: 1 },
+    });
+    return { session, kcad, patch };
+  }
+
+  it.each(['Surface.thicken', 'Shape.thicken'] as const)('%s returns an outward-oriented solid', async (api) => {
+    const { patch } = plateFixture();
+    const plate = api === 'Surface.thicken' ? patch.thicken(2) : patch.toShape().thicken(2);
+    const solid = await plate.lower();
+    expect(signedVolume((solid.getReplicadShape() as any).wrapped)).toBeCloseTo(200, 6);
+  }, 120_000);
+
+  it('cuts a hole and fuses a boss on the thickened plate', async () => {
+    const { session, kcad, patch } = plateFixture();
+    const plate = patch.thicken(2);
+    // cylinder(h, r): a 4 mm hole through the 2 mm plate.
+    const holed = plate.subtract(kcad.cylinder(5, 2).translate(5, 5, -1));
+    // A 4 mm boss overlapping the plate corner by 2 x 4 x 2 mm.
+    const bossed = plate.union(kcad.box(4, 4, 4).translate(8, 0, 0));
+    const result = await new RecomputeEngine(createOcctLowerer(session)).run(session.getRecords());
+    expect(result.diagnostics.filter((d) => d.severity === 'error')).toHaveLength(0);
+    expect(result.shapes.get(holed.id)!.volume()).toBeCloseTo(200 - Math.PI * 4 * 2, 4);
+    expect(result.shapes.get(bossed.id)!.volume()).toBeCloseTo(200 + 64 - 16, 6);
   }, 120_000);
 });

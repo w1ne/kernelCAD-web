@@ -353,6 +353,24 @@ function thickenedResultProblem(raw: unknown, area: number, t: number): string |
   return null;
 }
 
+/**
+ * `MakeThickSolidBySimple` returns its solid inside-out (negative signed
+ * volume) on every input tried, flat patch included. Booleans then treat the
+ * part as the space outside it: a hole cut removes nothing and a union loses
+ * material. Reverse it so the material lies inside the boundary.
+ */
+function outwardSolid(raw: unknown): unknown {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const oc = getOC() as any;
+  const props = new oc.GProp_GProps_1();
+  try {
+    oc.BRepGProp.VolumeProperties_1(raw, props, false, false, false);
+    return props.Mass() < 0 ? (raw as { Reversed: () => unknown }).Reversed() : raw;
+  } finally {
+    props.delete?.();
+  }
+}
+
 /** Build a validated thickened solid from an open shell, trying both
  *  orientations before failing. Throws {@link ThickenedSolidError}. */
 function thickenShellRaw(shellTopo: unknown, t: number): OcctBackend {
@@ -366,8 +384,8 @@ function thickenShellRaw(shellTopo: unknown, t: number): OcctBackend {
       raw = buildThickSolidRaw(candidate, t);
       const problem = thickenedResultProblem(raw, area, t);
       if (problem === null) {
-        const accepted = raw;
-        raw = null;
+        const accepted = outwardSolid(raw);
+        if (accepted === raw) raw = null;
         return new OcctBackend(replicad.cast(accepted) as replicad.Shape3D);
       }
       reasons.push(problem);
