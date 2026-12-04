@@ -1,10 +1,10 @@
 
  RUN  v4.0.18 /data/worktrees/legacy-migrated/kernelcad-catalog-2000
 
- ❯ tests/integration/catalog/cartridgeFilterHousingDavit.test.ts (3 tests | 3 failed) 1228ms
-   × carries the lid davit on shell brackets and shows the drain at scale 0.65 307ms
-   × carries the lid davit on shell brackets and shows the drain at scale 1 206ms
-   × carries the lid davit on shell brackets and shows the drain at scale 1.35 152ms
+ ❯ tests/integration/catalog/cartridgeFilterHousingDavit.test.ts (3 tests | 3 failed) 860ms
+   × carries the lid davit on shell brackets and shows the drain at scale 0.65 280ms
+   × carries the lid davit on shell brackets and shows the drain at scale 1 159ms
+   × carries the lid davit on shell brackets and shows the drain at scale 1.35 141ms
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
 
@@ -33,14 +33,14 @@ AssertionError: expected [ 'ladder-left-rail', …(7) ] to deeply equal []
      21|   const parts = await readConnectionParts(bytes);
      22|   expect([...parts.keys()].filter((name) => name.startsWith('ladder-')…
        |                                                                          ^
-     23|   const shell = parts.get('shell')!, post = parts.get('davit-post')!, …
-     24|   const cap = parts.get('roof-cap')!, hook = parts.get('davit-hook')!;
+     23|   // Each joint needs one authored point inside both faceted meshes, n…
+     24|   const joints: [string, string, [number, number, number]][] = [
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
 
 
  Test Files  1 failed (1)
       Tests  3 failed (3)
-   Start at  16:09:02
-   Duration  16.87s (transform 11.43s, setup 302ms, import 14.51s, tests 1.23s, environment 0ms)
+   Start at  16:55:37
+   Duration  7.53s (transform 5.09s, setup 103ms, import 6.42s, tests 860ms, environment 0ms)
 

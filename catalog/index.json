@@ -142255,7 +142255,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/cartridge-filter-housing.kcad.ts",
       "preview": "/assets/industrial-plant-cartridge-filter-housing.png",
-      "sourceSha256": "ea46f33e6fff12ee11ff53ae64aaa8c6a03fefa072ca0b20ded97c37dcab7e2e",
+      "sourceSha256": "28a670d4477f0c9639864d707b2d1ddba55a3265a5ada15044a56aeeb7906447",
       "triangleBudget": 1400,
       "params": [
         {
@@ -142290,7 +142290,7 @@
         }
       },
       "stats": {
-        "triangles": 572,
+        "triangles": 616,
         "sizeM": [
           0.4584,
           0.77,
@@ -142312,6 +142312,7 @@
             "foot-2",
             "side-nozzle",
             "drain-pipe",
+            "drain-run",
             "side-flange",
             "davit-bracket-0",
             "davit-bracket-1",
