@@ -103,6 +103,9 @@ function validateRefineRounds(rounds: number | undefined): void {
  *   - `kinematic.collision.swept` (error) per colliding pose.
  *   - `kinematic.collision.swept.sample-density-warning` (warn) per joint
  *     whose (range, step) is below the D3 safe floor.
+ *   - `kinematic.collision.swept.unmeasured` (error) for unmeasured poses or
+ *     when the default walk skipped every mate; (warn) when it skipped
+ *     unbounded mates beside walked joints, which leaves `ok` unchanged.
  *
  * Every diagnostic in the result carries `source: 'local'`. Local in-process
  * compute; no network round-trip. Cookbook recipes:
@@ -140,14 +143,15 @@ export async function checkSweptCollision(
   }
 
   if (poses.length === 0) return emptySweepResult(diagnostics, unwalked);
-  // Other joints were walked; the skipped unbounded mates stay visible (#1986).
-  if (unwalked.length > 0) diagnostics.push(buildUnwalkedDiagnostic(unwalked, 'warn'));
 
   const epsilon = cutoff ?? DEFAULT_COLLISION_TOLERANCE_MM3;
   const { collidingPoses, posesSampled, loopDiagnostics, reports, unknownPoses } =
     await sweepWalks(arm, walks, epsilon, refineOptions(opts));
   diagnostics.push(...loopDiagnostics);
   if (unknownPoses.length > 0) diagnostics.push(buildUnmeasuredError(unknownPoses, opts, reports.length > 0));
+  // Other joints were walked; the skipped unbounded mates stay visible (#1986).
+  // Pushed after the pose error so a find() by code returns the error first.
+  if (unwalked.length > 0) diagnostics.push(buildUnwalkedDiagnostic(unwalked, 'warn'));
 
   // K1 — one error record. Carries the worst-pose context (first colliding
   // pose encountered; collidingPoses[] holds the full list for the agent).

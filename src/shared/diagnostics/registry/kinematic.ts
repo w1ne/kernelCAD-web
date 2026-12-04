@@ -210,7 +210,7 @@ export const KINEMATIC_CODES = {
   },
   'kinematic.collision.swept.unmeasured': {
     hintTemplate:
-      'Swept-collision could not measure one or more poses: the pose could not be lowered, loop closure stopped, an interference check failed or was unavailable, or the default walk sampled nothing because the mates declare no limits. These poses are not shown clear. Inspect the diagnostic and, when present, result.walks[].unknown; then simplify the named parts, re-run with different samples, or pass opts.joint with opts.range.',
+      'Swept-collision could not measure one or more poses: the pose could not be lowered, loop closure stopped, an interference check failed or was unavailable, or the default walk skipped mates that declare no limits (error when nothing was sampled, warn beside walked joints). These poses are not shown clear. Inspect the diagnostic and, when present, result.walks[].unknown; then simplify the named parts, re-run with different samples, or pass opts.joint with opts.range.',
     nextAction: {
       kind: 'rewrite-feature',
       guidance: 'inspect the diagnostic and any walk unknowns, simplify the named parts or change the samples, then re-run checkSweptCollision',
@@ -218,6 +218,6 @@ export const KINEMATIC_CODES = {
     defaultSeverity: 'error',
     group: 'kinematic',
     description:
-      'A swept-collision sample produced no measurement (pose not lowered, loop closure stopped, or exact boolean failed), or the default walk sampled no pose because every articulated mate is unbounded; the sweep reports it unknown instead of clear.',
+      'A swept-collision sample produced no measurement (pose not lowered, loop closure stopped, or exact boolean failed), or the default walk skipped unbounded mates (error when every articulated mate is unbounded, warn when other joints were walked); the sweep reports it unknown instead of clear.',
   },
 } as const satisfies Record<`kinematic.${string}`, DiagnosticCodeSpec>;
