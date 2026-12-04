@@ -385,7 +385,16 @@ function thickenShellRaw(shellTopo: unknown, t: number): OcctBackend {
     const candidate = reversed ?? shellTopo;
     let raw: unknown = null;
     try {
-      raw = thickenPolyhedralShell(candidate, t) ?? thickenCreasedShell(candidate, t) ?? buildThickSolidRaw(candidate, t);
+      raw = thickenPolyhedralShell(candidate, t);
+      if (raw === null) {
+        raw = thickenCreasedShell(candidate, t);
+        // A rejected join offset must not hide the simple offset on this side.
+        if (raw !== null && thickenedResultProblem(raw, area, t) !== null) {
+          (raw as { delete?: () => void }).delete?.();
+          raw = null;
+        }
+      }
+      raw ??= buildThickSolidRaw(candidate, t);
       const problem = thickenedResultProblem(raw, area, t);
       if (problem === null) {
         const accepted = outwardSolid(raw);
