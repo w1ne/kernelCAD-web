@@ -145356,7 +145356,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/inline-flow-meter.kcad.ts",
       "preview": "/assets/industrial-plant-inline-flow-meter.png",
-      "sourceSha256": "df4482742120e34e45f69c56077655515eb91b0b4f7dcb56ed059ffd3cd6d8fc",
+      "sourceSha256": "c2d8579fdf4e44501759a4fa79afe5c6d3452434901cd067a28193c41726edaa",
       "triangleBudget": 1400,
       "params": [
         {
@@ -145398,7 +145398,7 @@
         }
       },
       "stats": {
-        "triangles": 212,
+        "triangles": 244,
         "sizeM": [
           0.52,
           0.325,

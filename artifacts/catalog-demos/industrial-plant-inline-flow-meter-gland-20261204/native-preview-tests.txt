@@ -1,0 +1,49 @@
+
+ RUN  v4.0.18 /data/worktrees/legacy-migrated/kernelcad-catalog-2000
+
+ ❯ tests/integration/catalog/hoseBarbFidelity.test.ts (5 tests | 1 failed) 1952ms
+     × committed source-backed 4:3 preview matches the native CAD publishing preset 1054ms
+     ✓ standard: three tapered retention lips, one through-bored connected body and hex wrench 176ms
+     ✓ compact: three tapered retention lips, one through-bored connected body and hex wrench 140ms
+     ✓ large: three tapered retention lips, one through-bored connected body and hex wrench 156ms
+     ✓ original source has three separate cylindrical collars, not tapered connected barbs 95ms
+ ❯ tests/integration/catalog/dinRailEndStopFidelity.test.ts (5 tests | 1 failed) 2840ms
+     × committed source-backed 4:3 preview matches the native CAD publishing preset 1349ms
+     ✓ has under-lip geometry, actual open channel, transverse stop and separate slotted screw  344ms
+     ✓ rejects a solid foot presented as a clip 207ms
+     ✓ rejects missing opposite retaining hooks 166ms
+     ✓ preserves rail envelope features across both scale presets  414ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/catalog/dinRailEndStopFidelity.test.ts > illustrative TH35 DIN rail end stop geometry > committed source-backed 4:3 preview matches the native CAD publishing preset
+Error: Manufacturing preview failed for /data/worktrees/legacy-migrated/kernelcad-catalog-2000/catalog/kits/standard-components/din-rail-end-stop.kcad.ts: render_preview: KernelCAD rendering requires Playwright Chromium. Install it with: npx playwright install chromium
+ ❯ renderManufacturingCatalogPreview scripts/lib/manufacturingCatalogPreview.ts:35:13
+     33|     const hero = result.images.find(image => image.name === 'hero');
+     34|     if (!result.ok || result.mechanism === 'broken' || !hero) {
+     35|       throw new Error(`Manufacturing preview failed for ${source}: ${r…
+       |             ^
+     36|     }
+     37|     const png = readFileSync(hero.path);
+ ❯ tests/integration/catalog/dinRailEndStopFidelity.test.ts:65:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/integration/catalog/hoseBarbFidelity.test.ts > illustrative hose barb adapter real tapered lips and bore > committed source-backed 4:3 preview matches the native CAD publishing preset
+Error: Manufacturing preview failed for /data/worktrees/legacy-migrated/kernelcad-catalog-2000/catalog/kits/standard-components/hose-barb-adapter.kcad.ts: render_preview: KernelCAD rendering requires Playwright Chromium. Install it with: npx playwright install chromium
+ ❯ renderManufacturingCatalogPreview scripts/lib/manufacturingCatalogPreview.ts:35:13
+     33|     const hero = result.images.find(image => image.name === 'hero');
+     34|     if (!result.ok || result.mechanism === 'broken' || !hero) {
+     35|       throw new Error(`Manufacturing preview failed for ${source}: ${r…
+       |             ^
+     36|     }
+     37|     const png = readFileSync(hero.path);
+ ❯ tests/integration/catalog/hoseBarbFidelity.test.ts:93:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 8 passed (10)
+   Start at  09:21:14
+   Duration  15.77s (transform 20.39s, setup 329ms, import 25.09s, tests 4.79s, environment 0ms)

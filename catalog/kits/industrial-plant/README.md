@@ -246,6 +246,11 @@ contains the five-preview ledger, before/after renders, GLB regression, index
 verification and inspected local demo. Geometry and triangle budget are
 unchanged.
 
+The Dec 4 inline flow meter review exposes its cable entry on the transmitter
+housing. The [handoff](../../../artifacts/catalog-demos/industrial-plant-inline-flow-meter-gland-20261204/README.md)
+contains the five-preview ledger, before/after renders, local workflow video,
+and exported-geometry regression. This is illustrative scene geometry.
+
 ## Use a catalog asset
 
 Search by object name through the catalog tools, or open a known asset directly in Studio with `?catalog=industrial-plant/<id>`. For example, `?catalog=industrial-plant/bridge-crane` opens the crane source with its scale and palette controls. Exported catalog meshes are low-poly scene props; their geometry is not an engineering specification for real plant equipment.
