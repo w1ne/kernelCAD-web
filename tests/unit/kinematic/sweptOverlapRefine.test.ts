@@ -334,7 +334,20 @@ describe('refineWalk (#1680)', () => {
     const { measure } = measureFor(state);
     const report = await refineWalk('slide', 2.5, walk([0, 2.5, 5], state), measure);
     expect(report.overlaps).toEqual([]);
-    expect(report.clearNote).toContain('did not exceed the cutoff at any position checked (step 2.5)');
+    expect(report.clearNote).toContain('did not exceed the cutoff at any successfully measured position (step 2.5)');
+  });
+
+  it('does not describe unknown positions or pairs as confirmed clear', async () => {
+    const state = (v: number): PairState => v === 0
+      ? { hits: new Map(), unknownPairs: new Map(), unknownReason: 'pose could not be lowered' }
+      : { hits: new Map(), unknownPairs: new Map([[KEY, { a: 'pin', b: 'block' }]]) };
+    const { measure } = measureFor(state);
+    const report = await refineWalk('slide', 2.5, walk([0, 2.5], state), measure);
+
+    expect(report.unknown).toHaveLength(2);
+    expect(report.unknown[1].pairs).toEqual([{ partA: 'pin', partB: 'block' }]);
+    expect(report.clearNote).toContain('at any successfully measured position');
+    expect(report.clearNote).toContain('unknown positions or pairs have no confirmed clearance');
   });
 
   it('reports a caller-provided overlap-volume cutoff', async () => {

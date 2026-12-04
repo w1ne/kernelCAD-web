@@ -83,9 +83,10 @@ with tempfile.TemporaryDirectory() as tmp:
     note = next(line.split('CAPTURED CLEAR NOTE: ', 1)[1] for line in result.stdout.splitlines()
                 if 'CAPTURED CLEAR NOTE: ' in line)
     cutoff = note[note.index('Pairs neither'):note.index(' An overlap')]
+    unknown = note[note.index('unknown positions or pairs'):note.index(' 1 pair(s)')]
     warning = note[note.index('Equal sampled poses'):]
     frame(tmp / '5.png', 'Fixed-clamp control: captured walk note',
-          textwrap.wrap(cutoff, width=75) + [''] + textwrap.wrap(warning, width=75))
+          textwrap.wrap(cutoff, width=75) + textwrap.wrap(unknown, width=75) + [''] + textwrap.wrap(warning, width=75))
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-t', '5', '-i', str(tmp / '1.png'),
                     '-loop', '1', '-t', '5', '-i', str(tmp / '2.png'),
                     '-loop', '1', '-t', '5', '-i', str(tmp / '3.png'),
