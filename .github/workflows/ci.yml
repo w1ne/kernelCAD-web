@@ -342,12 +342,17 @@ jobs:
         run: npx vitest run src/modeling/parts/fromNativeCAD.test.ts src/agent/mcp/tools/importStep.test.ts --reporter=dot
 
   # Draft PRs only: the tests vitest relates to the files changed against the
-  # base branch, instead of the sharded suite and the slow side jobs.
+  # base branch, instead of the full suite and the slow side jobs. Shard the
+  # related tests too: a core change can select hundreds of files.
   changed-tests:
     runs-on: ubuntu-latest
     needs: changes
     if: needs.changes.outputs.light == 'true' && needs.changes.outputs.docs_only != 'true'
-    timeout-minutes: 15
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -357,8 +362,19 @@ jobs:
       # Each test runner needs only the actual bundle, not another typecheck.
       - name: Build CLI bundle (required by integration tests)
         run: npm run build:cli:bundle
-      - name: QC — vitest, tests related to the changed files
-        run: npm test -- --changed "origin/${{ github.base_ref }}" --passWithNoTests --exclude 'tests/integration/catalog/catalogIndex.test.ts'
+      - name: Prepare renderer for related manufacturing fidelity tests
+        # Vitest's filesOnly listing is unsharded. Provisioning all shards
+        # when either fidelity test is selected is conservative but safe.
+        run: |
+          test_files=$(npx vitest list --filesOnly --changed "origin/${{ github.base_ref }}" --passWithNoTests \
+              --exclude 'tests/integration/catalog/catalogIndex.test.ts')
+          if grep -Eq '(hoseBarbFidelity|dinRailEndStopFidelity)\.test\.ts$' <<< "$test_files"; then
+            npm run build:player
+            echo 'PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64' >> "$GITHUB_ENV"
+            PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64 npx playwright install chromium --only-shell
+          fi
+      - name: QC — vitest, related tests (shard ${{ matrix.shard }}/4)
+        run: npm test -- --changed "origin/${{ github.base_ref }}" --passWithNoTests --shard=${{ matrix.shard }}/4 --exclude 'tests/integration/catalog/catalogIndex.test.ts'
 
   # Gate job: carries the required-check name `test` so branch protection is
   # unchanged. if: always() ensures it reports failure (rather than being

@@ -33,14 +33,13 @@ export interface PairHit {
 }
 
 /** Pair results at one position. `unknownReason` set means nothing at this
- *  position was measured; `unknownPairs` lists single pairs whose exact
- *  check failed. */
+ *  position was measured; `unknownPairs` lists pairs whose interference
+ *  check failed or could not be performed. */
 export interface PairState {
   readonly hits: ReadonlyMap<string, PairHit>;
-  readonly unknownPairs: ReadonlyMap<string, { readonly a: string; readonly b: string }>;
+  readonly unknownPairs: ReadonlyMap<string, { readonly a: string; readonly b: string; readonly unavailable?: boolean }>;
   readonly unknownReason?: string;
-  /** Relative pose key per BRep pair (the overlap memo's key). A pair whose
-   *  key is the same at every coarse and refined pose counts as fixed. */
+  /** Relative pose key per BRep pair (the overlap memo's key). */
   readonly poseKeys?: ReadonlyMap<string, string>;
 }
 
@@ -65,6 +64,19 @@ export function pairKey(a: string, b: string): string {
   return a < b ? `${a}\u0000${b}` : `${b}\u0000${a}`;
 }
 
+/** Describe a pose that could not be measured, including any affected pairs. */
+export function unknownPose(pose: SweptUnknownPose['pose'], state: PairState): SweptUnknownPose | undefined {
+  if (state.unknownReason !== undefined) return { pose, reason: state.unknownReason };
+  if (state.unknownPairs.size === 0) return undefined;
+  return {
+    pose,
+    reason: [...state.unknownPairs.values()].some((p) => p.unavailable)
+      ? 'interference check failed or was unavailable'
+      : 'exact interference check failed',
+    pairs: [...state.unknownPairs.values()].map((p) => ({ partA: p.a, partB: p.b })),
+  };
+}
+
 interface SweepPoint extends PairState {
   readonly value: number;
   readonly coarse?: true;
@@ -87,6 +99,7 @@ export async function refineWalk<S>(
   measure: MeasureAt<S>,
   rounds: number = DEFAULT_REFINE_ROUNDS,
   collisionToleranceMm3: number = DEFAULT_COLLISION_TOLERANCE_MM3,
+  rigidPairs: ReadonlySet<string> = new Set(),
 ): Promise<SweptWalkReport> {
   // Keep the measurements from every probe. A coupled joint can make a full
   // turn between coarse samples and change a pair's pose only at a probe.
@@ -101,19 +114,12 @@ export async function refineWalk<S>(
     points.push({ ...state, value });
     return measured;
   }, rounds);
-  const fixed = findFixedPairs(points);
+  const fixed = findFixedPairs(points, rigidPairs);
   const worst = worstHits(points, fixed.keys);
   const unknown: SweptUnknownPose[] = [];
-  for (const { value, unknownReason, unknownPairs } of points) {
-    if (unknownReason !== undefined) {
-      unknown.push({ pose: { [joint]: value }, reason: unknownReason });
-    } else if (unknownPairs.size > 0) {
-      unknown.push({
-        pose: { [joint]: value },
-        reason: 'exact interference check failed',
-        pairs: [...unknownPairs.values()].map((p) => ({ partA: p.a, partB: p.b })),
-      });
-    }
+  for (const point of points) {
+    const entry = unknownPose({ [joint]: point.value }, point);
+    if (entry !== undefined) unknown.push(entry);
   }
 
   const from = samples[0]?.value ?? Number.NaN;
@@ -138,11 +144,11 @@ export async function refineWalk<S>(
     unknown,
     clearNote:
       `Overlap state uses volume > ${collisionToleranceMm3} mm³; reported resolution is the final bisection bracket at that threshold, not a bound on sub-threshold geometric slivers. ` +
-      `Pairs not listed in overlaps did not exceed the cutoff at any position checked (step ${step}). ` +
+      `Pairs neither listed in overlaps nor assigned to the static interference check did not exceed the cutoff at any position successfully measured for that pair (step ${step}). ` +
       'An overlap shorter than one step with no state change at a sample can be missed; ' +
-      'positions in unknown were not measured.' +
+      'unknown positions or pairs have no confirmed clearance.' +
       (fixed.keys.size > 0
-        ? ` ${fixed.keys.size} pair(s) keep their relative pose at all sampled and refined positions and are left to the static interference check.`
+        ? ` ${fixed.keys.size} structurally fixed pair(s) keep their relative pose at all sampled and refined positions and are left to the static interference check.`
         : ''),
   };
 }
@@ -180,10 +186,10 @@ async function refineBrackets<S>(
   return refinementSamples;
 }
 
-/** Pairs whose relative pose stays constant across a complete measured walk.
- *  A missing pose key, unknown pose, or failed pair check prevents that pair
- *  from being classified as fixed. `total` is omitted without pose keys. */
-export function findFixedPairs(samples: ReadonlyArray<PairState>): FixedPairAnalysis {
+/** Structurally rigid pairs whose relative pose stays constant across a
+ *  complete measured walk. Missing keys or failed measurements prevent a
+ *  fixed classification. `total` is omitted without pose keys. */
+export function findFixedPairs(samples: ReadonlyArray<PairState>, rigidPairs: ReadonlySet<string> = new Set()): FixedPairAnalysis {
   const maps = samples.map((sample) => sample.poseKeys);
   if (maps.some((poseKeys) => poseKeys === undefined)) return { keys: new Set() };
   const keyed = maps as ReadonlyArray<ReadonlyMap<string, string>>;
@@ -194,6 +200,7 @@ export function findFixedPairs(samples: ReadonlyArray<PairState>): FixedPairAnal
   if (rest.length === 0) return { keys: new Set(), total: pairs.size };
   const keys = new Set<string>();
   for (const [pair, pose] of first) {
+    if (!rigidPairs.has(pair)) continue;
     if (samples.some((sample) => sample.unknownReason !== undefined || sample.unknownPairs.has(pair))) continue;
     if (rest.every((k) => k.get(pair) === pose)) keys.add(pair);
   }
