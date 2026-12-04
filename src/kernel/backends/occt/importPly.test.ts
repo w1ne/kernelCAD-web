@@ -90,6 +90,28 @@ describe('PLY polygon mesh import', () => {
     result.backend.dispose();
   });
 
+  it('imports a closed polygon mesh with per-face texture coordinates as a valid solid', () => {
+    const text = readFileSync(fixture, 'utf8');
+    const [header, body] = text.split('end_header\n');
+    const records = body!.trim().split('\n');
+    const texturedFaces = records.slice(12).map((record) => {
+      const fields = record.split(' ');
+      const count = Number(fields[0]);
+      const uv = Array.from({ length: count }, (_, index) => `${index / count} ${1 - index / count}`).join(' ');
+      return [...fields.slice(0, count + 1), String(count * 2), uv, ...fields.slice(count + 1)].join(' ');
+    });
+    const withTexture = header!.replace('property list uchar int vertex_indices',
+      'property list uchar int vertex_indices\nproperty list uchar float texcoord')
+      + `end_header\n${[...records.slice(0, 12), ...texturedFaces].join('\n')}\n`;
+    const result = importPlyBytes(new TextEncoder().encode(withTexture));
+    expect(result).toMatchObject({ isSolid: true, triangleCount: 20, faceCount: 8 });
+    expect(result.backend.volume()).toBeCloseTo(3000, 6);
+    expect(result.backend.surfaceArea()).toBeCloseTo(1900, 6);
+    expect(result.backend.boundingBox()).toEqual({ min: [0, 0, 0], max: [40, 30, 5] });
+    expect(validBrep(result.backend)).toBe(true);
+    result.backend.dispose();
+  });
+
   it('accepts CRLF-delimited ASCII headers', () => {
     const bytes = new TextEncoder().encode(readFileSync(fixture, 'utf8').replaceAll('\n', '\r\n'));
     const result = importPlyBytes(bytes);
