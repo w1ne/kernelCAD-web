@@ -9,7 +9,7 @@ import { importPlyBytes, parsePlyMesh, PlyImportError } from './importPly';
 
 const fixture = resolve(process.cwd(), 'examples/interoperability/ply-l-bracket/l-bracket.ply');
 
-function binaryFixture(littleEndian = true): Uint8Array {
+function binaryFixture(littleEndian = true, textured = false): Uint8Array {
   const vertices: Array<[number, number, number]> = [
     [0, 0, 0], [40, 0, 0], [40, 10, 0], [10, 10, 0], [10, 30, 0], [0, 30, 0],
     [0, 0, 5], [40, 0, 5], [40, 10, 5], [10, 10, 5], [10, 30, 5], [0, 30, 5],
@@ -26,11 +26,12 @@ function binaryFixture(littleEndian = true): Uint8Array {
     'property uchar red', 'property uchar green', 'property uchar blue',
     'element face 8',
     'property uchar material_index',
+    ...(textured ? ['property list uchar float texcoord'] : []),
     'property list uchar int vertex_indices',
     'end_header',
     '',
   ].join('\n');
-  const bodyBytes = vertices.length * 15 + faces.reduce((sum, face) => sum + 2 + face.length * 4, 0);
+  const bodyBytes = vertices.length * 15 + faces.reduce((sum, face) => sum + 2 + face.length * 4 + (textured ? 1 + face.length * 8 : 0), 0);
   const body = Buffer.alloc(bodyBytes);
   let offset = 0;
   for (const [x, y, z] of vertices) {
@@ -41,6 +42,14 @@ function binaryFixture(littleEndian = true): Uint8Array {
   }
   for (const face of faces) {
     body.writeUInt8(0, offset++);
+    if (textured) {
+      body.writeUInt8(face.length * 2, offset++);
+      for (let i = 0; i < face.length; i += 1) {
+        if (littleEndian) { body.writeFloatLE(i / face.length, offset); body.writeFloatLE(1 - i / face.length, offset + 4); }
+        else { body.writeFloatBE(i / face.length, offset); body.writeFloatBE(1 - i / face.length, offset + 4); }
+        offset += 8;
+      }
+    }
     body.writeUInt8(face.length, offset++);
     for (const vertex of face) {
       if (littleEndian) body.writeInt32LE(vertex, offset);
@@ -59,6 +68,20 @@ function validBrep(backend: OcctBackend): boolean {
   } finally {
     analyzer.delete?.();
   }
+}
+
+function texturedAsciiFixture(): string {
+  const [header, body] = readFileSync(fixture, 'utf8').split('end_header\n');
+  const records = body!.trim().split('\n');
+  const texturedFaces = records.slice(12).map((record) => {
+    const fields = record.split(' ');
+    const count = Number(fields[0]);
+    const uv = Array.from({ length: count }, (_, index) => `${index / count} ${1 - index / count}`).join(' ');
+    return [...fields.slice(0, count + 1), String(count * 2), uv, ...fields.slice(count + 1)].join(' ');
+  });
+  return header!.replace('property list uchar int vertex_indices',
+    'property list uchar int vertex_indices\nproperty list uchar float texcoord')
+    + `end_header\n${[...records.slice(0, 12), ...texturedFaces].join('\n')}\n`;
 }
 
 function importError(bytes: Uint8Array, options: Parameters<typeof importPlyBytes>[1] = {}): PlyImportError {
@@ -91,25 +114,29 @@ describe('PLY polygon mesh import', () => {
   });
 
   it('imports a closed polygon mesh with per-face texture coordinates as a valid solid', () => {
-    const text = readFileSync(fixture, 'utf8');
-    const [header, body] = text.split('end_header\n');
-    const records = body!.trim().split('\n');
-    const texturedFaces = records.slice(12).map((record) => {
-      const fields = record.split(' ');
-      const count = Number(fields[0]);
-      const uv = Array.from({ length: count }, (_, index) => `${index / count} ${1 - index / count}`).join(' ');
-      return [...fields.slice(0, count + 1), String(count * 2), uv, ...fields.slice(count + 1)].join(' ');
-    });
-    const withTexture = header!.replace('property list uchar int vertex_indices',
-      'property list uchar int vertex_indices\nproperty list uchar float texcoord')
-      + `end_header\n${[...records.slice(0, 12), ...texturedFaces].join('\n')}\n`;
-    const result = importPlyBytes(new TextEncoder().encode(withTexture));
+    const result = importPlyBytes(new TextEncoder().encode(texturedAsciiFixture()));
     expect(result).toMatchObject({ isSolid: true, triangleCount: 20, faceCount: 8 });
     expect(result.backend.volume()).toBeCloseTo(3000, 6);
     expect(result.backend.surfaceArea()).toBeCloseTo(1900, 6);
     expect(result.backend.boundingBox()).toEqual({ min: [0, 0, 0], max: [40, 30, 5] });
     expect(validBrep(result.backend)).toBe(true);
     result.backend.dispose();
+  });
+
+  it('refuses malformed or unsupported face lists instead of silently consuming them', () => {
+    const textured = texturedAsciiFixture();
+    const prefix = '6 0 5 4 3 2 1 12';
+    const firstFace = textured.split('\n').find(line => line.startsWith(prefix))!.split(' ');
+    firstFace[7] = '11';
+    firstFace.splice(-2, 1);
+    expect(importError(Buffer.from(textured.replace(/^6 0 5 4 3 2 1 12 .*$/m, firstFace.join(' ')))).message)
+      .toMatch(/two values per vertex/);
+    expect(importError(Buffer.from(textured.replace(prefix, '6 0 5 4 3 2 1 255')), { maxTriangles: 20 }).message)
+      .toMatch(/texcoord count.*budget/);
+    expect(importError(Buffer.from(textured.replace('float texcoord', 'float other_data'))).message)
+      .toMatch(/may contain only/);
+    expect(importError(Buffer.from(textured.replace(`${prefix} 0 1`, `${prefix} NaN 1`))).message)
+      .toMatch(/not finite/);
   });
 
   it('accepts CRLF-delimited ASCII headers', () => {
@@ -137,6 +164,18 @@ describe('PLY polygon mesh import', () => {
     expect(result.backend.boundingBox()).toEqual({ min: [0, 0, 0], max: [40, 30, 5] });
     expect(validBrep(result.backend)).toBe(true);
     result.backend.dispose();
+  });
+
+  it.each([true, false])('imports binary face texture coordinates (little endian: %s)', (littleEndian) => {
+    const bytes = binaryFixture(littleEndian, true);
+    const result = importPlyBytes(bytes);
+    expect(result).toMatchObject({ isSolid: true, triangleCount: 20, faceCount: 8 });
+    expect(result.backend.volume()).toBeCloseTo(3000, 6);
+    expect(result.backend.surfaceArea()).toBeCloseTo(1900, 6);
+    expect(result.backend.boundingBox()).toEqual({ min: [0, 0, 0], max: [40, 30, 5] });
+    expect(validBrep(result.backend)).toBe(true);
+    result.backend.dispose();
+    expect(importError(bytes.subarray(0, -1)).message).toMatch(/ended while reading/);
   });
 
   it('reads big-endian double coordinates and 16-bit list counts and indices', () => {
