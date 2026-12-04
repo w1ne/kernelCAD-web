@@ -12,6 +12,11 @@ bin taper to the closed slide gate. Scale changes the bin, outlet and supports
 together. The [weigh-hopper demo](../../../artifacts/catalog-demos/industrial-plant-weigh-hopper-20261203/README.md)
 shows the cavity, underside and a smaller `weathered` variant.
 
+The [electrical control cabinet](electrical-control-cabinet.kcad.ts) has three
+front-facing indicator lenses on its left door. The existing display-and-indicator
+glass control changes their color. The [indicator review](../../../artifacts/catalog-demos/industrial-plant-control-cabinet-indicators-20261204/README.md)
+shows the local before/after export and scale checks.
+
 The [screw conveyor](screw-conveyor.kcad.ts) has two support legs that reach
 the tube and their feet. The [support review](../../../artifacts/catalog-demos/industrial-plant-screw-conveyor-supports-20261204/README.md)
 shows the local before/after export and records other known limitations.
