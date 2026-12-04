@@ -11,15 +11,17 @@ root = bundle.parents[2]
 original = root / 'tests/unit/kinematic/checkSweptCollisionRefine.test.ts'
 # Remove only the expected-failure marker to show the actual assertion failure.
 with tempfile.NamedTemporaryFile(mode='w', suffix='.test.ts', prefix='swept-repro-', dir=original.parent, delete=False) as fixture:
-    fixture.write(original.read_text().replace("it.fails('reports an overlapping moving pair", "it('reports an overlapping moving pair"))
+    fixture.write(original.read_text()
+                  .replace("it.fails('reports an overlapping moving pair", "it('reports an overlapping moving pair")
+                  .replace("it.fails('reports the measured overlap when the full turn", "it('reports the measured overlap when the full turn"))
     replay = Path(fixture.name)
 try:
     command = ['npx', 'vitest', 'run', str(replay.relative_to(root)), '-t',
-               'measures overlapping bar poses at both ends|reports an overlapping moving pair',
+               'measures overlapping bar poses at both ends|reports an overlapping moving pair|reports the measured overlap when the full turn',
                '--reporter=verbose', '--no-color']
     result = subprocess.run(command, cwd=root, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    if result.returncode != 1 or 'expected true to be false' not in result.stdout or '1 passed' not in result.stdout:
-        raise SystemExit('Reproduction did not show both the positive control and the expected false-clear failure.\n' + result.stdout)
+    if result.returncode != 1 or result.stdout.count('AssertionError: expected true to be false') != 2 or '1 passed' not in result.stdout:
+        raise SystemExit('Reproduction did not show the positive control and both false-clear failures.\n' + result.stdout)
     (bundle / 'verification.txt').write_text('$ ' + ' '.join(command) + '\n' + result.stdout)
 finally:
     replay.unlink(missing_ok=True)
@@ -37,16 +39,18 @@ def frame(path, title, lines):
     img.save(path)
 with tempfile.TemporaryDirectory() as tmp:
     tmp = Path(tmp)
-    frame(tmp / '1.png', 'Reproduction: sampled full rotation', [
+    frame(tmp / '1.png', 'Local reproduction: sampled full rotation', [
         'A hinged bar overlaps its base at 45° and 405°.',
-        'Explicit pose check: both overlaps measured (PASS).',
-        'Range check: 45° to 405°, one 360° step.',
+        'Explicit pose checks measure both (Vitest: 1 passed).',
+        'Range checks use one full turn in both directions.',
     ])
-    frame(tmp / '2.png', 'Actual regression result', [
-        'FAIL: expected swept ok to be false; received true.',
-        'Equal endpoint transforms caused the moving pair',
-        'to be classified as fixed and its measured hits removed.',
-        'Issue #1965 tracks the unresolved defect.',
+    assertion = next(line for line in result.stdout.splitlines() if line.startswith('AssertionError:'))
+    summary = next(line.strip() for line in result.stdout.splitlines() if '2 failed | 1 passed' in line)
+    frame(tmp / '2.png', 'Captured Vitest output', [
+        assertion,
+        'Forward and reverse range checks fail this assertion.',
+        summary,
+        'Issue #1965 tracks this unresolved regression.',
     ])
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-t', '5', '-i', str(tmp / '1.png'),
                     '-loop', '1', '-t', '5', '-i', str(tmp / '2.png'), '-filter_complex',

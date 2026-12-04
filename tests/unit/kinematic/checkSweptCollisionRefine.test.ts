@@ -364,6 +364,8 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     const arm = swingingBar({ limitsDeg: [0, 450] });
     const explicit = await checkSweptCollision(arm, { samples: [{ swing: 45 }, { swing: 405 }] });
     expect(explicit.collidingPoses.map((entry) => entry.pose.swing)).toEqual([45, 405]);
+    const reverse = await checkSweptCollision(arm, { samples: [{ swing: 405 }, { swing: 45 }] });
+    expect(reverse.collidingPoses.map((entry) => entry.pose.swing)).toEqual([405, 45]);
   }, 60_000);
 
   // #1965: equal sampled transforms do not prove a pair is stationary.
@@ -374,6 +376,14 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     expect(swept.ok).toBe(false);
     expect(swept.collidingPoses.map((entry) => entry.pose.swing)).toEqual([45, 405]);
     expect(swept.walks![0].overlaps).toHaveLength(1);
+  }, 60_000);
+
+  it.fails('reports the measured overlap when the full turn is swept in reverse', async () => {
+    const swept = await checkSweptCollision(swingingBar({ limitsDeg: [0, 450] }), {
+      joint: 'swing', range: [405, 45, -360],
+    });
+    expect(swept.ok).toBe(false);
+    expect(swept.collidingPoses.map((entry) => entry.pose.swing)).toEqual([405, 45]);
   }, 60_000);
 
   it("reports an overlap found only by another pair's refinement step", async () => {
