@@ -4,7 +4,6 @@ import type { CaptureSession } from './capture/captureSession';
 import type { Shape } from './capture/proxy';
 import { makePath } from './capture/sketch';
 import { validateFaceLabels } from './capture/faceLabels';
-import { helix } from './helix';
 import {
   assertPlanetaryToothCompatibility,
   internalSpurGearBoreOutline,
@@ -234,7 +233,7 @@ function resolveSpringAxis(opts: SpringOptions): 'X' | 'Y' | 'Z' {
 /** Validate the discretisation options and apply their defaults. */
 function resolveSpringSampling(opts: SpringOptions): {
   pointsPerTurn: number;
-  cylinderSegments: number;
+  cylinderSegments: number | undefined;
 } {
   const pointsPerTurn = opts.pointsPerTurn ?? 24;
   if (!Number.isInteger(pointsPerTurn) || pointsPerTurn < 6) {
@@ -244,22 +243,22 @@ function resolveSpringSampling(opts: SpringOptions): {
       got: pointsPerTurn,
       showType: typeof pointsPerTurn !== 'number',
       requires:
-        'an integer ≥ 6 — samples along EACH turn of the helix (24 is the default); higher values smooth the coil at higher feature cost',
+        'an integer ≥ 6 — samples per turn of the helix rail record (24 is the default); the wire itself follows an exact helix',
       unit: 'count',
       example: 'spring({ length: 30, coilRadius: 5, wireRadius: 1, turns: 8, pointsPerTurn: 24 })',
       featureId: 'spring',
     });
   }
-  const cylinderSegments = opts.segments ?? 16;
-  if (!Number.isInteger(cylinderSegments) || cylinderSegments < 6) {
+  const cylinderSegments = opts.segments;
+  if (cylinderSegments !== undefined && (!Number.isInteger(cylinderSegments) || cylinderSegments < 6)) {
     invalidArgs({
       api: 'spring({ segments })',
       path: 'opts.segments',
       got: cylinderSegments,
       showType: typeof cylinderSegments !== 'number',
-      requires: 'an integer ≥ 6 — facets around the circular wire cross-section (16 is the default)',
+      requires: 'an integer ≥ 6 — facets around the wire cross-section (omit it for an exact round wire)',
       unit: 'count',
-      example: 'spring({ length: 30, coilRadius: 5, wireRadius: 1, turns: 8, segments: 16 })',
+      example: 'spring({ length: 30, coilRadius: 5, wireRadius: 1, turns: 8, segments: 12 })',
       featureId: 'spring',
     });
   }
@@ -281,6 +280,18 @@ function resolveSpringEndStyle(opts: SpringOptions): 'open' | 'closed' {
     });
   }
   return endStyle;
+}
+
+/** The wire cross-section in the axial plane: an exact ellipse, or a
+ *  `segments`-sided polygon inscribed in it when the caller asks for facets. */
+function wireSection(path: ReturnType<typeof makePath>, radial: number, axial: number, segments: number | undefined) {
+  if (segments === undefined) return path.ellipse(0, 0, radial, axial);
+  let p = path.moveTo(radial, 0);
+  for (let i = 1; i < segments; i++) {
+    const a = (2 * Math.PI * i) / segments;
+    p = p.lineTo(radial * Math.cos(a), axial * Math.sin(a));
+  }
+  return p.close();
 }
 
 export function makeSpringMethod(
@@ -310,21 +321,18 @@ export function makeSpringMethod(
         .translate(p0[0], p0[1], p0[2]);
     };
 
-    const rail = helix({
-      radius: coilRadius,
-      pitch: length / turns,
-      turns,
-      axis,
-      pointsPerTurn,
-    });
-    // spine: 'smooth' — the helix rail samples a smooth curve, so the
-    // spine must be a single B-spline edge. A polyline spine makes OCCT
-    // pipe-shell emit per-segment tubes that do not sew (open rings in
-    // the export mesh) and distorts the coil. The smooth spine's default
-    // orientation transport is well-defined on a helix; no frenet needed.
-    let shape = makePath(session)
-      .circle(0, 0, wireRadius, cylinderSegments)
-      .sweep(rail, { spine: 'smooth' });
+    // An exact screw-motion sweep (spine: 'helix'), the construction threads
+    // use. The profile lies in the axial plane through the start point, so a
+    // round wire of radius r cuts it as an ellipse: r radially and
+    // r / cos(helix angle) axially. That keeps the swept volume at
+    // π·r²·(wire length). The earlier B-spline spine fitted through sampled
+    // rail points failed outright from about ten turns at a 2–3 mm pitch
+    // (`OCCT sweep failed: <pointer>`) and built a 16-gon wire by default.
+    const pitch = length / turns;
+    const axialRadius = wireRadius * Math.hypot(2 * Math.PI * coilRadius, pitch) / (2 * Math.PI * coilRadius);
+    const rail = self().helix({ radius: coilRadius, pitch, turns, axis, pointsPerTurn });
+    let shape = wireSection(makePath(session), wireRadius, axialRadius, cylinderSegments)
+      .sweep(rail, { spine: 'helix' });
     if (endStyle === 'closed') {
       const barHalf = coilRadius + wireRadius;
       shape = shape
