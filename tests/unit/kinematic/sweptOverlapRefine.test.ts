@@ -184,6 +184,26 @@ describe('refineWalk (#1680)', () => {
     expect(s.endUnbounded).toBeUndefined();
   });
 
+  // An unknown pose between two overlaps is not a measured clear transition.
+  it.each([
+    ['ascending', [0, 10, 20, 30, 40]],
+    ['descending', [40, 30, 20, 10, 0]],
+  ])('leaves both ends unbounded across an unknown gap between overlaps (%s)', async (_, values) => {
+    const state = (v: number) => stateAt(v, -10, 50, (x) => x === 20);
+    const { measure, calls } = measureFor(state);
+    const report = await refineWalk('slide', 10, walk(values, state), measure, 4);
+    expect(calls).toEqual([]);
+    expect(report.unknown.map((u) => u.pose.slide)).toEqual([20]);
+    const [first, second] = report.overlaps[0].stretches;
+    expect([first.start, first.end, second.start, second.end]).toEqual([values[0], values[1], values[3], values[4]]);
+    expect(first.endUnbounded).toBe(true);
+    expect(second.startUnbounded).toBe(true);
+    expect(first.endResolution).toBe(20);
+    expect(second.startResolution).toBe(20);
+    expect(first.startUnbounded).toBeUndefined();
+    expect(second.endUnbounded).toBeUndefined();
+  });
+
   it('records an unmeasured bisection step and stops refining that bracket', async () => {
     const unknownAt = (v: number) => v === 15;
     const state = (v: number) => stateAt(v, 12, 60, unknownAt);

@@ -281,8 +281,9 @@ function stretchesFor(key: string, points: ReadonlyArray<SweepPoint>): SweptOver
   return out;
 }
 
-/** Measure an end bracket to the nearest sampled pose that checked the pair,
- *  or to the limit of the walk with an unbounded end if all were unknown. */
+/** Measure an end bracket to the nearest sampled pose that checked the pair.
+ *  The end is bounded only when that pose measured the pair clear; reaching
+ *  the walk limit or another overlap across unknown poses is unbounded. */
 function stretchEnd(
   key: string,
   samples: ReadonlyArray<SweepPoint>,
@@ -293,7 +294,8 @@ function stretchEnd(
   if (next < 0 || next >= samples.length) return { resolution: 0 };
   while (next + dir >= 0 && next + dir < samples.length && !measuresPair(samples[next], key)) next += dir;
   const resolution = Math.abs(samples[next].value - samples[index].value);
-  return measuresPair(samples[next], key) ? { resolution } : { resolution, unbounded: true };
+  const clear = measuresPair(samples[next], key) && !samples[next].hits.has(key);
+  return clear ? { resolution } : { resolution, unbounded: true };
 }
 
 function measuresPair(state: PairState, key: string): boolean {
