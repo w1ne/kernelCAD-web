@@ -424,7 +424,7 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     expect(reverse.collidingPoses.map((entry) => entry.pose.swing)).toEqual([405, 45]);
   }, 60_000);
 
-  it('measures a fastened follower against the base at both ends of a full turn', async () => {
+  it('retains a fastened follower collision with the base across a full turn', async () => {
     const arm = swingingBar({ limitsDeg: [0, 450], fixedFollower: true, followerAtPost: true });
     const explicit = await checkSweptCollision(arm, { samples: [{ swing: 45 }, { swing: 405 }] });
     expect(explicit.collidingPoses.map(({ pose }) => pose.swing)).toEqual([45, 405]);
@@ -440,13 +440,6 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     expect(swept.ok).toBe(false);
     expect(swept.collidingPoses).toHaveLength(2);
     expect(swept.walks![0].fixedPairs).toBe(1);
-  }, 60_000);
-
-  it('retains the aliased collision of a fastened follower and the base', async () => {
-    const arm = swingingBar({ limitsDeg: [0, 450], fixedFollower: true, followerAtPost: true });
-    const swept = await checkSweptCollision(arm, { joint: 'swing', range: [45, 405, 360] });
-    expect(swept.ok).toBe(false);
-    expect(swept.collidingPoses).toHaveLength(2);
     expect(swept.collidingPoses.every(({ contacts }) => contacts.some(({ partA, partB }) =>
       [partA, partB].sort().join('/') === 'base/follower',
     ))).toBe(true);
