@@ -1,0 +1,39 @@
+{
+  "invocation": "node --import tsx docs/demos/fromply-open-scan/make-video.mts",
+  "settings": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "secondsPerScene": 4,
+    "scenes": 2,
+    "codec": "H.264 libx264",
+    "crf": 26,
+    "pixelFormat": "yuv420p",
+    "audio": false
+  },
+  "media": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1"
+      }
+    ],
+    "format": {
+      "duration": "8.000000",
+      "size": "103051"
+    }
+  },
+  "poster": "poster.png",
+  "posterSha256": "48f23764672c2495cf27b09e7dc7b2325268e5c1f5e20f0ea7341fb31d530a27",
+  "sourceFrameSha256": "674b2fa1699cc322567a189938310e8809d9128975ffc50585de00a9453901af",
+  "videoSha256": "5650b54ad83388e14746bc1da6256c9ec22514136ce815f235bc9c56f441480c",
+  "inspection": "The source frame (2 s) and poster (6 s) extracted from the MP4 were visually reviewed after generation.",
+  "scope": "Local .kcad.ts API capture and OCCT B-rep recompute; no solver simulation, deployed behavior or hardware acceptance.",
+  "simulationRun": false,
+  "deployed": false,
+  "hardwareAccepted": false
+}

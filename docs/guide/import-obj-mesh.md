@@ -34,6 +34,14 @@ the [3MF import rules](./import-3mf-mesh.md). `{ tolerance }` sets the
 vertex-weld distance (default 1e-6 mm) and `{ maxTriangles }` caps the
 triangle count after triangulation (default 200000).
 
+An open surface mesh, such as a scan patch or an uncapped tube, is refused by
+default. Pass `{ allowOpen: true }` to sew it into an open shell instead. The
+shape is recorded with `isSolid: false`: surface area, bounds and display
+tessellation work, but volume and booleans are undefined. A mesh without boundary edges must still
+pass every closed-solid check, so `allowOpen` does not accept closed meshes that
+are non-manifold or wound inward. See the
+[open-mesh replay](../demos/fromply-open-scan/README.md).
+
 The retained [L-bracket fixture](../../examples/interoperability/obj-l-bracket/README.md)
 has 8 polygon faces. In the local API and OCCT recompute capture, it imports as
 20 triangles and one valid solid of 3000 mm³ and 1900 mm². A 4 mm through hole
