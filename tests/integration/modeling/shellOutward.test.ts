@@ -81,14 +81,21 @@ describe('shell direction outward', () => {
     expect(explicit.volume()).toBeCloseTo(inward.volume(), 9);
   });
 
-  it('reports a kernel failure instead of a wrong wall when the outward offset cannot close', async () => {
-    // Every edge filleted: each MakeThickSolid join mode returns an invalid
-    // solid, and the inward offset-and-subtract fallback does not apply.
+  it('wraps a body filleted on every edge when every thick-solid join fails', async () => {
+    // Every MakeThickSolid join mode returns an invalid solid here, so the
+    // wall is the +1 offset less the body and the prism over the top face.
+    // The body is a 34 x 24 x 14 core swept by a 3 mm ball; its offset is the
+    // same core swept by a 4 mm ball. The opening removes 34 x 24 x 1.
     const model = await modelOf(
       "export default box(40, 30, 20).fillet(3).shell(1, { face: 'top', direction: 'outward' });",
     );
-    const failed = model.diagnostics.filter((d) => d.code === 'feature.kernel-failed');
-    expect(failed).toHaveLength(1);
-    expect(failed[0]!.message).toContain('outward');
+    const shape = solidOf(model);
+    const rounded = (r: number): number =>
+      34 * 24 * 14 + 2 * r * (34 * 24 + 24 * 14 + 14 * 34) + Math.PI * r * r * (34 + 24 + 14) + (4 / 3) * Math.PI * r ** 3;
+    expect(shape.volume()).toBeCloseTo(rounded(4) - rounded(3) - 34 * 24, 3);
+    bounds(shape).forEach((v, i) => expect(v).toBeCloseTo([-1, -1, -1, 41, 31, 21][i]!, 3));
+    const fallback = model.diagnostics.filter((d) => d.code === 'feature.shell.boolean-fallback');
+    expect(fallback).toHaveLength(1);
+    expect(fallback[0]!.message).toContain('outward');
   });
 });

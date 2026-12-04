@@ -16,6 +16,13 @@
  * With no removed face (`{ closed: true }`), the same inward offset is the
  * cavity: result = body − inner, leaving a sealed wall.
  *
+ * An outward shell mirrors this: the body is the cavity and the wall grows
+ * outside it.
+ *
+ *   outer   = BRepOffsetAPI_MakeOffsetShape(body, +t)
+ *   opening = prism of each removed body face, extruded 3·t outward
+ *   result  = outer − (body ∪ openings)
+ *
  * Both booleans go through the history-aware path (with its fuzzy recovery,
  * which matters here: the opening prism's walls are tangent to the blends),
  * and the face history is composed so body faces keep their lineage: a body
@@ -58,29 +65,30 @@ function minExtent(oc: OC, shape: unknown): number {
   }
 }
 
-/** Offset the closed solid inward by `thickness`; tries the arc join, then
- *  the intersection join. Returns the shrunk solid plus a per-face map
- *  body-face-hash → offset-face-hashes, or undefined. */
-function offsetInward(
+/** Offset the closed solid by `offset` (negative shrinks it); tries the arc
+ *  join, then the intersection join. Returns the offset solid plus a per-face
+ *  map body-face-hash → offset-face-hashes, or undefined. */
+function offsetClosed(
   oc: OC,
   bodyShape: unknown,
-  thickness: number,
+  offset: number,
   bodyVolume: number,
-): { inner: unknown; faceMap: Map<string, string[]> } | undefined {
+): { solid: unknown; faceMap: Map<string, string[]> } | undefined {
   for (const intersection of [false, true]) {
     const builder = new oc.BRepOffsetAPI_MakeOffsetShape();
     const progress = new oc.Message_ProgressRange_1();
     try {
       builder.PerformByJoin(
-        bodyShape, -thickness, 1e-3, oc.BRepOffset_Mode.BRepOffset_Skin, intersection, false,
+        bodyShape, offset, 1e-3, oc.BRepOffset_Mode.BRepOffset_Skin, intersection, false,
         intersection ? oc.GeomAbs_JoinType.GeomAbs_Intersection : oc.GeomAbs_JoinType.GeomAbs_Arc,
         false, progress,
       );
       if (!builder.IsDone()) continue;
-      const inner = asSolid(oc, builder.Shape());
-      const v = volumeOf(oc, inner);
-      if (!(v > 0) || !(v < bodyVolume) || !isValidShape(oc, inner)) continue;
-      return { inner, faceMap: offsetFaceMap(oc, bodyShape, builder) };
+      const solid = asSolid(oc, builder.Shape());
+      const v = volumeOf(oc, solid);
+      const grew = offset > 0 ? v > bodyVolume : v < bodyVolume;
+      if (!(v > 0) || !grew || !isValidShape(oc, solid)) continue;
+      return { solid, faceMap: offsetFaceMap(oc, bodyShape, builder) };
     } catch {
       // Raw OCCT exception: try the next join.
     } finally {
@@ -146,13 +154,14 @@ function outwardNormal(oc: OC, face: unknown): [number, number, number] {
   }
 }
 
-/** Prism through the wall at one removed face: the face's inner offset,
- *  extruded 3·t along the removed face's outward normal, so it starts on the
- *  cavity and exits beyond the outer skin. */
-function openingPrism(oc: OC, innerFace: unknown, normal: [number, number, number], thickness: number): unknown {
+/** Prism through the wall at one removed face: the cavity-side face (the
+ *  removed face's inner offset, or the removed face itself for an outward
+ *  wall), extruded 3·t along the removed face's outward normal, so it starts
+ *  on the cavity and exits beyond the outer skin. */
+function openingPrism(oc: OC, cavityFace: unknown, normal: [number, number, number], thickness: number): unknown {
   const depth = 3 * thickness;
   const dir = new oc.gp_Vec_4(normal[0] * depth, normal[1] * depth, normal[2] * depth);
-  const prism = new oc.BRepPrimAPI_MakePrism_1(oc.TopoDS.Face_1(innerFace), dir, true, true);
+  const prism = new oc.BRepPrimAPI_MakePrism_1(oc.TopoDS.Face_1(cavityFace), dir, true, true);
   try {
     return prism.Shape();
   } finally {
@@ -188,40 +197,66 @@ function follow(hashes: readonly string[], step: BooleanHistoryResult): string[]
 }
 
 /**
- * Hollow `bodyShape` by offset-and-subtract. Returns undefined when the
- * fallback cannot produce a plausible thin-walled solid (the caller then
- * reports the original failure).
+ * Hollow `bodyShape` by offset-and-subtract, or wrap it in an outward wall
+ * when `outward` is set. Returns undefined when the fallback cannot produce
+ * a plausible thin-walled solid (the caller then reports the original
+ * failure).
  */
 export function shellByOffsetSubtract(
   bodyShape: unknown,
   removedFaces: readonly unknown[],
   thickness: number,
+  outward = false,
 ): ShellFallbackResult | undefined {
   const oc = getOC() as OC;
   if (!(thickness > 0)) return undefined;
+  if (outward) return wrapOutward(oc, bodyShape, removedFaces, thickness);
   // A wall at least half the thinnest extent leaves no cavity.
   if (thickness * 2 >= minExtent(oc, bodyShape)) return undefined;
   const bodyVolume = volumeOf(oc, bodyShape);
-  const offset = offsetInward(oc, bodyShape, thickness, bodyVolume);
+  const offset = offsetClosed(oc, bodyShape, -thickness, bodyVolume);
   if (!offset) return undefined;
   try {
     // No removed face: leave the outer skin untouched and cut the inward
     // offset out of it, producing a solid with a sealed internal cavity.
     if (removedFaces.length === 0) {
-      return cutClosedCavity(oc, bodyShape, offset.inner, bodyVolume);
+      return cutClosedCavity(oc, bodyShape, offset.solid, bodyVolume);
     }
     const prisms: unknown[] = [];
     for (const removed of removedFaces) {
-      const innerFaces = innerFacesOf(oc, offset.inner, offset.faceMap.get(hashOf(removed)) ?? []);
+      const innerFaces = innerFacesOf(oc, offset.solid, offset.faceMap.get(hashOf(removed)) ?? []);
       if (innerFaces.length === 0) return undefined;
       const normal = outwardNormal(oc, removed);
       for (const f of innerFaces) prisms.push(openingPrism(oc, f, normal, thickness));
     }
-    const cutter = booleanShapesWithHistory(offset.inner, prisms, 'fuse');
+    const cutter = booleanShapesWithHistory(offset.solid, prisms, 'fuse');
     const cut = booleanShapesWithHistory(bodyShape, [cutter.shape], 'cut');
     const volume = volumeOf(oc, cut.shape);
     if (!(volume > 0) || !(volume < bodyVolume) || !isValidShape(oc, cut.shape)) return undefined;
     return composeHistory(faceHashesOf(oc, bodyShape), cut, cutter, offset.faceMap, removedFaces.map(hashOf));
+  } catch {
+    return undefined;
+  }
+}
+
+/** Outward wall: the outward offset less the body and an opening prism on
+ *  each removed body face. Body faces map to the cavity faces they leave
+ *  plus the outer skin offset from them. */
+function wrapOutward(
+  oc: OC,
+  bodyShape: unknown,
+  removedFaces: readonly unknown[],
+  thickness: number,
+): ShellFallbackResult | undefined {
+  const offset = offsetClosed(oc, bodyShape, thickness, volumeOf(oc, bodyShape));
+  if (!offset) return undefined;
+  try {
+    const prisms = removedFaces.map((removed) => openingPrism(oc, removed, outwardNormal(oc, removed), thickness));
+    const cutter = booleanShapesWithHistory(bodyShape, prisms, 'fuse');
+    const cut = booleanShapesWithHistory(offset.solid, [cutter.shape], 'cut');
+    const volume = volumeOf(oc, cut.shape);
+    if (!(volume > 0) || !(volume < volumeOf(oc, offset.solid)) || !isValidShape(oc, cut.shape)) return undefined;
+    return composeHistory(faceHashesOf(oc, bodyShape), cut, cutter, offset.faceMap, removedFaces.map(hashOf), true);
   } catch {
     return undefined;
   }
@@ -270,14 +305,19 @@ function composeHistory(
   cutter: BooleanHistoryResult,
   offsetFaces: Map<string, string[]>,
   removed: readonly string[],
+  outward = false,
 ): ShellFallbackResult {
   const faceHistory = new Map<FaceHash, FaceHash[]>();
   const deletedFaces = new Set<FaceHash>(removed);
+  // Inward, the body is the cut object and its offset rides in the cutter;
+  // outward, the offset is the cut object and the body rides in the cutter.
+  const viaCutter = (hashes: readonly string[]): string[] => follow(follow(hashes, cutter), cut);
   for (const face of bodyFaces) {
     if (deletedFaces.has(face)) continue;
-    const outer = follow([face], cut);
-    const inner = follow(follow(offsetFaces.get(face) ?? [], cutter), cut);
-    const children = [...new Set([...outer, ...inner])];
+    const offsetChildren = offsetFaces.get(face) ?? [];
+    const own = outward ? viaCutter([face]) : follow([face], cut);
+    const offsetFace = outward ? follow(offsetChildren, cut) : viaCutter(offsetChildren);
+    const children = [...new Set([...own, ...offsetFace])];
     if (children.length === 0) deletedFaces.add(face);
     else if (!(children.length === 1 && children[0] === face)) faceHistory.set(face, children);
   }
