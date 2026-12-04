@@ -169,7 +169,7 @@ function compoundOf(solids: unknown[]): unknown {
 export function importPolygonMesh(
   mesh: PolygonTriangleMesh,
   tolerance: number,
-  format: 'IGES' | 'OBJ' | 'PLY',
+  format: 'IGES' | 'OBJ' | 'PLY' | 'thickened shell',
 ): { backend: OcctBackend; isSolid: true; triangleCount: number; faceCount: number } {
   const welded = weldTriangles(mesh.positions, tolerance);
   if (!welded || welded.triangles.length / 3 !== mesh.triangleCount) {
