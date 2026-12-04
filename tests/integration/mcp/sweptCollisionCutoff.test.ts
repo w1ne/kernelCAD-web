@@ -71,4 +71,40 @@ describe('verify swept-collision overlap cutoff', () => {
       clearNote: expect.stringContaining('a successful sweep can omit measured moving collisions'),
     }] });
   }, 60_000);
+
+  it('exposes the alias warning for a coupled sweep above the density floor', async () => {
+    const code = `
+      const arm = assembly('coupled-alias');
+      const hinge = { type: 'axis' as const, origin: { kind: 'vec3' as const, value: [10, 10, 8] as [number, number, number] }, axis: [0, 0, 1] as [number, number, number] };
+      const driverAxis = { type: 'axis' as const, origin: { kind: 'vec3' as const, value: [-50, 0, 0] as [number, number, number] }, axis: [0, 0, 1] as [number, number, number] };
+      const baseShape = box(52, 52, 4).translate(0, 0, -4)
+        .union(box(20, 20, 8.2).translate(0, 0, -0.2))
+        .union(box(8, 8, 20.2).translate(28, 28, -0.2));
+      const base = arm.part('base', baseShape).connector('hinge', hinge);
+      arm.part('bar', box(40, 6, 6).translate(10, 7, 8)).connector('hinge', hinge);
+      arm.mate('swing', 'base.hinge', 'bar.hinge', 'revolute', { pose: 45, limitsDeg: [0, 13050] });
+      arm.part('driver', box(2, 2, 2).translate(-50, 0, 0)).connector('axis', driverAxis);
+      base.connector('driver', driverAxis);
+      arm.mate('drive', 'base.driver', 'driver.axis', 'revolute', { limitsDeg: [0, 400] });
+      arm.coupleMates('swing', { source: 'drive', ratio: 36 });
+      return arm.model();
+    `;
+    const input = { check: 'swept-collision', code, joint: 'drive' };
+    for (const position of [1.25, 361.25]) {
+      const single = await callMcpTool('verify', { ...input, range: [position, position, 1] });
+      if (typeof single === 'object' && single !== null && 'error' in single) throw new Error(String(single.error));
+      expect(single).toMatchObject({ ok: false, collidingPoses: [expect.objectContaining({
+        pose: { drive: position },
+        contacts: expect.arrayContaining([expect.objectContaining({ partA: 'base', partB: 'bar' })]),
+      })] });
+    }
+    const sweep = await callMcpTool('verify', { ...input, range: [1.25, 361.25, 10] });
+    expect(sweep).toMatchObject({
+      ok: true,
+      posesSampled: 37,
+      collidingPoses: [],
+      diagnostics: expect.not.arrayContaining([expect.objectContaining({ code: 'kinematic.collision.swept.sample-density-warning' })]),
+      walks: [expect.objectContaining({ clearNote: expect.stringContaining('a successful sweep can omit measured moving collisions') })],
+    });
+  }, 60_000);
 });
