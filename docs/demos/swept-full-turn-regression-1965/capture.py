@@ -23,7 +23,7 @@ try:
     result = subprocess.run(command, cwd=root, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     if result.returncode != 1 or result.stdout.count('AssertionError: expected true to be false') != 3 or '2 passed' not in result.stdout:
         raise SystemExit('Reproduction did not show both controls and three false-clear failures.\n' + result.stdout)
-    (bundle / 'verification.txt').write_text('$ ' + ' '.join(command) + '\n' + result.stdout)
+    (bundle / 'verification.txt').write_text('$ ' + ' '.join(command) + '\n' + result.stdout.rstrip() + '\n')
 finally:
     replay.unlink(missing_ok=True)
 
