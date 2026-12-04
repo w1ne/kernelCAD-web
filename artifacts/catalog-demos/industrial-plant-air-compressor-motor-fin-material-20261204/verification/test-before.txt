@@ -1,0 +1,42 @@
+
+ RUN  v4.0.18 /data/worktrees/legacy-migrated/kernelcad-catalog-2000
+
+ ❯ tests/integration/catalog/airCompressorMotorFinMaterial.test.ts (2 tests | 2 failed) 1598ms
+   × uses motor paint for all motor fins independently of receiver steel: '#e1a72f' 803ms
+   × uses motor paint for all motor fins independently of receiver steel: '#2456cd' 509ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/catalog/airCompressorMotorFinMaterial.test.ts > uses motor paint for all motor fins independently of receiver steel: '#e1a72f'
+AssertionError: motor-cooling-fin-0: expected 0.3960784288835877 to be close to 0.8823529411764706, received difference is 0.4862745122928829, but expected 0.005
+ ❯ tests/integration/catalog/airCompressorMotorFinMaterial.test.ts:40:83
+     38|     const actual = colors(name);
+     39|     expect(actual.length).toBeGreaterThan(0);
+     40|     for (const rgb of actual) expected.forEach((value, i) => expect(rg…
+       |                                                                                   ^
+     41|   };
+     42|   for (const name of ['motor-body', ...Array.from({ length: 9 }, (_, i…
+ ❯ check tests/integration/catalog/airCompressorMotorFinMaterial.test.ts:40:40
+ ❯ tests/integration/catalog/airCompressorMotorFinMaterial.test.ts:42:104
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/integration/catalog/airCompressorMotorFinMaterial.test.ts > uses motor paint for all motor fins independently of receiver steel: '#2456cd'
+AssertionError: motor-cooling-fin-0: expected 0.9372549016159725 to be close to 0.1411764705882353, received difference is 0.7960784310277371, but expected 0.005
+ ❯ tests/integration/catalog/airCompressorMotorFinMaterial.test.ts:40:83
+     38|     const actual = colors(name);
+     39|     expect(actual.length).toBeGreaterThan(0);
+     40|     for (const rgb of actual) expected.forEach((value, i) => expect(rg…
+       |                                                                                   ^
+     41|   };
+     42|   for (const name of ['motor-body', ...Array.from({ length: 9 }, (_, i…
+ ❯ check tests/integration/catalog/airCompressorMotorFinMaterial.test.ts:40:40
+ ❯ tests/integration/catalog/airCompressorMotorFinMaterial.test.ts:42:104
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  07:45:45
+   Duration  7.60s (transform 4.56s, setup 85ms, import 5.81s, tests 1.60s, environment 0ms)

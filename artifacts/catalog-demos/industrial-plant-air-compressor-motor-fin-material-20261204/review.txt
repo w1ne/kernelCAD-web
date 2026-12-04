@@ -1,0 +1,9 @@
+2026-12-04 — five-preview semantic audit on origin/develop 910920c0c
+
+industrial-plant/air-compressor: receiver, pump heads, drive guard and skid are recognizable. Nine motor fins incorrectly followed receiverSteel; selected for material repair.
+industrial-plant/belt-conveyor: raised belt and frame, rollers and supports read as a conveyor; no material repair selected.
+industrial-plant/inline-flow-meter: flanged pipe and display housing visible; the display is an unmarked colored panel, not an actual readable readout. Not selected.
+industrial-plant/positive-displacement-pump: motor and head on a skid with bolted cover and top ports; no material repair selected.
+industrial-plant/vibratory-feeder: sloped slab and supports visible; source inspection shows the advertised coil supports are solid posts and detached from the base and pan. Not selected for this material-only change.
+
+This review is limited to preview and source observations, not dimensions, motion, process performance, or physical acceptance.
