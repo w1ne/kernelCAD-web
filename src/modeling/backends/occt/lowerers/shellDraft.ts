@@ -17,6 +17,7 @@ import type { CanonicalFace, FaceRef } from '../../../../shared/intent/types';
 import type { FaceHash } from '../../../../kernel/naming/evolutionRecord';
 import { built, finished, type LowerContext, type LowerOutcome } from './context';
 import { drainResolvedWarnings } from './helpers';
+import { draftPropagationDiagnostic } from './draftPropagation';
 
 /** `shell` — hollows a solid, opening the selected faces. A record with no
  *  face input keeps every face and leaves a sealed internal cavity. */
@@ -480,6 +481,8 @@ function applyDraft(
       ctx.diagnostics.push(unchangedOpDiagnostic(r.id, 'draft', angleDeg));
       return undefined;
     }
+    const propagated = draftPropagationDiagnostic(r.id, angleDeg, faces.length, res);
+    if (propagated) ctx.diagnostics.push(propagated);
     return drafted;
   } catch (e) {
     const msg = e instanceof Error ? e.message : 'OCCT draft failed';
