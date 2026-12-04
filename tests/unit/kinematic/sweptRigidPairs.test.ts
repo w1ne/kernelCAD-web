@@ -42,6 +42,25 @@ describe('swept rigid pairs', () => {
     expect(sweptRigidPairs(arm)).toEqual(new Set());
   });
 
+  it('does not use a fastened loop-closure edge to classify moving tree pairs as fixed', () => {
+    const api = createModelingApi({ session: new CaptureSession() });
+    const arm = api.assembly('fixed-loop-closure');
+    const origin = { kind: 'vec3' as const, value: [0, 0, 0] as [number, number, number] };
+    const axis = { type: 'axis' as const, origin, axis: [0, 0, 1] as [number, number, number] };
+    const frame = { type: 'frame' as const, origin };
+    for (const name of ['base', 'link', 'follower']) {
+      arm.part(name, api.box(1, 1, 1)).connector('axis', axis).connector('frame', frame);
+    }
+    arm.mate('swing', 'base.axis', 'link.axis', 'revolute');
+    arm.mate('follower-joint', 'link.axis', 'follower.axis', 'revolute');
+    arm.mate('closure', 'link.frame', 'follower.frame', 'fastened');
+
+    const pairs = sweptRigidPairs(arm);
+    expect(pairs.has(pairKey('base', 'link'))).toBe(false);
+    expect(pairs.has(pairKey('link', 'follower'))).toBe(false);
+    expect(pairs.has(pairKey('base', 'follower'))).toBe(false);
+  });
+
   it('uses explicit world roots even when a moving part was declared first', () => {
     const api = createModelingApi({ session: new CaptureSession() });
     const arm = api.assembly('world-roots');
