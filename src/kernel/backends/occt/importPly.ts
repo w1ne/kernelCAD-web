@@ -180,8 +180,8 @@ function faceIndicesProperty(face: PlyElement): number {
     .filter(({ property }) => property.kind === 'list' && (property.name === 'vertex_indices' || property.name === 'vertex_index'));
   if (indices.length !== 1) throw new PlyImportError('parse', 'PLY face element must have one vertex_indices list property.');
   const unsupportedList = face.properties.some(property =>
-    property.kind === 'list' && property.name !== 'vertex_indices' && property.name !== 'vertex_index');
-  if (unsupportedList) throw new PlyImportError('parse', 'PLY face elements may contain only the vertex index list and scalar properties.');
+    property.kind === 'list' && property.name !== 'vertex_indices' && property.name !== 'vertex_index' && property.name !== 'texcoord');
+  if (unsupportedList) throw new PlyImportError('parse', 'PLY face elements may contain only vertex indices, texcoord, and scalar properties.');
   const index = indices[0]!.index;
   const property = face.properties[index]!;
   if (property.kind !== 'list' || !INTEGER_TYPES.has(property.itemType)) {
@@ -333,16 +333,27 @@ function readFace(
   reader: PlyRecordReader,
 ): PlyFaceRecord {
   let face: PlyFaceRecord | undefined;
+  let textureCount: number | undefined;
   for (let propertyIndex = 0; propertyIndex < element.properties.length; propertyIndex += 1) {
     const property = element.properties[propertyIndex]!;
     if (property.kind === 'scalar') {
       reader.read(property.type, `face ${faceIndex} property ${property.name}`);
+    } else if (property.name === 'texcoord') {
+      const count = reader.read(property.countType, `face ${faceIndex} texcoord count`);
+      if (!Number.isSafeInteger(count) || count < 0 || count > 2 * (maxTriangles + 2)) {
+        throw new PlyImportError('parse', `PLY face ${faceIndex} texcoord count is invalid or exceeds the mesh import budget.`);
+      }
+      for (let i = 0; i < count; i += 1) reader.read(property.itemType, `face ${faceIndex} texcoord ${i}`);
+      textureCount = count;
     } else {
       const record = readFaceCorners(property, faceIndex, vertexCount, maxTriangles, reader);
       if (propertyIndex === faceIndicesProperty) face = record;
     }
   }
   if (!face) throw new PlyImportError('parse', `PLY face ${faceIndex} has no vertex_indices list.`);
+  if (textureCount !== undefined && textureCount !== 2 * face.corners.length) {
+    throw new PlyImportError('parse', `PLY face ${faceIndex} texcoord must contain two values per vertex.`);
+  }
   return face;
 }
 

@@ -276,7 +276,8 @@ lib.fromOBJ(path: string, opts?: {
 // ASCII or binary (little- or big-endian) PLY polygon mesh -> validated faceted B-rep
 // solids. PLY has no standard length unit here; coordinates are read as mm.
 // Planar simple polygons are ear-clipped, including non-convex caps. Scalar
-// vertex/face attributes (colours, normals, material ids) are ignored. Only
+// vertex/face attributes (colours, normals, material ids) and a face texcoord
+// list with two values per vertex are ignored. Textures are not retained. Only
 // vertex and face elements are supported; faces use a vertex_indices or
 // vertex_index list. Non-planar/self-intersecting polygons, open, non-manifold
 // or inward-facing meshes and unsupported elements fail.
