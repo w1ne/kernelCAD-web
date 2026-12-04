@@ -149,7 +149,9 @@ export interface SweptOverlapStretch {
   readonly startUnbounded?: true;
   /** No position after `end` measured this pair clear (for example a
    *  closed-loop walk stopped there, or unknown poses lead to another
-   *  overlap), so the overlap may continue past `end + endResolution`. */
+   *  overlap), so the overlap may continue past `end + endResolution`.
+   *  A stretch on the walk's first or last sample is reported by
+   *  `startsAtFirstSample` / `endsAtLastSample`, not by these flags. */
   readonly endUnbounded?: true;
 }
 
