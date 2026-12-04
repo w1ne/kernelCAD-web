@@ -32,9 +32,9 @@ so the pocket has no gap and no overlap with the envelope.
   join (rounded outer edges) is the fallback.
 - The default stays `'inward'`. An outward shell needs `face`. `closed: true`
   with `direction: 'outward'` is refused.
-- Limit: when every join mode fails, the build reports
-  `feature.kernel-failed`. A 40 x 30 x 20 mm box filleted on all edges is such
-  a case. The inward offset-and-subtract fallback is not used outward.
+- When every join mode fails (a 40 x 30 x 20 mm box filleted on all edges),
+  the wall is built by offset-and-subtract; see
+  [shell-outward-filleted](../shell-outward-filleted/README.md).
 
 ## External reference
 

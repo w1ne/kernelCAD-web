@@ -148544,7 +148544,7 @@
       "id": "vertical-storage-tank",
       "kit": "industrial-plant",
       "title": "Vertical storage tank",
-      "description": "Vertical liquid storage tank with a domed-looking roof, service ladder and foundation legs. Controls: overall scale, steel, safety paint.",
+      "description": "Vertical liquid storage tank on four legs with a cone roof and breather vent, side nozzle, shell manway, and a caged access ladder bracketed to the shell up to a guarded roof landing. Controls: overall scale, steel, safety paint.",
       "category": "prop",
       "origin": "base",
       "tags": [
@@ -148563,8 +148563,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/vertical-storage-tank.kcad.ts",
       "preview": "/assets/industrial-plant-vertical-storage-tank.png",
-      "sourceSha256": "bb1de2d3c4f8e634de15b26799631064605557ccacc50b3c5928b87a52754011",
-      "triangleBudget": 1400,
+      "sourceSha256": "b3ac30bbf664d4b09696beb889ade27306675d5011073cca5fd8aeabc4e27bd7",
+      "triangleBudget": 1800,
       "params": [
         {
           "name": "scale",
@@ -148598,11 +148598,11 @@
         }
       },
       "stats": {
-        "triangles": 544,
+        "triangles": 1782,
         "sizeM": [
-          0.718,
-          1.04,
-          0.636
+          0.712,
+          1.046,
+          0.797
         ],
         "minUpM": 0,
         "materials": 1
@@ -148613,18 +148613,19 @@
           "color": "#74828a",
           "parts": [
             "shell",
-            "roof-cap",
+            "roof",
+            "roof-vent",
             "foot-0",
             "foot-1",
             "foot-2",
             "foot-3",
             "side-flange",
-            "ladder-rung-0",
-            "ladder-rung-1",
-            "ladder-rung-2",
-            "ladder-rung-3",
-            "ladder-rung-4",
-            "ladder-rung-5"
+            "manway-neck",
+            "manway-cover",
+            "ladder-bracket-0",
+            "ladder-bracket-1",
+            "ladder-bracket-2",
+            "top-landing"
           ],
           "param": "steel"
         },
@@ -148633,7 +148634,7 @@
           "color": "#e6ad4e",
           "parts": [
             "roof-lip",
-            "top-nozzle",
+            "vent-hood",
             "stiffener-0",
             "stiffener-1",
             "support-leg-0",
@@ -148641,8 +148642,10 @@
             "support-leg-2",
             "support-leg-3",
             "side-nozzle",
-            "ladder-left-rail",
-            "ladder-right-rail"
+            "ladder",
+            "ladder-cage",
+            "landing-guard-0",
+            "landing-guard-1"
           ],
           "param": "safetyPaint"
         }

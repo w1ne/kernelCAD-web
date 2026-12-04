@@ -465,18 +465,11 @@ export function shellWithHistory(
         progress.delete();
       }
     }
-    if (outward) {
-      throw new Error(
-        `shellWithHistory: BRepOffsetAPI_MakeThickSolid failed (thickness ${thickness}, outward); ` +
-          'intersection join, arc join, and arc join with intersection all failed to close the offset, ' +
-          'and an outward shell has no offset-and-subtract fallback',
-      );
-    }
-    // Every join mode failed: hollow by offset-and-subtract instead.
-    const fallback = shellByOffsetSubtract(bodyShape, removedFaces, thickness);
+    // Every join mode failed: build the wall by offset-and-subtract instead.
+    const fallback = shellByOffsetSubtract(bodyShape, removedFaces, thickness, outward);
     if (fallback) return { ...fallback, strategy: 'offset-subtract' };
     throw new Error(
-      `shellWithHistory: BRepOffsetAPI_MakeThickSolid failed (thickness ${thickness}); ` +
+      `shellWithHistory: BRepOffsetAPI_MakeThickSolid failed (thickness ${thickness}${outward ? ', outward' : ''}); ` +
         'arc join, arc join with intersection, and intersection join all failed to close the offset, ' +
         'and the offset-and-subtract fallback could not build a valid wall',
     );
