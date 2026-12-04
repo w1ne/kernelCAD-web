@@ -386,6 +386,20 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     expect(reverse.collidingPoses.map((entry) => entry.pose.swing)).toEqual([405, 45]);
   }, 60_000);
 
+  // Expected-failure tests alone also pass on an unrelated exception. These
+  // controls require each sweep to complete and exhibit the recorded false clear.
+  it.each([
+    ['forward mate', () => swingingBar({ limitsDeg: [0, 450] }), 'swing', [45, 405, 360]],
+    ['reverse mate', () => swingingBar({ limitsDeg: [0, 450] }), 'swing', [405, 45, -360]],
+    ['joint tree', swingingJointTree, 'swing', [45, 405, 360]],
+    ['coupled mates', () => swingingBar({ limitsDeg: [0, 810], coupled: true }), 'drive', [11.25, 191.25, 180]],
+    ['fixed clamp', () => swingingBar({ limitsDeg: [0, 450], fixedClamp: true }), 'swing', [45, 405, 360]],
+  ] as const)('reproduces the known false clear for %s without an exception', async (_name, makeArm, joint, range) => {
+    const swept = await checkSweptCollision(makeArm(), { joint, range: [...range] });
+    expect(swept.ok).toBe(true);
+    expect(swept.collidingPoses).toEqual([]);
+  }, 60_000);
+
   // #1965: equal sampled transforms do not prove a pair is stationary.
   it.fails('reports an overlapping moving pair when a full turn returns to the same pose', async () => {
     const swept = await checkSweptCollision(swingingBar({ limitsDeg: [0, 450] }), {
