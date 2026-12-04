@@ -90,9 +90,23 @@ describe('draft related-test renderer setup', () => {
     expect(result.status).not.toBe(0);
     expect(result.calls).not.toContain('npm run build:player');
   });
+
+  it('fails the job when the player build fails and does not install a browser', () => {
+    const result = runRendererSetup('tests/integration/catalog/hoseBarbFidelity.test.ts', false, 'build');
+    expect(result.status).not.toBe(0);
+    expect(result.calls).toContain('npm run build:player');
+    expect(result.calls).not.toContain('npx playwright install chromium --only-shell');
+  });
+
+  it('fails the job when the browser installation fails', () => {
+    const result = runRendererSetup('tests/integration/catalog/hoseBarbFidelity.test.ts', false, 'install');
+    expect(result.status).not.toBe(0);
+    expect(result.calls).toContain('npm run build:player');
+    expect(result.calls).toContain('npx playwright install chromium --only-shell');
+  });
 });
 
-function runRendererSetup(selected: string, discoveryFails = false) {
+function runRendererSetup(selected: string, discoveryFails = false, setupFails?: 'build' | 'install') {
   const dir = mkdtempSync(join(tmpdir(), 'kcad-ci-renderer-'));
   try {
     const calls = join(dir, 'calls');
@@ -105,16 +119,18 @@ if [ "$1" = vitest ]; then
   printf '%s\\n' "$SELECTED_TESTS"
 else
   printf 'npx %s\\n' "$*" >> "$CALLS"
+  [ "$SETUP_FAILS" != install ] || exit 43
 fi
 `, { mode: 0o755 });
     writeFileSync(join(dir, 'npm'), `#!/bin/bash
 printf 'npm %s\\n' "$*" >> "$CALLS"
+[ "$SETUP_FAILS" != build ] || exit 44
 `, { mode: 0o755 });
     const step = jobs['changed-tests'].steps?.find(({ run }) => run?.includes('test_files='))?.run;
     if (!step) throw new Error('Missing related-test renderer setup');
     const result = spawnSync('bash', ['-e', '-o', 'pipefail', '-c', step.replaceAll('${{ github.base_ref }}', 'develop')], {
       env: { ...process.env, PATH: `${dir}:${process.env.PATH}`, CALLS: calls, GITHUB_ENV: githubEnv,
-        SELECTED_TESTS: selected, DISCOVERY_FAILS: discoveryFails ? '1' : '0' },
+        SELECTED_TESTS: selected, DISCOVERY_FAILS: discoveryFails ? '1' : '0', SETUP_FAILS: setupFails ?? '' },
       encoding: 'utf8',
     });
     if (result.error) throw result.error;
