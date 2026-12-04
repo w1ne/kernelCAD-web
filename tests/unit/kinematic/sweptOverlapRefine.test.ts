@@ -450,4 +450,27 @@ describe('refineWalk (#1680)', () => {
     expect(findFixedPairs([measured, poseUnknown], rigid).keys).toEqual(new Set());
     expect(findFixedPairs([measured, pairUnknown], rigid).keys).toEqual(new Set());
   });
+
+  it.each(['changed relative pose', 'failed exact check'] as const)(
+    'retains a rigid candidate when a refinement probe has a %s',
+    async (failure) => {
+      const fixed = pairKey('frame', 'block');
+      const state = (v: number): PairState => ({
+        hits: new Map([
+          ...(v === 5 && failure === 'failed exact check' ? [] : [[fixed, { a: 'frame', b: 'block', volumeMm3: 50 }] as const]),
+          ...(v === 10 ? [[KEY, { a: 'pin', b: 'block', volumeMm3: 1 }] as const] : []),
+        ]),
+        unknownPairs: v === 5 && failure === 'failed exact check'
+          ? new Map([[fixed, { a: 'frame', b: 'block' }]]) : new Map(),
+        poseKeys: new Map([[fixed, v === 5 && failure === 'changed relative pose' ? 'different' : 'same'], [KEY, `pin@${v}`]]),
+      });
+      const { measure } = measureFor(state);
+      const report = await refineWalk('slide', 10, walk([0, 10], state), measure, 1, 0.01, new Set([fixed]));
+
+      expect(report.refinementSamples).toBe(1);
+      expect(report.fixedPairs).toBe(0);
+      expect(report.overlaps.some(({ partA, partB }) => partA === 'frame' && partB === 'block')).toBe(true);
+      expect(report.unknown).toHaveLength(failure === 'failed exact check' ? 1 : 0);
+    },
+  );
 });
