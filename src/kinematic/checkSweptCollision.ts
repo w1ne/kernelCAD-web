@@ -91,6 +91,19 @@ function validateRefineRounds(rounds: number | undefined): void {
   }
 }
 
+function validateCollisionTolerance(cutoff: number | undefined): void {
+  if (cutoff !== undefined && (!Number.isFinite(cutoff) || cutoff < 0)) {
+    invalidArgs({
+      api: 'kinematic.checkSweptCollision(arm, opts)',
+      path: 'opts.collisionToleranceMm3',
+      got: cutoff,
+      requires: 'a finite nonnegative number',
+      unit: 'mm³',
+      example: 'await kinematic.checkSweptCollision(arm, { collisionToleranceMm3: 0.01 })',
+    });
+  }
+}
+
 /**
  * Sweep the assembly across declared joint range(s) and report poses at
  * which moving link-pairs collide. Structurally rigid pairs with matching
@@ -103,6 +116,9 @@ function validateRefineRounds(rounds: number | undefined): void {
  *   - `kinematic.collision.swept` (error) per colliding pose.
  *   - `kinematic.collision.swept.sample-density-warning` (warn) per joint
  *     whose (range, step) is below the D3 safe floor.
+ *   - `kinematic.collision.swept.unmeasured` (error) for unmeasured poses or
+ *     when the default walk skipped every mate; (warn) when it skipped
+ *     unbounded mates beside walked joints, which leaves `ok` unchanged.
  *
  * Every diagnostic in the result carries `source: 'local'`. Local in-process
  * compute; no network round-trip. Cookbook recipes:
@@ -118,16 +134,7 @@ export async function checkSweptCollision(
 ): Promise<SweptCollisionResult> {
   validateRefineRounds(opts?.refineRounds);
   const cutoff = opts?.collisionToleranceMm3;
-  if (cutoff !== undefined && (!Number.isFinite(cutoff) || cutoff < 0)) {
-    invalidArgs({
-      api: 'kinematic.checkSweptCollision(arm, opts)',
-      path: 'opts.collisionToleranceMm3',
-      got: cutoff,
-      requires: 'a finite nonnegative number',
-      unit: 'mm³',
-      example: 'await kinematic.checkSweptCollision(arm, { collisionToleranceMm3: 0.01 })',
-    });
-  }
+  validateCollisionTolerance(cutoff);
   const diagnostics: KinematicDiagnostic[] = [];
 
   const { poses, sparseJoints, walks, unwalked } = enumeratePoses(arm, opts);
@@ -146,6 +153,9 @@ export async function checkSweptCollision(
     await sweepWalks(arm, walks, epsilon, refineOptions(opts));
   diagnostics.push(...loopDiagnostics);
   if (unknownPoses.length > 0) diagnostics.push(buildUnmeasuredError(unknownPoses, opts, reports.length > 0));
+  // Other joints were walked; the skipped unbounded mates stay visible (#1986).
+  // Pushed after the pose error so a find() by code returns the error first.
+  if (unwalked.length > 0) diagnostics.push(buildUnwalkedDiagnostic(unwalked, 'warn'));
 
   // K1 — one error record. Carries the worst-pose context (first colliding
   // pose encountered; collidingPoses[] holds the full list for the agent).
@@ -171,7 +181,7 @@ function emptySweepResult(
   diagnostics: KinematicDiagnostic[],
   unwalked: ReadonlyArray<string>,
 ): SweptCollisionResult {
-  if (unwalked.length > 0) diagnostics.push(buildUnwalkedError(unwalked));
+  if (unwalked.length > 0) diagnostics.push(buildUnwalkedDiagnostic(unwalked, 'error'));
   return { ok: unwalked.length === 0, collidingPoses: [], posesSampled: 0, diagnostics, source: 'local' };
 }
 
@@ -595,14 +605,18 @@ function buildUnmeasuredError(
   return opts?.joint ? { ...diag, element: opts.joint } : diag;
 }
 
-function buildUnwalkedError(unwalked: ReadonlyArray<string>): KinematicDiagnostic {
+function buildUnwalkedDiagnostic(
+  unwalked: ReadonlyArray<string>,
+  severity: 'error' | 'warn',
+): KinematicDiagnostic {
   const code: DiagnosticCode = 'kinematic.collision.swept.unmeasured';
   const entry = DIAGNOSTIC_REGISTRY[code];
+  const lead = severity === 'error' ? 'Swept-collision sampled no poses: ' : 'Swept-collision skipped ';
   return {
     code,
-    severity: 'error',
+    severity,
     message:
-      `Swept-collision sampled no poses: mate(s) ${unwalked.map((name) => `'${name}'`).join(', ')} declare no limits, ` +
+      `${lead}mate(s) ${unwalked.map((name) => `'${name}'`).join(', ')} declare no limits, ` +
       'so the default walk skips them. They are not shown clear. Pass opts.joint with opts.range, ' +
       'or declare limitsDeg / limitsMm on the mate.',
     hint: entry.hintTemplate,
