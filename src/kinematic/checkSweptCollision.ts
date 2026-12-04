@@ -91,6 +91,19 @@ function validateRefineRounds(rounds: number | undefined): void {
   }
 }
 
+function validateCollisionTolerance(cutoff: number | undefined): void {
+  if (cutoff !== undefined && (!Number.isFinite(cutoff) || cutoff < 0)) {
+    invalidArgs({
+      api: 'kinematic.checkSweptCollision(arm, opts)',
+      path: 'opts.collisionToleranceMm3',
+      got: cutoff,
+      requires: 'a finite nonnegative number',
+      unit: 'mm³',
+      example: 'await kinematic.checkSweptCollision(arm, { collisionToleranceMm3: 0.01 })',
+    });
+  }
+}
+
 /**
  * Sweep the assembly across declared joint range(s) and report poses at
  * which moving link-pairs collide. Structurally rigid pairs with matching
@@ -121,16 +134,7 @@ export async function checkSweptCollision(
 ): Promise<SweptCollisionResult> {
   validateRefineRounds(opts?.refineRounds);
   const cutoff = opts?.collisionToleranceMm3;
-  if (cutoff !== undefined && (!Number.isFinite(cutoff) || cutoff < 0)) {
-    invalidArgs({
-      api: 'kinematic.checkSweptCollision(arm, opts)',
-      path: 'opts.collisionToleranceMm3',
-      got: cutoff,
-      requires: 'a finite nonnegative number',
-      unit: 'mm³',
-      example: 'await kinematic.checkSweptCollision(arm, { collisionToleranceMm3: 0.01 })',
-    });
-  }
+  validateCollisionTolerance(cutoff);
   const diagnostics: KinematicDiagnostic[] = [];
 
   const { poses, sparseJoints, walks, unwalked } = enumeratePoses(arm, opts);
