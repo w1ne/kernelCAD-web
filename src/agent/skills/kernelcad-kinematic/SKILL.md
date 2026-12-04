@@ -210,10 +210,11 @@ what you are validating:
   the MP4/frames. Use it to confirm a particular authored MOTION (several joints
   moving on a shared timeline) stays clear and to produce the motion artifact.
 
-Both reuse the mechanism-validity interference rule (overlap > 0.01 mm³ and thicker than 0.01 mm; thinner is face contact) and honor
-declared `solvedModel({ ignore })` pairs, so a pose clean under one is judged by
-the same rule under the other. Neither sampled check proves every intermediate
-pose is clear; the timeline check also renders the authored motion.
+The range check uses an overlap-volume cutoff (`collisionToleranceMm3`, default
+0.01 mm³) and does not apply `solvedModel({ ignore })` pairs. Timeline verification
+applies the mechanism-validity thickness rule and the model's ignored pairs.
+Their results can therefore differ at the same pose. Neither sampled check proves
+every intermediate pose is clear; the timeline check also renders the authored motion.
 
 ## Non-robotics mechanism coverage
 
