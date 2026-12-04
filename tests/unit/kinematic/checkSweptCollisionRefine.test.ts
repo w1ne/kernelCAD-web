@@ -233,6 +233,7 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
       const diag = swept.diagnostics.find((d) => d.code === 'kinematic.collision.swept.unmeasured');
       expect(diag?.severity).toBe('error');
       expect(diag?.poseContext).toEqual({ swing: 75 });
+      expect(diag?.message).toContain('1 sampled or refinement pose(s)');
       // The stretch end next to the unknown pose stays at one step.
       expect(walk.overlaps[0].stretches[0].endResolution).toBe(15);
     } finally {
@@ -266,6 +267,52 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
       expect(swept.diagnostics.some((d) =>
         d.code === 'kinematic.collision.swept.unmeasured' && d.poseContext?.swing === 15,
       )).toBe(true);
+    } finally {
+      step.mockRestore();
+    }
+  }, 60_000);
+
+  it('raises an unmeasured diagnostic when an exact refinement probe fails', async () => {
+    const mocked = vi.mocked(interference.detectInterferences);
+    const actual = mocked.getMockImplementation()!;
+    let call = 0;
+    mocked.mockImplementation((...args) => {
+      const result = actual(...args);
+      // The first two calls are coarse poses 15 and 30; the third is 22.5.
+      if (++call !== 3) return result;
+      return { ...result, unconfirmedPairs: [{ a: 'bar', b: 'base', message: 'boolean failed' }] };
+    });
+    try {
+      const swept = await checkSweptCollision(swingingBar(), { joint: 'swing', range: [15, 30, 15] });
+      expect(swept.walks![0].unknown).toEqual([
+        { pose: { swing: 22.5 }, reason: 'exact interference check failed', pairs: [{ partA: 'bar', partB: 'base' }] },
+      ]);
+      const diag = swept.diagnostics.find((d) => d.code === 'kinematic.collision.swept.unmeasured');
+      expect(diag?.severity).toBe('error');
+      expect(diag?.poseContext).toEqual({ swing: 22.5 });
+    } finally {
+      mocked.mockImplementation(actual);
+    }
+  }, 60_000);
+
+  it('raises an unmeasured diagnostic when a refinement pose cannot close', async () => {
+    const originalStep = LoopContinuation.prototype.step;
+    const lockupSpec = DIAGNOSTIC_REGISTRY['kinematic.loop.lockup'];
+    const step = vi.spyOn(LoopContinuation.prototype, 'step').mockImplementation(async function (this: LoopContinuation, poses) {
+      if (poses.swing === 22.5) return { result: {} as never, stop: {
+        code: 'kinematic.loop.lockup', severity: 'error', message: 'test refinement lockup',
+        hint: lockupSpec.hintTemplate, nextAction: lockupSpec.nextAction, source: 'local',
+      } };
+      return originalStep.call(this, poses);
+    });
+    try {
+      const swept = await checkSweptCollision(swingingBar(), { joint: 'swing', range: [15, 30, 15] });
+      expect(swept.walks![0].unknown).toEqual([
+        { pose: { swing: 22.5 }, reason: 'joint closure could not reach the refinement pose' },
+      ]);
+      const diag = swept.diagnostics.find((d) => d.code === 'kinematic.collision.swept.unmeasured');
+      expect(diag?.severity).toBe('error');
+      expect(diag?.poseContext).toEqual({ swing: 22.5 });
     } finally {
       step.mockRestore();
     }
