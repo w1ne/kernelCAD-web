@@ -30,8 +30,19 @@ The wire section lies in the axial plane through the helix start, as an
 ellipse with semi-axes r (radial) and r / cos(helix angle) (axial). A screw
 motion carries it along the helix. This is the same exact sweep that
 `threadedRod` uses. `segments: n` facets that section into an inscribed
-n-gon on request. `pointsPerTurn` is still accepted but only sets the
-sampling of the recorded rail. It no longer changes the solid.
+n-gon on request.
+
+Limits:
+
+- Coils that touch or overlap (pitch at or under 2·r / cos(helix angle))
+  cannot be a screw sweep. They keep the earlier construction: a 16-facet
+  wire (or `segments`) on a spine sampled at `pointsPerTurn`.
+- The wire ends now lie in the axial plane, so each end reaches
+  r / cos(helix angle) past 0 and `length` along the axis, not r. For the
+  fixture that is 0.501 mm. A steep helix (pitch much larger than the coil
+  circumference) sticks out further.
+- `endStyle: 'closed'` springs build but fail STL export. This also happens
+  on develop with the earlier construction and is not changed here.
 
 ## Reproduce
 

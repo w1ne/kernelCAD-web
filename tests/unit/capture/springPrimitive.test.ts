@@ -88,6 +88,19 @@ describe('spring({ length, coilRadius, wireRadius, turns })', () => {
     expect(m.tailShape!.volume()).toBeCloseTo(analytic, 1);
   });
 
+  it('still builds a close-wound spring whose coils touch', async () => {
+    // Pitch 2 mm = wire diameter: the exact screw sweep refuses a section as
+    // tall as the pitch, so this keeps the sampled spine and builds as before.
+    const m = await buildModel({
+      fileName: 'spring-close-wound.kcad.ts',
+      code: 'return spring({ length: 8, coilRadius: 5, wireRadius: 1, turns: 4 });',
+    });
+    expect(m.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
+    const v = m.tailShape!.volume();
+    expect(v).toBeGreaterThan(380);
+    expect(v).toBeLessThan(400);
+  });
+
   it('builds a faceted wire inscribed in the round one when segments is set', async () => {
     const segments = 8;
     const m = await buildModel({

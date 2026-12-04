@@ -243,7 +243,7 @@ function resolveSpringSampling(opts: SpringOptions): {
       got: pointsPerTurn,
       showType: typeof pointsPerTurn !== 'number',
       requires:
-        'an integer ≥ 6 — samples per turn of the helix rail record (24 is the default); the wire itself follows an exact helix',
+        'an integer ≥ 6 — samples per turn of the helix rail (24 is the default); only touching coils are swept along the sampled rail',
       unit: 'count',
       example: 'spring({ length: 30, coilRadius: 5, wireRadius: 1, turns: 8, pointsPerTurn: 24 })',
       featureId: 'spring',
@@ -256,7 +256,7 @@ function resolveSpringSampling(opts: SpringOptions): {
       path: 'opts.segments',
       got: cylinderSegments,
       showType: typeof cylinderSegments !== 'number',
-      requires: 'an integer ≥ 6 — facets around the wire cross-section (omit it for an exact round wire)',
+      requires: 'an integer ≥ 6 — facets around the wire cross-section (omit it for an exact round wire; touching coils default to 16)',
       unit: 'count',
       example: 'spring({ length: 30, coilRadius: 5, wireRadius: 1, turns: 8, segments: 12 })',
       featureId: 'spring',
@@ -331,8 +331,13 @@ export function makeSpringMethod(
     const pitch = length / turns;
     const axialRadius = wireRadius * Math.hypot(2 * Math.PI * coilRadius, pitch) / (2 * Math.PI * coilRadius);
     const rail = self().helix({ radius: coilRadius, pitch, turns, axis, pointsPerTurn });
-    let shape = wireSection(makePath(session), wireRadius, axialRadius, cylinderSegments)
-      .sweep(rail, { spine: 'helix' });
+    // Touching or overlapping coils (axial section at least one pitch tall)
+    // cannot be a screw sweep, which refuses a section that reaches the next
+    // turn. Those keep the sampled B-spline spine and a faceted wire.
+    const closeWound = 2 * axialRadius >= pitch - 1e-3;
+    let shape = closeWound
+      ? makePath(session).circle(0, 0, wireRadius, cylinderSegments ?? 16).sweep(rail, { spine: 'smooth' })
+      : wireSection(makePath(session), wireRadius, axialRadius, cylinderSegments).sweep(rail, { spine: 'helix' });
     if (endStyle === 'closed') {
       const barHalf = coilRadius + wireRadius;
       shape = shape
