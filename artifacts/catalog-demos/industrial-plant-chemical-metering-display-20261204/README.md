@@ -23,3 +23,5 @@ The kit preview was regenerated using `npx tsx scripts/renderCatalogPreviews.ts 
 Native `kernelcad render inspect` was attempted with `PW_CDP_URL=http://127.0.0.1:9222` against the existing Chrome, bounded by a 55-second timeout. The CDP connection timed out; no native inspection bundle was produced and the user's browser was left running.
 
 The full catalog integration run was terminated with status 143 before its final summary; it did not establish a full-suite pass. The new focused regression passes separately. An initial full index rebuild was likewise terminated before writing; the generated targeted row above remains hash-checked.
+
+A separate full-suite retry reported failures in the hose-barb and DIN-rail end-stop native-preview tests. Each was reproduced independently: the renderer reported that Playwright Chromium was unavailable. The remaining geometry checks for those assets passed in the full run. The retry was stopped after confirming these unrelated failures and has no final suite summary; the full catalog suite is not claimed to pass.
