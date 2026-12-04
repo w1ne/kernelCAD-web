@@ -25,7 +25,7 @@ vi.mock('../../../src/modeling/runtime/detectInterferences', async (importOrigin
 const START_DEG = 29.251;
 const END_DEG = 60.749;
 
-function swingingBar(opts: { fixedClamp?: boolean; stopPin?: boolean } = {}) {
+function swingingBar(opts: { fixedClamp?: boolean; stopPin?: boolean; limitsDeg?: [number, number] } = {}) {
   const session = new CaptureSession();
   const kcad = createModelingApi({ session });
   const arm = kcad.assembly('swept-refine-hinge');
@@ -41,7 +41,7 @@ function swingingBar(opts: { fixedClamp?: boolean; stopPin?: boolean } = {}) {
       origin: { kind: 'vec3', value: [10, 10, 8] },
       axis: [0, 0, 1],
     });
-  arm.mate('swing', 'base.hinge', 'bar.hinge', 'revolute', { pose: 0, limitsDeg: [0, 90] });
+  arm.mate('swing', 'base.hinge', 'bar.hinge', 'revolute', { pose: 0, limitsDeg: opts.limitsDeg ?? [0, 90] });
   // An unmated clamp sunk 1 mm into the base: it never moves relative to
   // the base, and the bar never reaches it.
   if (opts.fixedClamp) arm.part('clamp', kcad.box(6, 6, 6).translate(2, 2, 3));
@@ -358,6 +358,22 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     expect(explicit.collidingPoses.every((pose) => pose.contacts.some((contact) =>
       [contact.partA, contact.partB].sort().join('/') === 'base/clamp',
     ))).toBe(true);
+  }, 60_000);
+
+  it('measures overlapping bar poses at both ends of a full turn', async () => {
+    const arm = swingingBar({ limitsDeg: [0, 450] });
+    const explicit = await checkSweptCollision(arm, { samples: [{ swing: 45 }, { swing: 405 }] });
+    expect(explicit.collidingPoses.map((entry) => entry.pose.swing)).toEqual([45, 405]);
+  }, 60_000);
+
+  // #1965: equal sampled transforms do not prove a pair is stationary.
+  it.fails('reports an overlapping moving pair when a full turn returns to the same pose', async () => {
+    const swept = await checkSweptCollision(swingingBar({ limitsDeg: [0, 450] }), {
+      joint: 'swing', range: [45, 405, 360],
+    });
+    expect(swept.ok).toBe(false);
+    expect(swept.collidingPoses.map((entry) => entry.pose.swing)).toEqual([45, 405]);
+    expect(swept.walks![0].overlaps).toHaveLength(1);
   }, 60_000);
 
   it("reports an overlap found only by another pair's refinement step", async () => {
