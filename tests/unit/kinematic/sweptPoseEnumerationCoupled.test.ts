@@ -66,4 +66,20 @@ describe('enumeratePoses range boundaries', () => {
     const { poses } = enumeratePoses(gearPair(), { samples, joint: 'missing', range: [2, 0, 1] });
     expect(poses).toEqual(samples);
   });
+
+  it('rejects a range that requests billions of coarse poses before allocating them', () => {
+    expect(() => enumeratePoses(gearPair(), { joint: 'input', range: [0, 1, 1e-10] }))
+      .toThrow(expect.objectContaining({ code: 'feature.invalid-args' }));
+  });
+
+  it('counts the endpoint in the per-joint coarse-pose limit', () => {
+    expect(enumeratePoses(gearPair(), { joint: 'input', range: [0, 1999, 1] }).poses).toHaveLength(2000);
+    expect(enumeratePoses(gearPair(), { joint: 'input', range: [0, 1998.5, 1] }).poses.at(-1)).toEqual({ input: 1998.5 });
+    expect(() => enumeratePoses(gearPair(), { joint: 'input', range: [0, 1999.5, 1] }))
+      .toThrow(expect.objectContaining({ code: 'feature.invalid-args' }));
+    expect(() => enumeratePoses(gearPair(), { joint: 'input', range: [2000, 0, -1] }))
+      .toThrow(expect.objectContaining({ code: 'feature.invalid-args' }));
+    expect(() => enumeratePoses(gearPair(), { joint: 'input', range: [-1e308, 1e308, 1e308] }))
+      .toThrow(expect.objectContaining({ code: 'feature.invalid-args' }));
+  });
 });

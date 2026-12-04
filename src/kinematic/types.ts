@@ -101,7 +101,8 @@ export interface SweptCollisionOpts {
    *  independent articulated mates with declared limits. */
   readonly joint?: string;
   /** Inclusive [start, end, step] in joint-native units (deg or mm).
-   *  Values must be finite and the nonzero step must run toward end.
+   *  Values must be finite and the nonzero step must run toward end. A range
+   *  may request at most 2000 coarse poses per joint.
    *  The final sample is end even when the last interval is shorter than the step. */
   readonly range?: readonly [number, number, number];
   /** Explicit pose enumeration that overrides joint/range. */
