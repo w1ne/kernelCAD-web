@@ -33,7 +33,8 @@ p.part('pump-diaphragm-1', cylinder(58, 60, 10).translate(182.4, -46.8, 275.2).s
 p.part('suction-line-1', cylinder(172, 16, 10).translate(182.4, -46.8, 262.3).scale(scale).color(steel));
 p.part('dose-valve-1', cylinder(50, 28, 10).translate(182.4, 117, 258).scale(scale).color(safetyPaint));
 p.part('control-box', box(210, 120, 190, true).translate(273.6, -105.3, 227.9).scale(scale).color(safetyPaint));
-p.part('control-display', box(90, 12, 54, true).translate(273.6, -132.6, 275.2).scale(scale).color(gaugeGlass));
+// Seat the display in the front face, leaving its glass visible outside the cabinet.
+p.part('control-display', box(90, 12, 54, true).translate(273.6, -169.3, 275.2).scale(scale).color(gaugeGlass));
 p.part('cross-member', box(668.8, 24, 22, true).translate(0, 0, 150.5).scale(scale).color(steel));
 
 return p.model();

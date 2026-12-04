@@ -17,6 +17,11 @@ front-facing indicator lenses on its left door. The existing display-and-indicat
 glass control changes their color. The [indicator review](../../../artifacts/catalog-demos/industrial-plant-control-cabinet-indicators-20261204/README.md)
 shows the local before/after export and scale checks.
 
+The [chemical metering skid](chemical-metering-skid.kcad.ts) has a visible
+control-box display driven by its `gaugeGlass` color. The [display review](../../../artifacts/catalog-demos/industrial-plant-chemical-metering-display-20261204/README.md)
+shows the local before/after export and scale checks. This simplified scene prop
+does not validate dosing equipment or its fluid connections.
+
 The [process blower](process-blower.kcad.ts) has an open inlet and discharge
 leading into an illustrative hollow casing. Its [review bundle](../../../artifacts/catalog-demos/industrial-plant-process-blower-openings-20261204/README.md)
 contains the before/after previews and geometry checks. It is a scene prop,
