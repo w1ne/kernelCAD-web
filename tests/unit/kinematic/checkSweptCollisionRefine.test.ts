@@ -12,6 +12,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { CaptureSession } from '../../../src/modeling/capture/captureSession';
 import { createModelingApi } from '../../../src/modeling/api';
 import { detectInterferencesForPoses } from '../../../src/modeling/mates/poseEnvelope';
+import { solveMates } from '../../../src/modeling/mates/solver';
 import { LoopContinuation } from '../../../src/kinematic/loopContinuation';
 import { DIAGNOSTIC_REGISTRY } from '../../../src/shared/diagnostics/registry';
 import * as interference from '../../../src/modeling/runtime/detectInterferences';
@@ -25,7 +26,7 @@ vi.mock('../../../src/modeling/runtime/detectInterferences', async (importOrigin
 const START_DEG = 29.251;
 const END_DEG = 60.749;
 
-function swingingBar(opts: { fixedClamp?: boolean; stopPin?: boolean; limitsDeg?: [number, number]; coupled?: boolean; couplingRatio?: number; driveLimit?: number } = {}) {
+function swingingBar(opts: { fixedClamp?: boolean; fixedFollower?: boolean; stopPin?: boolean; limitsDeg?: [number, number]; coupled?: boolean; couplingRatio?: number; driveLimit?: number } = {}) {
   const session = new CaptureSession();
   const kcad = createModelingApi({ session });
   const arm = kcad.assembly('swept-refine-hinge');
@@ -35,13 +36,19 @@ function swingingBar(opts: { fixedClamp?: boolean; stopPin?: boolean; limitsDeg?
       origin: { kind: 'vec3', value: [10, 10, 8] },
       axis: [0, 0, 1],
     });
-  arm.part('bar', kcad.box(40, 6, 6).translate(10, 7, 8))
+  const bar = arm.part('bar', kcad.box(40, 6, 6).translate(10, 7, 8))
     .connector('hinge', {
       type: 'axis',
       origin: { kind: 'vec3', value: [10, 10, 8] },
       axis: [0, 0, 1],
     });
   arm.mate('swing', 'base.hinge', 'bar.hinge', 'revolute', { pose: opts.coupled ? 45 : 0, limitsDeg: opts.limitsDeg ?? [0, 90] });
+  if (opts.fixedFollower) {
+    const frame = { type: 'frame' as const, origin: { kind: 'vec3' as const, value: [30, 10, 8] as [number, number, number] } };
+    bar.connector('attachment', frame);
+    arm.part('follower', kcad.box(2, 2, 2).translate(30, 9, 9)).connector('attachment', frame);
+    arm.mate('attach', 'bar.attachment', 'follower.attachment', 'fastened');
+  }
   if (opts.coupled) {
     const axis = { type: 'axis' as const, origin: { kind: 'vec3' as const, value: [-50, 0, 0] as [number, number, number] }, axis: [0, 0, 1] as [number, number, number] };
     arm.part('driver', kcad.box(2, 2, 2).translate(-50, 0, 0)).connector('axis', axis);
@@ -377,6 +384,28 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     expect(explicit.collidingPoses.every((pose) => pose.contacts.some((contact) =>
       [contact.partA, contact.partB].sort().join('/') === 'base/clamp',
     ))).toBe(true);
+  }, 60_000);
+
+  it('leaves a fastened overlap to the static check even when both parts move in world space', async () => {
+    const arm = swingingBar({ fixedFollower: true });
+    const start = await solveMates(arm, { swing: 0 });
+    const end = await solveMates(arm, { swing: 15 });
+    const startMatrix = new Float64Array(16);
+    const endMatrix = new Float64Array(16);
+    start.poses.get('follower')!.writeTo(startMatrix);
+    end.poses.get('follower')!.writeTo(endMatrix);
+    expect([...endMatrix]).not.toEqual([...startMatrix]);
+
+    const explicit = await checkSweptCollision(arm, { samples: [{ swing: 0 }, { swing: 15 }] });
+    expect(explicit.collidingPoses).toHaveLength(2);
+    expect(explicit.collidingPoses.every(({ contacts }) => contacts.some(({ partA, partB }) =>
+      [partA, partB].sort().join('/') === 'bar/follower',
+    ))).toBe(true);
+
+    const swept = await checkSweptCollision(arm, { joint: 'swing', range: [0, 15, 15] });
+    expect(swept.ok).toBe(true);
+    expect(swept.collidingPoses).toEqual([]);
+    expect(swept.walks![0].fixedPairs).toBe(1);
   }, 60_000);
 
   it('measures overlapping bar poses at both ends of a full turn', async () => {
