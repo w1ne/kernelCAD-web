@@ -410,6 +410,30 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     expect(swept.walks![0].overlaps.some((pair) => [pair.partA, pair.partB].sort().join('/') === 'bar/base')).toBe(true);
   }, 60_000);
 
+  it('measures both the moving and fixed overlaps in the full-turn fixture', async () => {
+    const arm = swingingBar({ limitsDeg: [0, 450], fixedClamp: true });
+    const explicit = await checkSweptCollision(arm, { samples: [{ swing: 45 }, { swing: 405 }] });
+    expect(explicit.collidingPoses.map(({ contacts }) => contacts.map(({ partA, partB }) =>
+      [partA, partB].sort().join('/')).sort())).toEqual([
+      ['bar/base', 'base/clamp'],
+      ['bar/base', 'base/clamp'],
+    ]);
+  }, 60_000);
+
+  it.fails('retains the aliased moving overlap while excluding the fixed overlap', async () => {
+    const arm = swingingBar({ limitsDeg: [0, 450], fixedClamp: true });
+    const swept = await checkSweptCollision(arm, { joint: 'swing', range: [45, 405, 360] });
+    expect(swept.collidingPoses.map(({ pose, contacts }) => ({
+      angle: pose.swing,
+      pairs: contacts.map(({ partA, partB }) => [partA, partB].sort().join('/')).sort(),
+    }))).toEqual([
+      { angle: 45, pairs: ['bar/base'] },
+      { angle: 405, pairs: ['bar/base'] },
+    ]);
+    expect(swept.walks![0].fixedPairs).toBe(1);
+    expect(swept.ok).toBe(false);
+  }, 60_000);
+
   it("reports an overlap found only by another pair's refinement step", async () => {
     const swept = await checkSweptCollision(swingingBar({ stopPin: true }), { joint: 'swing', range: [0, 90, 15] });
     const walk = swept.walks![0];

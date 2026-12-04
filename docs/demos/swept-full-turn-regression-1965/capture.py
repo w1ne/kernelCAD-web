@@ -14,15 +14,17 @@ with tempfile.NamedTemporaryFile(mode='w', suffix='.test.ts', prefix='swept-repr
     fixture.write(original.read_text()
                   .replace("it.fails('reports an overlapping moving pair", "it('reports an overlapping moving pair")
                   .replace("it.fails('reports the measured overlap when the full turn", "it('reports the measured overlap when the full turn")
-                  .replace("it.fails('reports a coupled moving pair", "it('reports a coupled moving pair"))
+                  .replace("it.fails('reports a coupled moving pair", "it('reports a coupled moving pair")
+                  .replace("it.fails('retains the aliased moving overlap", "it('retains the aliased moving overlap"))
     replay = Path(fixture.name)
 try:
     command = ['npx', 'vitest', 'run', str(replay.relative_to(root)), '-t',
-               'measures overlapping bar poses at both ends|reports an overlapping moving pair|reports the measured overlap when the full turn|measures a coupled bar overlap|reports a coupled moving pair',
+               'measures overlapping bar poses at both ends|reports an overlapping moving pair|reports the measured overlap when the full turn|measures a coupled bar overlap|reports a coupled moving pair|measures both the moving and fixed overlaps|retains the aliased moving overlap',
                '--reporter=verbose', '--no-color']
     result = subprocess.run(command, cwd=root, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    if result.returncode != 1 or result.stdout.count('AssertionError: expected true to be false') != 3 or '2 passed' not in result.stdout:
-        raise SystemExit('Reproduction did not show both controls and three false-clear failures.\n' + result.stdout)
+    if (result.returncode != 1 or result.stdout.count('AssertionError: expected true to be false') != 3
+            or 'AssertionError: expected [] to deeply equal' not in result.stdout or '3 passed' not in result.stdout):
+        raise SystemExit('Reproduction did not show three controls and four false-clear failures.\n' + result.stdout)
     (bundle / 'verification.txt').write_text('$ ' + ' '.join(command) + '\n' + result.stdout.rstrip() + '\n')
 finally:
     replay.unlink(missing_ok=True)
@@ -43,14 +45,14 @@ with tempfile.TemporaryDirectory() as tmp:
     frame(tmp / '1.png', 'Local reproduction: sampled full rotation', [
         'A hinged bar overlaps its base at 45° and 405°.',
         'Explicit pose controls pass for direct and coupled motion.',
-        'Range checks cover both directions and a coupled drive.',
-        'The coupled bar makes two turns; midpoint also aliases.',
+        'Checks cover reverse motion and a coupled two-turn drive.',
+        'A fixed clamp also overlaps: keep it in the static check.',
     ])
     assertion = next(line for line in result.stdout.splitlines() if line.startswith('AssertionError:'))
-    summary = next(line.strip() for line in result.stdout.splitlines() if '3 failed | 2 passed' in line)
+    summary = next(line.strip() for line in result.stdout.splitlines() if '4 failed | 3 passed' in line)
     frame(tmp / '2.png', 'Captured Vitest output', [
         assertion,
-        'All three range checks fail this assertion.',
+        'Three range checks fail this assertion; a fourth loses contacts.',
         summary,
         'Issue #1965 tracks this unresolved regression.',
     ])
