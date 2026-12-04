@@ -171,7 +171,7 @@ fresh catalog index and inspected MP4. The branch is not deployed.
 | `axial-flow-fan` | Axial flow fan | Axial flow fan with a faceted shroud, central hub, support frame and adjustable service mount. | scale · steel · safety paint |
 | `baghouse-dust-collector` | Baghouse dust collector | Enclosed filter media inside a supported plenum, tapered dust hopper with outlet, service walkway and induced-draft fan. | scale · steel · safety paint |
 | `cartridge-filter-housing` | Cartridge filter housing | Vertical cartridge-filter vessel with a quick-access lid, inlet and outlet pipes and a drain. | scale · steel · safety paint |
-| `cyclone-separator` | Cyclone separator | Cyclone separator with a tangential inlet, tall outlet stack and a segmented dust hopper. | scale · steel · safety paint |
+| `cyclone-separator` | Cyclone separator | Open rectangular tangential inlet, a central outlet tube that extends into the chamber, and an open tapered dust discharge. [Preview audit and demo](../../../artifacts/catalog-demos/industrial-plant-cyclone-separator-20261203/README.md) | scale · steel · safety paint |
 | `industrial-transformer` | Industrial distribution transformer | Oil-filled transformer with two fin banks, ribbed porcelain bushings, copper terminals, lifting lugs and wheel skids. | scale · radiator fin count · tank paint · steel · porcelain · copper |
 | `electrical-control-cabinet` | Electrical control cabinet | Floor-standing control cabinet with twin doors, vent slots, indicator lamps and a plinth. | scale · steel · safety paint · gauge glass |
 | `motor-control-center` | Motor control center | Motor-control-center lineup with three matching steel cabinet sections, operator panels and a shared cable base. | scale · steel · safety paint |
