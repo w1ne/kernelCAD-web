@@ -384,6 +384,20 @@ describe('refineWalk (#1680)', () => {
     expect(report.clearNote).toContain('Use explicit pose samples to inspect their measured contacts');
   });
 
+  it('does not warn about discarded fixed-pair collisions when the measured pair moves', async () => {
+    const state = (v: number): PairState => ({
+      ...stateAt(v, 0, 10),
+      poseKeys: new Map([[KEY, `pin@${v}`]]),
+    });
+    const { measure } = measureFor(state);
+    const report = await refineWalk('slide', 10, walk([0, 10], state), measure);
+
+    expect(report.fixedPairs).toBe(0);
+    expect(report.overlaps).toHaveLength(1);
+    expect(report.clearNote).not.toContain('a successful sweep can omit measured moving collisions');
+    expect(report.clearNote).toContain('An overlap shorter than one step');
+  });
+
   it('does not call a pair fixed from one measured sample', async () => {
     const state = (v: number): PairState => ({ ...stateAt(v, 0, 5), poseKeys: new Map([[KEY, 'same']]) });
     const { measure } = measureFor(state);
