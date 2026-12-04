@@ -23,7 +23,9 @@ result if the source used another unit.
 The supported PLY 1.0 subset contains `vertex` and `face` elements in that
 order. Vertices need scalar `x`, `y` and `z` properties. Faces need a
 `vertex_indices` or `vertex_index` list. Additional scalar vertex or face
-properties such as colour, normal and material values are ignored. Planar
+properties such as colour, normal and material values are ignored. A face
+`texcoord` list with two values per vertex is accepted and discarded; texture
+coordinates and images are not retained on the resulting solid. Planar
 simple polygons are ear-clipped in their own plane, including non-convex caps.
 Binary input can use either little-endian or big-endian byte order. Non-planar
 or self-intersecting polygons, unsupported elements, and open, non-manifold or
@@ -45,5 +47,7 @@ available. See the [demo bundle](../demos/fromply-l-bracket/README.md) for the
 replay source, measured geometry, and inspected MP4. The capture demonstrates
 local API replay and OCCT B-rep recompute; it does not show solver simulation,
 deployed behavior, or hardware acceptance. For a big-endian example, see the
-[binary PLY replay](../demos/fromply-big-endian/README.md). The separate
+[binary PLY replay](../demos/fromply-big-endian/README.md). A
+[face texture-coordinate replay](../demos/fromply-face-texcoord/README.md)
+shows geometry import with the texture data discarded. The separate
 point-cloud scan reader still accepts only ASCII and little-endian PLY.
