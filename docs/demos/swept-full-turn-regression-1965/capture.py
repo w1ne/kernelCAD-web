@@ -2,6 +2,7 @@
 """Capture the real positive control and known failing local regression."""
 import json
 from pathlib import Path
+import shlex
 import subprocess
 import tempfile
 from PIL import Image, ImageDraw, ImageFont
@@ -26,7 +27,11 @@ try:
     if (result.returncode != 1 or result.stdout.count('AssertionError: expected true to be false') != 4
             or 'AssertionError: expected [] to deeply equal' not in result.stdout or '4 passed' not in result.stdout):
         raise SystemExit('Reproduction did not show four controls and five false-clear failures.\n' + result.stdout)
-    (bundle / 'verification.txt').write_text('$ ' + ' '.join(command) + '\n' + result.stdout.rstrip() + '\n')
+    (bundle / 'verification.txt').write_text(
+        '$ python3 docs/demos/swept-full-turn-regression-1965/capture.py\n'
+        '# The following Vitest command uses a temporary fixture removed after the run.\n'
+        '$ ' + shlex.join(command) + '\n' + result.stdout.rstrip() + '\n'
+    )
 finally:
     replay.unlink(missing_ok=True)
 
