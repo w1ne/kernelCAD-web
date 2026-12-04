@@ -296,20 +296,21 @@ export function threeMfBedDiagnostics(
 }
 
 /**
- * Translate the low-poly GLB gates (`export.glb.triangle-budget`,
- * `export.glb.lowpoly-angle`) into structured diagnostics. Returns
- * `undefined` for any other error so callers can rethrow.
+ * Translate the code-prefixed GLB gates (`export.glb.triangle-budget`,
+ * `export.glb.lowpoly-angle`, `export.glb.rig-invalid-limits`) into
+ * structured diagnostics. Returns `undefined` for any other error so callers
+ * can rethrow.
  */
-export function glbLowPolyDiagnostic(
+export function glbGateDiagnostic(
   e: unknown,
   diagnostics: CompilerDiagnostic[],
   featureCount: number,
   targetId: string | undefined,
 ): ExportResult | undefined {
   const msg = e instanceof Error ? e.message : String(e);
-  const match = /^(export\.glb\.(?:triangle-budget|lowpoly-angle)): (.*)$/s.exec(msg);
+  const match = /^(export\.glb\.(?:triangle-budget|lowpoly-angle|rig-invalid-limits)): (.*)$/s.exec(msg);
   if (match === null) return undefined;
-  const code = match[1] as 'export.glb.triangle-budget' | 'export.glb.lowpoly-angle';
+  const code = match[1] as 'export.glb.triangle-budget' | 'export.glb.lowpoly-angle' | 'export.glb.rig-invalid-limits';
   return {
     bytes: new Uint8Array(),
     featureCount,
@@ -319,9 +320,7 @@ export function glbLowPolyDiagnostic(
       featureId: targetId,
       severity: 'error',
       message: match[2]!,
-      hint: code === 'export.glb.triangle-budget'
-        ? 'Raise options.lowpoly.angularDeg (fewer facets on curved faces), reduce segment/part counts in the model, or raise options.lowpoly.maxTriangles.'
-        : 'Pass options.lowpoly.angularDeg between 5 and 60 degrees (default 30, about 12 segments per circle).',
+      hint: HINT_TEMPLATES[code].template,
       nextAction: NEXT_ACTIONS[code],
     }],
   };

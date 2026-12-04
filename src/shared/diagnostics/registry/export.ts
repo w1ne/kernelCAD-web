@@ -154,6 +154,14 @@ export const EXPORT_CODES = {
     group: 'export',
     description: 'A style: lowpoly GLB export was given an out-of-range facet angle.',
   },
+  'export.glb.rig-invalid-limits': {
+    hintTemplate:
+      'Give every moving mate in the GLB rig two finite numeric limits (limitsDeg or limitsMm) and a finite pose, or omit the limits so the mate exports with the default range.',
+    nextAction: { kind: 'inspect-message' },
+    defaultSeverity: 'error',
+    group: 'export',
+    description: 'A GLB rig mate has unresolved or non-finite limits or rest pose; no file was written.',
+  },
   'export.glb.rig-warning': {
     hintTemplate:
       'Inspect asset.extras.kernelcad.rigWarnings. Loop-closing mates remain outside the strict glTF node tree; unsupported ball, planar, and pin-slot mates are held fixed.',

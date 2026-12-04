@@ -53,13 +53,13 @@ describe('buildRigTree', () => {
     const assembly = rigAssembly({
       mates: [{ name: 'lid', type: 'revolute', a: 'base.hinge', b: 'lid.hinge', limitsDeg: [bad as number, 110] }],
     });
-    expect(() => buildRigTree(assembly)).toThrow("GLB rig mate 'lid' has invalid limitsDeg");
+    expect(() => buildRigTree(assembly)).toThrow("export.glb.rig-invalid-limits: GLB rig mate 'lid' has invalid limitsDeg");
   });
 
   it('rejects a non-finite rest pose before producing a null range', () => {
     expect(() => buildRigTree(rigAssembly({
       mates: [{ name: 'lid', type: 'revolute', a: 'base.hinge', b: 'lid.hinge', limitsDeg: [0, 110], pose: NaN }],
-    }))).toThrow("GLB rig mate 'lid' has a non-finite rest pose");
+    }))).toThrow("export.glb.rig-invalid-limits: GLB rig mate 'lid' has a non-finite rest pose");
   });
 
   it.each(['revolute', 'prismatic'] as const)('rejects %s limits that overflow relative to a finite rest pose', (type) => {

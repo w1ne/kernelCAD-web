@@ -292,17 +292,17 @@ function validatedRigRange(mate: RigMate): readonly [number, number] {
   for (const field of ['limitsDeg', 'limitsMm'] as const) {
     const limits = mate[field];
     if (limits !== undefined && (!Array.isArray(limits) || limits.length !== 2 || !Number.isFinite(limits[0]) || !Number.isFinite(limits[1]))) {
-      throw new Error(`GLB rig mate '${mate.name}' has invalid ${field}; resolve both finite numeric limits before export.`);
+      throw new Error(`export.glb.rig-invalid-limits: GLB rig mate '${mate.name}' has invalid ${field}; resolve both finite numeric limits before export.`);
     }
   }
   if (mate.pose !== undefined && !Number.isFinite(mate.pose)) {
-    throw new Error(`GLB rig mate '${mate.name}' has a non-finite rest pose.`);
+    throw new Error(`export.glb.rig-invalid-limits: GLB rig mate '${mate.name}' has a non-finite rest pose.`);
   }
   const range = mate.type === 'prismatic'
     ? relativeRange(mate.limitsMm, mate.pose, [-1000, 1000])
     : relativeRange(mate.limitsDeg, mate.pose, [-180, 180]);
   if (!range.every(Number.isFinite)) {
-    throw new Error(`GLB rig mate '${mate.name}' has a non-finite range relative to its rest pose.`);
+    throw new Error(`export.glb.rig-invalid-limits: GLB rig mate '${mate.name}' has a non-finite range relative to its rest pose.`);
   }
   return range;
 }
