@@ -14,7 +14,7 @@ import { getOC } from 'replicad';
 import { initOcct, type OcctBackend } from '../../../src/kernel/backends/occt/occtBackend';
 import { isValidShape } from '../../../src/kernel/backends/occt/booleanRecovery';
 import { shellWithHistory } from '../../../src/kernel/backends/occt/historyAwareEdgeFeatures';
-import { plausibleWallVolume } from '../../../src/kernel/backends/occt/shellOffsetFallback';
+import { plausibleWallVolume, wallVolumeFits } from '../../../src/kernel/backends/occt/shellOffsetFallback';
 import { buildModel, type BuiltModel } from '../../../src/modeling/buildModel';
 
 async function modelOf(code: string): Promise<BuiltModel> {
@@ -134,6 +134,19 @@ describe('shell direction outward', () => {
     expect(plausibleWallVolume(outer - body / 2, outer, body)).toBe(false);
     expect(plausibleWallVolume(0, outer, body)).toBe(false);
     expect(plausibleWallVolume(100, body, outer)).toBe(false);
+  });
+
+  it('confirms a rejected wall volume with adaptive integration', () => {
+    // Fixed-order integration can read a B-spline body several percent off.
+    // Model that with a solid volume quoted 10 % low: the cheap check then
+    // rejects a correct 875 mm³ wall (10 x 10 x 10 less 5 x 5 x 5), and the
+    // adaptive recheck accepts it. A wall over the bound stays rejected.
+    const oc = getOC() as any;
+    const make = (x: number, y: number, z: number) => new oc.BRepPrimAPI_MakeBox_2(x, y, z).Shape();
+    const solid = make(10, 10, 10);
+    const cavity = make(5, 5, 5);
+    expect(wallVolumeFits(oc, make(35, 25, 1), { shape: solid, volume: 900 }, { shape: cavity, volume: 125 })).toBe(true);
+    expect(wallVolumeFits(oc, make(30, 30, 1), { shape: solid, volume: 900 }, { shape: cavity, volume: 125 })).toBe(false);
   });
 });
 
