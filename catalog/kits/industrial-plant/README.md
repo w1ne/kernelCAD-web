@@ -4,6 +4,11 @@ Sixty original low-poly factory scene assets for process equipment, power and co
 
 The [industrial plant wave demo bundle](../../../artifacts/catalog-demos/industrial-plant-wave-20261102/README.md) retains the original kit capture and verification. The [2026-11-05 quality promotion bundle](../../../artifacts/catalog-demos/industrial-plant-quality-promotion-20261105/README.md) records the in-place material, preset, geometry, preview, and local validation work. Both bundles distinguish local source and preview checks from deployment and physical equipment acceptance.
 
+The [rooftop air handler](rooftop-air-handler.kcad.ts) has three decorative
+upward-facing fan faces with visible blades. The casing is solid underneath;
+the asset does not model airflow. Its [review bundle](../../../artifacts/catalog-demos/industrial-plant-rooftop-fan-20261204/README.md)
+records the preview audit, local before/after renders, and geometry checks.
+
 The [2026-11-17 bridge crane material review](../../../artifacts/catalog-demos/industrial-plant-bridge-crane-hoist-motor-material-review-20261117/README.md) records the hoist-motor control correction, its before/after preview and regression evidence.
 
 Open the [weigh hopper](weigh-hopper.kcad.ts) in Studio with
