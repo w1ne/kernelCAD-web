@@ -373,6 +373,20 @@ function outwardSolid(raw: unknown): unknown {
   }
 }
 
+/** The join-offset solid when it passes validation, else null. A rejected
+ *  join offset must not hide the simple offset on the same side. */
+function acceptedCreasedThicken(shellTopo: unknown, t: number, area: number): unknown | null {
+  const raw = thickenCreasedShell(shellTopo, t);
+  if (raw === null) return null;
+  let problem: string | null = 'unchecked';
+  try {
+    problem = thickenedResultProblem(raw, area, t);
+  } finally {
+    if (problem !== null) (raw as { delete?: () => void }).delete?.();
+  }
+  return problem === null ? raw : null;
+}
+
 /** Build a validated thickened solid from an open shell (polyhedral shells
  *  via {@link thickenPolyhedralShell}, other multi-face shells via
  *  {@link thickenCreasedShell}), trying both
@@ -385,15 +399,7 @@ function thickenShellRaw(shellTopo: unknown, t: number): OcctBackend {
     const candidate = reversed ?? shellTopo;
     let raw: unknown = null;
     try {
-      raw = thickenPolyhedralShell(candidate, t);
-      if (raw === null) {
-        raw = thickenCreasedShell(candidate, t);
-        // A rejected join offset must not hide the simple offset on this side.
-        if (raw !== null && thickenedResultProblem(raw, area, t) !== null) {
-          (raw as { delete?: () => void }).delete?.();
-          raw = null;
-        }
-      }
+      raw = thickenPolyhedralShell(candidate, t) ?? acceptedCreasedThicken(candidate, t, area);
       raw ??= buildThickSolidRaw(candidate, t);
       const problem = thickenedResultProblem(raw, area, t);
       if (problem === null) {

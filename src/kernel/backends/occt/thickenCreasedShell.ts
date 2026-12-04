@@ -110,18 +110,23 @@ export function thickenCreasedShell(shell: unknown, t: number): unknown | null {
   const offset = new oc.BRepOffsetAPI_MakeOffsetShape();
   const progress = new oc.Message_ProgressRange_1();
   const sewing = new oc.BRepBuilderAPI_Sewing(TOLERANCE, true, true, true, false);
+  // Edge and vertex copies made inside the untracked sub-shape walk.
+  const owned: OC[] = [];
   try {
     offset.PerformByJoin(shell, t, TOLERANCE, oc.BRepOffset_Mode.BRepOffset_Skin, false, false, oc.GeomAbs_JoinType.GeomAbs_Arc, false, progress);
     if (!offset.IsDone()) return null;
     sewing.Add(shell);
     sewing.Add(offset.Shape());
     const boundary = freeEdges(oc, shell);
+    owned.push(...boundary);
+    const corners = edgeVertices(oc, boundary);
+    owned.push(...corners);
     for (const edge of boundary) {
       const image = generatedFrom(oc, offset, edge);
       if (image === null || image.ShapeType() !== oc.TopAbs_ShapeEnum.TopAbs_EDGE) return null;
       sewing.Add(ruled(oc, [edge, image]));
     }
-    for (const vertex of edgeVertices(oc, boundary)) {
+    for (const vertex of corners) {
       const image = generatedFrom(oc, offset, vertex);
       if (image !== null && image.ShapeType() === oc.TopAbs_ShapeEnum.TopAbs_EDGE) sewing.Add(ruled(oc, [vertex, image]));
     }
@@ -142,5 +147,6 @@ export function thickenCreasedShell(shell: unknown, t: number): unknown | null {
     offset.delete();
     progress.delete();
     sewing.delete();
+    for (const handle of owned) handle.delete();
   }
 }
