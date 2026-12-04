@@ -142341,7 +142341,7 @@
       "id": "centrifugal-chiller",
       "kit": "industrial-plant",
       "title": "Centrifugal chiller",
-      "description": "Water-cooled chiller package with two dished shell-and-tube vessels, a centrifugal compressor and drive motor, connecting pipework, a controls cabinet and a supported skid. The compact/large shell choice changes vessel and frame geometry. Material controls separate shell steel, frame steel, compressor paint and pipework; plant, weathered, highVisibility and stainless presets.",
+      "description": "Water-cooled chiller package with two dished shell-and-tube vessels, a centrifugal compressor and drive motor, connecting pipework, a controls cabinet and a supported skid. The compact/large shell choice changes vessel and frame geometry. Material controls separate shell steel, frame steel, compressor paint and pipework, with dark rubber isolation pads; plant, weathered, highVisibility and stainless presets.",
       "category": "prop",
       "origin": "base",
       "tags": [
@@ -142362,7 +142362,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/centrifugal-chiller.kcad.ts",
       "preview": "/assets/industrial-plant-centrifugal-chiller.png",
-      "sourceSha256": "1e82843bd7b3654da2aa09cd0e919c0a4715778d9331a1c138e584dde8f5dd50",
+      "sourceSha256": "e3a1a25556794817d8854c34571066a91b38f48cd7574804a3b1c20d60849fe6",
       "triangleBudget": 4500,
       "params": [
         {
@@ -142483,19 +142483,14 @@
           "param": "frameSteel"
         },
         {
-          "name": "compressorPaint",
-          "color": "#3f6b53",
+          "name": "isolation-pad-m383p8-m205",
+          "color": "#2b3030",
           "parts": [
             "isolation-pad-m383p8-m205",
             "isolation-pad-m383p8-205",
             "isolation-pad-383p8-m205",
-            "isolation-pad-383p8-205",
-            "compressor-volute",
-            "drive-motor-frame",
-            "motor-terminal-box",
-            "controls-cabinet"
-          ],
-          "param": "compressorPaint"
+            "isolation-pad-383p8-205"
+          ]
         },
         {
           "name": "shellSteel",
@@ -142540,6 +142535,17 @@
             "cabinet-handle"
           ],
           "param": "pipework"
+        },
+        {
+          "name": "compressorPaint",
+          "color": "#3f6b53",
+          "parts": [
+            "compressor-volute",
+            "drive-motor-frame",
+            "motor-terminal-box",
+            "controls-cabinet"
+          ],
+          "param": "compressorPaint"
         },
         {
           "name": "display-screen",
