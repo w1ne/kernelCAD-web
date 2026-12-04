@@ -397,7 +397,7 @@ describe('refineWalk (#1680)', () => {
     expect(report.clearNote).toContain('Pairs neither listed in overlaps nor assigned to the static interference check');
     expect(report.clearNote).toContain('Equal sampled poses do not prove a pair is stationary');
     expect(report.clearNote).toContain('a successful sweep can omit measured moving collisions');
-    expect(report.clearNote).toContain('Use explicit pose samples to inspect their measured contacts');
+    expect(report.clearNote).toContain('Inspect individual positions using single-position ranges or in-process explicit samples');
   });
 
   it('does not warn about discarded fixed-pair collisions when the measured pair moves', async () => {
