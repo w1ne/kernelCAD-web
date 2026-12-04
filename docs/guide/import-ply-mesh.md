@@ -36,6 +36,12 @@ being silently changed. `{ tolerance }` sets the vertex-weld distance (default
 1e-6 mm) and `{ maxTriangles }` caps the triangle count after triangulation
 (default 200000).
 
+`{ allowOpen: true }` accepts an open surface mesh, such as a scan patch, as an
+open shell with `isSolid: false`. Area, bounds and display tessellation work;
+volume and booleans are undefined. Closed meshes must still be manifold and wound outward.
+The [open-mesh replay](../demos/fromply-open-scan/README.md) imports an
+uncapped Blender tube this way.
+
 The retained [L-bracket fixture](../../examples/interoperability/ply-l-bracket/README.md)
 has 8 polygon faces, including two non-convex caps. Local API replay and OCCT
 recompute measured 20 triangles, one valid solid, 3000 mm³ volume, 1900 mm²

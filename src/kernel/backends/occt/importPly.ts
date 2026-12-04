@@ -6,7 +6,7 @@
 // Blender loose edges, are read and discarded. PLY has no unit declaration;
 // coordinates are mm.
 
-import { importPolygonMesh, PolygonMeshImportError, PolygonTriangulationError, triangulatePolygon, type PolygonTriangleMesh, type Vec3 } from './importPolygonMesh';
+import { importPolygonMesh, importPolygonMeshAllowOpen, PolygonMeshImportError, PolygonTriangulationError, triangulatePolygon, type PolygonTriangleMesh, type Vec3 } from './importPolygonMesh';
 
 export type PlyImportFailure = 'parse' | 'too-many-triangles' | 'not-solid';
 
@@ -24,11 +24,14 @@ export interface ImportPlyOptions {
   tolerance?: number;
   /** Maximum triangles after polygon triangulation (default 200000). */
   maxTriangles?: number;
+  /** Sew a mesh with boundary edges into an open shell instead of refusing it. */
+  allowOpen?: boolean;
 }
 
 export interface ImportPlyResult {
   backend: import('./occtBackend').OcctBackend;
-  isSolid: true;
+  /** False only for an `allowOpen` import of a mesh with boundary edges. */
+  isSolid: boolean;
   triangleCount: number;
   faceCount: number;
 }
@@ -452,7 +455,7 @@ export function importPlyBytes(bytes: Uint8Array, options: ImportPlyOptions = {}
   const tolerance = options.tolerance ?? 1e-6;
   const mesh = parsePlyMesh(bytes, options.maxTriangles ?? 200_000, tolerance);
   try {
-    return importPolygonMesh(mesh, tolerance, 'PLY');
+    return options.allowOpen ? importPolygonMeshAllowOpen(mesh, tolerance, 'PLY') : importPolygonMesh(mesh, tolerance, 'PLY');
   } catch (error) {
     if (error instanceof PolygonMeshImportError) throw new PlyImportError('not-solid', error.message);
     throw error;

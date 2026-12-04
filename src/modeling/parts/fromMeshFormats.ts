@@ -322,6 +322,8 @@ export async function fromIGES(
  * Point, line and free-form curve or surface statements are refused so
  * geometry is never silently dropped. Open, non-manifold and inward-facing
  * meshes are refused. Separate shells and sealed voids follow the 3MF rules.
+ * With `{ allowOpen: true }`, a mesh with boundary edges (a scan patch or an
+ * uncapped surface) is sewn into an open shell with `isSolid: false`.
  */
 export async function fromOBJ(
   ctx: FromFileContext,
@@ -342,7 +344,7 @@ export async function fromOBJ(
     const hint = {
       'too-many-triangles': 'kernel-failed.lib.fromOBJ.too-many-triangles — decimate the mesh or pass { maxTriangles } to permit a slower import.',
       parse: 'kernel-failed.lib.fromOBJ.parse — provide a text OBJ whose faces are planar simple polygons; triangulate non-planar faces and remove point, line and free-form statements in the source tool.',
-      'not-solid': 'kernel-failed.lib.fromOBJ.not-solid — export a closed, consistently oriented mesh with outward-facing normals; raise { tolerance } if shared vertices are not bit-identical.',
+      'not-solid': 'kernel-failed.lib.fromOBJ.not-solid — export a closed, consistently oriented mesh with outward-facing normals; raise { tolerance } if shared vertices are not bit-identical, or pass { allowOpen: true } to accept an open surface mesh as a shell.',
       kernel: 'kernel-failed.lib.fromOBJ.kernel — BRep construction failed inside the geometry kernel; reduce the triangle count in the source tool.',
     }[reason];
     throw new KernelError('feature.kernel-failed', `lib.fromOBJ: could not import ${absPath}: ${detail}`, undefined, hint);
@@ -373,9 +375,11 @@ export async function fromOBJ(
  * `vertex_index` list.
  * Additional scalar vertex/face properties such as normals and colours are
  * ignored. Planar simple polygons are ear-clipped; non-planar or
- * self-intersecting faces, open or non-manifold meshes, inward-facing shells,
- * other element types are refused. Separate solids and
- * sealed cavities follow the same validated rules as OBJ imports.
+ * self-intersecting faces, open or non-manifold meshes and inward-facing
+ * shells are refused; other elements, such as Blender loose edges, are read
+ * and discarded. Separate solids and sealed cavities follow the same validated
+ * rules as OBJ imports, and `{ allowOpen: true }` sews an open mesh into a
+ * shell in the same way.
  */
 export async function fromPLY(
   ctx: FromFileContext,
@@ -396,7 +400,7 @@ export async function fromPLY(
     const hint = {
       'too-many-triangles': 'kernel-failed.lib.fromPLY.too-many-triangles — decimate the mesh or pass { maxTriangles } to permit a slower import.',
       parse: 'kernel-failed.lib.fromPLY.parse — provide ASCII or binary PLY 1.0 with vertex x/y/z and face vertex_indices; triangulate non-planar faces and remove unsupported elements in the source tool.',
-      'not-solid': 'kernel-failed.lib.fromPLY.not-solid — export a closed, consistently oriented mesh with outward-facing normals; raise { tolerance } if shared vertices are not bit-identical.',
+      'not-solid': 'kernel-failed.lib.fromPLY.not-solid — export a closed, consistently oriented mesh with outward-facing normals; raise { tolerance } if shared vertices are not bit-identical, or pass { allowOpen: true } to accept an open surface mesh as a shell.',
       kernel: 'kernel-failed.lib.fromPLY.kernel — BRep construction failed inside the geometry kernel; reduce the triangle count in the source tool.',
     }[reason];
     throw new KernelError('feature.kernel-failed', `lib.fromPLY: could not import ${absPath}: ${detail}`, undefined, hint);

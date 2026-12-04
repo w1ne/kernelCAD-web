@@ -271,6 +271,7 @@ lib.from3MF(path: string, opts?: {
 lib.fromOBJ(path: string, opts?: {
   tolerance?: number;     // vertex-merge distance, mm (default 1e-6)
   maxTriangles?: number;  // triangles after triangulation (default 200000)
+  allowOpen?: boolean;    // sew a mesh with boundary edges into an open shell (isSolid false)
 }): Promise<Shape>;
 
 // ASCII or binary (little- or big-endian) PLY polygon mesh -> validated faceted B-rep
@@ -286,6 +287,7 @@ lib.fromOBJ(path: string, opts?: {
 lib.fromPLY(path: string, opts?: {
   tolerance?: number;     // vertex-merge tolerance, mm (default 1e-6)
   maxTriangles?: number;  // triangles after triangulation (default 200000)
+  allowOpen?: boolean;    // sew a mesh with boundary edges into an open shell (isSolid false)
 }): Promise<Shape>;
 
 // ASCII or binary DXF 2D profiles — returns Sketch[] ordered by descending enclosed

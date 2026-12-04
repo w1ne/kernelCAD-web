@@ -15,6 +15,7 @@ import {
 } from './stlTopology';
 import { multiShellGeometryIssue } from './import3mfShells';
 import { promoteShellsWithCavities } from './stlCavities';
+import { lowerSurfaceSew } from './surfaceSewLowerer';
 
 export type Vec3 = [number, number, number];
 
@@ -195,4 +196,53 @@ export function importPolygonMesh(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const wrapped = replicad.cast(compoundOf(solids) as any) as replicad.Shape3D;
   return { backend: new OcctBackend(wrapped), isSolid: true, triangleCount: mesh.triangleCount, faceCount: mesh.faceCount };
+}
+
+/** True when some undirected edge of the welded mesh belongs to only one triangle. */
+function hasBoundaryEdge(mesh: WeldedMesh): boolean {
+  const pointCount = mesh.points.length / 3;
+  const uses = new Map<number, number>();
+  for (let t = 0; t < mesh.triangles.length; t += 3) {
+    for (let k = 0; k < 3; k++) {
+      const a = mesh.triangles[t + k]!;
+      const b = mesh.triangles[t + ((k + 1) % 3)]!;
+      const key = Math.min(a, b) * pointCount + Math.max(a, b);
+      uses.set(key, (uses.get(key) ?? 0) + 1);
+    }
+  }
+  for (const count of uses.values()) if (count === 1) return true;
+  return false;
+}
+
+/**
+ * Like `importPolygonMesh`, but a mesh with boundary edges (a scan patch, an
+ * uncapped tube) is sewn into an open shell instead of being refused. The
+ * result then has `isSolid: false`: its volume is undefined, but area, bounds
+ * and display tessellation work. A mesh without boundary edges must still pass every
+ * closed-solid check, so non-manifold or inward-facing closed meshes are refused.
+ */
+export function importPolygonMeshAllowOpen(
+  mesh: PolygonTriangleMesh,
+  tolerance: number,
+  format: 'OBJ' | 'PLY',
+): { backend: OcctBackend; isSolid: boolean; triangleCount: number; faceCount: number } {
+  try {
+    return importPolygonMesh(mesh, tolerance, format);
+  } catch (error) {
+    if (!(error instanceof PolygonMeshImportError)) throw error;
+    const welded = weldTriangles(mesh.positions, tolerance);
+    if (!welded || welded.triangles.length / 3 !== mesh.triangleCount || !hasBoundaryEdge(welded)) throw error;
+    const { points, triangles } = welded;
+    const corner = (i: number): [number, number, number] => [points[i * 3]!, points[i * 3 + 1]!, points[i * 3 + 2]!];
+    const faces: replicad.Face[] = [];
+    try {
+      for (let t = 0; t < triangles.length; t += 3) {
+        faces.push(replicad.makePolygon([corner(triangles[t]!), corner(triangles[t + 1]!), corner(triangles[t + 2]!)]));
+      }
+      const sewn = lowerSurfaceSew(faces, { tolerance });
+      return { backend: sewn.backend, isSolid: false, triangleCount: mesh.triangleCount, faceCount: mesh.faceCount };
+    } finally {
+      for (const face of faces) face.delete();
+    }
+  }
 }
