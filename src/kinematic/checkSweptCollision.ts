@@ -130,7 +130,7 @@ export async function checkSweptCollision(
   }
   const diagnostics: KinematicDiagnostic[] = [];
 
-  const { poses, sparseJoints, walks } = enumeratePoses(arm, opts);
+  const { poses, sparseJoints, walks, unwalked } = enumeratePoses(arm, opts);
 
   // K2 — one warn per joint whose (range, step) was sparser than the safe
   // floor (D3: 36 revolute / 25 prismatic). The result still computes; the
@@ -139,17 +139,7 @@ export async function checkSweptCollision(
     diagnostics.push(buildSparseDensityWarn(jointName, opts?.range));
   }
 
-  if (poses.length === 0) {
-    // Empty assembly / no walkable joints → empty-success envelope. Preserves
-    // the T2 facade-shape test that calls checkSweptCollision(emptyArm).
-    return {
-      ok: true,
-      collidingPoses: [],
-      posesSampled: 0,
-      diagnostics,
-      source: 'local',
-    };
-  }
+  if (poses.length === 0) return emptySweepResult(diagnostics, unwalked);
 
   const epsilon = cutoff ?? DEFAULT_COLLISION_TOLERANCE_MM3;
   const { collidingPoses, posesSampled, loopDiagnostics, reports, unknownPoses } =
@@ -171,6 +161,18 @@ export async function checkSweptCollision(
     diagnostics,
     source: 'local',
   };
+}
+
+/** No pose to sample. An empty assembly or one with no walkable joints keeps
+ *  the empty-success envelope (the T2 facade-shape test calls
+ *  checkSweptCollision(emptyArm)). Unbounded mates that the default walk
+ *  skipped are unknown, not clear (#1986). */
+function emptySweepResult(
+  diagnostics: KinematicDiagnostic[],
+  unwalked: ReadonlyArray<string>,
+): SweptCollisionResult {
+  if (unwalked.length > 0) diagnostics.push(buildUnwalkedError(unwalked));
+  return { ok: unwalked.length === 0, collidingPoses: [], posesSampled: 0, diagnostics, source: 'local' };
 }
 
 /** Joint-graph assemblies get every non-fixed joint stamped at zero: the
@@ -591,6 +593,23 @@ function buildUnmeasuredError(
     poseContext: { ...first.pose },
   };
   return opts?.joint ? { ...diag, element: opts.joint } : diag;
+}
+
+function buildUnwalkedError(unwalked: ReadonlyArray<string>): KinematicDiagnostic {
+  const code: DiagnosticCode = 'kinematic.collision.swept.unmeasured';
+  const entry = DIAGNOSTIC_REGISTRY[code];
+  return {
+    code,
+    severity: 'error',
+    message:
+      `Swept-collision sampled no poses: mate(s) ${unwalked.map((name) => `'${name}'`).join(', ')} declare no limits, ` +
+      'so the default walk skips them. They are not shown clear. Pass opts.joint with opts.range, ' +
+      'or declare limitsDeg / limitsMm on the mate.',
+    hint: entry.hintTemplate,
+    nextAction: entry.nextAction,
+    element: unwalked[0],
+    source: 'local',
+  };
 }
 
 function formatPose(pose: NumericPoses): string {
