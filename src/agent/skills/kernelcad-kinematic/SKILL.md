@@ -199,8 +199,12 @@ what you are validating:
   positions, no unknown pose and no failed pair check are left to the static
   interference check. Matching samples do not prove a pair is fixed: a full
   turn can currently cause measured moving collisions to be
-  omitted ([#1965](https://github.com/w1ne/kernelCAD-web/issues/1965)). Use
-  explicit pose samples and a static interference check when investigating.
+  omitted ([#1965](https://github.com/w1ne/kernelCAD-web/issues/1965)). The
+  in-process API accepts explicit `samples`; MCP `verify` does not. In MCP,
+  inspect each position with an equal-bound range such as `[45, 45, 1]` and
+  the joint name. These single-position checks retain measured fixed-pair
+  contacts too; they do not prove clearance between positions. Check static
+  interference separately.
   Any pose or pair that could not be measured remains unknown, not clear.
 
 - **Timeline-based animation verification (`kernelcad-authoring`)** —
