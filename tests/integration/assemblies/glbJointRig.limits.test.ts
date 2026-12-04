@@ -28,8 +28,8 @@ interface KernelExtras {
   readonly rig?: Record<string, RigEntry>;
   readonly rigWarnings?: readonly string[];
   readonly nodes: readonly string[];
-  /** Indexes of the scene's root nodes; a disconnected export has >1. */
-  readonly roots: readonly number[];
+  /** child node name -> parent node name, built from `nodes[].children`. */
+  readonly parentOf: Readonly<Record<string, string>>;
 }
 
 function jointScript(limits: string, kind = 'revolute'): string {
@@ -56,18 +56,26 @@ async function exportGlb(code: string, label: string): Promise<{ ok: boolean; ex
   const jsonLength = buf.readUInt32LE(12);
   const json = JSON.parse(buf.subarray(20, 20 + jsonLength).toString('utf8')) as {
     asset?: { extras?: { kernelcad?: { stats?: { hasRig?: boolean }; rig?: Record<string, RigEntry>; rigWarnings?: readonly string[] } } };
-    nodes?: Array<{ name?: string }>;
+    nodes?: Array<{ name?: string; children?: readonly number[] }>;
     scenes?: Array<{ nodes?: number[] }>;
   };
   const kc = json.asset?.extras?.kernelcad;
+  const names = (json.nodes ?? []).map((n) => n.name ?? '');
+  const parentOf: Record<string, string> = {};
+  for (const [index, node] of (json.nodes ?? []).entries()) {
+    for (const child of node.children ?? []) {
+      const childName = names[child];
+      if (childName !== undefined) parentOf[childName] = names[index] ?? '';
+    }
+  }
   return {
     ok: true,
     extras: {
       hasRig: kc?.stats?.hasRig === true,
       ...(kc?.rig !== undefined ? { rig: kc.rig } : {}),
       ...(kc?.rigWarnings !== undefined ? { rigWarnings: kc.rigWarnings } : {}),
-      nodes: (json.nodes ?? []).map((n) => n.name ?? ''),
-      roots: json.scenes?.[0]?.nodes ?? [],
+      nodes: names,
+      parentOf,
     },
     error: null,
   };
@@ -138,7 +146,8 @@ return a.solvedModel({ pivot: 30 });
     expect(error).toBeNull();
     expect(ok).toBe(true);
     expect(extras?.rig?.pivot).toMatchObject({ type: 'rotate', range: [-120, 60] });
-    expect(extras?.roots).toHaveLength(1);
+    expect(extras?.parentOf['part:arm']).toBe('pivot:pivot');
+    expect(extras?.parentOf['pivot:pivot']).toBe('part:base');
   }, 120_000);
 
   it('nests a ball-jointed chain instead of exporting an orphan root', async () => {
@@ -155,7 +164,7 @@ return a.solvedModel({ elbow: 0, wrist: [0, 0, 0] });
     expect(error).toBeNull();
     expect(ok).toBe(true);
     expect(extras?.rig?.elbow).toMatchObject({ type: 'rotate', range: [-45, 45] });
-    expect(extras?.roots).toHaveLength(1);
+    expect(extras?.parentOf['part:fore']).toBe('part:base');
     expect((extras?.rigWarnings ?? []).join('\n')).toMatch(/wrist.*ball/);
   }, 120_000);
 
@@ -178,6 +187,21 @@ return a.solvedModel({ hinge: 0, wrist: 0 });
     expect(ok).toBe(true);
     expect(extras?.rig?.hinge).toMatchObject({ type: 'rotate', range: [-90, 90] });
     expect(extras?.rig?.wrist).toMatchObject({ type: 'rotate', range: [-30, 30] });
-    expect(extras?.roots).toHaveLength(1);
+    expect(extras?.parentOf['part:tool']).toBe('pivot:wrist');
+  }, 120_000);
+
+  it('indexes connectors by part name without inheriting Object.prototype keys', async () => {
+    const code = `
+const a = assembly("rig-proto-key");
+const base = a.part("constructor", box(40, 40, 4, true));
+const arm = a.part("toString", box(20, 8, 4, true).translate(10, 0, 8));
+a.revolute("pivot", base, arm, { origin: [0, 0, 4], axis: [0, 0, 1], limitsDeg: [-60, 60] });
+return a.solvedModel({ pivot: 0 });
+`;
+    const { ok, extras, error } = await exportGlb(code, 'proto-key-parts');
+    expect(error).toBeNull();
+    expect(ok).toBe(true);
+    expect(extras?.rig?.pivot).toMatchObject({ type: 'rotate', range: [-60, 60] });
+    expect(extras?.parentOf['part:toString']).toBe('pivot:pivot');
   }, 120_000);
 });

@@ -15,6 +15,12 @@ import type { MateCouplingRecord } from '../../../mates/coupledPoses';
 import type { MateRecord } from '../../../mates/mate';
 import type { ResolvedMatePart } from '../../../mates/solver';
 
+/** Part names are author strings, so a connector index must never inherit
+ *  `Object.prototype` keys (`constructor`, `toString`, `__proto__`, ...). */
+function emptyConnectorIndex(): Record<string, RigConnector[]> {
+  return Object.create(null) as Record<string, RigConnector[]>;
+}
+
 /** Preserve the exact connector frames and rest transforms used by mate FK. */
 export function buildMateSceneRig(
   sceneParts: readonly SceneBackendPart[],
@@ -85,9 +91,12 @@ function isArticulatedRigMate(type: RigMate['type']): boolean {
  *  `a.mate(...)` produces mate records; `a.revolute(...)` / `a.prismatic(...)`
  *  record `assemblyJoint` features and no mates at all, so the mate rig never
  *  ran for them and GLB export baked a rig-less scene, silently dropping every
- *  authored `limitsDeg` / `limitsMm` (issue #1986). Mates take precedence for
- *  the parts they connect; the joint tree contributes every remaining edge, so
- *  a hybrid assembly keeps both its mate poses and its joint limits. */
+ *  authored `limitsDeg` / `limitsMm` (issue #1986). The rig is the union of
+ *  both surfaces: every mate edge and every joint edge is appended, and mate
+ *  edges come first only because they are laid into the BFS adjacency first.
+ *  A pair covered by both surfaces therefore closes a loop and the rig builder
+ *  reports it, so a hybrid assembly keeps both its mate poses and its joint
+ *  limits. */
 export function resolveSceneRig(args: {
   readonly sceneParts: readonly SceneBackendPart[];
   readonly resolvedMateParts: readonly ResolvedMatePart[] | undefined;
@@ -104,7 +113,7 @@ export function resolveSceneRig(args: {
   const jointRig = collectJointRigEdges(args.sceneParts, args.joints, args.numericPoses, args.partNameById);
   if (jointRig === undefined) return mateRig;
   const groundedPart = mateRig?.groundedPart ?? args.sceneParts[0]!.name;
-  const connectorsByPartName: Record<string, RigConnector[]> = {};
+  const connectorsByPartName = emptyConnectorIndex();
   for (const [partName, connectors] of Object.entries(mateRig?.connectorsByPartName ?? {})) {
     connectorsByPartName[partName] = [...connectors];
   }
@@ -127,7 +136,7 @@ function collectJointRigEdges(
   poses: NumericPoses,
   partNameById: ReadonlyMap<FeatureId, string>,
 ): { mates: RigMate[]; connectorsByPartName: Record<string, RigConnector[]> } | undefined {
-  const connectorsByPartName: Record<string, RigConnector[]> = {};
+  const connectorsByPartName = emptyConnectorIndex();
   const worldByName = new Map<string, readonly number[]>();
   for (const part of sceneParts) worldByName.set(part.name, part.worldTransform.toMat4());
   const rigMates: RigMate[] = [];
