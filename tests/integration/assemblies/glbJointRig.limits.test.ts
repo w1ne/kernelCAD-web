@@ -28,6 +28,8 @@ interface KernelExtras {
   readonly rig?: Record<string, RigEntry>;
   readonly rigWarnings?: readonly string[];
   readonly nodes: readonly string[];
+  /** Indexes of the scene's root nodes; a disconnected export has >1. */
+  readonly roots: readonly number[];
 }
 
 function jointScript(limits: string, kind = 'revolute'): string {
@@ -55,6 +57,7 @@ async function exportGlb(code: string, label: string): Promise<{ ok: boolean; ex
   const json = JSON.parse(buf.subarray(20, 20 + jsonLength).toString('utf8')) as {
     asset?: { extras?: { kernelcad?: { stats?: { hasRig?: boolean }; rig?: Record<string, RigEntry>; rigWarnings?: readonly string[] } } };
     nodes?: Array<{ name?: string }>;
+    scenes?: Array<{ nodes?: number[] }>;
   };
   const kc = json.asset?.extras?.kernelcad;
   return {
@@ -64,6 +67,7 @@ async function exportGlb(code: string, label: string): Promise<{ ok: boolean; ex
       ...(kc?.rig !== undefined ? { rig: kc.rig } : {}),
       ...(kc?.rigWarnings !== undefined ? { rigWarnings: kc.rigWarnings } : {}),
       nodes: (json.nodes ?? []).map((n) => n.name ?? ''),
+      roots: json.scenes?.[0]?.nodes ?? [],
     },
     error: null,
   };
@@ -118,5 +122,62 @@ return a.solvedModel({ hinge: 0 });
     expect(ok).toBe(true);
     expect(extras?.hasRig).toBe(true);
     expect(extras?.rig?.hinge).toMatchObject({ type: 'rotate', range: [-90, 90] });
+  }, 120_000);
+});
+
+describe('GLB rig covers rest poses, ball chains and hybrid assemblies (#1986)', () => {
+  it('offsets the exported range by the rest pose the model was solved at', async () => {
+    const code = `
+const a = assembly("rig-rest-pose");
+const base = a.part("base", box(40, 40, 4, true));
+const arm = a.part("arm", box(30, 8, 4, true).translate(15, 0, 8));
+a.revolute("pivot", base, arm, { origin: [0, 0, 4], axis: [0, 0, 1], limitsDeg: [-90, 90] });
+return a.solvedModel({ pivot: 30 });
+`;
+    const { ok, extras, error } = await exportGlb(code, 'joint-rest-pose');
+    expect(error).toBeNull();
+    expect(ok).toBe(true);
+    expect(extras?.rig?.pivot).toMatchObject({ type: 'rotate', range: [-120, 60] });
+    expect(extras?.roots).toHaveLength(1);
+  }, 120_000);
+
+  it('nests a ball-jointed chain instead of exporting an orphan root', async () => {
+    const code = `
+const a = assembly("rig-ball-chain");
+const base = a.part("base", box(40, 40, 4, true));
+const fore = a.part("fore", box(20, 8, 4, true).translate(10, 0, 8));
+const tool = a.part("tool", box(10, 6, 4, true).translate(5, 0, 8));
+a.ball("wrist", base, fore, { origin: [0, 0, 4] });
+a.revolute("elbow", fore, tool, { origin: [20, 0, 0], axis: [0, 0, 1], limitsDeg: [-45, 45] });
+return a.solvedModel({ elbow: 0, wrist: [0, 0, 0] });
+`;
+    const { ok, extras, error } = await exportGlb(code, 'joint-ball-chain');
+    expect(error).toBeNull();
+    expect(ok).toBe(true);
+    expect(extras?.rig?.elbow).toMatchObject({ type: 'rotate', range: [-45, 45] });
+    expect(extras?.roots).toHaveLength(1);
+    expect((extras?.rigWarnings ?? []).join('\n')).toMatch(/wrist.*ball/);
+  }, 120_000);
+
+  it('keeps joint limits when the same assembly also has mate records', async () => {
+    const code = `
+const a = assembly("rig-hybrid");
+const base = a.part("base", box(40, 40, 4, true));
+const arm = a.part("arm", box(30, 8, 4, true).translate(15, 0, 8));
+const tool = a.part("tool", box(10, 6, 4, true).translate(5, 0, 8));
+const co = { kind: "vec3", value: [0, 0, 4] };
+const ca = [0, 0, 1];
+base.connector("hinge", { type: "axis", origin: co, axis: ca });
+arm.connector("hinge", { type: "axis", origin: co, axis: ca });
+a.mate("hinge", "base.hinge", "arm.hinge", "revolute", { pose: 0, limitsDeg: [-90, 90] });
+a.revolute("wrist", arm, tool, { origin: [30, 0, 0], axis: [0, 0, 1], limitsDeg: [-30, 30] });
+return a.solvedModel({ hinge: 0, wrist: 0 });
+`;
+    const { ok, extras, error } = await exportGlb(code, 'hybrid-mate-joint');
+    expect(error).toBeNull();
+    expect(ok).toBe(true);
+    expect(extras?.rig?.hinge).toMatchObject({ type: 'rotate', range: [-90, 90] });
+    expect(extras?.rig?.wrist).toMatchObject({ type: 'rotate', range: [-30, 30] });
+    expect(extras?.roots).toHaveLength(1);
   }, 120_000);
 });

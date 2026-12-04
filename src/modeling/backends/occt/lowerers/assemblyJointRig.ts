@@ -60,13 +60,34 @@ export function buildMateSceneRig(
   };
 }
 
-/** Rig payload for a solved assembly: the mate solve when it produced one,
- *  otherwise the joint tree.
+/** Rig mate type for each stored joint kind.
  *
- *  `a.revolute(...)` / `a.prismatic(...)` record `assemblyJoint` features and
- *  no mate records, so the mate rig never ran for them. GLB export then saw
- *  `mates.length === 0` and baked a rig-less scene, silently dropping every
- *  authored `limitsDeg` / `limitsMm` (issue #1986). */
+ *  `fixed` and `ball` joints have no scalar articulation, but they still
+ *  define hierarchy: a chain `base -revolute-> arm -fixed-> gripper` must
+ *  nest the gripper under the arm, otherwise the child is exported as an
+ *  independent root that stops following its parent. Mapping them onto the
+ *  nesting mate types keeps the tree intact — `rigHierarchy` already knows
+ *  how to nest and how to warn for types glTF pivots cannot express. */
+const JOINT_RIG_MATE_TYPE: Record<AssemblyJointStored['kind'], RigMate['type']> = {
+  revolute: 'revolute',
+  prismatic: 'prismatic',
+  fixed: 'fastened',
+  ball: 'ball',
+};
+
+/** Mate types whose rest pose / limits are scalar and need connector frames. */
+function isArticulatedRigMate(type: RigMate['type']): boolean {
+  return type === 'revolute' || type === 'prismatic' || type === 'cylindrical';
+}
+
+/** Rig payload for a solved assembly, built from both authoring surfaces.
+ *
+ *  `a.mate(...)` produces mate records; `a.revolute(...)` / `a.prismatic(...)`
+ *  record `assemblyJoint` features and no mates at all, so the mate rig never
+ *  ran for them and GLB export baked a rig-less scene, silently dropping every
+ *  authored `limitsDeg` / `limitsMm` (issue #1986). Mates take precedence for
+ *  the parts they connect; the joint tree contributes every remaining edge, so
+ *  a hybrid assembly keeps both its mate poses and its joint limits. */
 export function resolveSceneRig(args: {
   readonly sceneParts: readonly SceneBackendPart[];
   readonly resolvedMateParts: readonly ResolvedMatePart[] | undefined;
@@ -80,62 +101,114 @@ export function resolveSceneRig(args: {
   const mateRig = buildMateSceneRig(
     args.sceneParts, args.resolvedMateParts, args.resolvedMates, args.resolvedMatePoses, args.mateCouplings,
   );
-  if (mateRig !== undefined) return mateRig;
-  return buildJointSceneRig(args.sceneParts, args.joints, args.numericPoses, args.partNameById);
+  const jointRig = collectJointRigEdges(args.sceneParts, args.joints, args.numericPoses, args.partNameById);
+  if (jointRig === undefined) return mateRig;
+  const groundedPart = mateRig?.groundedPart ?? args.sceneParts[0]!.name;
+  const connectorsByPartName: Record<string, RigConnector[]> = {};
+  for (const [partName, connectors] of Object.entries(mateRig?.connectorsByPartName ?? {})) {
+    connectorsByPartName[partName] = [...connectors];
+  }
+  for (const [partName, connectors] of Object.entries(jointRig.connectorsByPartName)) {
+    connectorsByPartName[partName] = [...(connectorsByPartName[partName] ?? []), ...connectors];
+  }
+  return {
+    groundedPart,
+    parts: args.sceneParts.map((part) => ({ name: part.name, worldTransform: part.worldTransform.toMat4() })),
+    mates: [...(mateRig?.mates ?? []), ...jointRig.mates],
+    connectorsByPartName,
+  };
 }
 
-/** One synthetic axis connector per joint end plus a rig mate carrying the
- *  authored limits, mirroring what the mate path produces. */
-function buildJointSceneRig(
+/** One synthetic axis connector per articulated joint end plus a rig mate
+ *  carrying the authored limits, mirroring what the mate path produces. */
+function collectJointRigEdges(
   sceneParts: readonly SceneBackendPart[],
   joints: readonly AssemblyJointStored[],
   poses: NumericPoses,
   partNameById: ReadonlyMap<FeatureId, string>,
-): SolvedRigAssembly | undefined {
-  const connectorsByPartName: Record<string, RigConnector[]> = Object.create(null) as Record<string, RigConnector[]>;
+): { mates: RigMate[]; connectorsByPartName: Record<string, RigConnector[]> } | undefined {
+  const connectorsByPartName: Record<string, RigConnector[]> = {};
   const worldByName = new Map<string, readonly number[]>();
-  for (const part of sceneParts) {
-    connectorsByPartName[part.name] = [];
-    worldByName.set(part.name, part.worldTransform.toMat4());
-  }
+  for (const part of sceneParts) worldByName.set(part.name, part.worldTransform.toMat4());
   const rigMates: RigMate[] = [];
   for (const joint of joints) {
-    if (joint.kind !== 'revolute' && joint.kind !== 'prismatic') continue;
-    const parentName = partNameById.get(joint.parentPartId);
-    const childName = partNameById.get(joint.childPartId);
-    if (parentName === undefined || childName === undefined) continue;
-    const parentConnectors = connectorsByPartName[parentName];
-    const childConnectors = connectorsByPartName[childName];
-    if (parentConnectors === undefined || childConnectors === undefined) continue;
-    const connectorName = `__joint_${joint.name}`;
-    const axis = (joint.axis ?? [0, 0, 1]) as Vec3;
-    parentConnectors.push({ name: connectorName, type: 'axis', origin: joint.origin, axis });
-    // Same physical pivot expressed in the child frame, so a reverse rig
-    // traversal does not assume the two part frames coincide.
-    const childOrigin = pivotInLocalFrame(
-      worldByName.get(parentName), worldByName.get(childName), joint.origin,
-    );
-    if (childOrigin !== undefined) {
-      childConnectors.push({ name: connectorName, type: 'axis', origin: childOrigin, axis });
-    }
-    const pose = poses[joint.name];
-    rigMates.push({
-      name: joint.name,
-      type: joint.kind,
-      a: `${parentName}.${connectorName}`,
-      b: `${childName}.${connectorName}`,
-      ...(typeof pose === 'number' ? { pose } : {}),
-      ...(joint.limitsDeg !== undefined ? { limitsDeg: joint.limitsDeg } : {}),
-      ...(joint.limitsMm !== undefined ? { limitsMm: joint.limitsMm } : {}),
-    });
+    const edge = jointRigEdge(joint, poses[joint.name], worldByName, partNameById);
+    if (edge === undefined) continue;
+    for (const [partName, connector] of edge.connectors) (connectorsByPartName[partName] ??= []).push(connector);
+    rigMates.push(edge.mate);
   }
   if (rigMates.length === 0) return undefined;
+  return { mates: rigMates, connectorsByPartName };
+}
+
+/** Rig mate for one stored joint plus the connectors its pivot needs, or
+ *  `undefined` when the joint's parts are not both in the exported scene. */
+function jointRigEdge(
+  joint: AssemblyJointStored,
+  pose: NumericPoses[string] | undefined,
+  worldByName: ReadonlyMap<string, readonly number[]>,
+  partNameById: ReadonlyMap<FeatureId, string>,
+): { mate: RigMate; connectors: Array<[string, RigConnector]> } | undefined {
+  const parentName = partNameById.get(joint.parentPartId);
+  const childName = partNameById.get(joint.childPartId);
+  if (parentName === undefined || childName === undefined) return undefined;
+  const parentWorld = worldByName.get(parentName);
+  const childWorld = worldByName.get(childName);
+  if (parentWorld === undefined || childWorld === undefined) return undefined;
+  const type = JOINT_RIG_MATE_TYPE[joint.kind];
+  const connectorName = `__joint_${joint.name}`;
+  const pair = isArticulatedRigMate(type)
+    ? jointConnectorPair(connectorName, joint, parentWorld, childWorld)
+    : undefined;
+  // An articulated joint with no invertible child frame has no resolvable
+  // connector pair; emitting the mate alone would throw "has no resolved
+  // connector" inside rigHierarchy, so drop the edge instead.
+  if (isArticulatedRigMate(type) && pair === undefined) return undefined;
+  const mate = buildJointRigMate(joint, type, pose, `${parentName}.${connectorName}`, `${childName}.${connectorName}`);
+  const connectors: Array<[string, RigConnector]> =
+    pair === undefined ? [] : [[parentName, pair[0]], [childName, pair[1]]];
+  return { mate, connectors };
+}
+
+/** Rig mate payload; per-kind gating keeps scalar fields off non-scalar mates. */
+function buildJointRigMate(
+  joint: AssemblyJointStored,
+  type: RigMate['type'],
+  pose: NumericPoses[string] | undefined,
+  a: string,
+  b: string,
+): RigMate {
   return {
-    groundedPart: sceneParts[0]!.name,
-    parts: sceneParts.map((part) => ({ name: part.name, worldTransform: part.worldTransform.toMat4() })),
-    mates: rigMates,
-    connectorsByPartName,
+    name: joint.name,
+    type,
+    a,
+    b,
+    ...(isArticulatedRigMate(type) && typeof pose === 'number' ? { pose } : {}),
+    ...(joint.limitsDeg !== undefined && type === 'revolute' ? { limitsDeg: joint.limitsDeg } : {}),
+    ...(joint.limitsMm !== undefined && type === 'prismatic' ? { limitsMm: joint.limitsMm } : {}),
   };
+}
+
+/** The parent-frame and child-frame connector for one articulated joint, or
+ *  `undefined` when the child frame cannot be inverted. */
+function jointConnectorPair(
+  connectorName: string,
+  joint: AssemblyJointStored,
+  parentWorld: readonly number[],
+  childWorld: readonly number[],
+): [RigConnector, RigConnector] | undefined {
+  const axis = (joint.axis ?? [0, 0, 1]) as Vec3;
+  // Same physical pivot expressed in the child frame, so a reverse rig
+  // traversal does not assume the two part frames coincide.
+  const childOrigin = pivotInLocalFrame(parentWorld, childWorld, joint.origin);
+  if (childOrigin === undefined) return undefined;
+  // FK builds the child frame as parent·T(origin)·R(axis, θ) (or
+  // parent·T(origin)·T(d·axis)), neither of which rotates the axis, so the
+  // child connector legitimately reuses the parent-frame axis vector.
+  return [
+    { name: connectorName, type: 'axis', origin: joint.origin, axis },
+    { name: connectorName, type: 'axis', origin: childOrigin, axis },
+  ];
 }
 
 /** Express a point authored in the parent frame inside the child frame. */
