@@ -54,12 +54,14 @@ import {
 } from '../shared/diagnostics/registry';
 import { enumeratePoses } from './sweptPoseEnumeration';
 import { LoopContinuation } from './loopContinuation';
+import { sweptRigidPairs } from './sweptRigidPairs';
 import { forwardKinematics, jointGraphHasLoops, type NumericPoses as FullPoses } from '../modeling/capture/forwardKinematics';
 import {
   DEFAULT_REFINE_ROUNDS,
   DEFAULT_COLLISION_TOLERANCE_MM3,
   pairKey,
   refineWalk,
+  unknownPose,
   type MeasureAt,
   type PairHit,
   type PairState,
@@ -73,6 +75,7 @@ import type {
   SweptCollisionOpts,
   SweptCollisionResult,
   SweptOverlapPair,
+  SweptUnknownPose,
   SweptWalkReport,
 } from './types';
 
@@ -90,8 +93,9 @@ function validateRefineRounds(rounds: number | undefined): void {
 
 /**
  * Sweep the assembly across declared joint range(s) and report poses at
- * which moving link-pairs collide. Pairs with a known fixed relative pose
- * are left to the static interference check. Explicit pose lists retain all
+ * which moving link-pairs collide. Structurally rigid pairs with matching
+ * measured relative poses are left to the static interference check.
+ * Explicit pose lists retain all
  * measured contacts. Returns the empty-success envelope on an assembly with
  * no parts/joints (so the facade-shape gate keeps working).
  *
@@ -151,7 +155,7 @@ export async function checkSweptCollision(
   const { collidingPoses, posesSampled, loopDiagnostics, reports, unknownPoses } =
     await sweepWalks(arm, walks, epsilon, refineOptions(opts));
   diagnostics.push(...loopDiagnostics);
-  if (unknownPoses.length > 0) diagnostics.push(buildUnmeasuredError(unknownPoses, opts));
+  if (unknownPoses.length > 0) diagnostics.push(buildUnmeasuredError(unknownPoses, opts, reports.length > 0));
 
   // K1 — one error record. Carries the worst-pose context (first colliding
   // pose encountered; collidingPoses[] holds the full list for the agent).
@@ -217,6 +221,7 @@ interface SweepContext {
   readonly hasMates: boolean;
   readonly epsilon: number;
   readonly cache: SweepCache;
+  readonly rigidPairs: ReadonlySet<string>;
 }
 
 /** Walk each pose group with closed-loop continuation. A loop finding
@@ -233,18 +238,19 @@ async function sweepWalks(
   posesSampled: number;
   loopDiagnostics: KinematicDiagnostic[];
   reports: SweptWalkReport[];
-  unknownPoses: NumericPoses[];
+  unknownPoses: SweptUnknownPose[];
 }> {
   const collidingPoses: SweptCollidingPose[] = [];
   const loopDiagnostics: KinematicDiagnostic[] = [];
   const reports: SweptWalkReport[] = [];
-  const unknownPoses: NumericPoses[] = [];
+  const unknownPoses: SweptUnknownPose[] = [];
   const ctx: SweepContext = {
     arm,
     defaults: jointPoseDefaults(arm),
     hasMates: (arm.__mates?.() ?? []).length > 0,
     epsilon,
     cache: {},
+    rigidPairs: refine === undefined ? new Set() : sweptRigidPairs(arm),
   };
   const continuation = new LoopContinuation(arm);
   let posesSampled = 0;
@@ -259,7 +265,7 @@ async function sweepWalks(
       reports.push(report);
       // The report includes both coarse and refinement failures. Use it as
       // the source for this walk so coarse failures are not counted twice.
-      unknownPoses.push(...report.unknown.map(({ pose }) => pose));
+      unknownPoses.push(...report.unknown);
       const coarseCollisions = withoutFixedContacts(run.collidingPoses, report);
       collidingPoses.push(...coarseCollisions, ...refinementOnlyCollisions(joint, coarseCollisions, report.overlaps));
     } else {
@@ -280,12 +286,12 @@ async function walkSamples(
 ): Promise<{
   posesSampled: number;
   collidingPoses: SweptCollidingPose[];
-  unknownPoses: NumericPoses[];
+  unknownPoses: SweptUnknownPose[];
   samples: WalkSample<LoopContinuation>[];
   stop?: KinematicDiagnostic;
 }> {
   const collidingPoses: SweptCollidingPose[] = [];
-  const unknownPoses: NumericPoses[] = [];
+  const unknownPoses: SweptUnknownPose[] = [];
   const samples: WalkSample<LoopContinuation>[] = [];
   let posesSampled = 0;
   for (const pose of walk) {
@@ -295,7 +301,7 @@ async function walkSamples(
       // the per-walk report (when the walk has one joint) and in the general
       // unmeasured diagnostic; the loop finding alone does not identify it
       // as an unknown collision position.
-      unknownPoses.push({ ...pose });
+      unknownPoses.push({ pose: { ...pose }, reason: 'joint closure could not reach the sampled pose' });
       if (joint !== undefined) {
         samples.push({
           value: Number(pose[joint]),
@@ -308,7 +314,8 @@ async function walkSamples(
       return { posesSampled, collidingPoses, unknownPoses, samples, stop };
     }
     posesSampled++;
-    if (state.unknownReason !== undefined || state.unknownPairs.size > 0) unknownPoses.push({ ...pose });
+    const unknown = unknownPose({ ...pose }, state);
+    if (unknown !== undefined) unknownPoses.push(unknown);
     if (state.hits.size > 0) collidingPoses.push({ pose: { ...pose }, contacts: contactsOf(state) });
     if (joint !== undefined) samples.push({ ...state, value: Number(pose[joint]), seed: continuation.fork() });
   }
@@ -329,7 +336,7 @@ async function refineSweptWalk(
     const sample = await sampleSweepPose(ctx, { [joint]: value }, next);
     return sample.state === undefined ? undefined : { state: sample.state, seed: next };
   };
-  return refineWalk(joint, step, samples, measure, refine.rounds, ctx.epsilon);
+  return refineWalk(joint, step, samples, measure, refine.rounds, ctx.epsilon, ctx.rigidPairs);
 }
 
 /** The one joint a walk varies, or undefined for an explicit pose list. */
@@ -415,11 +422,14 @@ async function sampleSweepPose(
       ...(p.witness === undefined ? {} : { witness: p.witness }),
     });
   }
-  const unknownPairs = new Map<string, { a: string; b: string }>();
-  // A pair whose mesh extraction failed stays unknown at every pose. Display
-  // mesh pairs that were measured cleanly are never listed here.
+  const unknownPairs = new Map<string, { a: string; b: string; unavailable?: boolean }>();
   for (const p of result.unconfirmedPairs ?? []) {
     unknownPairs.set(pairKey(p.a, p.b), { a: p.a, b: p.b });
+  }
+  // Mesh extraction and budget failures are returned separately from failed
+  // exact probes. Neither establishes clearance or proves a pair fixed.
+  for (const p of result.uncheckedPairs) {
+    unknownPairs.set(pairKey(p.a, p.b), { a: p.a, b: p.b, unavailable: true });
   }
   return { state: { hits, unknownPairs, poseKeys: pairPoseKeys(scene) } };
 }
@@ -560,22 +570,25 @@ function buildSweptCollisionError(
 
 /** A sampled position whose overlap could not be measured is not clear. */
 function buildUnmeasuredError(
-  unknownPoses: ReadonlyArray<NumericPoses>,
+  unknownPoses: ReadonlyArray<SweptUnknownPose>,
   opts: SweptCollisionOpts | undefined,
+  hasWalkReports: boolean,
 ): KinematicDiagnostic {
   const code: DiagnosticCode = 'kinematic.collision.swept.unmeasured';
   const entry = DIAGNOSTIC_REGISTRY[code];
+  const first = unknownPoses[0];
+  const pairs = first.pairs?.map(({ partA, partB }) => `${partA} ↔ ${partB}`).join(', ');
   const diag: KinematicDiagnostic = {
     code,
     severity: 'error',
     message:
       `Swept-collision could not measure ${unknownPoses.length} sampled or refinement pose(s) ` +
-      `(first: ${formatPose(unknownPoses[0])}). These poses are not shown clear; ` +
-      'inspect result.walks[].unknown.',
+      `(first: ${formatPose(first.pose)}; ${first.reason}${pairs ? `: ${pairs}` : ''}). ` +
+      'These poses are not shown clear.' + (hasWalkReports ? ' Inspect result.walks[].unknown for details.' : ''),
     hint: entry.hintTemplate,
     nextAction: entry.nextAction,
     source: 'local',
-    poseContext: { ...unknownPoses[0] },
+    poseContext: { ...first.pose },
   };
   return opts?.joint ? { ...diag, element: opts.joint } : diag;
 }

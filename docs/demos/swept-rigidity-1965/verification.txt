@@ -1,0 +1,61 @@
+$ npx vitest run tests/unit/kinematic/swept-demo-7h1uyued.test.ts -t 'retains the aliased moving overlap while excluding the fixed overlap' --reporter=verbose --no-color
+
+ RUN  v4.0.18 /data/worktrees/hermes-kernelcad-web-qa-20261110
+
+stdout | tests/unit/kinematic/swept-demo-7h1uyued.test.ts > checkSweptCollision overlap refinement (#1680) > retains the aliased moving overlap while excluding the fixed overlap
+DEMO_UNIT {"ok":false,"fixedPairs":1,"contacts":[{"pose":{"swing":45},"contacts":[{"partA":"base","partB":"bar","volumeMm3":299.2935059634514}]},{"pose":{"swing":405},"contacts":[{"partA":"base","partB":"bar","volumeMm3":299.2935059634514}]}]}
+
+ ↓ tests/unit/kinematic/swept-demo-7h1uyued.test.ts > checkSweptCollision overlap refinement (#1680) > uses the requested finite refinement count on a measured overlap
+ ↓ tests/unit/kinematic/swept-demo-7h1uyued.test.ts > checkSweptCollision overlap refinement (#1680) > brackets the start and end of the overlap stretch and names the worst pose
+ ↓ tests/unit/kinematic/swept-demo-7h1uyued.test.ts > checkSweptCollision overlap refinement (#1680) > brackets a slider pin passing through a block in mm
+ ↓ tests/unit/kinematic/swept-demo-7h1uyued.test.ts > checkSweptCollision overlap refinement (#1680) > finds a slider collision at the upper limit of a partial final step
+ ↓ tests/unit/kinematic/swept-demo-7h1uyued.test.ts > checkSweptCollision overlap refinement (#1680) > returns a witness inside a non-convex shared overlap
+ ↓ tests/unit/kinematic/swept-demo-7h1uyued.test.ts > checkSweptCollision overlap refinement (#1680) > reports a pose whose exact check fails as unknown, never clear
+ ↓ tests/unit/kinematic/swept-demo-7h1uyued.test.ts > checkSweptCollision overlap refinement (#1680) > reports a loop-closure stop at a coarse pose as unknown
+ ↓ tests/unit/kinematic/swept-demo-7h1uyued.test.ts > checkSweptCollision overlap refinement (#1680) > raises an unmeasured diagnostic when an exact refinement probe fails
+ ↓ tests/unit/kinematic/swept-demo-7h1uyued.test.ts > checkSweptCollision overlap refinement (#1680) > raises an unmeasured diagnostic when a refinement pose cannot close
+ ↓ tests/unit/kinematic/swept-demo-7h1uyued.test.ts > checkSweptCollision overlap refinement (#1680) > leaves pairs that keep their relative pose to the static check
+ ↓ tests/unit/kinematic/swept-demo-7h1uyued.test.ts > checkSweptCollision overlap refinement (#1680) > does not fail a sweep only because a fixed pair overlaps
+ ↓ tests/unit/kinematic/swept-demo-7h1uyued.test.ts > checkSweptCollision overlap refinement (#1680) > leaves a fastened overlap to the static check even when both parts move in world space
+ ↓ tests/unit/kinematic/swept-demo-7h1uyued.test.ts > checkSweptCollision overlap refinement (#1680) > measures overlapping bar poses at both ends of a full turn
+ ↓ tests/unit/kinematic/swept-demo-7h1uyued.test.ts > checkSweptCollision overlap refinement (#1680) > measures a fastened follower against the base at both ends of a full turn
+ ↓ tests/unit/kinematic/swept-demo-7h1uyued.test.ts > checkSweptCollision overlap refinement (#1680) > retains the aliased collision of a fastened follower and the base
+ ↓ tests/unit/kinematic/swept-demo-7h1uyued.test.ts > checkSweptCollision overlap refinement (#1680) > retains an aliased collision of a connect-placed follower and the base
+ ↓ tests/unit/kinematic/swept-demo-7h1uyued.test.ts > checkSweptCollision overlap refinement (#1680) > reports an overlapping moving pair when a full turn returns to the same pose
+ ↓ tests/unit/kinematic/swept-demo-7h1uyued.test.ts > checkSweptCollision overlap refinement (#1680) > reports the measured overlap when the full turn is swept in reverse
+ ↓ tests/unit/kinematic/swept-demo-7h1uyued.test.ts > checkSweptCollision overlap refinement (#1680) > measures both full-turn endpoint overlaps in a joint tree
+ ↓ tests/unit/kinematic/swept-demo-7h1uyued.test.ts > checkSweptCollision overlap refinement (#1680) > reports both full-turn endpoint overlaps in a joint tree range
+ ↓ tests/unit/kinematic/swept-demo-7h1uyued.test.ts > checkSweptCollision overlap refinement (#1680) > measures a coupled bar overlap at both ends and the midpoint of two turns
+ ↓ tests/unit/kinematic/swept-demo-7h1uyued.test.ts > checkSweptCollision overlap refinement (#1680) > reports a coupled moving pair even when both ends and midpoint alias
+ ↓ tests/unit/kinematic/swept-demo-7h1uyued.test.ts > checkSweptCollision overlap refinement (#1680) > retains coupled contacts at the density warning threshold
+ ↓ tests/unit/kinematic/swept-demo-7h1uyued.test.ts > checkSweptCollision overlap refinement (#1680) > measures both the moving and fixed overlaps in the full-turn fixture
+ ✓ tests/unit/kinematic/swept-demo-7h1uyued.test.ts > checkSweptCollision overlap refinement (#1680) > retains the aliased moving overlap while excluding the fixed overlap 415ms
+ ↓ tests/unit/kinematic/swept-demo-7h1uyued.test.ts > checkSweptCollision overlap refinement (#1680) > reports an overlap found only by another pair's refinement step
+ ↓ tests/unit/kinematic/swept-demo-7h1uyued.test.ts > checkSweptCollision overlap refinement (#1680) > does not refine an explicit pose list
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 26 skipped (27)
+   Start at  09:33:48
+   Duration  4.50s (transform 3.33s, setup 107ms, import 3.86s, tests 416ms, environment 0ms)
+
+
+$ npx vitest run tests/integration/mcp/swept-demo-7fuyoekj.test.ts -t 'retains full-turn contacts through verify' --reporter=verbose --no-color
+
+ RUN  v4.0.18 /data/worktrees/hermes-kernelcad-web-qa-20261110
+
+stdout | tests/integration/mcp/swept-demo-7fuyoekj.test.ts > verify swept-collision overlap cutoff > retains full-turn contacts through verify and the single-position control
+DEMO_MCP {"ok":false,"collidingPoses":[{"pose":{"swing":45},"contacts":[{"partA":"base","partB":"bar","volumeMm3":299.2935059634514}]},{"pose":{"swing":405},"contacts":[{"partA":"base","partB":"bar","volumeMm3":299.2935059634514}]}],"posesSampled":2,"walks":[{"joint":"swing","from":45,"to":405,"step":360,"collisionToleranceMm3":0.01,"samples":2,"refineRounds":6,"refinementSamples":0,"movingPairs":1,"fixedPairs":0,"overlaps":[{"partA":"base","partB":"bar","stretches":[{"start":45,"end":405,"startResolution":0,"endResolution":0,"startsAtFirstSample":true,"endsAtLastSample":true}],"worstVolumeMm3":299.2935059634514,"worstPose":{"swing":45},"overlapBounds":{"min":[27.999999999999996,28,7.999999999999999],"max":[36,36,14]},"witness":[36,36,7.999999999999999]}],"unknown":[],"clearNote":"Overlap state uses volume > 0.01 mm³; reported resolution is the final bisection bracket at that threshold, not a bound on sub-threshold geometric slivers. Pairs neither listed in overlaps nor assigned to the static interference check did not exceed the cutoff at any position successfully measured for that pair (step 360). An overlap shorter than one step with no state change at a sample can be missed; unknown positions or pairs have no confirmed clearance."}],"diagnostics":[{"code":"kinematic.collision.swept.sample-density-warning","severity":"warn","message":"Sample density on joint 'swing' is below the safe floor for the joint type (range=[45, 405, 360]). The swept-collision result may miss mid-range collisions.","hint":"Sample density below the safe floor (revolute < 36 samples or prismatic < 25 samples across the requested range). The result may miss mid-range collisions. Tighten opts.range step, or extend the range to span more of the joint limits.","nextAction":{"kind":"fix-arg","field":"opts.range"},"element":"swing","source":"local"},{"code":"kinematic.collision.swept","severity":"error","message":"Swept-collision sweep found 2 pose(s) at which two parts interpenetrate (first: base ↔ bar at swing=45). Inspect result.collidingPoses for the full list.","hint":"Swept-collision found one or more poses at which two parts interpenetrate. Inspect result.collidingPoses[] for (pose, contacts[]) pairs; narrow joint limits, reshape the colliding parts, or insert clearance and re-run checkSweptCollision.","nextAction":{"kind":"rewrite-feature","guidance":"narrow joint limits or reshape parts to eliminate the listed colliding poses"},"source":"local","poseContext":{"swing":45},"element":"swing"}],"source":"local"}
+
+ ↓ tests/integration/mcp/swept-demo-7fuyoekj.test.ts > verify swept-collision overlap cutoff > rejects Infinity
+ ↓ tests/integration/mcp/swept-demo-7fuyoekj.test.ts > verify swept-collision overlap cutoff > rejects NaN
+ ↓ tests/integration/mcp/swept-demo-7fuyoekj.test.ts > verify swept-collision overlap cutoff > rejects -1
+ ↓ tests/integration/mcp/swept-demo-7fuyoekj.test.ts > verify swept-collision overlap cutoff > rejects null
+ ↓ tests/integration/mcp/swept-demo-7fuyoekj.test.ts > verify swept-collision overlap cutoff > reports the measured overlap with a cutoff of zero
+ ↓ tests/integration/mcp/swept-demo-7fuyoekj.test.ts > verify swept-collision overlap cutoff > honors a finite cutoff above the measured overlap
+ ✓ tests/integration/mcp/swept-demo-7fuyoekj.test.ts > verify swept-collision overlap cutoff > retains full-turn contacts through verify and the single-position control 568ms
+ ↓ tests/integration/mcp/swept-demo-7fuyoekj.test.ts > verify swept-collision overlap cutoff > retains coupled contacts through verify above the density floor
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 7 skipped (8)
+   Start at  09:33:53
+   Duration  9.76s (transform 7.29s, setup 84ms, import 8.99s, tests 570ms, environment 0ms)
