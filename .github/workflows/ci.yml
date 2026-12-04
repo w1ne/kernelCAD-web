@@ -347,7 +347,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: changes
     if: needs.changes.outputs.light == 'true' && needs.changes.outputs.docs_only != 'true'
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -357,6 +357,15 @@ jobs:
       # Each test runner needs only the actual bundle, not another typecheck.
       - name: Build CLI bundle (required by integration tests)
         run: npm run build:cli:bundle
+      - name: Prepare renderer for related manufacturing fidelity tests
+        run: |
+          test_files=$(npx vitest list --filesOnly --changed "origin/${{ github.base_ref }}" --passWithNoTests \
+              --exclude 'tests/integration/catalog/catalogIndex.test.ts')
+          if grep -Eq '(hoseBarbFidelity|dinRailEndStopFidelity)\.test\.ts$' <<< "$test_files"; then
+            npm run build:player
+            echo 'PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64' >> "$GITHUB_ENV"
+            PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64 npx playwright install chromium --only-shell
+          fi
       - name: QC — vitest, tests related to the changed files
         run: npm test -- --changed "origin/${{ github.base_ref }}" --passWithNoTests --exclude 'tests/integration/catalog/catalogIndex.test.ts'
 
