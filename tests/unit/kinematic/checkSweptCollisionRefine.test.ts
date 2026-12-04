@@ -366,6 +366,7 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     expect(walk.fixedPairs).toBe(1);
     expect(walk.overlaps).toEqual([]);
     expect(walk.clearNote).toContain('Pairs neither listed in overlaps nor assigned to the static interference check');
+    expect(walk.clearNote).toContain('Equal sampled poses do not prove a pair is stationary');
     expect(swept.collidingPoses).toEqual([]);
     expect(swept.ok).toBe(true);
     expect(swept.diagnostics.some((diagnostic) => diagnostic.code === 'kinematic.collision.swept')).toBe(false);
@@ -398,6 +399,8 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     const swept = await checkSweptCollision(makeArm(), { joint, range: [...range] });
     expect(swept.ok).toBe(true);
     expect(swept.collidingPoses).toEqual([]);
+    expect(swept.walks![0].fixedPairs).toBeGreaterThan(0);
+    expect(swept.walks![0].clearNote).toContain('Equal sampled poses do not prove a pair is stationary');
   }, 60_000);
 
   // #1965: equal sampled transforms do not prove a pair is stationary.

@@ -366,6 +366,8 @@ describe('refineWalk (#1680)', () => {
     expect(report.overlaps.map((p) => p.partA)).toEqual(['pin']);
     expect(report.overlaps[0].worstVolumeMm3).toBeLessThan(50);
     expect(report.clearNote).toContain('Pairs neither listed in overlaps nor assigned to the static interference check');
+    expect(report.clearNote).toContain('Equal sampled poses do not prove a pair is stationary');
+    expect(report.clearNote).toContain('Use explicit pose samples to inspect their measured contacts');
   });
 
   it('does not call a pair fixed from one measured sample', async () => {

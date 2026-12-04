@@ -142,7 +142,8 @@ export async function refineWalk<S>(
       'An overlap shorter than one step with no state change at a sample can be missed; ' +
       'positions in unknown were not measured.' +
       (fixed.keys.size > 0
-        ? ` ${fixed.keys.size} pair(s) keep their relative pose at all sampled and refined positions and are left to the static interference check.`
+        ? ` ${fixed.keys.size} pair(s) keep their relative pose at all sampled and refined positions and are left to the static interference check. ` +
+          `Equal sampled poses do not prove a pair is stationary; moving pairs can return to the same pose between samples. Use explicit pose samples to inspect their measured contacts.`
         : ''),
   };
 }
