@@ -420,6 +420,42 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     }
   }, 60_000);
 
+  it('retains a fixed candidate when its measurement is unavailable at a refinement pose', async () => {
+    const mocked = vi.mocked(interference.detectInterferences);
+    const actual = mocked.getMockImplementation()!;
+    let call = 0;
+    mocked.mockImplementation((...args) => {
+      const result = actual(...args);
+      // Bar/base changes state between the two coarse poses, prompting a
+      // refinement at 22.5 degrees. Only base/clamp is unavailable there.
+      if (++call !== 3) return result;
+      return {
+        ...result,
+        pairs: result.pairs.filter(({ a, b }) => [a, b].sort().join('/') !== 'base/clamp'),
+        uncheckedPairs: [{ a: 'base', b: 'clamp', reason: 'display-mesh' }],
+        partial: true,
+      };
+    });
+    try {
+      const swept = await checkSweptCollision(swingingBar({ fixedClamp: true }), {
+        joint: 'swing', range: [15, 30, 15], refineRounds: 1,
+      });
+      const walk = swept.walks![0];
+      expect(swept.ok).toBe(false);
+      expect(walk.fixedPairs).toBe(0);
+      expect(walk.unknown).toEqual([
+        { pose: { swing: 22.5 }, reason: 'interference check failed or was unavailable', pairs: [{ partA: 'base', partB: 'clamp' }] },
+      ]);
+      expect(walk.overlaps.map(({ partA, partB }) => [partA, partB].sort().join('/')).sort())
+        .toEqual(['bar/base', 'base/clamp']);
+      expect(swept.collidingPoses.flatMap(({ contacts }) => contacts)
+        .some(({ partA, partB }) => [partA, partB].sort().join('/') === 'base/clamp')).toBe(true);
+      expect(swept.diagnostics.some((d) => d.code === 'kinematic.collision.swept.unmeasured')).toBe(true);
+    } finally {
+      mocked.mockImplementation(actual);
+    }
+  }, 60_000);
+
   it('raises an unmeasured diagnostic when a refinement pose cannot close', async () => {
     const originalStep = LoopContinuation.prototype.step;
     const lockupSpec = DIAGNOSTIC_REGISTRY['kinematic.loop.lockup'];
