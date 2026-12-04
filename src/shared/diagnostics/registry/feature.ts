@@ -503,6 +503,14 @@ export const FEATURE_CODES = {
     group: 'feature',
     description: 'draft() returned a solid with the same volume and the same faces as its input.',
   },
+  'feature.draft.tangent-propagated': {
+    hintTemplate:
+      'A draft follows tangent edges. To taper only the selected wall, draft before you fillet the edges that join it to its neighbours. To keep the whole loop drafted, select every wall in the tangent chain.',
+    nextAction: { kind: 'inspect-message' },
+    defaultSeverity: 'warn',
+    group: 'feature',
+    description: 'draft() also tapered planar walls that were not selected, because they are tangent to a selected face through blends.',
+  },
   'feature.draft.neutral-plane-derived': {
     hintTemplate:
       'A named neutralPlane different from the drafted face is not yet honored; the parting plane was derived from the face geometry. Full named-neutral-plane support lands in a later slice.',

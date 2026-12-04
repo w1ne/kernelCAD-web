@@ -101,6 +101,45 @@ function enumerateAndRecord(
   }
 }
 
+/** Draft result plus the faces OCCT tapered without being asked. */
+export interface DraftHistoryResult extends EdgeFeatureHistoryResult {
+  /** Input faces tapered by tangent propagation that were not selected. */
+  propagatedFaces: number;
+  /** Planar faces among `propagatedFaces`: whole walls, not blends. */
+  propagatedPlanarFaces: number;
+}
+
+/**
+ * Count the faces `BRepOffsetAPI_DraftAngle` tapered beyond the selection.
+ * `Add()` propagates a draft along tangent edges, so drafting one wall of a box
+ * with filleted vertical edges also tapers the fillets and every other wall.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function countPropagatedFaces(oc: any, builder: any, selected: ReadonlySet<string>): [number, number] {
+  let faces = 0;
+  let planar = 0;
+  const copy = new oc.TopTools_ListOfShape_3(builder.ModifiedFaces());
+  try {
+    while (!copy.IsEmpty()) {
+      const shape = copy.First_1();
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      if (!selected.has((shape as any).HashCode(HASH_UPPER).toString(16))) {
+        faces++;
+        const surface = new oc.BRepAdaptor_Surface_2(oc.TopoDS.Face_1(shape), false);
+        try {
+          if (surface.GetType() === oc.GeomAbs_SurfaceType.GeomAbs_Plane) planar++;
+        } finally {
+          surface.delete();
+        }
+      }
+      copy.RemoveFirst();
+    }
+  } finally {
+    copy.delete();
+  }
+  return [faces, planar];
+}
+
 /**
  * Taper the specified faces of `body` by `angleRad` (RADIANS) about their
  * intersection with the neutral plane, pulling along `pullDir`. Captures
@@ -113,6 +152,7 @@ function enumerateAndRecord(
  * @param neutral  Neutral (parting) plane the faces taper about.
  * @throws {Error} If no requested face hash is found on the body.
  * @throws {Error} If the draft builder fails (IsDone() === false).
+ * @returns The drafted shape, its history and the tangent-propagated face counts.
  */
 export function draftWithHistory(
   body: OcctBackend,
@@ -120,7 +160,7 @@ export function draftWithHistory(
   angleRad: number,
   pullDir: readonly [number, number, number],
   neutral: NeutralPlaneSpec,
-): EdgeFeatureHistoryResult {
+): DraftHistoryResult {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const oc = getOC() as any;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -174,6 +214,7 @@ export function draftWithHistory(
       );
     }
     const resultShape = builder.Shape();
+    const [propagatedFaces, propagatedPlanarFaces] = countPropagatedFaces(oc, builder, hashSet);
 
     const faceHistory = new Map<FaceHash, FaceHash[]>();
     const edgeHistory = new Map<EdgeHash, EdgeHash[]>();
@@ -186,6 +227,8 @@ export function draftWithHistory(
       edgeHistory,
       deletedFaces: new Set<FaceHash>(),
       deletedEdges: new Set<EdgeHash>(),
+      propagatedFaces,
+      propagatedPlanarFaces,
     };
   } finally {
     builder.delete();
