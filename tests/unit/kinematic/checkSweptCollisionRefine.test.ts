@@ -401,6 +401,7 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     expect(swept.collidingPoses).toEqual([]);
     expect(swept.walks![0].fixedPairs).toBeGreaterThan(0);
     expect(swept.walks![0].clearNote).toContain('Equal sampled poses do not prove a pair is stationary');
+    expect(swept.walks![0].clearNote).toContain('a successful sweep can omit measured moving collisions');
   }, 60_000);
 
   // #1965: equal sampled transforms do not prove a pair is stationary.

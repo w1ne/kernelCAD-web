@@ -143,7 +143,7 @@ export async function refineWalk<S>(
       'unknown positions or pairs have no confirmed clearance.' +
       (fixed.keys.size > 0
         ? ` ${fixed.keys.size} pair(s) keep their relative pose at all sampled and refined positions and are left to the static interference check. ` +
-          `Equal sampled poses do not prove a pair is stationary; moving pairs can return to the same pose between samples. Use explicit pose samples to inspect their measured contacts.`
+          `Equal sampled poses do not prove a pair is stationary; a successful sweep can omit measured moving collisions when poses alias. Use explicit pose samples to inspect their measured contacts.`
         : ''),
   };
 }
