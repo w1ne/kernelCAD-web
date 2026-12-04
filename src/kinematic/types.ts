@@ -110,8 +110,9 @@ export interface SweptCollisionOpts {
   readonly collisionToleranceMm3?: number;
   /** Pairs to skip during interference detection. */
   readonly ignored?: ReadonlySet<string>;
-  /** Bisection rounds where a pair changes state between two samples
-   *  (default 6, i.e. interval width / 64). 0 reports unrefined stretches. */
+  /** Integer bisection rounds from 0 to 64 where a pair changes state
+   *  between samples (default 6, i.e. interval width / 64).
+   *  0 reports unrefined stretches. */
   readonly refineRounds?: number;
 }
 

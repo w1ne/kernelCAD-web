@@ -82,6 +82,14 @@ function pinSliderThroughBlock() {
 }
 
 describe('checkSweptCollision overlap refinement (#1680)', () => {
+  it('uses the requested finite refinement count on a measured overlap', async () => {
+    const swept = await checkSweptCollision(swingingBar(), { joint: 'swing', range: [15, 30, 15], refineRounds: 2 });
+    const walk = swept.walks![0];
+    expect(walk.refineRounds).toBe(2);
+    expect(walk.refinementSamples).toBe(2);
+    expect(walk.overlaps[0].stretches[0].startResolution).toBeCloseTo(15 / 4, 9);
+  });
+
   it('brackets the start and end of the overlap stretch and names the worst pose', async () => {
     const arm = swingingBar();
     const swept = await checkSweptCollision(arm, { joint: 'swing', range: [0, 90, 15] });
