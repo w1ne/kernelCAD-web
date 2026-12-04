@@ -339,7 +339,11 @@ export function makeSpringMethod(
       ? makePath(session).circle(0, 0, wireRadius, cylinderSegments ?? 16).sweep(rail, { spine: 'smooth' })
       : wireSection(makePath(session), wireRadius, axialRadius, cylinderSegments).sweep(rail, { spine: 'helix' });
     if (endStyle === 'closed') {
-      const barHalf = coilRadius + wireRadius;
+      // Each bar ends half a wire radius inside the coil's outer diameter.
+      // Ending it flush (coilRadius + wireRadius) put its flat cap tangent
+      // to the wire's outermost point, and OCCT then threw a bare pointer
+      // when meshing the fused solid, so STL export failed on every axis.
+      const barHalf = coilRadius + 0.5 * wireRadius;
       shape = shape
         .union(cylinderBetween(orient(0, -barHalf, 0), orient(0, barHalf, 0), wireRadius))
         .union(cylinderBetween(orient(length, -barHalf, 0), orient(length, barHalf, 0), wireRadius));
