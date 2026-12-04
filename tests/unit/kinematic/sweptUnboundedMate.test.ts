@@ -34,6 +34,22 @@ describe('checkSweptCollision with only unbounded mates (#1986)', () => {
     expect(diagnostic?.message).toContain('opts.joint');
   });
 
+  it('warns about the skipped mate when another mate was walked', async () => {
+    const kcad = createModelingApi({ session: new CaptureSession() });
+    const arm = kcad.assembly('mixed');
+    const axisAt = (y: number) => ({ type: 'axis' as const, origin: { kind: 'vec3' as const, value: [0, y, 0] as [number, number, number] }, axis: [0, 1, 0] as [number, number, number] });
+    arm.part('chassis', kcad.box(40, 20, 4, true)).connector('left', axisAt(30)).connector('right', axisAt(-30));
+    arm.part('arm', kcad.cylinder(4, 10)).connector('hub', axisAt(0));
+    arm.part('wheel', kcad.cylinder(4, 10)).connector('hub', axisAt(0));
+    arm.mate('lift', 'chassis.left', 'arm.hub', 'revolute', { limitsDeg: [0, 90] });
+    arm.mate('spin', 'chassis.right', 'wheel.hub', 'revolute');
+    const result = await checkSweptCollision(arm, { range: [0, 90, 45] });
+    expect(result.posesSampled).toBe(3);
+    const diagnostic = result.diagnostics.find((d) => d.code === 'kinematic.collision.swept.unmeasured');
+    expect(diagnostic).toMatchObject({ severity: 'warn', element: 'spin' });
+    expect(diagnostic?.message).toContain("skipped mate(s) 'spin'");
+  });
+
   it('walks the unbounded mate when the caller names it', () => {
     const { poses, unwalked } = enumeratePoses(wheelOnAxle(), { joint: 'spin', range: [0, 90, 45] });
     expect(poses).toEqual([{ spin: 0 }, { spin: 45 }, { spin: 90 }]);

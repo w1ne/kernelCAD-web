@@ -140,6 +140,8 @@ export async function checkSweptCollision(
   }
 
   if (poses.length === 0) return emptySweepResult(diagnostics, unwalked);
+  // Other joints were walked; the skipped unbounded mates stay visible (#1986).
+  if (unwalked.length > 0) diagnostics.push(buildUnwalkedDiagnostic(unwalked, 'warn'));
 
   const epsilon = cutoff ?? DEFAULT_COLLISION_TOLERANCE_MM3;
   const { collidingPoses, posesSampled, loopDiagnostics, reports, unknownPoses } =
@@ -171,7 +173,7 @@ function emptySweepResult(
   diagnostics: KinematicDiagnostic[],
   unwalked: ReadonlyArray<string>,
 ): SweptCollisionResult {
-  if (unwalked.length > 0) diagnostics.push(buildUnwalkedError(unwalked));
+  if (unwalked.length > 0) diagnostics.push(buildUnwalkedDiagnostic(unwalked, 'error'));
   return { ok: unwalked.length === 0, collidingPoses: [], posesSampled: 0, diagnostics, source: 'local' };
 }
 
@@ -595,14 +597,18 @@ function buildUnmeasuredError(
   return opts?.joint ? { ...diag, element: opts.joint } : diag;
 }
 
-function buildUnwalkedError(unwalked: ReadonlyArray<string>): KinematicDiagnostic {
+function buildUnwalkedDiagnostic(
+  unwalked: ReadonlyArray<string>,
+  severity: 'error' | 'warn',
+): KinematicDiagnostic {
   const code: DiagnosticCode = 'kinematic.collision.swept.unmeasured';
   const entry = DIAGNOSTIC_REGISTRY[code];
+  const lead = severity === 'error' ? 'Swept-collision sampled no poses: ' : 'Swept-collision skipped ';
   return {
     code,
-    severity: 'error',
+    severity,
     message:
-      `Swept-collision sampled no poses: mate(s) ${unwalked.map((name) => `'${name}'`).join(', ')} declare no limits, ` +
+      `${lead}mate(s) ${unwalked.map((name) => `'${name}'`).join(', ')} declare no limits, ` +
       'so the default walk skips them. They are not shown clear. Pass opts.joint with opts.range, ' +
       'or declare limitsDeg / limitsMm on the mate.',
     hint: entry.hintTemplate,
