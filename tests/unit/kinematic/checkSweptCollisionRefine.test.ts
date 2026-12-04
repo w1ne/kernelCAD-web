@@ -366,6 +366,34 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     }
   }, 60_000);
 
+  it('reports an actual empty-mesh extraction failure as unknown', async () => {
+    // Substitute an empty display mesh at the detector boundary; the real
+    // detector must refuse the pair and the sweep must preserve that refusal.
+    const mesh = new MeshBackend(new Float32Array(), new Uint32Array());
+    const mocked = vi.mocked(interference.detectInterferences);
+    const actual = mocked.getMockImplementation()!;
+    const refusals: string[] = [];
+    mocked.mockImplementation((scene, epsilon, ignored, diagnostics) => {
+      const withMesh = { ...scene, parts: scene.parts.map((part) =>
+        part.name === 'bar' ? { ...part, shape: mesh } : part) };
+      const result = actual(withMesh, epsilon, ignored, diagnostics);
+      refusals.push(...result.uncheckedPairs.map((pair) => pair.reason));
+      return result;
+    });
+    try {
+      const swept = await checkSweptCollision(swingingBar(), { joint: 'swing', range: [0, 15, 15] });
+      expect(refusals).toEqual(['display-mesh', 'display-mesh']);
+      expect(swept.ok).toBe(false);
+      expect(swept.walks![0].unknown).toEqual([0, 15].map((swing) => ({
+        pose: { swing }, reason: 'interference check failed or was unavailable',
+        pairs: [{ partA: 'base', partB: 'bar' }],
+      })));
+      expect(swept.diagnostics.some((d) => d.code === 'kinematic.collision.swept.unmeasured')).toBe(true);
+    } finally {
+      mocked.mockImplementation(actual);
+    }
+  }, 60_000);
+
   it('reports a loop-closure stop at a coarse pose as unknown', async () => {
     const originalStep = LoopContinuation.prototype.step;
     const lockupSpec = DIAGNOSTIC_REGISTRY['kinematic.loop.lockup'];
