@@ -44,7 +44,7 @@ script. The same surface is reachable from host code via `import * as kinematic 
 | Call | Question answered | Key diagnostics |
 |------|-------------------|-----------------|
 | `kinematic.checkMountingHoleConsistency(arm)` | Do fastener holes match across all mates? | `kinematic.mounting-hole.diameter-mismatch` (K9) |
-| `kinematic.checkSweptCollision(arm, opts)` | Does any link pair penetrate across the swept range? Where does each overlap start and end? | `kinematic.collision.swept` (K1), `kinematic.collision.swept.sample-density-warning` (K2), `kinematic.collision.swept.unmeasured`; `result.walks[]` gives the `collisionToleranceMm3` volume cutoff and per-pair overlap stretches bisected between samples (`opts.refineRounds`, integer 0–64, default 6 = step/64); each end's resolution is the remaining bracket width at that cutoff, not a bound on geometric slivers below it; reports also give the worst overlap volume, pose and a point on the exact common B-rep when available (`overlapBounds` is separate), and `unknown` positions (never read as clear); pairs that keep their relative pose are counted in `fixedPairs` and left to the static check |
+| `kinematic.checkSweptCollision(arm, opts)` | Are overlaps measured at the sampled positions of a joint range? Where are measured overlap transitions? | `kinematic.collision.swept` (K1), `kinematic.collision.swept.sample-density-warning` (K2), `kinematic.collision.swept.unmeasured`; `result.walks[]` gives the `collisionToleranceMm3` volume cutoff and per-pair overlap stretches bisected between samples (`opts.refineRounds`, integer 0–64, default 6 = step/64); each end's resolution is the remaining bracket width at that cutoff, not a bound on geometric slivers below it; reports also give the worst overlap volume, pose and a point on the exact common B-rep when available (`overlapBounds` is separate), and `unknown` positions (never read as clear); pairs whose sampled relative poses match are counted in `fixedPairs` and left to the static check, but sampling can misclassify moving pairs ([#1965](https://github.com/w1ne/kernelCAD-web/issues/1965)) |
 | `kinematic.suggestJointRanges(arm, opts)` | Where should this revolute or prismatic stop so non-exempt parts keep the clearance? | no diagnostic code; the reported stop is the clear side of the bracket; `no-stop` means the sampled poses found no crossing, not a continuous proof; an unmeasured side is `unknown`, never `no-stop` |
 | `kinematic.checkReachable(arm, opts)` | Can the end-effector reach this target? | `kinematic.unreachable` (K3, axis-discriminated), `kinematic.reachability.iteration-cap-hit` (K4), `kinematic.solver.unsupported-config` (K5, analytical IK on a chain that is not closed-form solvable) |
 | `kinematic.checkLoadCapacity(arm, loads, opts)` | Will a beam exceed yield, or will a legacy mate limit be exceeded? | Beam: `kinematic.load-exceeds-yield` (K6), `kinematic.load.beam-not-applicable` (K7), `kinematic.no-material-declared` (K8); `mode: 'stub'`: `assembly.joint.load-exceeded`, `assembly.joint.load-unverified` |
@@ -193,13 +193,14 @@ what you are validating:
 
 - **Range-based swept collision (this skill)** —
   `kinematic.checkSweptCollision(arm, opts)` / the `verify({ check: 'swept-collision' })` MCP
-  tool sweep ONE joint across its full `range` at a sample density and ask "is
-  any pose in this joint's whole envelope a collision?" Use it as a feasibility
-  gate while designing the mechanism — it does not care about timing, easing,
-  or how multiple joints move together.
-  In the `collidingPoses` list, pairs with a known fixed relative pose across
-  the complete measured walk are left to the static interference check. Any
-  pose or pair that could not be measured remains unknown, not clear.
+  tool sample ONE joint across its `range` to look for collisions. It does not
+  check every pose, timing, easing, or how multiple joints move together.
+  Pairs with matching relative poses at sampled and refined positions are left
+  to the static interference check. Matching samples do not prove a pair is
+  fixed: a full turn can currently cause measured moving collisions to be
+  omitted ([#1965](https://github.com/w1ne/kernelCAD-web/issues/1965)). Use
+  explicit pose samples and a static interference check when investigating.
+  Any pose or pair that could not be measured remains unknown, not clear.
 
 - **Timeline-based animation verification (`kernelcad-authoring`)** —
   `kernelcad animate` / the `capture_animation` MCP tool verify the specific
@@ -210,8 +211,8 @@ what you are validating:
 
 Both reuse the mechanism-validity interference rule (overlap > 0.01 mm³ and thicker than 0.01 mm; thinner is face contact) and honor
 declared `solvedModel({ ignore })` pairs, so a pose clean under one is judged by
-the same rule under the other. Range-based proves the joint's envelope is safe;
-timeline-based proves the choreographed cycle is safe and renders it.
+the same rule under the other. Neither sampled check proves every intermediate
+pose is clear; the timeline check also renders the authored motion.
 
 ## Non-robotics mechanism coverage
 
