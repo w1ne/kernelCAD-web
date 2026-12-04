@@ -366,7 +366,7 @@ export async function fromOBJ(
 }
 
 /**
- * `lib.fromPLY(path, opts?)` — import an ASCII or binary little-endian PLY
+ * `lib.fromPLY(path, opts?)` — import an ASCII or binary PLY
  * polygon mesh as validated faceted B-rep solids. PLY has no standard length
  * unit here, so coordinates are read as millimetres. Vertex x/y/z must be
  * scalar properties, and face indices must be a `vertex_indices` or
@@ -374,7 +374,7 @@ export async function fromOBJ(
  * Additional scalar vertex/face properties such as normals and colours are
  * ignored. Planar simple polygons are ear-clipped; non-planar or
  * self-intersecting faces, open or non-manifold meshes, inward-facing shells,
- * other element types and big-endian files are refused. Separate solids and
+ * other element types are refused. Separate solids and
  * sealed cavities follow the same validated rules as OBJ imports.
  */
 export async function fromPLY(
@@ -395,7 +395,7 @@ export async function fromPLY(
     const reason = error instanceof PlyImportError ? error.reason : 'kernel';
     const hint = {
       'too-many-triangles': 'kernel-failed.lib.fromPLY.too-many-triangles — decimate the mesh or pass { maxTriangles } to permit a slower import.',
-      parse: 'kernel-failed.lib.fromPLY.parse — provide ASCII or binary_little_endian PLY 1.0 with vertex x/y/z and face vertex_indices; triangulate non-planar faces and remove unsupported elements in the source tool.',
+      parse: 'kernel-failed.lib.fromPLY.parse — provide ASCII or binary PLY 1.0 with vertex x/y/z and face vertex_indices; triangulate non-planar faces and remove unsupported elements in the source tool.',
       'not-solid': 'kernel-failed.lib.fromPLY.not-solid — export a closed, consistently oriented mesh with outward-facing normals; raise { tolerance } if shared vertices are not bit-identical.',
       kernel: 'kernel-failed.lib.fromPLY.kernel — BRep construction failed inside the geometry kernel; reduce the triangle count in the source tool.',
     }[reason];

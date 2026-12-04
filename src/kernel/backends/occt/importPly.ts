@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
 //
-// ASCII and binary_little_endian Stanford PLY polygon meshes as validated
+// ASCII and binary Stanford PLY polygon meshes as validated
 // faceted B-rep solids. PLY has no unit declaration; coordinates are mm.
 
 import { importPolygonMesh, PolygonMeshImportError, PolygonTriangulationError, triangulatePolygon, type PolygonTriangleMesh, type Vec3 } from './importPolygonMesh';
@@ -46,7 +46,7 @@ interface PlyElement {
 }
 
 interface PlyHeader {
-  format: 'ascii' | 'binary_little_endian';
+  format: 'ascii' | 'binary_little_endian' | 'binary_big_endian';
   headerBytes: number;
   vertex: PlyElement;
   face: PlyElement;
@@ -72,15 +72,15 @@ const INTEGER_LIMITS: Partial<Record<ScalarType, readonly [number, number]>> = {
   uint: [0, 4294967295], uint32: [0, 4294967295],
 };
 
-const BINARY_READERS: Record<ScalarType, (view: DataView, offset: number) => number> = {
+const BINARY_READERS: Record<ScalarType, (view: DataView, offset: number, littleEndian: boolean) => number> = {
   char: (view, offset) => view.getInt8(offset), int8: (view, offset) => view.getInt8(offset),
   uchar: (view, offset) => view.getUint8(offset), uint8: (view, offset) => view.getUint8(offset),
-  short: (view, offset) => view.getInt16(offset, true), int16: (view, offset) => view.getInt16(offset, true),
-  ushort: (view, offset) => view.getUint16(offset, true), uint16: (view, offset) => view.getUint16(offset, true),
-  int: (view, offset) => view.getInt32(offset, true), int32: (view, offset) => view.getInt32(offset, true),
-  uint: (view, offset) => view.getUint32(offset, true), uint32: (view, offset) => view.getUint32(offset, true),
-  float: (view, offset) => view.getFloat32(offset, true), float32: (view, offset) => view.getFloat32(offset, true),
-  double: (view, offset) => view.getFloat64(offset, true), float64: (view, offset) => view.getFloat64(offset, true),
+  short: (view, offset, le) => view.getInt16(offset, le), int16: (view, offset, le) => view.getInt16(offset, le),
+  ushort: (view, offset, le) => view.getUint16(offset, le), uint16: (view, offset, le) => view.getUint16(offset, le),
+  int: (view, offset, le) => view.getInt32(offset, le), int32: (view, offset, le) => view.getInt32(offset, le),
+  uint: (view, offset, le) => view.getUint32(offset, le), uint32: (view, offset, le) => view.getUint32(offset, le),
+  float: (view, offset, le) => view.getFloat32(offset, le), float32: (view, offset, le) => view.getFloat32(offset, le),
+  double: (view, offset, le) => view.getFloat64(offset, le), float64: (view, offset, le) => view.getFloat64(offset, le),
 };
 
 function isScalarType(type: string): type is ScalarType {
@@ -117,8 +117,8 @@ function parseFormat(parts: string[], current: PlyHeader['format'] | undefined):
   if (parts.length !== 3 || parts[2] !== '1.0') {
     throw new PlyImportError('parse', `PLY format version "${parts[2] ?? ''}" is unsupported; expected 1.0.`);
   }
-  if (parts[1] === 'ascii' || parts[1] === 'binary_little_endian') return parts[1];
-  throw new PlyImportError('parse', `PLY format "${parts[1] ?? ''}" is unsupported; use ascii or binary_little_endian.`);
+  if (parts[1] === 'ascii' || parts[1] === 'binary_little_endian' || parts[1] === 'binary_big_endian') return parts[1];
+  throw new PlyImportError('parse', `PLY format "${parts[1] ?? ''}" is unsupported; use ascii, binary_little_endian or binary_big_endian.`);
 }
 
 function parseElement(parts: string[], line: string, elements: PlyElement[]): void {
@@ -237,12 +237,12 @@ function asciiScalar(text: string, cursor: { offset: number }, type: ScalarType,
   return validateScalar(Number(token), type, context);
 }
 
-function readBinaryScalar(view: DataView, cursor: { offset: number }, type: ScalarType, context: string): number {
+function readBinaryScalar(view: DataView, cursor: { offset: number }, type: ScalarType, context: string, littleEndian: boolean): number {
   const width = SCALAR_WIDTH[type];
   if (cursor.offset + width > view.byteLength) throw new PlyImportError('parse', `Binary PLY ended while reading ${context}.`);
   const offset = cursor.offset;
   cursor.offset += width;
-  const value = BINARY_READERS[type](view, offset);
+  const value = BINARY_READERS[type](view, offset, littleEndian);
   return validateScalar(value, type, context);
 }
 
@@ -264,7 +264,7 @@ function createRecordReader(bytes: Uint8Array, header: PlyHeader): PlyRecordRead
   return {
     read: (type, context) => ascii !== undefined
       ? asciiScalar(ascii, textCursor, type, context)
-      : readBinaryScalar(binaryView!, cursor, type, context),
+      : readBinaryScalar(binaryView!, cursor, type, context, header.format === 'binary_little_endian'),
     assertConsumed: () => assertRecordReaderConsumed(bytes, ascii, cursor, textCursor),
   };
 }

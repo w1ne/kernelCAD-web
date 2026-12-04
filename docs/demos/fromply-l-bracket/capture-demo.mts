@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getOC } from 'replicad';
 import { runScript } from '../../../src/modeling/runtime/runScript';
@@ -13,10 +13,10 @@ import { RecomputeEngine } from '../../../src/modeling/compute/recomputeEngine';
 import { createOcctLowerer } from '../../../src/modeling/backends/occt/occtLowerer';
 import type { OcctBackend } from '../../../src/kernel/backends/occt/occtBackend';
 
-const HERE = dirname(fileURLToPath(import.meta.url));
+const HERE = process.env.KCAD_PLY_DEMO_DIR ? resolve(process.env.KCAD_PLY_DEMO_DIR) : dirname(fileURLToPath(import.meta.url));
 const SCRIPT = join(HERE, 'import-l-bracket.kcad.ts');
 const FIXTURE = join(HERE, 'l-bracket.ply');
-const INVOCATION = 'node --import tsx docs/demos/fromply-l-bracket/capture-demo.mts';
+const INVOCATION = `${process.env.KCAD_PLY_DEMO_DIR ? `KCAD_PLY_DEMO_DIR=${process.env.KCAD_PLY_DEMO_DIR} ` : ''}node --import tsx docs/demos/fromply-l-bracket/capture-demo.mts`;
 const IMPLEMENTATION_FILES = [
   'src/modeling/api.ts',
   'src/modeling/parts/fromMeshFormats.ts',
@@ -117,9 +117,9 @@ const evidence = {
   implementation,
   fixture: 'l-bracket.ply',
   fixtureSha256: sha256(fixtureBytes),
-  fixtureSource: 'examples/interoperability/ply-l-bracket/l-bracket.ply (hand-written)',
+  fixtureSource: process.env.KCAD_PLY_DEMO_DIR ? 'generate-fixture.mjs (converted from the retained ASCII L-bracket)' : 'examples/interoperability/ply-l-bracket/l-bracket.ply (hand-written)',
   environment: { node: process.version, meshing: { toleranceMm: 0.05, angularToleranceRadians: 0.3 } },
-  input: { format: 'ply', unit: 'none (read as millimetre)', polygonFaces: 8, nonConvexHexagonCaps: 2, quadSides: 6, importedTriangles: record.metadata?.triangleCount, importedFaces: record.metadata?.faceCount, isSolid: record.metadata?.isSolid },
+  input: { format: 'ply', encoding: fixtureBytes.subarray(0, 100).toString('ascii').includes('binary_big_endian') ? 'binary big-endian' : 'ASCII', unit: 'none (read as millimetre)', polygonFaces: 8, nonConvexHexagonCaps: 2, quadSides: 6, importedTriangles: record.metadata?.triangleCount, importedFaces: record.metadata?.faceCount, isSolid: record.metadata?.isSolid },
   expected: { volumeMm3: expectedVolume, surfaceAreaMm2: expectedArea, throughHoleRemovedVolumeMm3: expectedRemoved },
   imported: measures(bracket),
   drilled: { ...measures(drilled), removedVolumeMm3: bracket.volume() - drilled.volume() },

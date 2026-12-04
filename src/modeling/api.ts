@@ -154,7 +154,7 @@ export interface PartsLib {
    * statements. Separate shells and sealed voids follow the 3MF rules.
    */
   fromOBJ(path: string, opts?: FromOBJOptions): Promise<Shape>;
-  /** Import a closed ASCII or binary little-endian PLY polygon mesh as validated faceted B-rep solids. */
+  /** Import a closed ASCII or binary PLY polygon mesh as validated faceted B-rep solids. */
   fromPLY(path: string, opts?: FromPLYOptions): Promise<Shape>;
   /**
    * Import IGES geometry by tessellating it and sewing the triangles into a

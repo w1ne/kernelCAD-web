@@ -9,7 +9,7 @@ import { importPlyBytes, parsePlyMesh, PlyImportError } from './importPly';
 
 const fixture = resolve(process.cwd(), 'examples/interoperability/ply-l-bracket/l-bracket.ply');
 
-function binaryFixture(): Uint8Array {
+function binaryFixture(littleEndian = true): Uint8Array {
   const vertices: Array<[number, number, number]> = [
     [0, 0, 0], [40, 0, 0], [40, 10, 0], [10, 10, 0], [10, 30, 0], [0, 30, 0],
     [0, 0, 5], [40, 0, 5], [40, 10, 5], [10, 10, 5], [10, 30, 5], [0, 30, 5],
@@ -20,7 +20,7 @@ function binaryFixture(): Uint8Array {
   ];
   const header = [
     'ply',
-    'format binary_little_endian 1.0',
+    `format binary_${littleEndian ? 'little' : 'big'}_endian 1.0`,
     'element vertex 12',
     'property float x', 'property float y', 'property float z',
     'property uchar red', 'property uchar green', 'property uchar blue',
@@ -34,14 +34,19 @@ function binaryFixture(): Uint8Array {
   const body = Buffer.alloc(bodyBytes);
   let offset = 0;
   for (const [x, y, z] of vertices) {
-    body.writeFloatLE(x, offset); body.writeFloatLE(y, offset + 4); body.writeFloatLE(z, offset + 8);
+    const writeFloat = littleEndian ? body.writeFloatLE.bind(body) : body.writeFloatBE.bind(body);
+    writeFloat(x, offset); writeFloat(y, offset + 4); writeFloat(z, offset + 8);
     body[offset + 12] = 180; body[offset + 13] = 180; body[offset + 14] = 180;
     offset += 15;
   }
   for (const face of faces) {
     body.writeUInt8(0, offset++);
     body.writeUInt8(face.length, offset++);
-    for (const vertex of face) { body.writeInt32LE(vertex, offset); offset += 4; }
+    for (const vertex of face) {
+      if (littleEndian) body.writeInt32LE(vertex, offset);
+      else body.writeInt32BE(vertex, offset);
+      offset += 4;
+    }
   }
   return Buffer.concat([Buffer.from(header, 'ascii'), body]);
 }
@@ -102,6 +107,40 @@ describe('PLY polygon mesh import', () => {
     result.backend.dispose();
   });
 
+  it('imports binary big-endian polygons as the same valid L-bracket solid', () => {
+    const result = importPlyBytes(binaryFixture(false));
+    expect(result).toMatchObject({ isSolid: true, triangleCount: 20, faceCount: 8 });
+    expect(result.backend.volume()).toBeCloseTo(3000, 6);
+    expect(result.backend.surfaceArea()).toBeCloseTo(1900, 6);
+    expect(result.backend.boundingBox()).toEqual({ min: [0, 0, 0], max: [40, 30, 5] });
+    expect(validBrep(result.backend)).toBe(true);
+    result.backend.dispose();
+  });
+
+  it('reads big-endian double coordinates and 16-bit list counts and indices', () => {
+    const header = Buffer.from([
+      'ply', 'format binary_big_endian 1.0', 'element vertex 4',
+      'property double x', 'property double y', 'property double z',
+      'element face 4', 'property list ushort ushort vertex_indices', 'end_header', '',
+    ].join('\n'));
+    const vertices = [[0, 0, 0], [10, 0, 0], [0, 10, 0], [0, 0, 10]];
+    const faces = [[0, 2, 1], [0, 1, 3], [0, 3, 2], [1, 2, 3]];
+    const body = Buffer.alloc(vertices.length * 24 + faces.length * 8);
+    let offset = 0;
+    for (const vertex of vertices) for (const value of vertex) { body.writeDoubleBE(value, offset); offset += 8; }
+    for (const face of faces) {
+      body.writeUInt16BE(face.length, offset); offset += 2;
+      for (const index of face) { body.writeUInt16BE(index, offset); offset += 2; }
+    }
+    const bytes = Buffer.concat([header, body]);
+    const result = importPlyBytes(bytes);
+    expect(result.backend.volume()).toBeCloseTo(1000 / 6, 6);
+    expect(result.backend.boundingBox()).toEqual({ min: [0, 0, 0], max: [10, 10, 10] });
+    expect(validBrep(result.backend)).toBe(true);
+    result.backend.dispose();
+    expect(importError(bytes.subarray(0, -1)).message).toMatch(/ended while reading/);
+  });
+
   it('refuses an open shell and reports a triangle-budget refusal', () => {
     const text = readFileSync(fixture, 'utf8');
     const open = text.replace('element face 8', 'element face 7').split('\n').slice(0, -2).concat(text.split('\n').slice(-1)).join('\n');
@@ -109,10 +148,10 @@ describe('PLY polygon mesh import', () => {
     expect(importError(readFileSync(fixture), { maxTriangles: 19 }).reason).toBe('too-many-triangles');
   });
 
-  it('names unsupported big-endian and malformed face indices', () => {
+  it('names unsupported formats and malformed face indices', () => {
     const text = readFileSync(fixture, 'utf8');
-    expect(importError(new TextEncoder().encode(text.replace('format ascii', 'format binary_big_endian'))).message)
-      .toMatch(/binary_little_endian/);
+    expect(importError(new TextEncoder().encode(text.replace('format ascii', 'format unknown'))).message)
+      .toMatch(/PLY format "unknown" is unsupported/);
     expect(importError(new TextEncoder().encode(text.replace('4 4 5 11 10 0', '4 4 5 11 99 0'))).message)
       .toMatch(/outside the declared vertex range/);
   });
