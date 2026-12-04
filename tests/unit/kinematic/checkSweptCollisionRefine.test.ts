@@ -306,6 +306,36 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     }
   }, 60_000);
 
+  it('keeps a measured moving collision and an unknown pair while filtering a fixed overlap', async () => {
+    const mocked = vi.mocked(interference.detectInterferences);
+    const actual = mocked.getMockImplementation()!;
+    let call = 0;
+    mocked.mockImplementation((...args) => {
+      const result = actual(...args);
+      // The first pose is clear for bar/base; leave that pair unchecked there.
+      if (++call !== 1) return result;
+      return { ...result, uncheckedPairs: [{ a: 'bar', b: 'base', reason: 'display-mesh' }], partial: true };
+    });
+    try {
+      const swept = await checkSweptCollision(swingingBar({ fixedClamp: true }), {
+        joint: 'swing', range: [15, 30, 15], refineRounds: 0,
+      });
+      const walk = swept.walks![0];
+      expect(swept.ok).toBe(false);
+      expect(walk.fixedPairs).toBe(1);
+      expect(walk.unknown).toEqual([
+        { pose: { swing: 15 }, reason: 'interference check failed or was unavailable', pairs: [{ partA: 'bar', partB: 'base' }] },
+      ]);
+      expect(walk.overlaps.map(({ partA, partB }) => [partA, partB].sort().join('/'))).toEqual(['bar/base']);
+      expect(swept.collidingPoses).toHaveLength(1);
+      expect(swept.collidingPoses[0].pose).toEqual({ swing: 30 });
+      expect(swept.collidingPoses[0].contacts.map(({ partA, partB }) => [partA, partB].sort().join('/'))).toEqual(['bar/base']);
+      expect(swept.diagnostics.some((d) => d.code === 'kinematic.collision.swept.unmeasured')).toBe(true);
+    } finally {
+      mocked.mockImplementation(actual);
+    }
+  }, 60_000);
+
   it('propagates the detector’s actual mesh-budget refusal into the sweep', async () => {
     // Replace one posed body at the detector boundary with a synthetic mesh
     // just over the real budget. The detector itself is not stubbed.
