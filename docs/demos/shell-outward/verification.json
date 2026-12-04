@@ -1,0 +1,73 @@
+{
+  "recordedDate": "2026-12-04",
+  "scope": "Local OCCT recompute of the fixture; not deployed behavior or a printed part.",
+  "fixture": "module-sleeve.kcad.ts",
+  "fixtureSha256": "4d05ff720d24e14e1af9d039df98a38f7da8f0f35130eabafc7bcc3ec2fb9005",
+  "outward": {
+    "built": true,
+    "volumeMm3": 8594.389,
+    "faces": 19,
+    "solids": 1,
+    "valid": true,
+    "bboxMm": {
+      "min": [
+        -2,
+        -2,
+        -2
+      ],
+      "max": [
+        42,
+        32,
+        20
+      ]
+    },
+    "diagnostics": []
+  },
+  "inward": {
+    "built": true,
+    "volumeMm3": 7012.938,
+    "faces": 19,
+    "solids": 1,
+    "valid": true,
+    "bboxMm": {
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        40,
+        30,
+        20
+      ]
+    },
+    "diagnostics": []
+  },
+  "refilled": {
+    "built": true,
+    "volumeMm3": 32439.876,
+    "faces": 11,
+    "solids": 1,
+    "valid": true,
+    "bboxMm": {
+      "min": [
+        -2,
+        -2,
+        -2
+      ],
+      "max": [
+        42,
+        32,
+        20
+      ]
+    },
+    "diagnostics": []
+  },
+  "analytic": {
+    "envelopeMm3": 23845.487,
+    "outwardMm3": 8594.389,
+    "inwardMm3": 7012.938,
+    "refilledMm3": 32439.876
+  },
+  "onDevelopBeforeChange": "shell(2, { face: 'top', direction: 'outward' }) threw feature.invalid-args (opts.direction is not a known key), and shell(-2, ...) threw feature.invalid-args (thickness must be > 0)."
+}

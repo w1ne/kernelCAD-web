@@ -677,6 +677,9 @@ shape, not a copy.
 .shell(thickness: number, { face: ['top', 'bottom'] }): Shape  // e.g. { face: ['top', 'bottom'] }
 // Sealed hollow body: keep every face and leave an internal cavity.
 .shell(thickness: number, { closed: true }): Shape  // e.g. box(40, 30, 20).shell(2, { closed: true })
+// Outward wall: the body stays as the cavity and each face moves out by the
+// wall (sharp edges stay sharp). Needs `face`; refused with `closed`.
+.shell(thickness: number, { face, direction: 'outward' }): Shape  // e.g. box(40, 30, 20).shell(2, { face: 'top', direction: 'outward' })
 // Direct face edit. Positive distance / an outward vector grows the solid.
 // A planar face slides along its normal. A FULL 360° cylindrical face changes
 // radius: on a bore the wall normal points at the axis, so +1 mm narrows a

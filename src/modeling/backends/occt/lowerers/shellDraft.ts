@@ -64,7 +64,7 @@ export function lowerShell(ctx: LowerContext, r: FeatureRecord): LowerOutcome {
   if (faces === undefined) return finished(base);
   drainResolvedWarnings(r, ctx.diagnostics);
   try {
-    const shellResult = shellWithHistory(base, faces, thickness);
+    const shellResult = shellWithHistory(base, faces, thickness, r.metadata?.shellDirection === 'outward');
     const newMap = mergeEdgeFeatureHistory(base.historyMap, shellResult);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const wrapped = replicad.cast(shellResult.shape as any) as replicad.Shape3D;

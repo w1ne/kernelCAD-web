@@ -64,6 +64,8 @@ export interface ScalarEdgeFeatureOpts {
   chamferLegs?: ChamferLegOptions;
   /** Shell only: further faces to open, recorded as `face_2`, `face_3`, … */
   extraFaces?: readonly (ShapeOperationFaceSelector | string)[];
+  /** Shell only: grow the wall outside the body (`direction: 'outward'`). */
+  shellOutward?: boolean;
 }
 
 export type DraftFaceInput =
@@ -298,10 +300,7 @@ export function buildScalarEdgeFeatureSpec(
   opts?: ScalarEdgeFeatureOpts,
 ): ShapeOperationFeatureSpec {
   const inputs = buildOperationInputs(baseId, selector);
-  const metadata: FeatureMetadata | undefined =
-    (kind === 'fillet' && opts?.continuity !== undefined)
-      ? { continuity: opts.continuity }
-      : undefined;
+  const metadata = scalarEdgeFeatureMetadata(kind, opts);
 
   const params: Record<string, Param> = { [valueParamName]: toParam(value, 'mm') };
   if (kind === 'fillet' && opts?.endRadius !== undefined) params.endRadius = toParam(opts.endRadius, 'mm');
@@ -319,6 +318,13 @@ export function buildScalarEdgeFeatureSpec(
     inputs,
     ...(metadata !== undefined ? { metadata } : {}),
   };
+}
+
+/** Fillet continuity, or an outward shell direction; nothing otherwise. */
+function scalarEdgeFeatureMetadata(kind: ScalarEdgeFeatureKind, opts?: ScalarEdgeFeatureOpts): FeatureMetadata | undefined {
+  if (kind === 'fillet' && opts?.continuity !== undefined) return { continuity: opts.continuity };
+  if (kind === 'shell' && opts?.shellOutward === true) return { shellDirection: 'outward' };
+  return undefined;
 }
 
 /** Record the second chamfer leg and its reference face. Without an explicit
