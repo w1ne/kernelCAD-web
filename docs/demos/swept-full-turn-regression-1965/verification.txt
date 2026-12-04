@@ -1,48 +1,50 @@
 $ python3 docs/demos/swept-full-turn-regression-1965/capture.py
 # The following Vitest command uses a temporary fixture removed after the run.
-$ npx vitest run tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts -t 'does not fail a sweep only because a fixed pair overlaps|measures overlapping bar poses at both ends|reports an overlapping moving pair|reports the measured overlap when the full turn|full-turn endpoint overlaps in a joint tree|measures a coupled bar overlap|reports a coupled moving pair|measures both the moving and fixed overlaps|retains the aliased moving overlap' --reporter=verbose --no-color
+$ npx vitest run tests/unit/kinematic/swept-repro-_tu40a8e.test.ts -t 'does not fail a sweep only because a fixed pair overlaps|measures overlapping bar poses at both ends|reports an overlapping moving pair|reports the measured overlap when the full turn|full-turn endpoint overlaps in a joint tree|measures a coupled bar overlap|reports a coupled moving pair|measures both the moving and fixed overlaps|retains the aliased moving overlap' --reporter=verbose --no-color
 
  RUN  v4.0.18 /data/worktrees/hermes-kernelcad-web-qa-20261110
 
-stdout | tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > does not fail a sweep only because a fixed pair overlaps
-CAPTURED CLEAR NOTE: Overlap state uses volume > 0.01 mm³; reported resolution is the final bisection bracket at that threshold, not a bound on sub-threshold geometric slivers. Pairs neither listed in overlaps nor assigned to the static interference check did not exceed the cutoff at any successfully measured position (step 15). An overlap shorter than one step with no state change at a sample can be missed; unknown positions or pairs have no confirmed clearance. 1 pair(s) keep their relative pose at all sampled and refined positions and are left to the static interference check. Equal sampled poses do not prove a pair is stationary; a successful sweep can omit measured moving collisions when poses alias. Use explicit pose samples to inspect their measured contacts.
+stdout | tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > does not fail a sweep only because a fixed pair overlaps
+CAPTURED CLEAR NOTE: Overlap state uses volume > 0.01 mm³; reported resolution is the final bisection bracket at that threshold, not a bound on sub-threshold geometric slivers. Pairs neither listed in overlaps nor assigned to the static interference check did not exceed the cutoff at any position successfully measured for that pair (step 15). An overlap shorter than one step with no state change at a sample can be missed; unknown positions or pairs have no confirmed clearance. 1 pair(s) keep their relative pose at all sampled and refined positions and are left to the static interference check. Equal sampled poses do not prove a pair is stationary; a successful sweep can omit measured moving collisions when poses alias. Use explicit pose samples to inspect their measured contacts.
 
- ↓ tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > uses the requested finite refinement count on a measured overlap
- ↓ tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > brackets the start and end of the overlap stretch and names the worst pose
- ↓ tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > brackets a slider pin passing through a block in mm
- ↓ tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > finds a slider collision at the upper limit of a partial final step
- ↓ tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > returns a witness inside a non-convex shared overlap
- ↓ tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > reports a pose whose exact check fails as unknown, never clear
- ↓ tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > reports a loop-closure stop at a coarse pose as unknown
- ↓ tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > raises an unmeasured diagnostic when an exact refinement probe fails
- ↓ tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > raises an unmeasured diagnostic when a refinement pose cannot close
- ↓ tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > leaves pairs that keep their relative pose to the static check
- ✓ tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > does not fail a sweep only because a fixed pair overlaps 669ms
- ✓ tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > measures overlapping bar poses at both ends of a full turn 96ms
- ↓ tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > reproduces the known false clear for forward mate without an exception
- ↓ tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > reproduces the known false clear for reverse mate without an exception
- ↓ tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > reproduces the known false clear for joint tree without an exception
- ↓ tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > reproduces the known false clear for coupled mates without an exception
- ↓ tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > reproduces the known false clear for fixed clamp without an exception
- × tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > reports an overlapping moving pair when a full turn returns to the same pose 54ms
+ ↓ tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > uses the requested finite refinement count on a measured overlap
+ ↓ tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > brackets the start and end of the overlap stretch and names the worst pose
+ ↓ tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > brackets a slider pin passing through a block in mm
+ ↓ tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > finds a slider collision at the upper limit of a partial final step
+ ↓ tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > returns a witness inside a non-convex shared overlap
+ ↓ tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > reports a pose whose exact check fails as unknown, never clear
+ ↓ tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > reports a loop-closure stop at a coarse pose as unknown
+ ↓ tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > raises an unmeasured diagnostic when an exact refinement probe fails
+ ↓ tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > raises an unmeasured diagnostic when a refinement pose cannot close
+ ↓ tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > leaves pairs that keep their relative pose to the static check
+ ✓ tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > does not fail a sweep only because a fixed pair overlaps 537ms
+ ✓ tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > measures overlapping bar poses at both ends of a full turn 75ms
+ ↓ tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > reproduces the known false clear for forward mate without an exception
+ ↓ tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > reproduces the known false clear for reverse mate without an exception
+ ↓ tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > reproduces the known false clear for joint tree without an exception
+ ↓ tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > reproduces the known false clear for coupled mates without an exception
+ ↓ tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > reproduces the known false clear for fixed clamp without an exception
+ × tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > reports an overlapping moving pair when a full turn returns to the same pose 41ms
    → expected true to be false // Object.is equality
- × tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > reports the measured overlap when the full turn is swept in reverse 40ms
+ × tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > reports the measured overlap when the full turn is swept in reverse 39ms
    → expected true to be false // Object.is equality
- ✓ tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > measures both full-turn endpoint overlaps in a joint tree 50ms
- × tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > reports both full-turn endpoint overlaps in a joint tree range 41ms
+ ✓ tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > measures both full-turn endpoint overlaps in a joint tree 41ms
+ × tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > reports both full-turn endpoint overlaps in a joint tree range 35ms
    → expected true to be false // Object.is equality
- ✓ tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > measures a coupled bar overlap at both ends and the midpoint of two turns 71ms
- × tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > reports a coupled moving pair even when both ends and midpoint alias 44ms
+ ✓ tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > measures a coupled bar overlap at both ends and the midpoint of two turns 52ms
+ × tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > reports a coupled moving pair even when both ends and midpoint alias 41ms
    → expected true to be false // Object.is equality
- ✓ tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > measures both the moving and fixed overlaps in the full-turn fixture 61ms
- × tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > retains the aliased moving overlap while excluding the fixed overlap 51ms
+ ↓ tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > reproduces coupled aliasing at the density warning threshold
+ ↓ tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > retains the coupled collisions at the density warning threshold
+ ✓ tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > measures both the moving and fixed overlaps in the full-turn fixture 54ms
+ × tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > retains the aliased moving overlap while excluding the fixed overlap 54ms
    → expected [] to deeply equal [ { angle: 45, …(1) }, …(1) ]
- ↓ tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > reports an overlap found only by another pair's refinement step
- ↓ tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > does not refine an explicit pose list
+ ↓ tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > reports an overlap found only by another pair's refinement step
+ ↓ tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > does not refine an explicit pose list
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
 
- FAIL  tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > reports an overlapping moving pair when a full turn returns to the same pose
+ FAIL  tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > reports an overlapping moving pair when a full turn returns to the same pose
 AssertionError: expected true to be false // Object.is equality
 
 - Expected
@@ -51,7 +53,7 @@ AssertionError: expected true to be false // Object.is equality
 - false
 + true
 
- ❯ tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts:413:22
+ ❯ tests/unit/kinematic/swept-repro-_tu40a8e.test.ts:413:22
     411|       joint: 'swing', range: [45, 405, 360],
     412|     });
     413|     expect(swept.ok).toBe(false);
@@ -61,7 +63,7 @@ AssertionError: expected true to be false // Object.is equality
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
 
- FAIL  tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > reports the measured overlap when the full turn is swept in reverse
+ FAIL  tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > reports the measured overlap when the full turn is swept in reverse
 AssertionError: expected true to be false // Object.is equality
 
 - Expected
@@ -70,7 +72,7 @@ AssertionError: expected true to be false // Object.is equality
 - false
 + true
 
- ❯ tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts:422:22
+ ❯ tests/unit/kinematic/swept-repro-_tu40a8e.test.ts:422:22
     420|       joint: 'swing', range: [405, 45, -360],
     421|     });
     422|     expect(swept.ok).toBe(false);
@@ -80,7 +82,7 @@ AssertionError: expected true to be false // Object.is equality
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
 
- FAIL  tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > reports both full-turn endpoint overlaps in a joint tree range
+ FAIL  tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > reports both full-turn endpoint overlaps in a joint tree range
 AssertionError: expected true to be false // Object.is equality
 
 - Expected
@@ -89,7 +91,7 @@ AssertionError: expected true to be false // Object.is equality
 - false
 + true
 
- ❯ tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts:433:22
+ ❯ tests/unit/kinematic/swept-repro-_tu40a8e.test.ts:433:22
     431|   it('reports both full-turn endpoint overlaps in a joint tree range',…
     432|     const swept = await checkSweptCollision(swingingJointTree(), { joi…
     433|     expect(swept.ok).toBe(false);
@@ -99,7 +101,7 @@ AssertionError: expected true to be false // Object.is equality
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
 
- FAIL  tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > reports a coupled moving pair even when both ends and midpoint alias
+ FAIL  tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > reports a coupled moving pair even when both ends and midpoint alias
 AssertionError: expected true to be false // Object.is equality
 
 - Expected
@@ -108,7 +110,7 @@ AssertionError: expected true to be false // Object.is equality
 - false
 + true
 
- ❯ tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts:449:22
+ ❯ tests/unit/kinematic/swept-repro-_tu40a8e.test.ts:449:22
     447|     const arm = swingingBar({ limitsDeg: [0, 810], coupled: true });
     448|     const swept = await checkSweptCollision(arm, { joint: 'drive', ran…
     449|     expect(swept.ok).toBe(false);
@@ -118,7 +120,7 @@ AssertionError: expected true to be false // Object.is equality
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
 
- FAIL  tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts > checkSweptCollision overlap refinement (#1680) > retains the aliased moving overlap while excluding the fixed overlap
+ FAIL  tests/unit/kinematic/swept-repro-_tu40a8e.test.ts > checkSweptCollision overlap refinement (#1680) > retains the aliased moving overlap while excluding the fixed overlap
 AssertionError: expected [] to deeply equal [ { angle: 45, …(1) }, …(1) ]
 
 - Expected
@@ -140,18 +142,18 @@ AssertionError: expected [] to deeply equal [ { angle: 45, …(1) }, …(1) ]
 - ]
 + []
 
- ❯ tests/unit/kinematic/swept-repro-gmgy6jfw.test.ts:470:10
-    468|       angle: pose.swing,
-    469|       pairs: contacts.map(({ partA, partB }) => [partA, partB].sort().…
-    470|     }))).toEqual([
+ ❯ tests/unit/kinematic/swept-repro-_tu40a8e.test.ts:493:10
+    491|       angle: pose.swing,
+    492|       pairs: contacts.map(({ partA, partB }) => [partA, partB].sort().…
+    493|     }))).toEqual([
        |          ^
-    471|       { angle: 45, pairs: ['bar/base'] },
-    472|       { angle: 405, pairs: ['bar/base'] },
+    494|       { angle: 45, pairs: ['bar/base'] },
+    495|       { angle: 405, pairs: ['bar/base'] },
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
 
 
  Test Files  1 failed (1)
-      Tests  5 failed | 5 passed | 17 skipped (27)
-   Start at  05:23:27
-   Duration  7.27s (transform 4.61s, setup 203ms, import 5.45s, tests 1.18s, environment 0ms)
+      Tests  5 failed | 5 passed | 19 skipped (29)
+   Start at  06:15:36
+   Duration  4.53s (transform 2.87s, setup 85ms, import 3.36s, tests 969ms, environment 0ms)
