@@ -277,10 +277,10 @@ lib.fromOBJ(path: string, opts?: {
 // solids. PLY has no standard length unit here; coordinates are read as mm.
 // Planar simple polygons are ear-clipped, including non-convex caps. Scalar
 // vertex/face attributes (colours, normals, material ids) and a face texcoord
-// list with two values per vertex are ignored. Textures are not retained. Only
-// vertex and face elements are supported; faces use a vertex_indices or
-// vertex_index list. Non-planar/self-intersecting polygons, open, non-manifold
-// or inward-facing meshes and unsupported elements fail.
+// list with two values per vertex are ignored. Textures are not retained. Other
+// elements, such as Blender loose-edge records, are read and discarded; faces use
+// a vertex_indices or vertex_index list. Non-planar/self-intersecting polygons,
+// open, non-manifold or inward-facing meshes fail.
 // metadata.triangleCount counts triangles after triangulation;
 // metadata.faceCount counts the source polygon faces.
 lib.fromPLY(path: string, opts?: {

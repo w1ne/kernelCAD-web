@@ -20,15 +20,17 @@ Relative paths resolve from the `.kcad.ts` script directory. PLY has no
 standard length unit, so KernelCAD reads coordinates as millimetres; scale the
 result if the source used another unit.
 
-The supported PLY 1.0 subset contains `vertex` and `face` elements in that
-order. Vertices need scalar `x`, `y` and `z` properties. Faces need a
+The supported PLY 1.0 subset needs one `vertex` and one `face` element. Other
+elements, such as the `edge` element Blender writes for loose edges, are read
+in declaration order and discarded; loose edges do not become solid geometry.
+Vertices need scalar `x`, `y` and `z` properties. Faces need a
 `vertex_indices` or `vertex_index` list. Additional scalar vertex or face
 properties such as colour, normal and material values are ignored. A face
 `texcoord` list with two values per vertex is accepted and discarded; texture
 coordinates and images are not retained on the resulting solid. Planar
 simple polygons are ear-clipped in their own plane, including non-convex caps.
 Binary input can use either little-endian or big-endian byte order. Non-planar
-or self-intersecting polygons, unsupported elements, and open, non-manifold or
+or self-intersecting polygons, truncated element data, and open, non-manifold or
 inward-facing meshes are refused instead of
 being silently changed. `{ tolerance }` sets the vertex-weld distance (default
 1e-6 mm) and `{ maxTriangles }` caps the triangle count after triangulation
@@ -49,5 +51,7 @@ local API replay and OCCT B-rep recompute; it does not show solver simulation,
 deployed behavior, or hardware acceptance. For a big-endian example, see the
 [binary PLY replay](../demos/fromply-big-endian/README.md). A
 [face texture-coordinate replay](../demos/fromply-face-texcoord/README.md)
-shows geometry import with the texture data discarded. The separate
+shows geometry import with the texture data discarded. A
+[Blender loose-edge replay](../demos/fromply-blender-edges/README.md) shows an
+exported `edge` element being skipped. The separate
 point-cloud scan reader still accepts only ASCII and little-endian PLY.
