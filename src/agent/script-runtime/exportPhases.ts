@@ -463,7 +463,7 @@ export async function exportSceneBackend(
     return exportSceneGlb(input, scene, targetId, diagnostics, featureCount);
   }
   if (format === 'asset-pack') {
-    return exportSceneAssetPack(input, scene, run, diagnostics, featureCount);
+    return exportSceneAssetPack(input, scene, targetId, run, diagnostics, featureCount);
   }
   if (format === 'ply') {
     return exportScenePly(input, scene, diagnostics, featureCount);

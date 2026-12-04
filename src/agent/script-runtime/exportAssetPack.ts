@@ -19,6 +19,7 @@ import { NEXT_ACTIONS } from '../../shared/diagnostics/registry';
 import { kernelcadVersion } from '../../shared/runtime/kernelcadVersion';
 import type { ParamEntry } from '../../shared/runtime/paramTable';
 import type { ExportInput, ExportResult } from './export';
+import { glbGateDiagnostic } from './exportDiagnostics';
 
 type ScriptRun = Awaited<ReturnType<typeof runScript>>;
 
@@ -36,6 +37,7 @@ const EMPTY_STATS: GlbStats = {
 export async function exportSceneAssetPack(
   input: ExportInput,
   scene: SceneBackend,
+  targetId: string,
   run: ScriptRun,
   diagnostics: CompilerDiagnostic[],
   featureCount: number,
@@ -44,6 +46,10 @@ export async function exportSceneAssetPack(
   try {
     const glb = await exportGlbAsync(worldParts, { format: 'glb', scriptDir: input.scriptDir }, scene.rig);
     return packedResult(input, run, glb, scene.rig, diagnostics, featureCount);
+  } catch (e) {
+    const gateDiag = glbGateDiagnostic(e, diagnostics, featureCount, targetId);
+    if (gateDiag) return gateDiag;
+    throw e;
   } finally {
     releaseWorldFrameParts(worldParts);
   }

@@ -2,8 +2,9 @@ import { describe, it, expect, beforeAll, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { runAndExport, type ExportOptions } from '../../../src/agent/script-runtime/export';
 import { initOcct, OcctBackend } from '../../../src/kernel/backends/occt/occtBackend';
-import { glbGateDiagnostic } from '../../../src/agent/script-runtime/exportDiagnostics';
-import { buildRigMetadata } from '../../../src/kernel/export/rigHierarchy';
+import { exportSceneAssetPack } from '../../../src/agent/script-runtime/exportAssetPack';
+import { exportSceneGlb } from '../../../src/agent/script-runtime/exportPhases';
+import type { SceneBackend } from '../../../src/kernel/backends/sceneBackend';
 import { Transform } from '../../../src/shared/runtime/se3';
 
 function parseGlbJson(bytes: Uint8Array): { nodes?: Array<{ name?: string }>; asset?: { extras?: { kernelcad?: Record<string, unknown> } } } {
@@ -148,30 +149,31 @@ describe('runAndExport', () => {
       .toEqual(expect.arrayContaining([expect.stringMatching(/ball-link.*exported as fastened/i)]));
   });
 
-  it('maps an unresolved GLB rig limit to export.glb.rig-invalid-limits (#1986)', () => {
+  it.each(['glb', 'asset-pack'] as const)('maps an unresolved GLB rig limit to export.glb.rig-invalid-limits for %s (#1986)', async (format) => {
     // Script mates reject non-finite limits at authoring time; this covers a
     // solved rig that reaches export without that check (e.g. after JSON).
-    let thrown: unknown;
-    try {
-      buildRigMetadata({
+    const hinge = { name: 'hinge', type: 'axis' as const, origin: [0, 0, 0] as const, axis: [0, 0, 1] as const };
+    const parts = ['base', 'lid'].map((name) => ({ name, shape: OcctBackend.box(10, 10, 10), worldTransform: Transform.identity() }));
+    const scene = {
+      parts,
+      rig: {
         groundedPart: 'base',
-        parts: [{ name: 'base', worldTransform: Transform.identity().toMat4() }, { name: 'lid', worldTransform: Transform.identity().toMat4() }],
+        parts: parts.map((p) => ({ name: p.name, worldTransform: p.worldTransform.toMat4() })),
         mates: [{ name: 'lid', type: 'revolute', a: 'base.hinge', b: 'lid.hinge', limitsDeg: [0, Number.NaN] }],
-        connectorsByPartName: {
-          base: [{ name: 'hinge', type: 'axis', origin: [0, 0, 0], axis: [0, 0, 1] }],
-          lid: [{ name: 'hinge', type: 'axis', origin: [0, 0, 0], axis: [0, 0, 1] }],
-        },
-      });
-    } catch (e) { thrown = e; }
-    const result = glbGateDiagnostic(thrown, [], 2, 'root');
-    expect(result?.bytes.length).toBe(0);
-    expect(result?.diagnostics).toEqual([expect.objectContaining({
+        connectorsByPartName: { base: [hinge], lid: [hinge] },
+      },
+    } as unknown as SceneBackend;
+    const input = { code: '', fileName: 'rig.kcad.ts', format };
+    const result = format === 'glb'
+      ? await exportSceneGlb(input, scene, 'root', [], 2)
+      : await exportSceneAssetPack(input, scene, 'root', {} as Parameters<typeof exportSceneAssetPack>[3], [], 2);
+    expect(result.bytes.length).toBe(0);
+    expect(result.diagnostics).toEqual([expect.objectContaining({
       code: 'export.glb.rig-invalid-limits',
       severity: 'error',
       message: "GLB rig mate 'lid' has invalid limitsDeg; resolve both finite numeric limits before export.",
       nextAction: { kind: 'inspect-message' },
     })]);
-    expect(glbGateDiagnostic(new Error('unrelated'), [], 2, 'root')).toBeUndefined();
   });
 
   it('rejects GLB export with options.draco === true via export.glb.draco-glass-conflict', async () => {
