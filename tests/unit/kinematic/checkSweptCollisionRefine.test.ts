@@ -86,13 +86,14 @@ function plungingSquareAcrossLShapedOverlap() {
   return arm;
 }
 
-function swingingJointTree() {
+function swingingJointTree(fixedClamp = false) {
   const session = new CaptureSession();
   const kcad = createModelingApi({ session });
   const arm = kcad.assembly('swept-full-turn-joint-tree');
   const base = arm.part('base', kcad.box(20, 20, 8).union(kcad.box(8, 8, 20).translate(28, 28, 0)));
   const bar = arm.part('bar', kcad.box(40, 6, 6).translate(0, -3, 0));
   arm.revolute('swing', base, bar, { axis: [0, 0, 1], origin: [10, 10, 8], limitsDeg: [0, 450] });
+  if (fixedClamp) arm.part('clamp', kcad.box(6, 6, 6).translate(2, 2, 3));
   return arm;
 }
 
@@ -496,6 +497,27 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     const swept = await checkSweptCollision(swingingJointTree(), { joint: 'swing', range: [45, 405, 360] });
     expect(swept.ok).toBe(false);
     expect(swept.collidingPoses.map((entry) => entry.pose.swing)).toEqual([45, 405]);
+  }, 60_000);
+
+  it('retains the moving joint-tree collision while excluding an overlapping fixed root', async () => {
+    const arm = swingingJointTree(true);
+    const explicit = await checkSweptCollision(arm, { samples: [{ swing: 45 }, { swing: 405 }] });
+    expect(explicit.collidingPoses.map(({ contacts }) => contacts.map(({ partA, partB }) =>
+      [partA, partB].sort().join('/')).sort())).toEqual([
+      ['bar/base', 'base/clamp'],
+      ['bar/base', 'base/clamp'],
+    ]);
+
+    const swept = await checkSweptCollision(arm, { joint: 'swing', range: [45, 405, 360] });
+    expect(swept.ok).toBe(false);
+    expect(swept.collidingPoses.map(({ pose, contacts }) => ({
+      angle: pose.swing,
+      pairs: contacts.map(({ partA, partB }) => [partA, partB].sort().join('/')).sort(),
+    }))).toEqual([
+      { angle: 45, pairs: ['bar/base'] },
+      { angle: 405, pairs: ['bar/base'] },
+    ]);
+    expect(swept.walks![0].fixedPairs).toBe(1);
   }, 60_000);
 
   it('measures a coupled bar overlap at both ends and the midpoint of two turns', async () => {
