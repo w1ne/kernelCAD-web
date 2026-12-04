@@ -26,7 +26,7 @@ vi.mock('../../../src/modeling/runtime/detectInterferences', async (importOrigin
 const START_DEG = 29.251;
 const END_DEG = 60.749;
 
-function swingingBar(opts: { fixedClamp?: boolean; fixedFollower?: boolean; followerAtPost?: boolean; stopPin?: boolean; limitsDeg?: [number, number]; coupled?: boolean; couplingRatio?: number; driveLimit?: number } = {}) {
+function swingingBar(opts: { fixedClamp?: boolean; fixedFollower?: boolean; connectedFollower?: boolean; followerAtPost?: boolean; stopPin?: boolean; limitsDeg?: [number, number]; coupled?: boolean; couplingRatio?: number; driveLimit?: number } = {}) {
   const session = new CaptureSession();
   const kcad = createModelingApi({ session });
   const arm = kcad.assembly('swept-refine-hinge');
@@ -36,7 +36,9 @@ function swingingBar(opts: { fixedClamp?: boolean; fixedFollower?: boolean; foll
       origin: { kind: 'vec3', value: [10, 10, 8] },
       axis: [0, 0, 1],
     });
-  const bar = arm.part('bar', kcad.box(40, 6, 6).translate(10, 7, 8))
+  const bar = arm.part('bar', kcad.box(40, 6, 6).translate(10, 7, 8), {
+    connectors: { attachment: { origin: [34, 9, 9], axis: [0, 0, 1] } },
+  })
     .connector('hinge', {
       type: 'axis',
       origin: { kind: 'vec3', value: [10, 10, 8] },
@@ -48,6 +50,12 @@ function swingingBar(opts: { fixedClamp?: boolean; fixedFollower?: boolean; foll
     bar.connector('attachment', frame);
     arm.part('follower', kcad.box(2, 2, 2).translate(opts.followerAtPost ? 34 : 30, 9, 9)).connector('attachment', frame);
     arm.mate('attach', 'bar.attachment', 'follower.attachment', 'fastened');
+  }
+  if (opts.connectedFollower) {
+    arm.part('connected', kcad.box(2, 2, 2), {
+      connectors: { attachment: { origin: [0, 0, 0], axis: [0, 0, 1] } },
+      connect: { connector: 'attachment', to: bar.connector('attachment') },
+    });
   }
   if (opts.coupled) {
     const axis = { type: 'axis' as const, origin: { kind: 'vec3' as const, value: [-50, 0, 0] as [number, number, number] }, axis: [0, 0, 1] as [number, number, number] };
@@ -349,7 +357,7 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     expect(walk.movingPairs).toBe(2);
     expect(walk.fixedPairs).toBe(1);
     expect(walk.overlaps.map((p) => [p.partA, p.partB].sort().join('/'))).toEqual(['bar/base']);
-    expect(walk.clearNote).toContain('1 pair(s) keep their relative pose');
+    expect(walk.clearNote).toContain('1 structurally fixed pair(s) keep their relative pose');
     // Same refinement as without the clamp: the fixed overlap adds no bisection.
     const plain = await checkSweptCollision(swingingBar(), { joint: 'swing', range: [0, 90, 15] });
     expect(walk.refinementSamples).toBe(plain.walks![0].refinementSamples);
@@ -373,7 +381,6 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     expect(walk.fixedPairs).toBe(1);
     expect(walk.overlaps).toEqual([]);
     expect(walk.clearNote).toContain('Pairs neither listed in overlaps nor assigned to the static interference check');
-    expect(walk.clearNote).toContain('Equal sampled poses do not prove a pair is stationary');
     expect(swept.collidingPoses).toEqual([]);
     expect(swept.ok).toBe(true);
     expect(swept.diagnostics.some((diagnostic) => diagnostic.code === 'kinematic.collision.swept')).toBe(false);
@@ -429,12 +436,12 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     // The pair is not directly connected by the swept joint: the follower
     // moves with the bar through a separate fastened mate.
     const swept = await checkSweptCollision(arm, { joint: 'swing', range: [45, 405, 360] });
-    expect(swept.ok).toBe(true);
-    expect(swept.collidingPoses).toEqual([]);
-    expect(swept.walks![0].fixedPairs).toBe(3);
+    expect(swept.ok).toBe(false);
+    expect(swept.collidingPoses).toHaveLength(2);
+    expect(swept.walks![0].fixedPairs).toBe(1);
   }, 60_000);
 
-  it.fails('retains the aliased collision of a fastened follower and the base', async () => {
+  it('retains the aliased collision of a fastened follower and the base', async () => {
     const arm = swingingBar({ limitsDeg: [0, 450], fixedFollower: true, followerAtPost: true });
     const swept = await checkSweptCollision(arm, { joint: 'swing', range: [45, 405, 360] });
     expect(swept.ok).toBe(false);
@@ -447,25 +454,23 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     ))).toBe(true);
   }, 60_000);
 
-  // Expected-failure tests alone also pass on an unrelated exception. These
-  // controls require each sweep to complete and exhibit the recorded false clear.
-  it.each([
-    ['forward mate', () => swingingBar({ limitsDeg: [0, 450] }), 'swing', [45, 405, 360]],
-    ['reverse mate', () => swingingBar({ limitsDeg: [0, 450] }), 'swing', [405, 45, -360]],
-    ['joint tree', swingingJointTree, 'swing', [45, 405, 360]],
-    ['coupled mates', () => swingingBar({ limitsDeg: [0, 810], coupled: true }), 'drive', [11.25, 191.25, 180]],
-    ['fixed clamp', () => swingingBar({ limitsDeg: [0, 450], fixedClamp: true }), 'swing', [45, 405, 360]],
-  ] as const)('reproduces the known false clear for %s without an exception', async (_name, makeArm, joint, range) => {
-    const swept = await checkSweptCollision(makeArm(), { joint, range: [...range] });
-    expect(swept.ok).toBe(true);
-    expect(swept.collidingPoses).toEqual([]);
-    expect(swept.walks![0].fixedPairs).toBeGreaterThan(0);
-    expect(swept.walks![0].clearNote).toContain('Equal sampled poses do not prove a pair is stationary');
-    expect(swept.walks![0].clearNote).toContain('a successful sweep can omit measured moving collisions');
+  it('retains an aliased collision of a connect-placed follower and the base', async () => {
+    const arm = swingingBar({ limitsDeg: [0, 450], connectedFollower: true });
+    const explicit = await checkSweptCollision(arm, { samples: [{ swing: 45 }, { swing: 405 }] });
+    expect(explicit.collidingPoses).toHaveLength(2);
+    expect(explicit.collidingPoses.every(({ contacts }) => contacts.some(({ partA, partB }) =>
+      [partA, partB].sort().join('/') === 'base/connected',
+    ))).toBe(true);
+    const swept = await checkSweptCollision(arm, { joint: 'swing', range: [45, 405, 360] });
+    expect(swept.ok).toBe(false);
+    expect(swept.collidingPoses).toHaveLength(2);
+    expect(swept.collidingPoses.every(({ contacts }) => contacts.some(({ partA, partB }) =>
+      [partA, partB].sort().join('/') === 'base/connected',
+    ))).toBe(true);
   }, 60_000);
 
   // #1965: equal sampled transforms do not prove a pair is stationary.
-  it.fails('reports an overlapping moving pair when a full turn returns to the same pose', async () => {
+  it('reports an overlapping moving pair when a full turn returns to the same pose', async () => {
     const swept = await checkSweptCollision(swingingBar({ limitsDeg: [0, 450] }), {
       joint: 'swing', range: [45, 405, 360],
     });
@@ -474,7 +479,7 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     expect(swept.walks![0].overlaps).toHaveLength(1);
   }, 60_000);
 
-  it.fails('reports the measured overlap when the full turn is swept in reverse', async () => {
+  it('reports the measured overlap when the full turn is swept in reverse', async () => {
     const swept = await checkSweptCollision(swingingBar({ limitsDeg: [0, 450] }), {
       joint: 'swing', range: [405, 45, -360],
     });
@@ -487,7 +492,7 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     expect(explicit.collidingPoses.map((entry) => entry.pose.swing)).toEqual([45, 405]);
   }, 60_000);
 
-  it.fails('reports both full-turn endpoint overlaps in a joint tree range', async () => {
+  it('reports both full-turn endpoint overlaps in a joint tree range', async () => {
     const swept = await checkSweptCollision(swingingJointTree(), { joint: 'swing', range: [45, 405, 360] });
     expect(swept.ok).toBe(false);
     expect(swept.collidingPoses.map((entry) => entry.pose.swing)).toEqual([45, 405]);
@@ -502,7 +507,7 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     ))).toBe(true);
   }, 60_000);
 
-  it.fails('reports a coupled moving pair even when both ends and midpoint alias', async () => {
+  it('reports a coupled moving pair even when both ends and midpoint alias', async () => {
     const arm = swingingBar({ limitsDeg: [0, 810], coupled: true });
     const swept = await checkSweptCollision(arm, { joint: 'drive', range: [11.25, 191.25, 180] });
     expect(swept.ok).toBe(false);
@@ -510,7 +515,7 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     expect(swept.walks![0].overlaps.some((pair) => [pair.partA, pair.partB].sort().join('/') === 'bar/base')).toBe(true);
   }, 60_000);
 
-  it('reproduces coupled aliasing at the density warning threshold', async () => {
+  it('retains coupled contacts at the density warning threshold', async () => {
     const arm = swingingBar({ limitsDeg: [0, 13050], coupled: true, couplingRatio: 36, driveLimit: 400 });
     const explicit = await checkSweptCollision(arm, { samples: [{ drive: 1.25 }, { drive: 361.25 }] });
     expect(explicit.collidingPoses.map(({ pose }) => pose.drive)).toEqual([1.25, 361.25]);
@@ -518,14 +523,6 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     const swept = await checkSweptCollision(arm, { joint: 'drive', range: [1.25, 361.25, 10] });
     expect(swept.posesSampled).toBe(37);
     expect(swept.diagnostics.some(({ code }) => code === 'kinematic.collision.swept.sample-density-warning')).toBe(false);
-    expect(swept.ok).toBe(true);
-    expect(swept.collidingPoses).toEqual([]);
-    expect(swept.walks![0].clearNote).toContain('a successful sweep can omit measured moving collisions');
-  }, 60_000);
-
-  it.fails('retains the coupled collisions at the density warning threshold', async () => {
-    const arm = swingingBar({ limitsDeg: [0, 13050], coupled: true, couplingRatio: 36, driveLimit: 400 });
-    const swept = await checkSweptCollision(arm, { joint: 'drive', range: [1.25, 361.25, 10] });
     expect(swept.ok).toBe(false);
     expect(swept.collidingPoses).toHaveLength(37);
     expect(swept.walks![0].overlaps.some(({ partA, partB }) =>
@@ -543,7 +540,7 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     ]);
   }, 60_000);
 
-  it.fails('retains the aliased moving overlap while excluding the fixed overlap', async () => {
+  it('retains the aliased moving overlap while excluding the fixed overlap', async () => {
     const arm = swingingBar({ limitsDeg: [0, 450], fixedClamp: true });
     const swept = await checkSweptCollision(arm, { joint: 'swing', range: [45, 405, 360] });
     expect(swept.collidingPoses.map(({ pose, contacts }) => ({

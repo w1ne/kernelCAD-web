@@ -388,16 +388,14 @@ describe('refineWalk (#1680)', () => {
       };
     };
     const { measure } = measureFor(state);
-    const report = await refineWalk('slide', 10, walk([0, 10, 20, 30, 40, 50], state), measure, 6);
+    const report = await refineWalk('slide', 10, walk([0, 10, 20, 30, 40, 50], state), measure, 6, 0.01, new Set([FIXED]));
 
     expect(report.movingPairs).toBe(1);
     expect(report.fixedPairs).toBe(1);
     expect(report.overlaps.map((p) => p.partA)).toEqual(['pin']);
     expect(report.overlaps[0].worstVolumeMm3).toBeLessThan(50);
     expect(report.clearNote).toContain('Pairs neither listed in overlaps nor assigned to the static interference check');
-    expect(report.clearNote).toContain('Equal sampled poses do not prove a pair is stationary');
-    expect(report.clearNote).toContain('a successful sweep can omit measured moving collisions');
-    expect(report.clearNote).toContain('Inspect individual positions using single-position ranges or in-process explicit samples');
+    expect(report.clearNote).toContain('structurally fixed pair(s)');
   });
 
   it('does not warn about discarded fixed-pair collisions when the measured pair moves', async () => {
@@ -417,9 +415,17 @@ describe('refineWalk (#1680)', () => {
   it('does not call a pair fixed from one measured sample', async () => {
     const state = (v: number): PairState => ({ ...stateAt(v, 0, 5), poseKeys: new Map([[KEY, 'same']]) });
     const { measure } = measureFor(state);
-    const report = await refineWalk('slide', 10, walk([0], state), measure, 6);
+    const report = await refineWalk('slide', 10, walk([0], state), measure, 6, 0.01, new Set([KEY]));
     expect(report.fixedPairs).toBe(0);
     expect(report.movingPairs).toBe(1);
+    expect(report.overlaps).toHaveLength(1);
+  });
+
+  it('retains a measured hit when identical pose keys have no structural proof', async () => {
+    const state = (v: number): PairState => ({ ...stateAt(v, 0, 10), poseKeys: new Map([[KEY, 'same']]) });
+    const { measure } = measureFor(state);
+    const report = await refineWalk('slide', 10, walk([0, 10], state), measure);
+    expect(report.fixedPairs).toBe(0);
     expect(report.overlaps).toHaveLength(1);
   });
 
@@ -439,7 +445,9 @@ describe('refineWalk (#1680)', () => {
       unknownPairs: new Map([[FIXED, { a: 'frame', b: 'block' }]]),
     };
 
-    expect(findFixedPairs([measured, poseUnknown]).keys).toEqual(new Set());
-    expect(findFixedPairs([measured, pairUnknown]).keys).toEqual(new Set());
+    const rigid = new Set([FIXED]);
+    expect(findFixedPairs([measured, measured], rigid).keys).toEqual(rigid);
+    expect(findFixedPairs([measured, poseUnknown], rigid).keys).toEqual(new Set());
+    expect(findFixedPairs([measured, pairUnknown], rigid).keys).toEqual(new Set());
   });
 });

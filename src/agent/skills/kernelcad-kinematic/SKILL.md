@@ -44,7 +44,7 @@ script. The same surface is reachable from host code via `import * as kinematic 
 | Call | Question answered | Key diagnostics |
 |------|-------------------|-----------------|
 | `kinematic.checkMountingHoleConsistency(arm)` | Do fastener holes match across all mates? | `kinematic.mounting-hole.diameter-mismatch` (K9) |
-| `kinematic.checkSweptCollision(arm, opts)` | Are overlaps measured at the sampled positions of a joint range? Where are measured overlap transitions? | `kinematic.collision.swept` (K1), `kinematic.collision.swept.sample-density-warning` (K2), `kinematic.collision.swept.unmeasured`; `result.walks[]` gives the `collisionToleranceMm3` volume cutoff and per-pair overlap stretches bisected between samples (`opts.refineRounds`, integer 0–64, default 6 = step/64); each end's resolution is the remaining bracket width at that cutoff, not a bound on geometric slivers below it; reports also give the worst overlap volume, pose and a point on the exact common B-rep when available (`overlapBounds` is separate), and `unknown` positions (never read as clear); pairs whose sampled relative poses match are counted in `fixedPairs` and left to the static check, but sampling can misclassify moving pairs ([#1965](https://github.com/w1ne/kernelCAD-web/issues/1965)) |
+| `kinematic.checkSweptCollision(arm, opts)` | Are overlaps measured at the sampled positions of a joint range? Where are measured overlap transitions? | `kinematic.collision.swept` (K1), `kinematic.collision.swept.sample-density-warning` (K2), `kinematic.collision.swept.unmeasured`; `result.walks[]` gives the `collisionToleranceMm3` volume cutoff and per-pair overlap stretches bisected between samples (`opts.refineRounds`, integer 0–64, default 6 = step/64); each end's resolution is the remaining bracket width at that cutoff, not a bound on geometric slivers below it; reports also give the worst overlap volume, pose and a point on the exact common B-rep when available (`overlapBounds` is separate), and `unknown` positions (never read as clear); structurally rigid pairs with matching measurements are counted in `fixedPairs` and left to the static check; hybrid and connect-placed assemblies retain measured contacts |
 | `kinematic.suggestJointRanges(arm, opts)` | Where should this revolute or prismatic stop so non-exempt parts keep the clearance? | no diagnostic code; the reported stop is the clear side of the bracket; `no-stop` means the sampled poses found no crossing, not a continuous proof; an unmeasured side is `unknown`, never `no-stop` |
 | `kinematic.checkReachable(arm, opts)` | Can the end-effector reach this target? | `kinematic.unreachable` (K3, axis-discriminated), `kinematic.reachability.iteration-cap-hit` (K4), `kinematic.solver.unsupported-config` (K5, analytical IK on a chain that is not closed-form solvable) |
 | `kinematic.checkLoadCapacity(arm, loads, opts)` | Will a beam exceed yield, or will a legacy mate limit be exceeded? | Beam: `kinematic.load-exceeds-yield` (K6), `kinematic.load.beam-not-applicable` (K7), `kinematic.no-material-declared` (K8); `mode: 'stub'`: `assembly.joint.load-exceeded`, `assembly.joint.load-unverified` |
@@ -195,11 +195,10 @@ what you are validating:
   `kinematic.checkSweptCollision(arm, opts)` / the `verify({ check: 'swept-collision' })` MCP
   tool sample ONE joint across its `range` to look for collisions. It does not
   check every pose, timing, easing, or how multiple joints move together.
-  Pairs with matching relative poses at two or more sampled and refined
-  positions, no unknown pose and no failed pair check are left to the static
-  interference check. Matching samples do not prove a pair is fixed: a full
-  turn can currently cause measured moving collisions to be
-  omitted ([#1965](https://github.com/w1ne/kernelCAD-web/issues/1965)). The
+  Structurally rigid pairs with matching relative poses at two or more
+  sampled and refined positions and no failed measurement are left to the
+  static interference check. Hybrid and connect-placed assemblies retain all
+  measured contacts, including fixed overlaps. The
   in-process API accepts explicit `samples`; MCP `verify` does not. In MCP,
   inspect each position with an equal-bound range such as `[45, 45, 1]` and
   the joint name. These single-position checks retain measured fixed-pair

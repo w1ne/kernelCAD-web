@@ -46,7 +46,7 @@ describe('verify swept-collision overlap cutoff', () => {
     });
   });
 
-  it('exposes the alias warning through verify and retains the single-position contact', async () => {
+  it('retains full-turn contacts through verify and the single-position control', async () => {
     const code = `
       const arm = assembly('full-turn');
       const axis = { type: 'axis' as const, origin: { kind: 'vec3' as const, value: [10, 10, 8] as [number, number, number] }, axis: [0, 0, 1] as [number, number, number] };
@@ -66,13 +66,13 @@ describe('verify swept-collision overlap cutoff', () => {
     }] });
 
     const sweep = await callMcpTool('verify', { ...input, range: [45, 405, 360] });
-    expect(sweep).toMatchObject({ ok: true, collidingPoses: [], walks: [{
-      fixedPairs: 1,
-      clearNote: expect.stringContaining('a successful sweep can omit measured moving collisions'),
-    }] });
+    expect(sweep).toMatchObject({ ok: false, collidingPoses: [
+      { pose: { swing: 45 }, contacts: [expect.objectContaining({ partA: 'base', partB: 'bar' })] },
+      { pose: { swing: 405 }, contacts: [expect.objectContaining({ partA: 'base', partB: 'bar' })] },
+    ], walks: [{ fixedPairs: 0 }] });
   }, 60_000);
 
-  it('exposes the alias warning for a coupled sweep above the density floor', async () => {
+  it('retains coupled contacts through verify above the density floor', async () => {
     const code = `
       const arm = assembly('coupled-alias');
       const hinge = { type: 'axis' as const, origin: { kind: 'vec3' as const, value: [10, 10, 8] as [number, number, number] }, axis: [0, 0, 1] as [number, number, number] };
@@ -100,11 +100,11 @@ describe('verify swept-collision overlap cutoff', () => {
     }
     const sweep = await callMcpTool('verify', { ...input, range: [1.25, 361.25, 10] });
     expect(sweep).toMatchObject({
-      ok: true,
+      ok: false,
       posesSampled: 37,
-      collidingPoses: [],
+      collidingPoses: expect.arrayContaining([expect.objectContaining({ pose: { drive: 1.25 } }), expect.objectContaining({ pose: { drive: 361.25 } })]),
       diagnostics: expect.not.arrayContaining([expect.objectContaining({ code: 'kinematic.collision.swept.sample-density-warning' })]),
-      walks: [expect.objectContaining({ clearNote: expect.stringContaining('a successful sweep can omit measured moving collisions') })],
+      walks: [expect.objectContaining({ fixedPairs: 0 })],
     });
   }, 60_000);
 });

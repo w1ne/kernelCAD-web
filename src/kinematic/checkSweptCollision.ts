@@ -54,6 +54,7 @@ import {
 } from '../shared/diagnostics/registry';
 import { enumeratePoses } from './sweptPoseEnumeration';
 import { LoopContinuation } from './loopContinuation';
+import { sweptRigidPairs } from './sweptRigidPairs';
 import { forwardKinematics, jointGraphHasLoops, type NumericPoses as FullPoses } from '../modeling/capture/forwardKinematics';
 import {
   DEFAULT_REFINE_ROUNDS,
@@ -90,9 +91,9 @@ function validateRefineRounds(rounds: number | undefined): void {
 
 /**
  * Sweep the assembly across declared joint range(s) and report poses at
- * which moving link-pairs collide. Pairs with matching sampled relative poses
- * are left to the static interference check, even if they move between
- * samples (#1965). Explicit pose lists retain all
+ * which moving link-pairs collide. Structurally rigid pairs with matching
+ * measured relative poses are left to the static interference check.
+ * Explicit pose lists retain all
  * measured contacts. Returns the empty-success envelope on an assembly with
  * no parts/joints (so the facade-shape gate keeps working).
  *
@@ -218,6 +219,7 @@ interface SweepContext {
   readonly hasMates: boolean;
   readonly epsilon: number;
   readonly cache: SweepCache;
+  readonly rigidPairs: ReadonlySet<string>;
 }
 
 /** Walk each pose group with closed-loop continuation. A loop finding
@@ -246,6 +248,7 @@ async function sweepWalks(
     hasMates: (arm.__mates?.() ?? []).length > 0,
     epsilon,
     cache: {},
+    rigidPairs: refine === undefined ? new Set() : sweptRigidPairs(arm),
   };
   const continuation = new LoopContinuation(arm);
   let posesSampled = 0;
@@ -330,7 +333,7 @@ async function refineSweptWalk(
     const sample = await sampleSweepPose(ctx, { [joint]: value }, next);
     return sample.state === undefined ? undefined : { state: sample.state, seed: next };
   };
-  return refineWalk(joint, step, samples, measure, refine.rounds, ctx.epsilon);
+  return refineWalk(joint, step, samples, measure, refine.rounds, ctx.epsilon, ctx.rigidPairs);
 }
 
 /** The one joint a walk varies, or undefined for an explicit pose list. */

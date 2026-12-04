@@ -39,8 +39,7 @@ export interface PairState {
   readonly hits: ReadonlyMap<string, PairHit>;
   readonly unknownPairs: ReadonlyMap<string, { readonly a: string; readonly b: string }>;
   readonly unknownReason?: string;
-  /** Relative pose key per BRep pair (the overlap memo's key). A pair whose
-   *  key is the same at every coarse and refined pose counts as fixed. */
+  /** Relative pose key per BRep pair (the overlap memo's key). */
   readonly poseKeys?: ReadonlyMap<string, string>;
 }
 
@@ -87,6 +86,7 @@ export async function refineWalk<S>(
   measure: MeasureAt<S>,
   rounds: number = DEFAULT_REFINE_ROUNDS,
   collisionToleranceMm3: number = DEFAULT_COLLISION_TOLERANCE_MM3,
+  rigidPairs: ReadonlySet<string> = new Set(),
 ): Promise<SweptWalkReport> {
   // Keep the measurements from every probe. A coupled joint can make a full
   // turn between coarse samples and change a pair's pose only at a probe.
@@ -101,7 +101,7 @@ export async function refineWalk<S>(
     points.push({ ...state, value });
     return measured;
   }, rounds);
-  const fixed = findFixedPairs(points);
+  const fixed = findFixedPairs(points, rigidPairs);
   const worst = worstHits(points, fixed.keys);
   const unknown: SweptUnknownPose[] = [];
   for (const { value, unknownReason, unknownPairs } of points) {
@@ -142,8 +142,7 @@ export async function refineWalk<S>(
       'An overlap shorter than one step with no state change at a sample can be missed; ' +
       'unknown positions or pairs have no confirmed clearance.' +
       (fixed.keys.size > 0
-        ? ` ${fixed.keys.size} pair(s) keep their relative pose at all sampled and refined positions and are left to the static interference check. ` +
-          `Equal sampled poses do not prove a pair is stationary; a successful sweep can omit measured moving collisions when poses alias. Inspect individual positions using single-position ranges or in-process explicit samples.`
+        ? ` ${fixed.keys.size} structurally fixed pair(s) keep their relative pose at all sampled and refined positions and are left to the static interference check.`
         : ''),
   };
 }
@@ -181,10 +180,10 @@ async function refineBrackets<S>(
   return refinementSamples;
 }
 
-/** Pairs whose relative pose stays constant across a complete measured walk.
- *  A missing pose key, unknown pose, or failed pair check prevents that pair
- *  from being classified as fixed. `total` is omitted without pose keys. */
-export function findFixedPairs(samples: ReadonlyArray<PairState>): FixedPairAnalysis {
+/** Structurally rigid pairs whose relative pose stays constant across a
+ *  complete measured walk. Missing keys or failed measurements prevent a
+ *  fixed classification. `total` is omitted without pose keys. */
+export function findFixedPairs(samples: ReadonlyArray<PairState>, rigidPairs: ReadonlySet<string> = new Set()): FixedPairAnalysis {
   const maps = samples.map((sample) => sample.poseKeys);
   if (maps.some((poseKeys) => poseKeys === undefined)) return { keys: new Set() };
   const keyed = maps as ReadonlyArray<ReadonlyMap<string, string>>;
@@ -195,6 +194,7 @@ export function findFixedPairs(samples: ReadonlyArray<PairState>): FixedPairAnal
   if (rest.length === 0) return { keys: new Set(), total: pairs.size };
   const keys = new Set<string>();
   for (const [pair, pose] of first) {
+    if (!rigidPairs.has(pair)) continue;
     if (samples.some((sample) => sample.unknownReason !== undefined || sample.unknownPairs.has(pair))) continue;
     if (rest.every((k) => k.get(pair) === pose)) keys.add(pair);
   }

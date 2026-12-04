@@ -190,9 +190,8 @@ export interface SweptWalkReport {
    *  so it does not necessarily mean their relative pose changed. Absent
    *  when the walk carried no pose keys. */
   readonly movingPairs?: number;
-  /** Pairs with unchanged relative pose at all coarse and refined positions
-   *  and no exact-check failure. They are left to the static check; matching
-   *  sampled poses alone do not prove that the pair is stationary. */
+  /** Structurally rigid pairs with unchanged relative pose at all coarse and
+   *  refined positions and no exact-check failure, left to the static check. */
   readonly fixedPairs?: number;
   readonly overlaps: ReadonlyArray<SweptOverlapPair>;
   readonly unknown: ReadonlyArray<SweptUnknownPose>;
