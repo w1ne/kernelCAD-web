@@ -50,17 +50,29 @@ with tempfile.TemporaryDirectory() as tmp:
         'The same failure occurs in a revolute joint tree.',
         'A fixed clamp also overlaps: keep it in the static check.',
     ])
+    # Show the actual result lines, shortened only by removing Vitest's file
+    # and suite prefix. This is a rendering of captured output, not a screen
+    # recording; the full unedited output is retained in verification.txt.
+    results = [line.strip().split(' > ')[-1] for line in result.stdout.splitlines()
+               if line.lstrip().startswith(('✓ ', '× '))]
+    markers = [line.lstrip()[0] for line in result.stdout.splitlines()
+               if line.lstrip().startswith(('✓ ', '× '))]
+    if len(results) != 9 or markers.count('✓') != 4 or markers.count('×') != 5:
+        raise SystemExit('Unexpected Vitest result lines; cannot render the reproduction.')
+    for index in range(2):
+        lines = [f'{marker} {name}' for marker, name in zip(markers[index * 5:(index + 1) * 5],
+                                                            results[index * 5:(index + 1) * 5])]
+        frame(tmp / f'{index + 2}.png', 'Captured Vitest results (local run)', lines)
     assertion = next(line for line in result.stdout.splitlines() if line.startswith('AssertionError:'))
     summary = next(line.strip() for line in result.stdout.splitlines() if '5 failed | 4 passed' in line)
-    frame(tmp / '2.png', 'Captured Vitest output', [
-        assertion,
-        'Four range checks fail this assertion; a fifth loses contacts.',
-        summary,
-        'Issue #1965 tracks this unresolved regression.',
-    ])
+    frame(tmp / '4.png', 'Captured Vitest failure', [assertion, summary,
+          'The range result says clear despite measured endpoint overlaps.',
+          'Issue #1965 tracks this unresolved regression.'])
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-t', '5', '-i', str(tmp / '1.png'),
-                    '-loop', '1', '-t', '5', '-i', str(tmp / '2.png'), '-filter_complex',
-                    '[0:v][1:v]concat=n=2:v=1:a=0,format=yuv420p[v]', '-map', '[v]',
+                    '-loop', '1', '-t', '5', '-i', str(tmp / '2.png'),
+                    '-loop', '1', '-t', '5', '-i', str(tmp / '3.png'),
+                    '-loop', '1', '-t', '5', '-i', str(tmp / '4.png'), '-filter_complex',
+                    '[0:v][1:v][2:v][3:v]concat=n=4:v=1:a=0,format=yuv420p[v]', '-map', '[v]',
                     '-r', '24', '-c:v', 'libx264', '-movflags', '+faststart', str(bundle / 'demo.mp4')], check=True)
 probe = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_name,width,height,pix_fmt,r_frame_rate,duration',
                         '-of', 'json', str(bundle / 'demo.mp4')], check=True, text=True, capture_output=True)
