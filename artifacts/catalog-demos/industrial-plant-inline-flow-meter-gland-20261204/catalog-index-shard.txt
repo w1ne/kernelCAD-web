@@ -1,0 +1,10 @@
+
+ RUN  v4.0.18 /data/worktrees/legacy-migrated/kernelcad-catalog-2000
+
+ ✓ tests/integration/catalog/catalogIndex.test.ts (2 tests) 32323ms
+     ✓ every catalog source builds, exports inside its triangle budget on one material, and the committed index is fresh  31876ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  09:23:10
+   Duration  40.27s (transform 6.24s, setup 86ms, import 7.55s, tests 32.32s, environment 0ms)
