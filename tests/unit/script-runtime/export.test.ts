@@ -2,6 +2,9 @@ import { describe, it, expect, beforeAll, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { runAndExport, type ExportOptions } from '../../../src/agent/script-runtime/export';
 import { initOcct, OcctBackend } from '../../../src/kernel/backends/occt/occtBackend';
+import { glbGateDiagnostic } from '../../../src/agent/script-runtime/exportDiagnostics';
+import { buildRigMetadata } from '../../../src/kernel/export/rigHierarchy';
+import { Transform } from '../../../src/shared/runtime/se3';
 
 function parseGlbJson(bytes: Uint8Array): { nodes?: Array<{ name?: string }>; asset?: { extras?: { kernelcad?: Record<string, unknown> } } } {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
@@ -143,6 +146,32 @@ describe('runAndExport', () => {
       .toMatch(/ball-link.*exported as fastened/i);
     expect(parseGlbJson(result.bytes).asset?.extras?.kernelcad?.rigWarnings)
       .toEqual(expect.arrayContaining([expect.stringMatching(/ball-link.*exported as fastened/i)]));
+  });
+
+  it('maps an unresolved GLB rig limit to export.glb.rig-invalid-limits (#1986)', () => {
+    // Script mates reject non-finite limits at authoring time; this covers a
+    // solved rig that reaches export without that check (e.g. after JSON).
+    let thrown: unknown;
+    try {
+      buildRigMetadata({
+        groundedPart: 'base',
+        parts: [{ name: 'base', worldTransform: Transform.identity().toMat4() }, { name: 'lid', worldTransform: Transform.identity().toMat4() }],
+        mates: [{ name: 'lid', type: 'revolute', a: 'base.hinge', b: 'lid.hinge', limitsDeg: [0, Number.NaN] }],
+        connectorsByPartName: {
+          base: [{ name: 'hinge', type: 'axis', origin: [0, 0, 0], axis: [0, 0, 1] }],
+          lid: [{ name: 'hinge', type: 'axis', origin: [0, 0, 0], axis: [0, 0, 1] }],
+        },
+      });
+    } catch (e) { thrown = e; }
+    const result = glbGateDiagnostic(thrown, [], 2, 'root');
+    expect(result?.bytes.length).toBe(0);
+    expect(result?.diagnostics).toEqual([expect.objectContaining({
+      code: 'export.glb.rig-invalid-limits',
+      severity: 'error',
+      message: "GLB rig mate 'lid' has invalid limitsDeg; resolve both finite numeric limits before export.",
+      nextAction: { kind: 'inspect-message' },
+    })]);
+    expect(glbGateDiagnostic(new Error('unrelated'), [], 2, 'root')).toBeUndefined();
   });
 
   it('rejects GLB export with options.draco === true via export.glb.draco-glass-conflict', async () => {
