@@ -8,6 +8,10 @@ import { initOcct, type OcctBackend } from './occtBackend';
 import { importPlyBytes, parsePlyMesh, PlyImportError } from './importPly';
 
 const fixture = resolve(process.cwd(), 'examples/interoperability/ply-l-bracket/l-bracket.ply');
+const blenderEdgeFixtures = [
+  ['ASCII', resolve(process.cwd(), 'docs/demos/fromply-blender-edges/l-bracket.ply')],
+  ['binary little-endian', resolve(process.cwd(), 'docs/demos/fromply-blender-edges/l-bracket-binary.ply')],
+] as const;
 
 function binaryFixture(littleEndian = true, textured = false): Uint8Array {
   const vertices: Array<[number, number, number]> = [
@@ -123,6 +127,28 @@ describe('PLY polygon mesh import', () => {
     result.backend.dispose();
   });
 
+  it.each(blenderEdgeFixtures)('skips the loose-edge element in a Blender %s export', (_format, path) => {
+    const result = importPlyBytes(readFileSync(path));
+    expect(result).toMatchObject({ isSolid: true, triangleCount: 20, faceCount: 8 });
+    expect(result.backend.volume()).toBeCloseTo(3000, 6);
+    expect(result.backend.surfaceArea()).toBeCloseTo(1900, 6);
+    expect(result.backend.boundingBox()).toEqual({ min: [0, 0, 0], max: [40, 30, 5] });
+    expect(validBrep(result.backend)).toBe(true);
+    result.backend.dispose();
+  });
+
+  it('reads extra elements in declaration order and still refuses truncated or trailing data', () => {
+    const text = readFileSync(blenderEdgeFixtures[0][1], 'utf8');
+    const leading = text.replace('element vertex 14', 'element material 1\nproperty list uchar float diffuse\nelement vertex 14')
+      .replace('end_header\n', 'end_header\n3 0.5 0.5 0.5\n');
+    expect(parsePlyMesh(new TextEncoder().encode(leading))).toMatchObject({ faceCount: 8, triangleCount: 20 });
+    expect(importError(new TextEncoder().encode(text.replace(/12 13\n$/, '12\n'))).message)
+      .toMatch(/ended while reading edge 0 property vertex2/);
+    expect(importError(new TextEncoder().encode(`${text}0 1\n`)).message).toMatch(/after the declared elements/);
+    expect(importError(new TextEncoder().encode(text.replace('element edge 1', 'element face 1'))).message)
+      .toMatch(/more than one face element/);
+  });
+
   it('refuses malformed or unsupported face lists instead of silently consuming them', () => {
     const textured = texturedAsciiFixture();
     const prefix = '6 0 5 4 3 2 1 12';
@@ -220,6 +246,6 @@ describe('PLY polygon mesh import', () => {
   it('refuses trailing undeclared ASCII data', () => {
     const text = `${readFileSync(fixture, 'utf8')}99 98 97\n`;
     expect(importError(new TextEncoder().encode(text)).message)
-      .toMatch(/after the declared vertices and faces/);
+      .toMatch(/after the declared elements/);
   });
 });

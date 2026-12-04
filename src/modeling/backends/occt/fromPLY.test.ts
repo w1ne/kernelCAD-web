@@ -14,6 +14,7 @@ const fixtures = [
   ['ASCII', 'examples/interoperability/ply-l-bracket/l-bracket.ply'],
   ['ASCII with face texture coordinates', 'docs/demos/fromply-face-texcoord/l-bracket.ply'],
   ['big-endian', 'docs/demos/fromply-big-endian/l-bracket.ply'],
+  ['Blender ASCII with a loose edge element', 'docs/demos/fromply-blender-edges/l-bracket.ply'],
 ] as const;
 const L_BRACKET_VOLUME = (40 * 10 + 10 * 20) * 5;
 const L_BRACKET_AREA = 2 * 600 + 140 * 5;

@@ -23,7 +23,7 @@ interface MeshData { positions: number[]; indices: number[] }
 interface Measure { volumeMm3: number; surfaceAreaMm2: number; solidCount: number; brepCheckValid: boolean }
 interface Evidence {
   scope: string;
-  input: { encoding?: string; faceTexcoords?: boolean; polygonFaces: number; importedTriangles: number };
+  input: { encoding?: string; faceTexcoords?: boolean; skippedElements?: Array<{ name: string; count: number }>; polygonFaces: number; importedTriangles: number };
   imported: Measure & { boundsMm: { min: number[]; max: number[] } };
   drilled: Measure & { removedVolumeMm3: number };
 }
@@ -107,7 +107,7 @@ function sceneOne(): string {
   const code = lines.map((line, index) => `<text x="100" y="${262 + index * 50}" fill="#e2e8f0" font-family="monospace" font-size="22">${xml(line)}</text>`).join('');
   const content = `<rect x="72" y="160" width="1136" height="354" rx="20" fill="#111c2d" stroke="#334155"/>
     <text x="102" y="213" fill="#37d6b0" font-family="Arial,sans-serif" font-size="20" font-weight="700">PLY POLYGON FACES → ONE VALID FACETED B-REP SOLID</text>${code}
-    <text x="100" y="460" fill="#9fb0c4" font-family="Arial,sans-serif" font-size="18">${evidence.input.faceTexcoords ? 'Face UV lists are read and discarded; texture images and coordinates are not retained.' : 'Planar n-gons are ear-clipped in their own plane. Unsupported elements, non-planar faces and open meshes are refused.'}</text>
+    <text x="100" y="460" fill="#9fb0c4" font-family="Arial,sans-serif" font-size="18">${evidence.input.skippedElements?.length ? `Skipped ${evidence.input.skippedElements.map(element => `${element.count} ${element.name}`).join(', ')} record(s); loose edges do not become solid geometry.` : evidence.input.faceTexcoords ? 'Face UV lists are read and discarded; texture images and coordinates are not retained.' : 'Planar n-gons are ear-clipped in their own plane. Unsupported elements, non-planar faces and open meshes are refused.'}</text>
     <rect x="72" y="544" width="348" height="78" rx="14" fill="#142235" stroke="#29445c"/>
     <text x="98" y="577" fill="#9fb0c4" font-family="Arial,sans-serif" font-size="16">FIXTURE · ${xml((evidence.input.encoding ?? 'ASCII').toUpperCase())} PLY · MM</text>
     <text x="98" y="607" fill="#f8fafc" font-family="monospace" font-size="19">40 × 30 mm L · 5 mm thick</text>

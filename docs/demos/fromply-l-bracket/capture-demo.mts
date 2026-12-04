@@ -65,6 +65,7 @@ function meshData(backend: OcctBackend) {
 
 const code = await readFile(SCRIPT, 'utf8');
 const fixtureBytes = await readFile(FIXTURE);
+const plyHeader = fixtureBytes.subarray(0, fixtureBytes.indexOf('end_header')).toString('ascii');
 const implementation = Object.fromEntries(await Promise.all(IMPLEMENTATION_FILES.map(async (file) => [
   file,
   sha256(await readFile(join(HERE, '../../../', file))),
@@ -117,9 +118,11 @@ const evidence = {
   implementation,
   fixture: 'l-bracket.ply',
   fixtureSha256: sha256(fixtureBytes),
-  fixtureSource: process.env.KCAD_PLY_DEMO_DIR ? 'generate-fixture.mjs (converted from the retained ASCII L-bracket)' : 'examples/interoperability/ply-l-bracket/l-bracket.ply (hand-written)',
+  fixtureSource: !process.env.KCAD_PLY_DEMO_DIR ? 'examples/interoperability/ply-l-bracket/l-bracket.ply (hand-written)'
+    : plyHeader.includes('Created in Blender') ? 'generate-fixture.py (Blender export of the retained ASCII L-bracket)'
+      : 'generate-fixture.mjs (converted from the retained ASCII L-bracket)',
   environment: { node: process.version, meshing: { toleranceMm: 0.05, angularToleranceRadians: 0.3 } },
-  input: { format: 'ply', encoding: fixtureBytes.subarray(0, 100).toString('ascii').includes('binary_big_endian') ? 'binary big-endian' : 'ASCII', faceTexcoords: fixtureBytes.subarray(0, fixtureBytes.indexOf('end_header')).toString('ascii').includes('property list uchar float texcoord'), unit: 'none (read as millimetre)', polygonFaces: 8, nonConvexHexagonCaps: 2, quadSides: 6, importedTriangles: record.metadata?.triangleCount, importedFaces: record.metadata?.faceCount, isSolid: record.metadata?.isSolid },
+  input: { format: 'ply', encoding: fixtureBytes.subarray(0, 100).toString('ascii').includes('binary_big_endian') ? 'binary big-endian' : 'ASCII', faceTexcoords: plyHeader.includes('property list uchar float texcoord'), skippedElements: [...plyHeader.matchAll(/^element (\S+) (\d+)$/gm)].filter(([, name]) => name !== 'vertex' && name !== 'face').map(([, name, count]) => ({ name, count: Number(count) })), unit: 'none (read as millimetre)', polygonFaces: 8, nonConvexHexagonCaps: 2, quadSides: 6, importedTriangles: record.metadata?.triangleCount, importedFaces: record.metadata?.faceCount, isSolid: record.metadata?.isSolid },
   expected: { volumeMm3: expectedVolume, surfaceAreaMm2: expectedArea, throughHoleRemovedVolumeMm3: expectedRemoved },
   imported: measures(bracket),
   drilled: { ...measures(drilled), removedVolumeMm3: bracket.volume() - drilled.volume() },

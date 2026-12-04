@@ -2,7 +2,9 @@
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
 //
 // ASCII and binary Stanford PLY polygon meshes as validated
-// faceted B-rep solids. PLY has no unit declaration; coordinates are mm.
+// faceted B-rep solids. Elements other than vertex and face, such as
+// Blender loose edges, are read and discarded. PLY has no unit declaration;
+// coordinates are mm.
 
 import { importPolygonMesh, PolygonMeshImportError, PolygonTriangulationError, triangulatePolygon, type PolygonTriangleMesh, type Vec3 } from './importPolygonMesh';
 
@@ -48,6 +50,7 @@ interface PlyElement {
 interface PlyHeader {
   format: 'ascii' | 'binary_little_endian' | 'binary_big_endian';
   headerBytes: number;
+  elements: PlyElement[];
   vertex: PlyElement;
   face: PlyElement;
   vertexAxes: [number, number, number];
@@ -152,11 +155,9 @@ function appendProperty(parts: string[], line: string, elements: PlyElement[]): 
 }
 
 function requiredElements(elements: PlyElement[]): [PlyElement, PlyElement] {
-  if (elements.length !== 2 || elements[0]?.name !== 'vertex' || elements[1]?.name !== 'face') {
-    throw new PlyImportError('parse', 'PLY solid import requires vertex followed by face elements; other elements are unsupported.');
-  }
-  const vertex = elements[0]!;
-  const face = elements[1]!;
+  const vertex = elements.find(element => element.name === 'vertex');
+  const face = elements.find(element => element.name === 'face');
+  if (!vertex || !face) throw new PlyImportError('parse', 'PLY solid import requires vertex and face elements.');
   if (vertex.count === 0) throw new PlyImportError('parse', 'PLY contains no vertices.');
   if (face.count === 0) throw new PlyImportError('parse', 'PLY contains no polygon faces.');
   return [vertex, face];
@@ -193,7 +194,7 @@ function faceIndicesProperty(face: PlyElement): number {
 function validateHeader(format: PlyHeader['format'] | undefined, elements: PlyElement[], headerBytes: number): PlyHeader {
   if (!format) throw new PlyImportError('parse', 'PLY header has no format line.');
   const [vertex, face] = requiredElements(elements);
-  return { format, headerBytes, vertex, face, vertexAxes: vertexAxes(vertex), faceIndicesProperty: faceIndicesProperty(face) };
+  return { format, headerBytes, elements, vertex, face, vertexAxes: vertexAxes(vertex), faceIndicesProperty: faceIndicesProperty(face) };
 }
 
 function isHeaderComment(line: string): boolean {
@@ -277,11 +278,11 @@ function assertRecordReaderConsumed(
 ): void {
   if (ascii !== undefined) {
     if (ascii.slice(textCursor.offset).trim().length > 0) {
-      throw new PlyImportError('parse', 'ASCII PLY has data after the declared vertices and faces.');
+      throw new PlyImportError('parse', 'ASCII PLY has data after the declared elements.');
     }
     return;
   }
-  if (cursor.offset !== bytes.byteLength) throw new PlyImportError('parse', 'Binary PLY has data after the declared vertices and faces.');
+  if (cursor.offset !== bytes.byteLength) throw new PlyImportError('parse', 'Binary PLY has data after the declared elements.');
 }
 
 function readVertices(element: PlyElement, axes: [number, number, number], reader: PlyRecordReader): Float64Array {
@@ -296,6 +297,23 @@ function readVertices(element: PlyElement, axes: [number, number, number], reade
     }
   }
   return vertices;
+}
+
+/** Read and discard an element the solid import does not use, such as Blender's loose `edge` records. */
+function skipElement(element: PlyElement, reader: PlyRecordReader): void {
+  if (element.properties.length === 0) return;
+  for (let index = 0; index < element.count; index += 1) {
+    for (const property of element.properties) {
+      const context = `${element.name} ${index} property ${property.name}`;
+      if (property.kind === 'scalar') {
+        reader.read(property.type, context);
+        continue;
+      }
+      const count = reader.read(property.countType, `${context} count`);
+      if (count < 0) throw new PlyImportError('parse', `PLY ${context} has a negative list count.`);
+      for (let item = 0; item < count; item += 1) reader.read(property.itemType, context);
+    }
+  }
 }
 
 function readFaceCorners(
@@ -390,17 +408,27 @@ function validateRecordBudget(header: PlyHeader, maxTriangles: number): void {
 function parseRecords(bytes: Uint8Array, header: PlyHeader, maxTriangles: number, tolerance: number): PolygonTriangleMesh {
   validateRecordBudget(header, maxTriangles);
   const reader = createRecordReader(bytes, header);
-  const vertices = readVertices(header.vertex, header.vertexAxes, reader);
-  const faces: number[][] = [];
+  let vertices: Float64Array = new Float64Array();
+  let faces: { corners: number[][]; triangleCount: number } = { corners: [], triangleCount: 0 };
+  for (const element of header.elements) {
+    if (element === header.vertex) vertices = readVertices(element, header.vertexAxes, reader);
+    else if (element === header.face) faces = readFaces(header, maxTriangles, reader);
+    else skipElement(element, reader);
+  }
+  reader.assertConsumed();
+  const positions = triangulateFaces(faces.corners, vertices, tolerance, faces.triangleCount);
+  return { positions, triangleCount: faces.triangleCount, faceCount: faces.corners.length };
+}
+
+function readFaces(header: PlyHeader, maxTriangles: number, reader: PlyRecordReader): { corners: number[][]; triangleCount: number } {
+  const corners: number[][] = [];
   let triangleCount = 0;
   for (let faceIndex = 0; faceIndex < header.face.count; faceIndex += 1) {
     const face = readFace(header.face, header.faceIndicesProperty, faceIndex, header.vertex.count, maxTriangles - triangleCount, reader);
-    faces.push(face.corners);
+    corners.push(face.corners);
     triangleCount += face.triangleCount;
   }
-  reader.assertConsumed();
-  const positions = triangulateFaces(faces, vertices, tolerance, triangleCount);
-  return { positions, triangleCount, faceCount: faces.length };
+  return { corners, triangleCount };
 }
 
 /** Parse a PLY polygon mesh into triangle corners in mm. */
