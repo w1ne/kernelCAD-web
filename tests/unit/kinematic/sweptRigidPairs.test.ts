@@ -41,4 +41,25 @@ describe('swept rigid pairs', () => {
     arm.revolute('joint', base, link, { axis: [0, 0, 1], origin: [0, 0, 0] });
     expect(sweptRigidPairs(arm)).toEqual(new Set());
   });
+
+  it('uses explicit world roots even when a moving part was declared first', () => {
+    const api = createModelingApi({ session: new CaptureSession() });
+    const arm = api.assembly('world-roots');
+    const origin = { kind: 'vec3' as const, value: [0, 0, 0] as [number, number, number] };
+    const axis = { type: 'axis' as const, origin, axis: [0, 0, 1] as [number, number, number] };
+    const frame = { type: 'frame' as const, origin };
+    for (const name of ['moving', 'base', 'follower', 'secondBase']) {
+      arm.part(name, api.box(1, 1, 1)).connector('axis', axis).connector('frame', frame);
+    }
+    arm.mate('swing', 'base.axis', 'moving.axis', 'revolute');
+    arm.mate('attach', 'moving.frame', 'follower.frame', 'fastened');
+    arm.virtualJoint('world-base', { type: 'fixed', parentFrame: 'world', childLink: 'base' });
+    arm.virtualJoint('world-second', { type: 'fixed', parentFrame: 'world', childLink: 'secondBase' });
+
+    const pairs = sweptRigidPairs(arm);
+    expect(pairs.has(pairKey('base', 'secondBase'))).toBe(true);
+    expect(pairs.has(pairKey('moving', 'follower'))).toBe(true);
+    expect(pairs.has(pairKey('base', 'moving'))).toBe(false);
+    expect(pairs.has(pairKey('secondBase', 'follower'))).toBe(false);
+  });
 });
