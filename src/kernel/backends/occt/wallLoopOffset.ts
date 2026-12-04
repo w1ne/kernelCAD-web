@@ -168,6 +168,20 @@ function airInsideLoop(face: Face, profile: Face, dir: Vec3, base: number): bool
   }
 }
 
+/** Every unselected face across a wall end edge is a plane square to the axis,
+ *  so the ring meets it flush instead of leaving a step under a fillet or chamfer. */
+function capsSquare(body: replicad.Shape3D, faces: readonly Face[], dir: Vec3, base: number, top: number): boolean {
+  const selected = (face: Face) => faces.some((other) => other.wrapped.IsSame(face.wrapped));
+  const ends = faces.flatMap((face) => face.edges.filter((edge) =>
+    [base, top].some((h) => [edge.startPoint, edge.endPoint, edge.pointAt(0.5)]
+      .every((p) => Math.abs(dot(vec(p), dir) - h) < 1e-6))));
+  return body.faces.every((face) => {
+    if (selected(face) || !face.edges.some((edge) => ends.some((end) => end.wrapped.IsSame(edge.wrapped)))) return true;
+    const normal = planeNormal(face);
+    return normal !== undefined && Math.abs(Math.abs(dot(normal, dir)) - 1) < 1e-6;
+  });
+}
+
 function refuse(reason: string): never {
   throw new FaceEditError(
     'FACE_EDIT_INCONSISTENT',
@@ -178,7 +192,7 @@ function refuse(reason: string): never {
 
 /** The prism ring that offsets a closed wall loop by `distance` mm along the
  *  walls' outward normals; throws FaceEditError when the faces are not such a loop. */
-export function wallLoopSleeve(faces: readonly Face[], distance: number): Sleeve {
+export function wallLoopSleeve(body: replicad.Shape3D, faces: readonly Face[], distance: number): Sleeve {
   const dir = wallDirection(faces);
   if (!dir || !faces.every((face) => isWall(face, dir))) {
     return refuse('the faces are not all planes and cylinders parallel to one cylinder axis');
@@ -192,6 +206,10 @@ export function wallLoopSleeve(faces: readonly Face[], distance: number): Sleeve
   }
   const bottom = faces.flatMap((face) => face.edges.filter((edge) =>
     [edge.startPoint, edge.endPoint, edge.pointAt(0.5)].every((p) => Math.abs(dot(vec(p), dir) - base) < 1e-6)));
+  if (!capsSquare(body, faces, dir, base, top)) {
+    return refuse('a face that meets the walls at their ends is not flat and square to the axis (a fillet or chamfer); ' +
+      'the ring would leave a step under it');
+  }
   const wire = closedWire(bottom);
   const profile = wire && planarFace(wire);
   if (!profile) return refuse('the walls do not close into one loop');

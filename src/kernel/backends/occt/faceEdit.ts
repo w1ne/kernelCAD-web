@@ -749,6 +749,15 @@ function applySleeve(
     const consumed = source && body.historyMap?.get(hashOf((source as unknown as { wrapped: unknown }).wrapped));
     if (consumed) faceMap.set(landed.hash, consumed);
   }
+  // A planar wall of a loop slides along its normal like offsetOne's face.
+  for (const face of faces.filter((candidate) => candidate.geomType === 'PLANE')) {
+    const topo = (face as unknown as { wrapped: unknown }).wrapped;
+    const normal = outwardNormal(oc, topo);
+    const center = surfaceCenter(oc, topo);
+    const landed = imageOnOffsetPlane(facesOnOffsetPlane(oc, result.shape, center, normal, distance), center, normal, distance);
+    const consumed = body.historyMap?.get(hashOf(topo));
+    if (landed && consumed) faceMap.set(landed.hash, consumed);
+  }
   const edgeMap = keepLive(
     mergeEdges(body.edgeHistoryMap, result.edgeHistory, result.deletedEdges),
     hashesOf(oc, result.shape, 'edge'),
@@ -881,13 +890,13 @@ function offsetWallLoop(
   if (op !== 'offsetFaces' || distance === undefined || edits.some((edit) => edit.distance !== distance)) {
     throw new FaceEditError(
       'FACE_EDIT_INCONSISTENT',
-      `${op}: select one cylindrical face at a time. A radial sleeve for each face in a set can overlap, ` +
-        `so offset the bore or boss alone; planar faces in the same call are not affected.`,
+      `${op}: a set with a cylindrical face needs offsetFaces with one distance for every face. ` +
+        `Offset a full bore or boss alone, or every wall of a closed loop such as a rounded slot by one distance.`,
     );
   }
   if (Math.abs(distance) <= 1e-9) return stampUnchanged(body, featureId);
   const faces = edits.map((edit) => edit.face);
-  return applySleeve(body, faces, featureId, `the ${faces.length}-face wall loop`, distance, wallLoopSleeve(faces, distance)).backend;
+  return applySleeve(body, faces, featureId, `the ${faces.length}-face wall loop`, distance, wallLoopSleeve(body.getReplicadShape(), faces, distance)).backend;
 }
 
 export function editPlanarFaces(

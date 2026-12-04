@@ -116,6 +116,45 @@ describe('offsetFaces on a closed loop of planar and cylindrical walls', () => {
     }
   }, 120_000);
 
+  it('keeps the lineage of the straight slot walls and the corners', async () => {
+    const { before, after } = await edited(SLOT_PLATE, `offsetFaces(${SLOT_WALLS}, -1)`);
+    try {
+      const walls = (shape: OcctBackend) => shape.getReplicadShape().faces
+        .filter((face) => {
+          const c = face.center;
+          return c.x > 13 && c.x < 47 && c.y > 7 && c.y < 23 && c.z > 1 && c.z < 9;
+        })
+        .map((face) => shape.historyMap?.get(face.wrapped.HashCode(2147483647).toString(16))?.rootFeatureId);
+      expect(walls(before)).toHaveLength(8);
+      expect(walls(after)).toHaveLength(8);
+      expect(walls(after).every((root) => root !== undefined && !root.startsWith('offsetFaces'))).toBe(true);
+    } finally {
+      before.dispose?.();
+      after.dispose?.();
+    }
+  }, 120_000);
+
+  it('refuses a boss whose top edge is filleted instead of leaving a step', async () => {
+    const region = `{ min: [14, 8, 4.9], max: [46, 22, 14.1] }`;
+    const { before, after, diagnostics } = await edited(`
+      let body = box(60, 30, 5);
+      body = body.union(extrudeRoundedRect(30, 12, 4, 10).fillet(1, 'top').translate(30, 15, 5));
+    `, `offsetFaces([
+      { boundingBoxIn: ${region}, ofSurfaceType: 'CYLINDER' },
+      { boundingBoxIn: ${region}, byNormal: 'X' }, { boundingBoxIn: ${region}, byNormal: '-X' },
+      { boundingBoxIn: ${region}, byNormal: 'Y' }, { boundingBoxIn: ${region}, byNormal: '-Y' },
+    ], 1)`);
+    const errors = diagnostics.filter((d) => d.severity === 'error');
+    try {
+      expect(errors).toHaveLength(1);
+      expect(errors[0]!.message).toMatch(/not flat and square to the axis/);
+      expect(after.volume()).toBeCloseTo(before.volume(), 9);
+    } finally {
+      before.dispose?.();
+      after.dispose?.();
+    }
+  }, 120_000);
+
   it('refuses the slot corners alone because they do not close a loop', async () => {
     const { before, after, diagnostics } = await edited(
       SLOT_PLATE,

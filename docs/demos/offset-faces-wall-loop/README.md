@@ -27,7 +27,8 @@ after and stays one valid solid. The boss top face stays at z = 18 mm.
 
 The walls must be parallel to one cylinder axis, span the same height and close
 into one loop. Corners selected without their straight walls, walls of different
-heights, and a distance that collapses the profile are refused by name.
+heights, walls that end on a fillet or chamfer instead of a flat face square to
+the axis, and a distance that collapses the profile are refused by name.
 `moveFaces` and the SMLib path are unchanged.
 
 ## Reproduce
