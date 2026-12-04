@@ -41,6 +41,7 @@ it.each([0.65, 1, 1.35])('keeps the tangential inlet and axial outlets open at s
     expect(crossesSurface([-420, y, z], [0, y, z]), 'side duct enters the chamber off-axis').toBe(false);
   }
   expect(crossesSurface([-420, 0, 610], [-200, 0, 610]), 'radial approach meets the intact shell').toBe(true);
+  expect(crossesSurface([120, 0, 740], [120, 0, 690]), 'roof seals the chamber around the tube').toBe(true);
 
   for (const [x, y] of [[0, 0], [24, 16], [-19, -20]] as const) {
     expect(crossesSurface([x, y, 1080], [x, y, 500]), 'top tube is open below the lid').toBe(false);

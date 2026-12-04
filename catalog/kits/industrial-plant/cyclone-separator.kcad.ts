@@ -39,8 +39,10 @@ const vesselCavity = path().moveTo(0, dustOutletBase - 2)
 const inletBlank = box(395, 118, 138, true).translate(-197.5, -190, 609);
 const inletPassage = box(399, 90, 110, true).translate(-197.5, -190, 609);
 const shell = vesselBlank.union(inletBlank).subtract(vesselCavity).subtract(inletPassage);
-const lid = cylinder(roofThickness, 270, 16)
+const lid = cylinder(roofThickness, barrelRadius, 16)
   .hole('top', { u: 0, v: 0, diameter: outletRadius * 2, depth: 'through' }).translate(0, 0, roofBase);
+const flange = cylinder(roofThickness, 270, 16)
+  .hole('top', { u: 0, v: 0, diameter: barrelRadius * 2, depth: 'through' }).translate(0, 0, roofBase);
 const outletBase = 532;
 const outletHeight = 1066 - outletBase;
 const outlet = cylinder(outletHeight, outletRadius, 12)
@@ -48,10 +50,11 @@ const outlet = cylinder(outletHeight, outletRadius, 12)
 
 const p = assembly('cyclone-separator');
 p.part('vessel-and-inlet', shell.scale(scale).color(steel));
-p.part('roof-flange', lid.scale(scale).color(safetyPaint));
+p.part('roof', lid.scale(scale).color(steel));
+p.part('roof-flange', flange.scale(scale).color(safetyPaint));
 p.part('outlet-stack', outlet.scale(scale).color(steel));
 
-// Cope the leg tops to the barrel so they stay outside the chamber.
+// Cope the leg tops to the barrel wall.
 const legHeight = 405;
 for (const angle of [0, 120, 240]) {
   const barrelSeat = cylinder(60, barrelRadius, 16).translate(0, 0, 348);

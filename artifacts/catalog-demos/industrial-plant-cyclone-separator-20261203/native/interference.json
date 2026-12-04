@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "partCount": 6,
-  "comparisonCount": 6,
+  "partCount": 7,
+  "comparisonCount": 9,
   "epsilonMm3": 0.01,
   "pairs": [],
   "diagnostics": []

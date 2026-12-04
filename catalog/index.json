@@ -143042,7 +143042,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/cyclone-separator.kcad.ts",
       "preview": "/assets/industrial-plant-cyclone-separator.png",
-      "sourceSha256": "61aeb725d8265929f6b0f033af5a715a34b2de8f0222115a63fa7596fb16c5f0",
+      "sourceSha256": "bc377ce996a40bbc58a740a397327ce093fd7f5468d8796c13c712e2ae0f6ed8",
       "triangleBudget": 1400,
       "params": [
         {
@@ -143077,7 +143077,7 @@
         }
       },
       "stats": {
-        "triangles": 512,
+        "triangles": 608,
         "sizeM": [
           0.671,
           1.066,
@@ -143092,6 +143092,7 @@
           "color": "#707e83",
           "parts": [
             "vessel-and-inlet",
+            "roof",
             "outlet-stack",
             "leg-0",
             "leg-120",
