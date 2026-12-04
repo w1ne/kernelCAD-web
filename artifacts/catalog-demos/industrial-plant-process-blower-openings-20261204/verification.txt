@@ -1,0 +1,20 @@
+2026-12-04 local verification
+Source SHA-256: d6a1823c93286469fc747526ce23e829f9a61acb851d741ee9d659125c0790d6
+npx vitest run tests/integration/catalog/processBlowerOpenings.test.ts tests/integration/catalog/processBlowerMotorMaterial.test.ts --maxWorkers=2
+  2 files passed; 4 tests passed (3 scales and motor material).
+Same opening test with source loaded from git show a51a737a0:catalog/kits/industrial-plant/process-blower.kcad.ts
+  3/3 expected failures: inlet center was solid.
+npx eslint catalog/kits/industrial-plant/ tests/integration/catalog/processBlowerOpenings.test.ts tests/integration/catalog/processBlowerMotorMaterial.test.ts artifacts/catalog-demos/industrial-plant-process-blower-openings-20261204/capture.ts
+  exit 0.
+python3 scripts/checkCatalogQuality.py
+  exit 1; 2396/2402 (99.75%) pass, industrial-plant 59/60 (98.33%). This does not measure semantic realism.
+PW_CDP_URL=http://127.0.0.1:9222 kernelcad render inspect (55-second process timeout, 45-second screenshot deadline)
+  CDP connection timed out; no native inspection bundle.
+npx tsx scripts/buildAssetCatalog.ts
+  terminated (exit 143) before writing an index.
+npx tsx scripts/rebuildCatalogEntries.ts industrial-plant/process-blower
+  exit 0; 564 triangles and source d6a1823c9328.
+Index source-hash check: 2402 rows checked, zero stale hashes; preview route /assets/industrial-plant-process-blower.png and local preview file exist.
+KCAD_CATALOG_SHARD=12/50 npx vitest run tests/integration/catalog/catalogIndex.test.ts tests/integration/catalog/catalogStudioLink.test.ts --maxWorkers=2
+  exit 0; 2 files, 6 tests passed, including industrial-plant's generated index shard.
+Catalog integration run stopped after observing failures in hoseBarbFidelity and dinRailEndStopFidelity native-preview cases. Individually rerun cases report: KernelCAD rendering requires Playwright Chromium. There is no full-suite pass.

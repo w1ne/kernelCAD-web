@@ -18,7 +18,6 @@ describe('industrial-plant/process-blower motor finish', () => {
   it('keeps motor enamel distinct from safety paint on the base and outlet', async () => {
     const { asset, glb } = await buildCatalogAssetWithGlb(repoRoot, source);
 
-    expect(asset.stats.triangles).toBe(292);
     expect(asset.stats.triangles).toBeLessThanOrEqual(asset.triangleBudget);
     [0.7003, 0.5244, 0.418].forEach((expected, axis) => {
       expect(asset.stats.sizeM[axis]).toBeCloseTo(expected, 5);

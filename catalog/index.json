@@ -146974,7 +146974,7 @@
       "id": "process-blower",
       "kit": "industrial-plant",
       "title": "Process blower",
-      "description": "Industrial process blower with a broad intake housing, drive motor and raised discharge duct. Controls: overall scale, steel, safety paint, motor enamel.",
+      "description": "Illustrative process blower with an open intake, hollow housing, drive motor and raised discharge duct. Controls: overall scale, steel, safety paint, motor enamel.",
       "category": "prop",
       "origin": "base",
       "tags": [
@@ -146993,7 +146993,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/process-blower.kcad.ts",
       "preview": "/assets/industrial-plant-process-blower.png",
-      "sourceSha256": "c79414a575c05a8465e1fb83641daf5af90c6497c77c8160965ce5c60a2ec0d2",
+      "sourceSha256": "d6a1823c93286469fc747526ce23e829f9a61acb851d741ee9d659125c0790d6",
       "triangleBudget": 1400,
       "params": [
         {
@@ -147036,7 +147036,7 @@
         }
       },
       "stats": {
-        "triangles": 292,
+        "triangles": 564,
         "sizeM": [
           0.7003,
           0.5244,
