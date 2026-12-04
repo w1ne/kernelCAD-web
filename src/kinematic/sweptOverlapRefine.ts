@@ -64,6 +64,19 @@ export function pairKey(a: string, b: string): string {
   return a < b ? `${a}\u0000${b}` : `${b}\u0000${a}`;
 }
 
+/** Describe a pose that could not be measured, including any affected pairs. */
+export function unknownPose(pose: SweptUnknownPose['pose'], state: PairState): SweptUnknownPose | undefined {
+  if (state.unknownReason !== undefined) return { pose, reason: state.unknownReason };
+  if (state.unknownPairs.size === 0) return undefined;
+  return {
+    pose,
+    reason: [...state.unknownPairs.values()].some((p) => p.unavailable)
+      ? 'interference check failed or was unavailable'
+      : 'exact interference check failed',
+    pairs: [...state.unknownPairs.values()].map((p) => ({ partA: p.a, partB: p.b })),
+  };
+}
+
 interface SweepPoint extends PairState {
   readonly value: number;
   readonly coarse?: true;
@@ -104,18 +117,9 @@ export async function refineWalk<S>(
   const fixed = findFixedPairs(points, rigidPairs);
   const worst = worstHits(points, fixed.keys);
   const unknown: SweptUnknownPose[] = [];
-  for (const { value, unknownReason, unknownPairs } of points) {
-    if (unknownReason !== undefined) {
-      unknown.push({ pose: { [joint]: value }, reason: unknownReason });
-    } else if (unknownPairs.size > 0) {
-      unknown.push({
-        pose: { [joint]: value },
-        reason: [...unknownPairs.values()].some((p) => p.unavailable)
-          ? 'interference check failed or was unavailable'
-          : 'exact interference check failed',
-        pairs: [...unknownPairs.values()].map((p) => ({ partA: p.a, partB: p.b })),
-      });
-    }
+  for (const point of points) {
+    const entry = unknownPose({ [joint]: point.value }, point);
+    if (entry !== undefined) unknown.push(entry);
   }
 
   const from = samples[0]?.value ?? Number.NaN;

@@ -210,10 +210,10 @@ export const KINEMATIC_CODES = {
   },
   'kinematic.collision.swept.unmeasured': {
     hintTemplate:
-      'Swept-collision could not measure one or more sampled poses: the pose could not be lowered, loop closure stopped before it could be reached, or the exact interference boolean failed for a pair. These poses are not shown clear. Inspect result.walks[].unknown, then simplify the named parts near that pose or re-run with a different step.',
+      'Swept-collision could not measure one or more sampled poses: the pose could not be lowered, loop closure stopped, or an interference check failed or was unavailable. These poses are not shown clear. Inspect the diagnostic and, when present, result.walks[].unknown; then simplify the named parts or re-run with different samples.',
     nextAction: {
       kind: 'rewrite-feature',
-      guidance: 'simplify the parts named in result.walks[].unknown or change the sweep step, then re-run checkSweptCollision',
+      guidance: 'inspect the diagnostic and any walk unknowns, simplify the named parts or change the samples, then re-run checkSweptCollision',
     },
     defaultSeverity: 'error',
     group: 'kinematic',

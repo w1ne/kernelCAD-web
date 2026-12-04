@@ -292,7 +292,13 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
       expect(swept.diagnostics.some((d) => d.code === 'kinematic.collision.swept.unmeasured')).toBe(true);
       const explicit = await checkSweptCollision(swingingBar(), { samples: [{ swing: 0 }] });
       expect(explicit.ok).toBe(false);
-      expect(explicit.diagnostics.some((d) => d.code === 'kinematic.collision.swept.unmeasured')).toBe(true);
+      expect(explicit.walks).toBeUndefined();
+      const diagnostic = explicit.diagnostics.find((d) => d.code === 'kinematic.collision.swept.unmeasured');
+      expect(diagnostic?.message).toContain('interference check failed or was unavailable');
+      expect(diagnostic?.message).toContain('bar ↔ base');
+      expect(diagnostic?.message).not.toContain('result.walks');
+      expect(diagnostic?.hint).toContain('when present');
+      expect(diagnostic?.nextAction?.guidance).toContain('any walk unknowns');
     } finally {
       mocked.mockImplementation(actual);
     }
