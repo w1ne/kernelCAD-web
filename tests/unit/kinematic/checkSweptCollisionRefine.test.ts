@@ -71,6 +71,16 @@ function plungingSquareAcrossLShapedOverlap() {
   return arm;
 }
 
+function swingingJointTree() {
+  const session = new CaptureSession();
+  const kcad = createModelingApi({ session });
+  const arm = kcad.assembly('swept-full-turn-joint-tree');
+  const base = arm.part('base', kcad.box(20, 20, 8).union(kcad.box(8, 8, 20).translate(28, 28, 0)));
+  const bar = arm.part('bar', kcad.box(40, 6, 6).translate(0, -3, 0));
+  arm.revolute('swing', base, bar, { axis: [0, 0, 1], origin: [10, 10, 8], limitsDeg: [0, 450] });
+  return arm;
+}
+
 // A slider carriage at z [16, 20] carries a 4 mm square pin down to z 8. It
 // slides along +X over a rail (z [0, 4]) through a 10 mm block at x [30, 40],
 // z [4, 14]. The pin (x in [p - 2, p + 2]) overlaps the block for p in
@@ -391,6 +401,17 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     });
     expect(swept.ok).toBe(false);
     expect(swept.collidingPoses.map((entry) => entry.pose.swing)).toEqual([405, 45]);
+  }, 60_000);
+
+  it('measures both full-turn endpoint overlaps in a joint tree', async () => {
+    const explicit = await checkSweptCollision(swingingJointTree(), { samples: [{ swing: 45 }, { swing: 405 }] });
+    expect(explicit.collidingPoses.map((entry) => entry.pose.swing)).toEqual([45, 405]);
+  }, 60_000);
+
+  it.fails('reports both full-turn endpoint overlaps in a joint tree range', async () => {
+    const swept = await checkSweptCollision(swingingJointTree(), { joint: 'swing', range: [45, 405, 360] });
+    expect(swept.ok).toBe(false);
+    expect(swept.collidingPoses.map((entry) => entry.pose.swing)).toEqual([45, 405]);
   }, 60_000);
 
   it('measures a coupled bar overlap at both ends and the midpoint of two turns', async () => {
