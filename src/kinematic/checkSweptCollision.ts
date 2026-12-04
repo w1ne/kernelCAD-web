@@ -76,6 +76,18 @@ import type {
   SweptWalkReport,
 } from './types';
 
+function validateRefineRounds(rounds: number | undefined): void {
+  if (rounds !== undefined && (!Number.isInteger(rounds) || rounds < 0 || rounds > 64)) {
+    invalidArgs({
+      api: 'kinematic.checkSweptCollision(arm, opts)',
+      path: 'opts.refineRounds',
+      got: rounds,
+      requires: 'an integer from 0 to 64',
+      example: 'await kinematic.checkSweptCollision(arm, { refineRounds: 6 })',
+    });
+  }
+}
+
 /**
  * Sweep the assembly across declared joint range(s) and report poses at
  * which moving link-pairs collide. Pairs with a known fixed relative pose
@@ -100,16 +112,7 @@ export async function checkSweptCollision(
   arm: Assembly,
   opts?: SweptCollisionOpts,
 ): Promise<SweptCollisionResult> {
-  const rounds = opts?.refineRounds;
-  if (rounds !== undefined && (!Number.isInteger(rounds) || rounds < 0 || rounds > 64)) {
-    invalidArgs({
-      api: 'kinematic.checkSweptCollision(arm, opts)',
-      path: 'opts.refineRounds',
-      got: rounds,
-      requires: 'an integer from 0 to 64',
-      example: 'await kinematic.checkSweptCollision(arm, { refineRounds: 6 })',
-    });
-  }
+  validateRefineRounds(opts?.refineRounds);
   const cutoff = opts?.collisionToleranceMm3;
   if (cutoff !== undefined && (!Number.isFinite(cutoff) || cutoff < 0)) {
     invalidArgs({
