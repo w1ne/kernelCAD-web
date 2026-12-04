@@ -5,12 +5,12 @@
     "streams": [
         {
             "codec_name": "h264",
-            "width": 1024,
-            "height": 512,
+            "width": 1280,
+            "height": 720,
             "r_frame_rate": "24/1"
         }
     ],
     "format": {
-        "duration": "10.000000"
+        "duration": "22.916667"
     }
 }

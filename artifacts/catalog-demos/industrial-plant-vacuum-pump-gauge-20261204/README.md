@@ -1,6 +1,6 @@
 # Vacuum pump gauge case material
 
-The [baseline preview](before.png) shows the whole gauge in the glass color. The [updated preview](after.png) shows a steel-colored case surrounding a smaller glass-colored face. The existing controls and presets are retained. The [10-second local export replay](demo.mp4) compares the baseline and corrected source, then shows the default and weathered palette at different scales. [Capture source](capture.ts) pins the baseline commit and records the render and video settings. It is a software export replay, not a simulation, deployment or hardware acceptance.
+The [baseline preview](before.png) shows the whole gauge in the glass color. The [updated preview](after.png) shows a steel-colored case surrounding a smaller glass-colored face. The existing controls and presets are retained. The [local workflow recording](demo.mp4) shows the actual export command, its weathered preset result and an [isolated gauge comparison](gauge-closeup.png). The export wait is accelerated; the result views play at normal speed. [Capture source](capture.ts) pins the baseline commit and export settings; [recording source](record-workflow.sh) captures the command in a private X display. These are software GLB renders, not simulation, deployment or hardware acceptance.
 
 ## Five-preview audit
 
@@ -23,11 +23,11 @@ npx vitest run tests/integration/catalog/vacuumPumpGaugeMaterial.test.ts
 npx eslint catalog/kits/industrial-plant/ tests/integration/catalog/vacuumPumpGaugeMaterial.test.ts
 npx tsx scripts/renderCatalogPreviews.ts vacuum-pump-unit
 npx tsx scripts/rebuildCatalogEntries.ts industrial-plant/vacuum-pump-unit
-npx tsx artifacts/catalog-demos/industrial-plant-vacuum-pump-gauge-20261204/capture.ts
+bash artifacts/catalog-demos/industrial-plant-vacuum-pump-gauge-20261204/record-workflow.sh
 npx vitest run tests/integration/catalog/ --maxWorkers=2
 ```
 
-Video inspection: H.264, 1,024 × 512, 24 fps, 10 seconds. Frames sampled at 1 and 7 seconds show the side-by-side case correction and the weathered preset; both captions are legible, though the gauge remains small in the full-equipment view. At the default settings the export has 380 triangles against the 1,400 budget.
+Video inspection: the terminal shows the actual local export, followed by the weathered full-equipment view and an enlarged isolated gauge comparison. The gauge remains small in the full-equipment view; in isolation, the dark steel-colored rim surrounds the contrasting lens. At the default settings the export has 380 triangles against the 1,400 budget. The recording uses a private X display and does not attach to or replace the user's browser.
 
 Native inspection was attempted with `PW_CDP_URL=http://127.0.0.1:9222` and a 50-second process timeout, after confirming the existing Chrome CDP endpoint. The WebSocket connected but Playwright's CDP attachment timed out; no native inspection views were obtained. The checked-in images and replay above are software GLB renders.
 
