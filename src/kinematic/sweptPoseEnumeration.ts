@@ -43,6 +43,9 @@ export interface EnumeratedPoses {
    *  starts again from the as-built pose), or a single group for explicit
    *  samples. Closed-loop continuation runs within a group. */
   readonly walks: ReadonlyArray<ReadonlyArray<NumericPoses>>;
+  /** Articulated mates the default walk skipped because they declare no
+   *  limits (#1986). Empty when the caller names a joint or passes samples. */
+  readonly unwalked: ReadonlyArray<string>;
 }
 
 /** A sweepable joint: a joint-graph revolute/prismatic, or an articulated
@@ -80,7 +83,7 @@ export function enumeratePoses(
   // Branch 1: explicit samples win.
   if (opts?.samples && opts.samples.length > 0) {
     const poses = opts.samples.map((p) => ({ ...p }));
-    return { poses, sparseJoints: [], walks: [poses] };
+    return { poses, sparseJoints: [], walks: [poses], unwalked: [] };
   }
 
   const range = opts?.range;
@@ -94,11 +97,15 @@ export function enumeratePoses(
   // Branch 2/3: pick which joints we walk. The default walk covers every
   // joint-graph joint and every independent articulated mate that declares
   // limits.
+  const independent = all.filter((j) => !driven.has(j.name));
   const targets = opts?.joint !== undefined
     ? [opts.joint]
-    : all
-        .filter((j) => !driven.has(j.name) && (jointNames.has(j.name) || j.limits !== undefined))
+    : independent
+        .filter((j) => jointNames.has(j.name) || j.limits !== undefined)
         .map((j) => j.name);
+  const unwalked = opts?.joint !== undefined
+    ? []
+    : independent.filter((j) => !targets.includes(j.name)).map((j) => j.name);
 
   const walks: NumericPoses[][] = [];
   const sparseJoints: string[] = [];
@@ -118,7 +125,7 @@ export function enumeratePoses(
     walks.push(sampleJointRange(jointName, start, end, step));
   }
 
-  return { poses: walks.flat(), sparseJoints, walks };
+  return { poses: walks.flat(), sparseJoints, walks, unwalked };
 }
 
 function validateRange(range: unknown): void {
