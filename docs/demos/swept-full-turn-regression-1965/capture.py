@@ -34,10 +34,16 @@ try:
             or 'AssertionError: expected [] to deeply equal' not in result.stdout or '5 passed' not in result.stdout
             or 'CAPTURED CLEAR NOTE:' not in result.stdout):
         raise SystemExit('Reproduction did not show five controls, the note and five false-clear failures.\n' + result.stdout)
+    mcp_command = ['npx', 'vitest', 'run', 'tests/integration/mcp/sweptCollisionCutoff.test.ts', '-t',
+                   'exposes the alias warning through verify', '--reporter=verbose', '--no-color']
+    mcp = subprocess.run(mcp_command, cwd=root, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    if mcp.returncode != 0 or '1 passed' not in mcp.stdout:
+        raise SystemExit('MCP control failed.\n' + mcp.stdout)
     (bundle / 'verification.txt').write_text(
         '$ python3 docs/demos/swept-full-turn-regression-1965/capture.py\n'
         '# The following Vitest command uses a temporary fixture removed after the run.\n'
         '$ ' + shlex.join(command) + '\n' + result.stdout.rstrip() + '\n'
+        + '$ ' + shlex.join(mcp_command) + '\n' + mcp.stdout.rstrip() + '\n'
     )
 finally:
     replay.unlink(missing_ok=True)
@@ -87,12 +93,19 @@ with tempfile.TemporaryDirectory() as tmp:
     warning = note[note.index('Equal sampled poses'):]
     frame(tmp / '5.png', 'Fixed-clamp control: captured walk note',
           textwrap.wrap(cutoff, width=75) + textwrap.wrap(unknown, width=75) + [''] + textwrap.wrap(warning, width=75))
+    frame(tmp / '6.png', 'Local MCP verify control', [
+        'The integration test dispatches verify for the same full turn.',
+        'A single-position range reports the measured bar/base contact.',
+        'The full-turn range returns success but exposes the alias warning.',
+        'Captured Vitest result: 1 passed.',
+    ])
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-t', '5', '-i', str(tmp / '1.png'),
                     '-loop', '1', '-t', '5', '-i', str(tmp / '2.png'),
                     '-loop', '1', '-t', '5', '-i', str(tmp / '3.png'),
                     '-loop', '1', '-t', '5', '-i', str(tmp / '4.png'),
-                    '-loop', '1', '-t', '5', '-i', str(tmp / '5.png'), '-filter_complex',
-                    '[0:v][1:v][2:v][3:v][4:v]concat=n=5:v=1:a=0,format=yuv420p[v]', '-map', '[v]',
+                    '-loop', '1', '-t', '5', '-i', str(tmp / '5.png'),
+                    '-loop', '1', '-t', '5', '-i', str(tmp / '6.png'), '-filter_complex',
+                    '[0:v][1:v][2:v][3:v][4:v][5:v]concat=n=6:v=1:a=0,format=yuv420p[v]', '-map', '[v]',
                     '-r', '24', '-c:v', 'libx264', '-movflags', '+faststart', str(bundle / 'demo.mp4')], check=True)
 probe = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_name,width,height,pix_fmt,r_frame_rate,duration',
                         '-of', 'json', str(bundle / 'demo.mp4')], check=True, text=True, capture_output=True)

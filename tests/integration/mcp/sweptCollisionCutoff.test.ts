@@ -45,4 +45,30 @@ describe('verify swept-collision overlap cutoff', () => {
       walks: [{ collisionToleranceMm3: 7 }],
     });
   });
+
+  it('exposes the alias warning through verify and retains the single-position contact', async () => {
+    const code = `
+      const arm = assembly('full-turn');
+      const axis = { type: 'axis' as const, origin: { kind: 'vec3' as const, value: [10, 10, 8] as [number, number, number] }, axis: [0, 0, 1] as [number, number, number] };
+      const base = box(52, 52, 4).translate(0, 0, -4)
+        .union(box(20, 20, 8.2).translate(0, 0, -0.2))
+        .union(box(8, 8, 20.2).translate(28, 28, -0.2));
+      arm.part('base', base).connector('hinge', axis);
+      arm.part('bar', box(40, 6, 6).translate(10, 7, 8)).connector('hinge', axis);
+      arm.mate('swing', 'base.hinge', 'bar.hinge', 'revolute', { limitsDeg: [0, 450] });
+      return arm.model();
+    `;
+    const input = { check: 'swept-collision', code, joint: 'swing' };
+    const single = await callMcpTool('verify', { ...input, range: [45, 45, 1] });
+    if (typeof single === 'object' && single !== null && 'error' in single) throw new Error(String(single.error));
+    expect(single).toMatchObject({ ok: false, collidingPoses: [{
+      pose: { swing: 45 }, contacts: [expect.objectContaining({ partA: 'base', partB: 'bar' })],
+    }] });
+
+    const sweep = await callMcpTool('verify', { ...input, range: [45, 405, 360] });
+    expect(sweep).toMatchObject({ ok: true, collidingPoses: [], walks: [{
+      fixedPairs: 1,
+      clearNote: expect.stringContaining('a successful sweep can omit measured moving collisions'),
+    }] });
+  }, 60_000);
 });
