@@ -253,14 +253,17 @@ async function sweepWalks(
     const joint = refine === undefined ? undefined : singleJoint(walk);
     const run = await walkSamples(ctx, walk, continuation, joint);
     posesSampled += run.posesSampled;
-    unknownPoses.push(...run.unknownPoses);
     if (run.stop !== undefined) loopDiagnostics.push(run.stop);
     if (joint !== undefined && refine !== undefined) {
       const report = await refineSweptWalk(ctx, joint, run.samples, refine);
       reports.push(report);
+      // The report includes both coarse and refinement failures. Use it as
+      // the source for this walk so coarse failures are not counted twice.
+      unknownPoses.push(...report.unknown.map(({ pose }) => pose));
       const coarseCollisions = withoutFixedContacts(run.collidingPoses, report);
       collidingPoses.push(...coarseCollisions, ...refinementOnlyCollisions(joint, coarseCollisions, report.overlaps));
     } else {
+      unknownPoses.push(...run.unknownPoses);
       collidingPoses.push(...run.collidingPoses);
     }
   }
@@ -566,7 +569,7 @@ function buildUnmeasuredError(
     code,
     severity: 'error',
     message:
-      `Swept-collision could not measure ${unknownPoses.length} sampled pose(s) ` +
+      `Swept-collision could not measure ${unknownPoses.length} sampled or refinement pose(s) ` +
       `(first: ${formatPose(unknownPoses[0])}). These poses are not shown clear; ` +
       'inspect result.walks[].unknown.',
     hint: entry.hintTemplate,
