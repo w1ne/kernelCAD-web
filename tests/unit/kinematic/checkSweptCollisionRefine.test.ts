@@ -25,11 +25,11 @@ vi.mock('../../../src/modeling/runtime/detectInterferences', async (importOrigin
 const START_DEG = 29.251;
 const END_DEG = 60.749;
 
-function swingingBar(opts: { fixedClamp?: boolean; stopPin?: boolean; limitsDeg?: [number, number] } = {}) {
+function swingingBar(opts: { fixedClamp?: boolean; stopPin?: boolean; limitsDeg?: [number, number]; coupled?: boolean } = {}) {
   const session = new CaptureSession();
   const kcad = createModelingApi({ session });
   const arm = kcad.assembly('swept-refine-hinge');
-  arm.part('base', kcad.box(20, 20, 8).union(kcad.box(8, 8, 20).translate(28, 28, 0)))
+  const base = arm.part('base', kcad.box(20, 20, 8).union(kcad.box(8, 8, 20).translate(28, 28, 0)))
     .connector('hinge', {
       type: 'axis',
       origin: { kind: 'vec3', value: [10, 10, 8] },
@@ -41,7 +41,14 @@ function swingingBar(opts: { fixedClamp?: boolean; stopPin?: boolean; limitsDeg?
       origin: { kind: 'vec3', value: [10, 10, 8] },
       axis: [0, 0, 1],
     });
-  arm.mate('swing', 'base.hinge', 'bar.hinge', 'revolute', { pose: 0, limitsDeg: opts.limitsDeg ?? [0, 90] });
+  arm.mate('swing', 'base.hinge', 'bar.hinge', 'revolute', { pose: opts.coupled ? 45 : 0, limitsDeg: opts.limitsDeg ?? [0, 90] });
+  if (opts.coupled) {
+    const axis = { type: 'axis' as const, origin: { kind: 'vec3' as const, value: [-50, 0, 0] as [number, number, number] }, axis: [0, 0, 1] as [number, number, number] };
+    arm.part('driver', kcad.box(2, 2, 2).translate(-50, 0, 0)).connector('axis', axis);
+    base.connector('driver', axis);
+    arm.mate('drive', 'base.driver', 'driver.axis', 'revolute', { limitsDeg: [0, 200] });
+    arm.coupleMates('swing', { source: 'drive', ratio: 4 });
+  }
   // An unmated clamp sunk 1 mm into the base: it never moves relative to
   // the base, and the bar never reaches it.
   if (opts.fixedClamp) arm.part('clamp', kcad.box(6, 6, 6).translate(2, 2, 3));
@@ -384,6 +391,23 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
     });
     expect(swept.ok).toBe(false);
     expect(swept.collidingPoses.map((entry) => entry.pose.swing)).toEqual([405, 45]);
+  }, 60_000);
+
+  it('measures a coupled bar overlap at both ends and the midpoint of two turns', async () => {
+    const arm = swingingBar({ limitsDeg: [0, 810], coupled: true });
+    const explicit = await checkSweptCollision(arm, { samples: [11.25, 56.25, 101.25, 146.25, 191.25].map((drive) => ({ drive })) });
+    expect(explicit.collidingPoses.map((entry) => entry.pose.drive)).toEqual([11.25, 101.25, 191.25]);
+    expect(explicit.collidingPoses.every((entry) => entry.contacts.some((contact) =>
+      [contact.partA, contact.partB].sort().join('/') === 'bar/base',
+    ))).toBe(true);
+  }, 60_000);
+
+  it.fails('reports a coupled moving pair even when both ends and midpoint alias', async () => {
+    const arm = swingingBar({ limitsDeg: [0, 810], coupled: true });
+    const swept = await checkSweptCollision(arm, { joint: 'drive', range: [11.25, 191.25, 180] });
+    expect(swept.ok).toBe(false);
+    expect(swept.collidingPoses.map((entry) => entry.pose.drive)).toEqual([11.25, 191.25]);
+    expect(swept.walks![0].overlaps.some((pair) => [pair.partA, pair.partB].sort().join('/') === 'bar/base')).toBe(true);
   }, 60_000);
 
   it("reports an overlap found only by another pair's refinement step", async () => {
