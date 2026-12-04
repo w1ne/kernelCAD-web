@@ -1,12 +1,12 @@
 ---
 title: Import a closed PLY polygon mesh as a solid
-summary: Promote a closed ASCII or binary little-endian PLY polygon mesh into a validated faceted B-rep solid.
+summary: Promote a closed ASCII or binary PLY polygon mesh into a validated faceted B-rep solid.
 date: 2026-11-29
 kind: guide
 status: published
 ---
 
-`lib.fromPLY(path)` imports a closed ASCII or binary little-endian PLY polygon
+`lib.fromPLY(path)` imports a closed ASCII or binary PLY polygon
 mesh as faceted B-rep geometry. The result supports booleans, volume, mass
 properties and export:
 
@@ -25,8 +25,9 @@ order. Vertices need scalar `x`, `y` and `z` properties. Faces need a
 `vertex_indices` or `vertex_index` list. Additional scalar vertex or face
 properties such as colour, normal and material values are ignored. Planar
 simple polygons are ear-clipped in their own plane, including non-convex caps.
-Non-planar or self-intersecting polygons, unsupported elements, big-endian
-files, and open, non-manifold or inward-facing meshes are refused instead of
+Binary input can use either little-endian or big-endian byte order. Non-planar
+or self-intersecting polygons, unsupported elements, and open, non-manifold or
+inward-facing meshes are refused instead of
 being silently changed. `{ tolerance }` sets the vertex-weld distance (default
 1e-6 mm) and `{ maxTriangles }` caps the triangle count after triangulation
 (default 200000).
@@ -43,4 +44,6 @@ history. Prefer `lib.fromSTEP` or `lib.fromBREP` when an exact source is
 available. See the [demo bundle](../demos/fromply-l-bracket/README.md) for the
 replay source, measured geometry, and inspected MP4. The capture demonstrates
 local API replay and OCCT B-rep recompute; it does not show solver simulation,
-deployed behavior, or hardware acceptance.
+deployed behavior, or hardware acceptance. For a big-endian example, see the
+[binary PLY replay](../demos/fromply-big-endian/README.md). The separate
+point-cloud scan reader still accepts only ASCII and little-endian PLY.

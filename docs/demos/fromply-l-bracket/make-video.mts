@@ -7,11 +7,11 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
-const HERE = dirname(fileURLToPath(import.meta.url));
+const HERE = process.env.KCAD_PLY_DEMO_DIR ? resolve(process.env.KCAD_PLY_DEMO_DIR) : dirname(fileURLToPath(import.meta.url));
 const WIDTH = 1280;
 const HEIGHT = 720;
 const FPS = 24;
@@ -23,7 +23,7 @@ interface MeshData { positions: number[]; indices: number[] }
 interface Measure { volumeMm3: number; surfaceAreaMm2: number; solidCount: number; brepCheckValid: boolean }
 interface Evidence {
   scope: string;
-  input: { polygonFaces: number; importedTriangles: number };
+  input: { encoding?: string; polygonFaces: number; importedTriangles: number };
   imported: Measure & { boundsMm: { min: number[]; max: number[] } };
   drilled: Measure & { removedVolumeMm3: number };
 }
@@ -82,7 +82,7 @@ function geometrySvg(mesh: MeshData, box: { x: number; y: number; width: number;
     });
   }
   triangles.sort((a, b) => a.depth - b.depth);
-  return triangles.map((triangle) => `<polygon points="${triangle.points}" fill="${triangle.fill}" stroke="#0f172a" stroke-width="0.35" stroke-opacity="0.45"/>`).join('');
+  return triangles.map((triangle) => `<polygon points="${triangle.points}" fill="${triangle.fill}"/>`).join('');
 }
 
 function shell(title: string, subtitle: string, content: string): string {
@@ -109,11 +109,11 @@ function sceneOne(): string {
     <text x="102" y="213" fill="#37d6b0" font-family="Arial,sans-serif" font-size="20" font-weight="700">PLY POLYGON FACES → ONE VALID FACETED B-REP SOLID</text>${code}
     <text x="100" y="460" fill="#9fb0c4" font-family="Arial,sans-serif" font-size="18">Planar n-gons are ear-clipped in their own plane. Unsupported elements, non-planar faces and open meshes are refused.</text>
     <rect x="72" y="544" width="348" height="78" rx="14" fill="#142235" stroke="#29445c"/>
-    <text x="98" y="577" fill="#9fb0c4" font-family="Arial,sans-serif" font-size="16">FIXTURE · PLY (NO UNIT → MM)</text>
+    <text x="98" y="577" fill="#9fb0c4" font-family="Arial,sans-serif" font-size="16">FIXTURE · ${xml((evidence.input.encoding ?? 'ASCII').toUpperCase())} PLY · MM</text>
     <text x="98" y="607" fill="#f8fafc" font-family="monospace" font-size="19">40 × 30 mm L · 5 mm thick</text>
     <rect x="444" y="544" width="348" height="78" rx="14" fill="#142235" stroke="#29445c"/>
     <text x="470" y="577" fill="#9fb0c4" font-family="Arial,sans-serif" font-size="16">INPUT</text>
-    <text x="470" y="607" fill="#f8fafc" font-family="monospace" font-size="19">${evidence.input.polygonFaces} faces · 2 non-convex 6-gons</text>
+    <text x="470" y="607" fill="#f8fafc" font-family="monospace" font-size="19">${evidence.input.polygonFaces} faces · 2 concave caps</text>
     <rect x="816" y="544" width="392" height="78" rx="14" fill="#142235" stroke="#29445c"/>
     <text x="842" y="577" fill="#9fb0c4" font-family="Arial,sans-serif" font-size="16">RESULT</text>
     <text x="842" y="607" fill="#f8fafc" font-family="Arial,sans-serif" font-size="18">${evidence.input.importedTriangles} triangles · ${evidence.imported.solidCount} solid · ${evidence.imported.brepCheckValid ? 'B-rep valid' : 'invalid'}</text>`;
@@ -159,8 +159,8 @@ try {
   ], { encoding: 'utf8' }));
   const videoBytes = await readFile(output);
   const videoEvidence = {
-    invocation: 'node --import tsx docs/demos/fromply-l-bracket/make-video.mts',
-    source: 'make-video.mts',
+    invocation: `${process.env.KCAD_PLY_DEMO_DIR ? `KCAD_PLY_DEMO_DIR=${process.env.KCAD_PLY_DEMO_DIR} ` : ''}node --import tsx docs/demos/fromply-l-bracket/make-video.mts`,
+    source: process.env.KCAD_PLY_DEMO_DIR ? '../fromply-l-bracket/make-video.mts' : 'make-video.mts',
     settings: { width: WIDTH, height: HEIGHT, fps: FPS, secondsPerScene: SCENE_SECONDS, scenes: 2, codec: 'H.264 libx264', crf: 26, pixelFormat: 'yuv420p', audio: false },
     media: probe,
     poster: 'poster.png',

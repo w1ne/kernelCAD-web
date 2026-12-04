@@ -10,7 +10,10 @@ import { createOcctLowerer } from './occtLowerer';
 import type { OcctBackend } from '../../../kernel/backends/occt/occtBackend';
 import type { Shape } from '../../capture/proxy';
 
-const fixture = resolve(process.cwd(), 'examples/interoperability/ply-l-bracket/l-bracket.ply');
+const fixtures = [
+  ['ASCII', 'examples/interoperability/ply-l-bracket/l-bracket.ply'],
+  ['big-endian', 'docs/demos/fromply-big-endian/l-bracket.ply'],
+] as const;
 const L_BRACKET_VOLUME = (40 * 10 + 10 * 20) * 5;
 const L_BRACKET_AREA = 2 * 600 + 140 * 5;
 
@@ -25,7 +28,8 @@ function validBrep(backend: OcctBackend): boolean {
 }
 
 describe('lib.fromPLY', () => {
-  it('imports a closed polygon mesh as a valid faceted solid that accepts a boolean', async () => {
+  it.each(fixtures)('imports a %s polygon mesh as a valid faceted solid that accepts a boolean', async (_encoding, path) => {
+    const fixture = resolve(process.cwd(), path);
     const session = new CaptureSession();
     const api = createModelingApi({ session, scriptDir: dirname(fixture) });
     const fromPLY = Reflect.get(api.lib, 'fromPLY') as ((path: string) => Promise<Shape>) | undefined;

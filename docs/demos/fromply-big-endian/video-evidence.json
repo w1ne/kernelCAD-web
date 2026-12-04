@@ -1,0 +1,39 @@
+{
+  "invocation": "KCAD_PLY_DEMO_DIR=docs/demos/fromply-big-endian node --import tsx docs/demos/fromply-l-bracket/make-video.mts",
+  "source": "../fromply-l-bracket/make-video.mts",
+  "settings": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "secondsPerScene": 4,
+    "scenes": 2,
+    "codec": "H.264 libx264",
+    "crf": 26,
+    "pixelFormat": "yuv420p",
+    "audio": false
+  },
+  "media": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1"
+      }
+    ],
+    "format": {
+      "duration": "8.000000",
+      "size": "98781"
+    }
+  },
+  "poster": "poster.png",
+  "posterSha256": "335c5bcdc39515069d963edc2f70b7a165c4ce5d382009f632807727af72d63c",
+  "videoSha256": "f271e9195733ea7cd236340d394811b71bcd27e1b9abd44f95328de43aa6d889",
+  "inspection": "The first-scene source frame and final-scene poster extracted from the MP4 were visually reviewed after generation.",
+  "scope": "Local .kcad.ts API capture and OCCT B-rep recompute; no solver simulation, deployed behavior, slicer acceptance, or hardware acceptance.",
+  "simulationRun": false,
+  "deployed": false,
+  "hardwareAccepted": false
+}
