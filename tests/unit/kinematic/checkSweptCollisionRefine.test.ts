@@ -16,6 +16,8 @@ import { solveMates } from '../../../src/modeling/mates/solver';
 import { LoopContinuation } from '../../../src/kinematic/loopContinuation';
 import { DIAGNOSTIC_REGISTRY } from '../../../src/shared/diagnostics/registry';
 import * as interference from '../../../src/modeling/runtime/detectInterferences';
+import { MeshBackend } from '../../../src/kernel/backends/meshBackend';
+import { MESH_PAIR_TRIANGLE_BUDGET } from '../../../src/modeling/runtime/meshPairCheck';
 import { checkSweptCollision } from '../../../src/kinematic/checkSweptCollision';
 
 vi.mock('../../../src/modeling/runtime/detectInterferences', async (importOriginal) => {
@@ -299,6 +301,36 @@ describe('checkSweptCollision overlap refinement (#1680)', () => {
       expect(diagnostic?.message).not.toContain('result.walks');
       expect(diagnostic?.hint).toContain('when present');
       expect(diagnostic?.nextAction?.guidance).toContain('any walk unknowns');
+    } finally {
+      mocked.mockImplementation(actual);
+    }
+  }, 60_000);
+
+  it('propagates the detector’s actual mesh-budget refusal into the sweep', async () => {
+    // Replace one posed body at the detector boundary with a synthetic mesh
+    // just over the real budget. The detector itself is not stubbed.
+    const indices = new Uint32Array((MESH_PAIR_TRIANGLE_BUDGET + 1) * 3);
+    for (let i = 0; i < indices.length; i++) indices[i] = i % 3;
+    const mesh = new MeshBackend(new Float32Array([0, 0, 0, 1, 0, 0, 0, 1, 0]), indices);
+    const mocked = vi.mocked(interference.detectInterferences);
+    const actual = mocked.getMockImplementation()!;
+    const refusals: string[] = [];
+    mocked.mockImplementation((scene, epsilon, ignored, diagnostics) => {
+      const withMesh = { ...scene, parts: scene.parts.map((part) =>
+        part.name === 'bar' ? { ...part, shape: mesh } : part) };
+      const result = actual(withMesh, epsilon, ignored, diagnostics);
+      refusals.push(...result.uncheckedPairs.map((pair) => pair.reason));
+      return result;
+    });
+    try {
+      const swept = await checkSweptCollision(swingingBar(), { joint: 'swing', range: [0, 15, 15] });
+      expect(refusals).toEqual(['mesh-budget', 'mesh-budget']);
+      expect(swept.ok).toBe(false);
+      expect(swept.walks![0].unknown).toHaveLength(2);
+      expect(swept.walks![0].unknown.every((entry) =>
+        entry.pairs?.some(({ partA, partB }) => [partA, partB].sort().join('/') === 'bar/base'),
+      )).toBe(true);
+      expect(swept.diagnostics.some((d) => d.code === 'kinematic.collision.swept.unmeasured')).toBe(true);
     } finally {
       mocked.mockImplementation(actual);
     }
