@@ -227,7 +227,7 @@ fresh catalog index and inspected MP4. The branch is not deployed.
 | `pipe-rack-bay` | Pipe rack bay | Pipe rack bay with cross-braced uprights, a raised service beam and three parallel utility lines. | scale · steel · safety paint |
 | `grating-walkway-module` | Grating walkway module | Industrial grated walkway module with bearer beams, support legs, kick plates and handrails. | scale · steel · safety paint |
 | `maintenance-platform` | Maintenance platform | Raised maintenance platform with toe boards, guarded perimeter, access ladder and braced legs. | scale · steel · safety paint |
-| `industrial-stair-tower` | Industrial stair tower | Compact industrial stair tower with two landings, open treads, guard rails and cross braces. | scale · steel · safety paint |
+| `industrial-stair-tower` | Industrial stair tower | Switchback stair tower on four braced corner posts: two flights of open grating treads on plate stringers climb from grade to a mid landing and back to a top landing, with handrails on both sides of each flight and guardrails round both landings. | scale · steel · grating · safety paint |
 | `vertical-cage-ladder` | Vertical cage ladder | Fixed vertical access ladder with evenly spaced rungs, side rails and a wraparound safety cage. | scale · steel · safety paint |
 | `steel-access-gate` | Steel access gate | Self-closing industrial access gate with a hinge post, framed infill and raised toe plate. | scale · steel · safety paint |
 | `valve-manifold-station` | Valve manifold station | Process valve station with parallel pipe runs, isolation wheels, gauges and a support frame. | scale · steel · safety paint |
