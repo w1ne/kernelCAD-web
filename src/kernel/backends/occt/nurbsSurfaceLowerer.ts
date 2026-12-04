@@ -7,6 +7,7 @@ import { countSolids, isTopologicallyValid } from './edgeFeatureValidity';
 import { volumeOf } from './booleanRecovery';
 import { buildNurbsSketchOnPlane } from './pathNurbsLowerer';
 import { thickenPolyhedralShell } from './thickenPolyhedralShell';
+import { thickenCreasedShell } from './thickenCreasedShell';
 import { clampedUniformKnots, decomposeKnots } from './nurbsKnots';
 import type { SketchCommand } from '../../../shared/capture/sketchCommand';
 import type { Vec3 } from '../../../shared/intent/types';
@@ -372,8 +373,23 @@ function outwardSolid(raw: unknown): unknown {
   }
 }
 
+/** The join-offset solid when it passes validation, else null. A rejected
+ *  join offset must not hide the simple offset on the same side. */
+function acceptedCreasedThicken(shellTopo: unknown, t: number, area: number): unknown | null {
+  const raw = thickenCreasedShell(shellTopo, t);
+  if (raw === null) return null;
+  let problem: string | null = 'unchecked';
+  try {
+    problem = thickenedResultProblem(raw, area, t);
+  } finally {
+    if (problem !== null) (raw as { delete?: () => void }).delete?.();
+  }
+  return problem === null ? raw : null;
+}
+
 /** Build a validated thickened solid from an open shell (polyhedral shells
- *  via {@link thickenPolyhedralShell}), trying both
+ *  via {@link thickenPolyhedralShell}, other multi-face shells via
+ *  {@link thickenCreasedShell}), trying both
  *  orientations before failing. Throws {@link ThickenedSolidError}. */
 function thickenShellRaw(shellTopo: unknown, t: number): OcctBackend {
   const area = rawSurfaceArea(shellTopo);
@@ -383,7 +399,8 @@ function thickenShellRaw(shellTopo: unknown, t: number): OcctBackend {
     const candidate = reversed ?? shellTopo;
     let raw: unknown = null;
     try {
-      raw = thickenPolyhedralShell(candidate, t) ?? buildThickSolidRaw(candidate, t);
+      raw = thickenPolyhedralShell(candidate, t) ?? acceptedCreasedThicken(candidate, t, area);
+      raw ??= buildThickSolidRaw(candidate, t);
       const problem = thickenedResultProblem(raw, area, t);
       if (problem === null) {
         const accepted = outwardSolid(raw);
