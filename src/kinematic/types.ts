@@ -185,8 +185,10 @@ export interface SweptWalkReport {
   readonly samples: number;
   readonly refineRounds: number;
   readonly refinementSamples: number;
-  /** Part pairs whose relative pose changes at measured positions; these are
-   *  the pairs the report covers. Absent when the walk carried no pose keys. */
+  /** Part pairs not assigned to the fixed-pair check. This includes pairs
+   *  with too few or incomplete measurements to establish matching poses,
+   *  so it does not necessarily mean their relative pose changed. Absent
+   *  when the walk carried no pose keys. */
   readonly movingPairs?: number;
   /** Pairs with unchanged relative pose at all coarse and refined positions
    *  and no exact-check failure. They are left to the static check; matching

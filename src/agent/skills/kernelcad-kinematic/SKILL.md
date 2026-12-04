@@ -195,9 +195,10 @@ what you are validating:
   `kinematic.checkSweptCollision(arm, opts)` / the `verify({ check: 'swept-collision' })` MCP
   tool sample ONE joint across its `range` to look for collisions. It does not
   check every pose, timing, easing, or how multiple joints move together.
-  Pairs with matching relative poses at sampled and refined positions are left
-  to the static interference check. Matching samples do not prove a pair is
-  fixed: a full turn can currently cause measured moving collisions to be
+  Pairs with matching relative poses at two or more sampled and refined
+  positions, no unknown pose and no failed pair check are left to the static
+  interference check. Matching samples do not prove a pair is fixed: a full
+  turn can currently cause measured moving collisions to be
   omitted ([#1965](https://github.com/w1ne/kernelCAD-web/issues/1965)). Use
   explicit pose samples and a static interference check when investigating.
   Any pose or pair that could not be measured remains unknown, not clear.
