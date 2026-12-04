@@ -9,6 +9,11 @@ upward-facing fan faces with visible blades. The casing is solid underneath;
 the asset does not model airflow. Its [review bundle](../../../artifacts/catalog-demos/industrial-plant-rooftop-fan-20261204/README.md)
 records the preview audit, local before/after renders, and geometry checks.
 
+The [cartridge filter housing](cartridge-filter-housing.kcad.ts) carries a lid
+davit on two shell brackets in place of a detached miniature ladder, and shows
+its bottom drain. Its [review bundle](../../../artifacts/catalog-demos/industrial-plant-cartridge-filter-davit-20261204/README.md)
+records the preview audit, local before/after renders, and geometry checks.
+
 The [2026-11-17 bridge crane material review](../../../artifacts/catalog-demos/industrial-plant-bridge-crane-hoist-motor-material-review-20261117/README.md) records the hoist-motor control correction, its before/after preview and regression evidence.
 
 Open the [weigh hopper](weigh-hopper.kcad.ts) in Studio with
@@ -194,7 +199,7 @@ fresh catalog index and inspected MP4. The branch is not deployed.
 | `centrifugal-chiller` | Centrifugal chiller | Water-cooled chiller package with two dished shell-and-tube vessels, a centrifugal compressor and drive motor, connecting pipework, controls cabinet and supported skid. | scale · shell package · shell steel · frame steel · compressor paint · pipework |
 | `axial-flow-fan` | Axial flow fan | Axial flow fan with a faceted shroud, central hub, support frame and adjustable service mount. | scale · steel · safety paint |
 | `baghouse-dust-collector` | Baghouse dust collector | Enclosed filter media inside a supported plenum, tapered dust hopper with outlet, service walkway and induced-draft fan. | scale · steel · safety paint |
-| `cartridge-filter-housing` | Cartridge filter housing | Vertical cartridge-filter vessel with a quick-access lid, inlet and outlet pipes and a drain. | scale · steel · safety paint |
+| `cartridge-filter-housing` | Cartridge filter housing | Vertical cartridge-filter vessel with a quick-access lid, inlet and outlet pipes, a bottom drain and a lid davit. | scale · steel · safety paint |
 | `cyclone-separator` | Cyclone separator | Open rectangular tangential inlet, a central outlet tube that extends into the chamber, and an open tapered dust discharge. [Preview audit and demo](../../../artifacts/catalog-demos/industrial-plant-cyclone-separator-20261203/README.md) | scale · steel · safety paint |
 | `industrial-transformer` | Industrial distribution transformer | Oil-filled transformer with two fin banks, ribbed porcelain bushings, copper terminals, lifting lugs and wheel skids. | scale · radiator fin count · tank paint · steel · porcelain · copper |
 | `electrical-control-cabinet` | Electrical control cabinet | Floor-standing control cabinet with twin doors, vent slots, indicator lamps and a plinth. | scale · steel · safety paint · gauge glass |
