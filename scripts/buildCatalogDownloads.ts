@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
-// Build the static catalog downloads from the original .kcad.ts sources.
+// Build the static catalog downloads from the original catalog sources:
+// build123d .py assets and legacy .kcad.ts assets.
 // Meshes from third-party sources are never read by this script.
 
 import { createHash } from 'node:crypto';
@@ -10,6 +11,8 @@ import * as ts from 'typescript';
 import { initOcct } from '../src/kernel/backends/occt/occtBackend';
 import { runAndExport } from '../src/agent/script-runtime/export';
 import { buildCatalogAssetWithGlb } from '../src/agent/catalog/buildCatalog';
+import { evalBuild123dCatalogAsset } from '../src/agent/catalog/build123dCatalogAsset';
+import { catalogSourceLanguage } from '../src/shared/assets/catalogSource';
 import { CatalogIndexSchema, type CatalogAsset } from '../src/shared/assets/catalogSchema';
 import { assetGlbPath, assetStepPath, catalogPresetVariantPath, catalogPresetVariants } from './buildCatalogPages';
 
@@ -134,9 +137,68 @@ function emitHeaders(outDir: string, paths: readonly string[]): void {
   writeFileSync(headerPath, `${existing.trimEnd()}${existing.trim().length ? '\n\n' : ''}${block}`);
 }
 
+/** STEP and preset-GLB export of one asset, in the language of its source. */
+interface AssetExporter {
+  step(): Promise<Uint8Array>;
+  presetGlb(variant: { name: string; values: Readonly<Record<string, unknown>> }): Promise<Uint8Array>;
+}
+
+function kcadExporter(asset: CatalogAsset, sourcePath: string, code: string): AssetExporter {
+  const script = { fileName: basename(sourcePath), scriptDir: dirname(sourcePath) };
+  return {
+    async step() {
+      const step = await runAndExport({ code, ...script, format: 'step' });
+      const stepErrors = step.diagnostics.filter((diagnostic) => diagnostic.severity === 'error');
+      if (step.bytes.byteLength === 0 || stepErrors.length > 0) {
+        const details = stepErrors.map((diagnostic) => `${diagnostic.code}: ${diagnostic.message}`).join('; ') || 'empty STEP export';
+        throw new Error(`${asset.kit}/${asset.id}: deterministic STEP export failed: ${details}.`);
+      }
+      return step.bytes;
+    },
+    async presetGlb(variantConfig) {
+      const variant = await runAndExport({
+        code: sourceWithParamValues(code, variantConfig.values, sourcePath),
+        ...script,
+        format: 'glb',
+        options: { format: 'glb', style: 'lowpoly', lowpoly: { maxTriangles: asset.triangleBudget } },
+      });
+      const errors = variant.diagnostics.filter((diagnostic) => diagnostic.severity === 'error');
+      if (variant.bytes.byteLength === 0 || errors.length > 0) {
+        const details = errors.map((diagnostic) => `${diagnostic.code}: ${diagnostic.message}`).join('; ') || 'empty preset GLB';
+        throw new Error(`${asset.kit}/${asset.id} preset '${variantConfig.name}' failed: ${details}.`);
+      }
+      return variant.bytes;
+    },
+  };
+}
+
+/** build123d assets: the evaluator takes preset values as param overrides and writes the STEP itself. */
+function build123dExporter(repoRoot: string, asset: CatalogAsset): AssetExporter {
+  const failed = (what: string) => (err: unknown): never => {
+    throw new Error(`${asset.kit}/${asset.id}${what} failed: ${err instanceof Error ? err.message : String(err)}.`);
+  };
+  return {
+    async step() {
+      const output = await evalBuild123dCatalogAsset(repoRoot, asset.source, { step: true })
+        .catch(failed(': deterministic STEP export'));
+      if (output.step === undefined || output.step.byteLength === 0) {
+        throw new Error(`${asset.kit}/${asset.id}: deterministic STEP export failed: empty STEP export.`);
+      }
+      return output.step;
+    },
+    async presetGlb(variantConfig) {
+      const output = await evalBuild123dCatalogAsset(repoRoot, asset.source, {
+        params: variantConfig.values,
+        maxTriangles: asset.triangleBudget,
+      }).catch(failed(` preset '${variantConfig.name}'`));
+      return output.glb;
+    },
+  };
+}
+
 export async function writeCatalogDownloads(repoRoot: string, outDir: string): Promise<CatalogDownloadsSummary> {
   const index = CatalogIndexSchema.parse(JSON.parse(readFileSync(join(repoRoot, 'catalog', 'index.json'), 'utf8')));
-  await initOcct();
+  if (index.assets.some((asset) => catalogSourceLanguage(asset.source) !== 'build123d')) await initOcct();
   const records: DownloadArtifactRecord[] = [];
   const servedPaths: string[] = [];
   let glbFiles = 0;
@@ -162,41 +224,22 @@ export async function writeCatalogDownloads(repoRoot: string, outDir: string): P
     servedPaths.push(defaultPath);
     glbFiles++;
 
-    const step = await runAndExport({
-      code,
-      fileName: basename(sourcePath),
-      scriptDir: dirname(sourcePath),
-      format: 'step',
-    });
-    const stepErrors = step.diagnostics.filter((diagnostic) => diagnostic.severity === 'error');
-    if (step.bytes.byteLength === 0 || stepErrors.length > 0) {
-      const details = stepErrors.map((diagnostic) => `${diagnostic.code}: ${diagnostic.message}`).join('; ') || 'empty STEP export';
-      throw new Error(`${asset.kit}/${asset.id}: deterministic STEP export failed: ${details}.`);
-    }
+    const exporter = catalogSourceLanguage(asset.source) === 'build123d'
+      ? build123dExporter(repoRoot, asset)
+      : kcadExporter(asset, sourcePath, code);
+    const step = await exporter.step();
     const stepPath = assetStepPath(asset);
-    writeFileSync(join(outDir, stepPath), step.bytes);
-    records.push(record(stepPath, 'step', 'default', step.bytes, defaultTriangles, asset.triangleBudget));
+    writeFileSync(join(outDir, stepPath), step);
+    records.push(record(stepPath, 'step', 'default', step, defaultTriangles, asset.triangleBudget));
     servedPaths.push(stepPath);
     stepFiles++;
 
     for (const variantConfig of catalogPresetVariants(asset).slice(1)) {
-      const variantCode = sourceWithParamValues(code, variantConfig.values, sourcePath);
-      const variant = await runAndExport({
-        code: variantCode,
-        fileName: basename(sourcePath),
-        scriptDir: dirname(sourcePath),
-        format: 'glb',
-        options: { format: 'glb', style: 'lowpoly', lowpoly: { maxTriangles: asset.triangleBudget } },
-      });
-      const errors = variant.diagnostics.filter((diagnostic) => diagnostic.severity === 'error');
-      if (variant.bytes.byteLength === 0 || errors.length > 0) {
-        const details = errors.map((diagnostic) => `${diagnostic.code}: ${diagnostic.message}`).join('; ') || 'empty preset GLB';
-        throw new Error(`${asset.kit}/${asset.id} preset '${variantConfig.name}' failed: ${details}.`);
-      }
+      const variant = await exporter.presetGlb(variantConfig);
       const variantPath = catalogPresetVariantPath(asset, variantConfig);
-      const variantTriangles = verifyGlb(asset, variant.bytes, variantPath);
-      writeFileSync(join(outDir, variantPath), variant.bytes);
-      records.push(record(variantPath, 'glb', variantConfig.name, variant.bytes, variantTriangles, asset.triangleBudget));
+      const variantTriangles = verifyGlb(asset, variant, variantPath);
+      writeFileSync(join(outDir, variantPath), variant);
+      records.push(record(variantPath, 'glb', variantConfig.name, variant, variantTriangles, asset.triangleBudget));
       servedPaths.push(variantPath);
       glbFiles++;
     }

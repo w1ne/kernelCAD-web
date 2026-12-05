@@ -57,6 +57,7 @@
     "cookbook:validate": "npx tsx scripts/cookbookValidate.ts",
     "catalog:build": "npx tsx scripts/buildAssetCatalog.ts",
     "catalog:check": "npx tsx scripts/buildAssetCatalog.ts --check",
+    "catalog:check-new-format": "npx tsx scripts/checkNewCatalogAssetsBuild123d.ts",
     "benchmark:tokens": "tsx scripts/tokenBenchmark.ts",
     "catalog:previews": "npx tsx scripts/renderCatalogPreviews.ts",
     "catalog:pages": "npx tsx scripts/buildCatalogPages.ts",
