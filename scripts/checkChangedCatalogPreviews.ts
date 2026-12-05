@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
 // Changed-source catalog preview gate (#1416). For every catalog asset whose
-// .kcad.ts source or preview PNG differs from <base>, re-render the preview the
+// source (.py or .kcad.ts) or preview PNG differs from <base>, re-render the preview the
 // way scripts/renderCatalogPreviews.ts does and compare decoded pixels with the
 // committed PNG. Fails when a source change left a stale preview, unless
 // catalog/preview-exceptions.json holds a reviewed exception bound to the exact
@@ -18,7 +18,8 @@ import { CatalogIndexSchema } from '../src/shared/assets/catalogSchema';
 import { glbTriangles, renderTrianglesPng } from './lib/glbSoftwareRender';
 import { renderManufacturingCatalogPreview } from './lib/manufacturingCatalogPreview';
 import {
-  exceptionApplies, pixelDiff, pixelSha256, previewMatches, previewPathFor, sha256, shardPreviewAssets, touchedAssets,
+  exceptionApplies, isBuild123dSource, pixelDiff, pixelSha256, previewMatches, previewPathFor, sha256, shardPreviewAssets,
+  touchedAssets, usesManufacturingCard,
   type PreviewExceptions, type RgbaImage,
 } from './lib/catalogPreviewGate';
 
@@ -73,13 +74,13 @@ for (const { row, sourceChanged } of touched) {
       continue;
     }
   }
-  if (!initialized) {
+  if (!initialized && !isBuild123dSource(row)) {
     await initOcct();
     initialized = true;
   }
   let fresh: RgbaImage;
   try {
-    const isManufacturingCard = row.kit === 'standard-components';
+    const isManufacturingCard = usesManufacturingCard(row);
     const built = isManufacturingCard ? undefined : await buildCatalogAssetWithGlb(repoRoot, row.source);
     const png = isManufacturingCard
       ? await renderManufacturingCatalogPreview(join(repoRoot, row.source))

@@ -1,20 +1,23 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
 // Build one catalog asset the way the catalog build does and report it.
-//   npx tsx scripts/checkCatalogAsset.ts catalog/kits/<kit>/<id>.kcad.ts [--png out.png] [--yaw 35]
+//   npx tsx scripts/checkCatalogAsset.ts catalog/kits/<kit>/<id>.py [--png out.png] [--yaw 35]
+// Accepts a build123d .py source (new assets; needs KERNELCAD_CAD_PYTHON or a
+// python3 with build123d) or a legacy .kcad.ts source.
 // Prints triangles / size / palette, fails on a meta or budget problem, and
 // optionally writes a software-rendered preview of the low-poly GLB.
 import { writeFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { initOcct } from '../src/kernel/backends/occt/occtBackend';
 import { buildCatalogAssetWithGlb } from '../src/agent/catalog/buildCatalog';
+import { catalogSourceLanguage } from '../src/shared/assets/catalogSource';
 import { glbTriangles, renderTrianglesPng } from './lib/glbSoftwareRender';
 
 const repoRoot = resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2);
-const file = args.find((a) => a.endsWith('.kcad.ts'));
+const file = args.find((a) => !a.startsWith('--') && catalogSourceLanguage(a) !== undefined);
 if (file === undefined) {
-  console.error('usage: npx tsx scripts/checkCatalogAsset.ts catalog/kits/<kit>/<id>.kcad.ts [--png out.png] [--yaw deg]');
+  console.error('usage: npx tsx scripts/checkCatalogAsset.ts catalog/kits/<kit>/<id>.py|.kcad.ts [--png out.png] [--yaw deg]');
   process.exit(2);
 }
 const flag = (name: string): string | undefined => {
@@ -22,7 +25,7 @@ const flag = (name: string): string | undefined => {
   return i >= 0 ? args[i + 1] : undefined;
 };
 
-await initOcct();
+if (catalogSourceLanguage(file) === 'kcad') await initOcct();
 // Report the build error itself: an uncaught throw makes Node print the
 // (minified, very long) OCCT glue line it surfaced through first.
 const built = await buildCatalogAssetWithGlb(repoRoot, relative(repoRoot, resolve(file))).catch((err: unknown) => {

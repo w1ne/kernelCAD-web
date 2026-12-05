@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
-// Rebuild catalog/index.json from catalog/kits/<kit>/*.kcad.ts.
+// Rebuild catalog/index.json from catalog/kits/<kit>/<id>.py and <id>.kcad.ts.
 //   npx tsx scripts/buildAssetCatalog.ts          write the index
 //   npx tsx scripts/buildAssetCatalog.ts --check  fail if it is stale
 import { readFileSync, writeFileSync } from 'node:fs';

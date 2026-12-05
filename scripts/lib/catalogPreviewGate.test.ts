@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MIT
 import { describe, expect, it } from 'vitest';
 import {
-  exceptionApplies, pixelDiff, pixelSha256, previewMatches, shardPreviewAssets, touchedAssets, type RgbaImage,
+  exceptionApplies, isBuild123dSource, pixelDiff, pixelSha256, previewMatches, previewPathFor, shardPreviewAssets,
+  touchedAssets, usesManufacturingCard, type RgbaImage,
 } from './catalogPreviewGate';
 
 const rows = [
@@ -25,6 +26,42 @@ describe('touchedAssets', () => {
     expect(touchedAssets(['catalog/kits/standard-components/previews/pipe-elbow-90.png', 'catalog/index.json'], rows)).toEqual([
       { row: rows[1], sourceChanged: false, previewChanged: true },
     ]);
+  });
+});
+
+describe('build123d (.py) catalog sources', () => {
+  const pyRows = [
+    { id: 'cargo-crate', kit: 'city-street', source: 'catalog/kits/city-street/cargo-crate.py' },
+    { id: 'shim-washer', kit: 'standard-components', source: 'catalog/kits/standard-components/shim-washer.py' },
+  ];
+
+  it('keeps the preview path independent of the source language', () => {
+    expect(previewPathFor(pyRows[0]!)).toBe('catalog/kits/city-street/previews/cargo-crate.png');
+    expect(previewPathFor(pyRows[0]!)).toBe(previewPathFor({ ...pyRows[0]!, source: 'catalog/kits/city-street/cargo-crate.kcad.ts' }));
+  });
+
+  it('flags a changed .py source and a changed preview of a .py asset', () => {
+    expect(touchedAssets(['catalog/kits/city-street/cargo-crate.py'], [...rows, ...pyRows])).toEqual([
+      { row: pyRows[0], sourceChanged: true, previewChanged: false },
+    ]);
+    expect(touchedAssets(['catalog/kits/standard-components/previews/shim-washer.png'], [...rows, ...pyRows])).toEqual([
+      { row: pyRows[1], sourceChanged: false, previewChanged: true },
+    ]);
+  });
+
+  it('ignores nested helper scripts and a .kcad.ts file with the id of a .py asset', () => {
+    expect(touchedAssets([
+      'catalog/kits/standard-components/demo/check-static-pages.py',
+      'catalog/kits/city-street/cargo-crate.kcad.ts',
+    ], pyRows)).toEqual([]);
+  });
+
+  it('previews a .py asset from its GLB, also in the standard-components kit', () => {
+    expect(isBuild123dSource(pyRows[0]!)).toBe(true);
+    expect(isBuild123dSource(rows[0]!)).toBe(false);
+    expect(usesManufacturingCard(pyRows[1]!)).toBe(false);
+    expect(usesManufacturingCard(rows[0]!)).toBe(true);
+    expect(usesManufacturingCard({ kit: 'city-street', source: 'catalog/kits/city-street/park-bench.kcad.ts' })).toBe(false);
   });
 });
 
