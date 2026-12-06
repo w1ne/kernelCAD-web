@@ -1,0 +1,2 @@
+{"id":"bulkhead-adapter","triangles":456,"budget":620,"sizeM":[0.042,0.0365,0.042],"minUpM":0,"materials":1,"knobs":["size:choice","stainless:color","brass:color","sealRubber:color"],"palette":["brass=#b28a4d","stainless=#b8c1c6","sealRubber=#343c3e"]}
+wrote artifacts/catalog-demos/standard-components-build123d-batch1/bulkhead-adapter.png

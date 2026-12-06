@@ -1,0 +1,2 @@
+{"id":"base-mounting-plate","triangles":264,"budget":1300,"sizeM":[0.06,0.017,0.06],"minUpM":0,"materials":1,"knobs":["size:choice","holePattern:choice","fasteners:choice","steel:color","brass:color","zinc:color"],"palette":["steel=#85929a","brass=#b28a4d"]}
+wrote artifacts/catalog-demos/standard-components-build123d-batch1/base-mounting-plate.png

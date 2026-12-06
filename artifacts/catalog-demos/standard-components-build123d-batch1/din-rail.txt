@@ -1,0 +1,2 @@
+{"id":"din-rail","triangles":256,"budget":450,"sizeM":[0.11,0.0075,0.035],"minUpM":0,"materials":1,"knobs":["size:choice","steel:color"],"palette":["steel=#a5adb1"]}
+wrote artifacts/catalog-demos/standard-components-build123d-batch1/din-rail.png

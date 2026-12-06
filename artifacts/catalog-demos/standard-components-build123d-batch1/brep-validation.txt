@@ -1,0 +1,13 @@
+angle-bracket valid
+base-mounting-plate valid
+beam-coupling valid
+blind-flange valid
+bulkhead-adapter valid
+cable-clamp valid
+cable-gland valid
+caster-wheel valid
+clevis-pin valid
+din-rail-end-stop valid
+din-rail-terminal-block valid
+din-rail valid
+door-hinge valid

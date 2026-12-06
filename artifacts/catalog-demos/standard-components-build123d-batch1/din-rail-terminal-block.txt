@@ -1,0 +1,2 @@
+{"id":"din-rail-terminal-block","triangles":444,"budget":500,"sizeM":[0.028,0.033,0.024],"minUpM":0,"materials":1,"knobs":["size:choice","steel:color","polymer:color","copper:color"],"palette":["polymer=#e46b3c","copper=#d9a344","steel=#b9c4c9"]}
+wrote artifacts/catalog-demos/standard-components-build123d-batch1/din-rail-terminal-block.png

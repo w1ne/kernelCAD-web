@@ -311030,9 +311030,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/angle-bracket.kcad.ts",
+      "source": "catalog/kits/standard-components/angle-bracket.py",
       "preview": "/assets/standard-components-angle-bracket.png",
-      "sourceSha256": "bfa233e87b62be5c5e279f4790bbdf011b6ebafaf391019f9eab731af7a45b28",
+      "sourceSha256": "af02f0e54f88fb8553e9db667f97e88d9fb078a93656036593fbc33ae0ad24a1",
       "triangleBudget": 360,
       "params": [
         {
@@ -311123,9 +311123,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/base-mounting-plate.kcad.ts",
+      "source": "catalog/kits/standard-components/base-mounting-plate.py",
       "preview": "/assets/standard-components-base-mounting-plate.png",
-      "sourceSha256": "9b0ffee21e8a9c61e3e378d8229c326ee5a7cc09ae96e0c540de79537021303c",
+      "sourceSha256": "3dbf6e4a235d7283df2c13453bb7cdcb55856ccf2478383d50c5451512d36b7a",
       "triangleBudget": 1300,
       "params": [
         {
@@ -311251,9 +311251,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/beam-coupling.kcad.ts",
+      "source": "catalog/kits/standard-components/beam-coupling.py",
       "preview": "/assets/standard-components-beam-coupling.png",
-      "sourceSha256": "05bd36abfe771f271e54147b74ec439aca6c6b5ad078f3b26f39f5cbdbf17795",
+      "sourceSha256": "308b00ce31a1f76925a2c8be6cfa0390abdfc41a91cd265d81f03a81d1bae79a",
       "triangleBudget": 1000,
       "params": [
         {
@@ -311286,7 +311286,7 @@
         }
       },
       "stats": {
-        "triangles": 628,
+        "triangles": 640,
         "sizeM": [
           0.018,
           0.03,
@@ -311300,7 +311300,7 @@
           "name": "metal",
           "color": "#aebac0",
           "parts": [
-            "part"
+            "coupling"
           ],
           "param": "metal"
         }
@@ -311326,9 +311326,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/blind-flange.kcad.ts",
+      "source": "catalog/kits/standard-components/blind-flange.py",
       "preview": "/assets/standard-components-blind-flange.png",
-      "sourceSha256": "f3d6d70823b6d4c33352185acfe7b485b93574d31948145c8c4adc2b9ebbf05f",
+      "sourceSha256": "16d51147ec69af3b9c6a5bea041d992b18b6f4eb37242141546b5e0704c5bc62",
       "triangleBudget": 1500,
       "params": [
         {
@@ -311452,9 +311452,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/bulkhead-adapter.kcad.ts",
+      "source": "catalog/kits/standard-components/bulkhead-adapter.py",
       "preview": "/assets/standard-components-bulkhead-adapter.png",
-      "sourceSha256": "d9d04322a7035a74b6c55fcc8c9b92c37569cc49fdaf255fe93b4d0a8efba0b5",
+      "sourceSha256": "71b3c1cabc0b093a741923f651ea5b223bfac5fc6b4874f320491e56a5b98dda",
       "triangleBudget": 620,
       "params": [
         {
@@ -311563,9 +311563,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/cable-clamp.kcad.ts",
+      "source": "catalog/kits/standard-components/cable-clamp.py",
       "preview": "/assets/standard-components-cable-clamp.png",
-      "sourceSha256": "c085b524edf90fc1face82d7c5d759a75783a424ceb4e09a08b21196df6c86ac",
+      "sourceSha256": "37f8bed1589931cbd41b90ad52e0001e785119cd7af134779626c75083920450",
       "triangleBudget": 420,
       "params": [
         {
@@ -311655,9 +311655,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/cable-gland.kcad.ts",
+      "source": "catalog/kits/standard-components/cable-gland.py",
       "preview": "/assets/standard-components-cable-gland.png",
-      "sourceSha256": "c441ec560cf3eed47a9dff208b72f6d1d6765b72ba3b37be8368b19b143c4370",
+      "sourceSha256": "a4774da6616ce2f22c51159b90441eea82c4ebbe2b01a6b76e6b486abdace99f",
       "triangleBudget": 900,
       "params": [
         {
@@ -311728,7 +311728,7 @@
         }
       },
       "stats": {
-        "triangles": 812,
+        "triangles": 788,
         "sizeM": [
           0.04,
           0.047,
@@ -311793,9 +311793,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/caster-wheel.kcad.ts",
+      "source": "catalog/kits/standard-components/caster-wheel.py",
       "preview": "/assets/standard-components-caster-wheel.png",
-      "sourceSha256": "1a150f94d257d8989ee425fde84074eead4e376e31a016ef1045858d199f2a22",
+      "sourceSha256": "f365a911680a53ed090bc45ffbff74e69307ad3c3afb061cf7c19bd0f9c47fe3",
       "triangleBudget": 800,
       "params": [
         {
@@ -311904,9 +311904,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/clevis-pin.kcad.ts",
+      "source": "catalog/kits/standard-components/clevis-pin.py",
       "preview": "/assets/standard-components-clevis-pin.png",
-      "sourceSha256": "70b2e15e74a916cf23ae0aea672fe7232ffee5539d07e54baac02599960647d9",
+      "sourceSha256": "2327c88173b2d0f8e4ea803ddfdd71cf9e5d28161ee8e88724d54bf9ebfc3764",
       "triangleBudget": 280,
       "params": [
         {
@@ -311999,9 +311999,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/din-rail-end-stop.kcad.ts",
+      "source": "catalog/kits/standard-components/din-rail-end-stop.py",
       "preview": "/assets/standard-components-din-rail-end-stop.png",
-      "sourceSha256": "05b42efe4272f5f0f50b26bf93d300901b00eadeb1a6030b1496b43d12b6ef5e",
+      "sourceSha256": "b1bf3c8df3919b6730a0b4debd60e2c77a4c54fd277dece432a7f2f108dc7c12",
       "triangleBudget": 500,
       "params": [
         {
@@ -312091,9 +312091,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/din-rail-terminal-block.kcad.ts",
+      "source": "catalog/kits/standard-components/din-rail-terminal-block.py",
       "preview": "/assets/standard-components-din-rail-terminal-block.png",
-      "sourceSha256": "3e57448c2ed3c278aa0a402d8f2fc3445b2c215e428fbde8782017ff681f9dc1",
+      "sourceSha256": "1a24989df77a2041f58e4b9eedfc52b2880a58cc0147b1c68281a151364cc3ce",
       "triangleBudget": 500,
       "params": [
         {
@@ -312210,9 +312210,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/din-rail.kcad.ts",
+      "source": "catalog/kits/standard-components/din-rail.py",
       "preview": "/assets/standard-components-din-rail.png",
-      "sourceSha256": "9bb5043f4f1e8925e2fbacded94dd9e6b348a472398b3eecc93484f64e246d3f",
+      "sourceSha256": "acdd9809e9ccf1d9acca64b7e6e51ee5d91cc20e6eb6bcb5b52c6f3e40d5b275",
       "triangleBudget": 450,
       "params": [
         {
@@ -312285,9 +312285,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/door-hinge.kcad.ts",
+      "source": "catalog/kits/standard-components/door-hinge.py",
       "preview": "/assets/standard-components-door-hinge.png",
-      "sourceSha256": "e87c1401e9629a5a8953090ff25ad43c97191626eebbc4d1ada6579774522f15",
+      "sourceSha256": "7c85a4e175c67009a2a0c7ec874d3fa05fef1bbe174767b29c1d0b3b1b211658",
       "triangleBudget": 1800,
       "params": [
         {
@@ -312338,7 +312338,7 @@
         }
       },
       "stats": {
-        "triangles": 1756,
+        "triangles": 1744,
         "sizeM": [
           0.064,
           0.04,
@@ -316074,9 +316074,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/u-bracket.kcad.ts",
+      "source": "catalog/kits/standard-components/u-bracket.py",
       "preview": "/assets/standard-components-u-bracket.png",
-      "sourceSha256": "f7d7c42f32c921ab876ac3306ebe56c3b774ba9485dd026f7f3e6bdad1badc82",
+      "sourceSha256": "c3e49ebfdc5aea921e4a9223a208e5c43ecf9b5f09b625bb70dfd32fb24bf926",
       "triangleBudget": 320,
       "params": [
         {
