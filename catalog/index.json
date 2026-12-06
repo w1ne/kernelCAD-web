@@ -312406,9 +312406,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/drawer-slide-channel.kcad.ts",
+      "source": "catalog/kits/standard-components/drawer-slide-channel.py",
       "preview": "/assets/standard-components-drawer-slide-channel.png",
-      "sourceSha256": "15596208b5f12660793a5113698ec5723efe278b7fa4c5cac8062b7f0da30f99",
+      "sourceSha256": "d5c669baf6da286ddd0e9d889188ab76827cc984243b27c763cf43503f4c484a",
       "triangleBudget": 340,
       "params": [
         {
@@ -312501,9 +312501,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/flange-bearing-housing.kcad.ts",
+      "source": "catalog/kits/standard-components/flange-bearing-housing.py",
       "preview": "/assets/standard-components-flange-bearing-housing.png",
-      "sourceSha256": "42ca6d19608acd444f0cd484a32c928848139c5a0f82b23b5e8f45a978f995a4",
+      "sourceSha256": "e4a993e3e5c71701263707a49aa65b1f1e661d6ec266699ac50ec52753332941",
       "triangleBudget": 360,
       "params": [
         {
@@ -312593,9 +312593,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/flat-joining-plate.kcad.ts",
+      "source": "catalog/kits/standard-components/flat-joining-plate.py",
       "preview": "/assets/standard-components-flat-joining-plate.png",
-      "sourceSha256": "7bec1718c72ee375df5a6c84b872bf52f563edce63143ce49fb48f4879259280",
+      "sourceSha256": "06638bfadb8cac8e8111806ad6cd628580deafc8fb63f663fd44e00b4e96bbf7",
       "triangleBudget": 800,
       "params": [
         {
@@ -312648,7 +312648,7 @@
         }
       },
       "stats": {
-        "triangles": 572,
+        "triangles": 476,
         "sizeM": [
           0.084,
           0.0075,
@@ -312703,9 +312703,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/gusset-bracket.kcad.ts",
+      "source": "catalog/kits/standard-components/gusset-bracket.py",
       "preview": "/assets/standard-components-gusset-bracket.png",
-      "sourceSha256": "1468f622e5a27f819c9b1755948d6509d581bb03eb730d2bb94c49ede23f3b50",
+      "sourceSha256": "1ac6f0d5de1bd6e2aaa4c69b480390fbdf3c0c9c2427821da4de68de0e104fe2",
       "triangleBudget": 380,
       "params": [
         {
@@ -312796,9 +312796,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/handle-pull.kcad.ts",
+      "source": "catalog/kits/standard-components/handle-pull.py",
       "preview": "/assets/standard-components-handle-pull.png",
-      "sourceSha256": "fb55eaeb7b8b8a89e583e6f7c23b472b3ee798a9639ad6a1b8b35a018648c96b",
+      "sourceSha256": "790b11ff5967f70ca8d8e2281f0657d3fb9de933f267d3cb83afb6427ccfbf8a",
       "triangleBudget": 320,
       "params": [
         {
@@ -312855,8 +312855,8 @@
           "color": "#85929a",
           "parts": [
             "foot-left",
-            "foot-right",
             "post-left",
+            "foot-right",
             "post-right"
           ],
           "param": "steel"
@@ -312891,9 +312891,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/handwheel.kcad.ts",
+      "source": "catalog/kits/standard-components/handwheel.py",
       "preview": "/assets/standard-components-handwheel.png",
-      "sourceSha256": "002a53e844a7dd7362acf4ff0ba8d92f793a0bf1f768e7357e06af3bc9b1f8f3",
+      "sourceSha256": "d455507be701897db39fcd12163a2f103a887f215bee634d62dd2481cf8fa105",
       "triangleBudget": 340,
       "params": [
         {
@@ -313004,9 +313004,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/hose-barb-adapter.kcad.ts",
+      "source": "catalog/kits/standard-components/hose-barb-adapter.py",
       "preview": "/assets/standard-components-hose-barb-adapter.png",
-      "sourceSha256": "5163e5b05f69dd92c41cbd4b6f595082f4e340a16a06ce7d64057fc42b015393",
+      "sourceSha256": "65aa52dbd1802cb7c9472a896895bdb036e2bd4b17955614b6f5dd9e6b437e82",
       "triangleBudget": 500,
       "params": [
         {
@@ -313079,9 +313079,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/jaw-coupling.kcad.ts",
+      "source": "catalog/kits/standard-components/jaw-coupling.py",
       "preview": "/assets/standard-components-jaw-coupling.png",
-      "sourceSha256": "b3d3cf362ac4658a9df93d52d3140da746923adf9fac1efdd4811dfb55d18247",
+      "sourceSha256": "b7e31a296366bf73c1ba2f8ad15ca634304123d8ae2fa3430b1639d043b1a249",
       "triangleBudget": 520,
       "params": [
         {
@@ -313184,9 +313184,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/knurled-knob.kcad.ts",
+      "source": "catalog/kits/standard-components/knurled-knob.py",
       "preview": "/assets/standard-components-knurled-knob.png",
-      "sourceSha256": "b965a2e1ff6cd0d28f1e4828d2ad9435f6a7b8a7229592d6c56d9dc2426113cb",
+      "sourceSha256": "56d0ec5a868c2e5fd0660ecce9140605b72c3a5441cc534ffbe4ad8e29178f6c",
       "triangleBudget": 480,
       "params": [
         {
@@ -313309,9 +313309,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/leveling-foot.kcad.ts",
+      "source": "catalog/kits/standard-components/leveling-foot.py",
       "preview": "/assets/standard-components-leveling-foot.png",
-      "sourceSha256": "34d05ad6742e62fb515c865b2763cf7a503d171b4c0c8305d8d301f6c0d761de",
+      "sourceSha256": "884f0e59555776a7ff00b6e8c34a6145724465ad54246f447b5501ba49e2e00c",
       "triangleBudget": 280,
       "params": [
         {
@@ -313418,9 +313418,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/linear-guide-carriage.kcad.ts",
+      "source": "catalog/kits/standard-components/linear-guide-carriage.py",
       "preview": "/assets/standard-components-linear-guide-carriage.png",
-      "sourceSha256": "7a6d58b0677bb8cd86e7068279bbc462b32ff0a5d823be0923c99ba2364cac2a",
+      "sourceSha256": "70f8de98d3e37e7e27d7f5dbfe7ca8b5748c976582adb9336400a1ea17b6935a",
       "triangleBudget": 460,
       "params": [
         {
@@ -313534,9 +313534,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/linear-guide-rail.kcad.ts",
+      "source": "catalog/kits/standard-components/linear-guide-rail.py",
       "preview": "/assets/standard-components-linear-guide-rail.png",
-      "sourceSha256": "6e59a2f3ce7967a261f95487ccfabe6d25f4e905b73616310b74dfd3fd219528",
+      "sourceSha256": "fa1a44b9cb1f5d0947d4b2297b8e35efb02aae79c2716975e7cc317e16d0fbac",
       "triangleBudget": 460,
       "params": [
         {
@@ -313626,9 +313626,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/panel-clamp.kcad.ts",
+      "source": "catalog/kits/standard-components/panel-clamp.py",
       "preview": "/assets/standard-components-panel-clamp.png",
-      "sourceSha256": "35a8beb45006c5ed13a9ebcce3fbe182868fb1e1cb1fd9034e327f5dba978ffe",
+      "sourceSha256": "50efed217fe5d6f50a961d9f92fb50ef1f24d301712ad9808b9669e9553c099b",
       "triangleBudget": 320,
       "params": [
         {

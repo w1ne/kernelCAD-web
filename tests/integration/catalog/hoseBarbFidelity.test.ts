@@ -8,6 +8,7 @@ import { NodeIO } from '@gltf-transform/core';
 import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
 import { buildCatalogAssetWithGlb } from '../../../src/agent/catalog/buildCatalog';
 import { runAndExport } from '../../../src/agent/script-runtime/export';
+import { exportPythonVariant } from './build123dFidelityHelper';
 import sharp from 'sharp';
 import { renderManufacturingCatalogPreview } from '../../../scripts/lib/manufacturingCatalogPreview';
 import { pixelDiff, previewMatches } from '../../../scripts/lib/catalogPreviewGate';
@@ -15,7 +16,8 @@ import { pixelDiff, previewMatches } from '../../../scripts/lib/catalogPreviewGa
 type V = [number, number, number];
 type Tri = [V, V, V];
 const root = resolve(import.meta.dirname, '../../..');
-const sourcePath = 'catalog/kits/standard-components/hose-barb-adapter.kcad.ts';
+async function runPython(args: {code: string; [key: string]: unknown}) { return exportPythonVariant(root, args.code); }
+const sourcePath = 'catalog/kits/standard-components/hose-barb-adapter.py';
 const sub = (a: V, b: V): V => [a[0]-b[0], a[1]-b[1], a[2]-b[2]];
 const dot = (a: V, b: V) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const cross = (a: V, b: V): V => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
@@ -30,7 +32,7 @@ function rayHits(tris: Tri[], start: V, direction: V): boolean {
   });
 }
 async function readMeshes(glb: Uint8Array, scale: number): Promise<Map<string,Tri[]>> {
-  // Low-poly positions are authored millimetres before scene-axis conversion.
+  // Convert the Python GLB positions from Y-up metres to authored Z-up millimetres.
   const doc=await new NodeIO().readBinary(glb), parts=new Map<string,Tri[]>();
   for(const node of doc.getRoot().listNodes()) {
     const mesh=node.getMesh(); if(!mesh)continue;
@@ -39,7 +41,7 @@ async function readMeshes(glb: Uint8Array, scale: number): Promise<Map<string,Tr
       const pos=primitive.getAttribute('POSITION')!, indices=primitive.getIndices();
       const count=indices?indices.getCount():pos.getCount();
       for(let i=0;i<count;i+=3)tris.push([0,1,2].map(k=>
-        pos.getElement(indices?indices.getScalar(i+k):i+k,[]).map(v=>v/scale) as V
+        ((v: number[]): V => [v[0]!*1000/scale, -v[2]!*1000/scale, v[1]!*1000/scale])(pos.getElement(indices?indices.getScalar(i+k):i+k,[]))
       ) as Tri);
     }
     parts.set(node.getName(),tris);
@@ -56,7 +58,7 @@ function components(tris: Tri[]): number {
   }
   return new Set([...parent.keys()].map(find)).size;
 }
-// The low-poly GLB POSITION accessor is authored Z-up; node world transform converts for the renderer.
+// Read back the authored Z-up geometry for the profile checks.
 function outerAt(tris:Tri[],r:number,z:number):boolean {
   return rayHits(tris,[r,0,z],[1,0,0]);
 }
@@ -103,8 +105,8 @@ describe('illustrative hose barb adapter real tapered lips and bore',()=>{
     it(`${size}: three tapered retention lips, one through-bored connected body and hex wrench`,async()=>{
       const source=readFileSync(resolve(root,sourcePath),'utf8');
       const built=await buildCatalogAssetWithGlb(root,sourcePath);
-      const code=source.replace("param('size', 'standard'",`param('size', '${size}'`);
-      const exp=size==='standard'?{bytes:built.glb,diagnostics:[]}:await runAndExport({code,fileName:'hose-barb-adapter.kcad.ts',scriptDir:resolve(root,'catalog/kits/standard-components'),format:'glb',options:{format:'glb',style:'lowpoly',lowpoly:{maxTriangles:built.asset.triangleBudget}}});
+      const code=source.replace('param("size", "standard"',`param("size", "${size}"`);
+      const exp=size==='standard'?{bytes:built.glb,diagnostics:[]}:await runPython({code,fileName:'hose-barb-adapter.py',scriptDir:resolve(root,'catalog/kits/standard-components'),format:'glb',options:{format:'glb',style:'lowpoly',lowpoly:{maxTriangles:built.asset.triangleBudget}}});
       expect(exp.diagnostics.filter(d=>d.severity==='error')).toEqual([]);
       verify(await readMeshes(exp.bytes,scale));
       expect(built.asset.description).toMatch(/not manufacturer-grade CAD/i);

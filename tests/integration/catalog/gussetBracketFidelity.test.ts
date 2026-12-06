@@ -6,12 +6,13 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
 import { buildCatalogAssetWithGlb } from '../../../src/agent/catalog/buildCatalog';
-import { runAndExport } from '../../../src/agent/script-runtime/export';
+import { exportPythonVariant } from './build123dFidelityHelper';
 import { glbTriangles, type SoftTriangle } from '../../../scripts/lib/glbSoftwareRender';
 
 type Vec = [number, number, number];
 const root = resolve(import.meta.dirname, '../../..');
-const file = resolve(root, 'catalog/kits/standard-components/gusset-bracket.kcad.ts');
+async function runPython(args: {code: string; [key: string]: unknown}) { return exportPythonVariant(root, args.code); }
+const file = resolve(root, 'catalog/kits/standard-components/gusset-bracket.py');
 const dot = (a: Vec, b: Vec) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const sub = (a: Vec, b: Vec): Vec => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const cross = (a: Vec, b: Vec): Vec => [
@@ -70,7 +71,7 @@ beforeAll(async () => { await initOcct(); }, 30000);
 
 describe('CC0 gusset bracket visible construction and true mounting interfaces', () => {
   it('exports a connected-looking right-angle assembly with 4 real bores at the default size', async () => {
-    const { asset, glb } = await buildCatalogAssetWithGlb(root, 'catalog/kits/standard-components/gusset-bracket.kcad.ts');
+    const { asset, glb } = await buildCatalogAssetWithGlb(root, 'catalog/kits/standard-components/gusset-bracket.py');
     const tris = await glbTriangles(glb);
     expect(asset.license).toBe('CC0-1.0');
     expect(asset.description).toMatch(/not a load-rated fabrication drawing/i);
@@ -81,10 +82,10 @@ describe('CC0 gusset bracket visible construction and true mounting interfaces',
   it('preserves bores and touching plate envelope at both declared size extremes', async () => {
     const source = readFileSync(file, 'utf8');
     for (const [size, scale] of [['compact', 0.75], ['large', 1.25]] as const) {
-      const code = source.replace("param('size', 'standard'", `param('size', '${size}'`);
+      const code = source.replace('param("size", "standard"', `param("size", "${size}"`);
       expect(code).not.toBe(source);
-      const exported = await runAndExport({ code,
-        fileName: 'gusset-bracket.kcad.ts', scriptDir: resolve(file, '..'),
+      const exported = await runPython({ code,
+        fileName: 'gusset-bracket.py', scriptDir: resolve(file, '..'),
         format: 'glb', options: { format: 'glb', style: 'lowpoly', lowpoly: { maxTriangles: 380 } },
       });
       expect(exported.diagnostics.filter(d => d.severity === 'error')).toEqual([]);
