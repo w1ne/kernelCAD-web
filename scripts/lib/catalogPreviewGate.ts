@@ -29,12 +29,12 @@ export function isBuild123dSource(row: Pick<GateRow, 'source'>): boolean {
 }
 
 /**
- * Legacy `.kcad.ts` assets of the standard-components kit use the
- * manufacturing card preview, which evaluates the .kcad.ts source. Every other
- * asset, and every `.py` asset in any kit, is previewed from its low-poly GLB.
+ * Standard-component assets use the manufacturing card preview. Python
+ * sources supply their evaluated build123d GLB to the same publish renderer.
+ * Other kits use their low-poly GLB software preview.
  */
 export function usesManufacturingCard(row: Pick<GateRow, 'kit' | 'source'>): boolean {
-  return row.kit === 'standard-components' && !isBuild123dSource(row);
+  return row.kit === 'standard-components';
 }
 
 /** Map changed repo paths to the catalog assets whose source or preview they are. */
