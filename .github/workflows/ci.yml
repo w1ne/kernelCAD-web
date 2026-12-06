@@ -256,6 +256,8 @@ jobs:
           # HEAD^1 is the base the PR merge commit (or the develop push) is compared with.
           fetch-depth: 2
       - uses: ./.github/actions/setup-cad
+      - name: Require build123d for catalog evaluation
+        run: '"$KERNELCAD_CAD_PYTHON" -c "import build123d"'
       - name: Catalog index freshness (shard ${{ matrix.shard }}/4)
         env:
           NODE_OPTIONS: '--max-old-space-size=4096'
@@ -317,6 +319,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup-cad
+      # The build123d catalog suite must run, not skip for a missing interpreter.
+      - name: Require build123d for catalog tests
+        run: '"$KERNELCAD_CAD_PYTHON" -c "import build123d"'
       # cli-bundle and eval/* integration tests require the bundled CLI at
       # dist/cli/index.js; we rebuild it in each shard's runner because jobs
       # run on separate runners with isolated FS. The shared build cache

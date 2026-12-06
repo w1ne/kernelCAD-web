@@ -1,0 +1,12 @@
+bookshelf-speaker.mp4: h264,1280,720 6.000000
+boombox.mp4: h264,1280,720 6.000000
+computer-monitor.mp4: h264,1280,720 6.000000
+crt-television.mp4: h264,1280,720 6.000000
+desk-phone.mp4: h264,1280,720 6.000000
+desktop-tower.mp4: h264,1280,720 6.000000
+game-console.mp4: h264,1280,720 6.000000
+keyboard.mp4: h264,1280,720 6.000000
+laptop.mp4: h264,1280,720 6.000000
+retro-radio.mp4: h264,1280,720 6.000000
+smartphone.mp4: h264,1280,720 6.000000
+wifi-router.mp4: h264,1280,720 6.000000

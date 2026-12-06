@@ -78245,10 +78245,10 @@
         "study"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/electronics/bookshelf-speaker.kcad.ts",
+      "source": "catalog/kits/electronics/bookshelf-speaker.py",
       "preview": "/assets/electronics-bookshelf-speaker.png",
-      "sourceSha256": "5b5f6092901defd9bf6810e1cc47d98d311c55153ada1ddb41b5c46cfba5c74c",
-      "triangleBudget": 280,
+      "sourceSha256": "3a80bf0226df08b8c403083aa3d3c2ff9938f9622bd70965b682daf212563f17",
+      "triangleBudget": 400,
       "params": [
         {
           "name": "size",
@@ -78316,7 +78316,7 @@
         }
       },
       "stats": {
-        "triangles": 256,
+        "triangles": 324,
         "sizeM": [
           0.18,
           0.31,
@@ -78339,8 +78339,8 @@
           "color": "#202124",
           "parts": [
             "foot--1--1",
-            "foot-1--1",
             "foot--1-1",
+            "foot-1--1",
             "foot-1-1",
             "baffle"
           ],
@@ -78394,9 +78394,9 @@
         "living-room"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/electronics/boombox.kcad.ts",
+      "source": "catalog/kits/electronics/boombox.py",
       "preview": "/assets/electronics-boombox.png",
-      "sourceSha256": "f61fb6f4e333bcae12096362688573f158c4df3a645e900a16baa30e82a17513",
+      "sourceSha256": "0cea5c55141e14b8e41116403d885f5079b8bb20c67a461f5a0b2e67d5d7eab2",
       "triangleBudget": 480,
       "params": [
         {
@@ -78539,9 +78539,9 @@
         "study"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/electronics/computer-monitor.kcad.ts",
+      "source": "catalog/kits/electronics/computer-monitor.py",
       "preview": "/assets/electronics-computer-monitor.png",
-      "sourceSha256": "10571a6b65ddf91470d01a7458dc94c74cea9b510686f815023aa41384c8dc2b",
+      "sourceSha256": "88a635ce0437222831e11905aa1fad8d2e9e7979760e5c5695e0df61d5137ff1",
       "triangleBudget": 90,
       "params": [
         {
@@ -78678,10 +78678,10 @@
         "retro"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/electronics/crt-television.kcad.ts",
+      "source": "catalog/kits/electronics/crt-television.py",
       "preview": "/assets/electronics-crt-television.png",
-      "sourceSha256": "317281001530bedd335f82cd818cc8e9972369843fb68ac826bc38265f83bfd8",
-      "triangleBudget": 260,
+      "sourceSha256": "d24a82a3f6203c1ff847aa613b0a095428043d08bb2706d89f0afb0b40bc7ba0",
+      "triangleBudget": 460,
       "params": [
         {
           "name": "sizeIn",
@@ -78751,7 +78751,7 @@
         }
       },
       "stats": {
-        "triangles": 240,
+        "triangles": 384,
         "sizeM": [
           0.620728,
           0.8395,
@@ -78840,10 +78840,10 @@
         "reception"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/electronics/desk-phone.kcad.ts",
+      "source": "catalog/kits/electronics/desk-phone.py",
       "preview": "/assets/electronics-desk-phone.png",
-      "sourceSha256": "9d34024a4b1439f768959a8a8177cfa6abbf66ae46578ef063f314e3090d76dc",
-      "triangleBudget": 300,
+      "sourceSha256": "ef1dd8ef8dc77c555c71609cdc3338ab12cba8806d0e3276987e9b8c006c7cd7",
+      "triangleBudget": 900,
       "params": [
         {
           "name": "style",
@@ -78895,7 +78895,7 @@
         }
       },
       "stats": {
-        "triangles": 266,
+        "triangles": 264,
         "sizeM": [
           0.24,
           0.084,
@@ -78978,10 +78978,10 @@
         "study"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/electronics/desktop-tower.kcad.ts",
+      "source": "catalog/kits/electronics/desktop-tower.py",
       "preview": "/assets/electronics-desktop-tower.png",
-      "sourceSha256": "b0ed0ba6a5e67b2e083cf5160e8b7e01b2f5736b4ad62d21ae8dd61679f58bcc",
-      "triangleBudget": 220,
+      "sourceSha256": "daec0d5663058cdf3caa9b2ba7debe60873acfba95d2caf20c6ec71bfccebaef",
+      "triangleBudget": 340,
       "params": [
         {
           "name": "style",
@@ -79050,7 +79050,7 @@
         }
       },
       "stats": {
-        "triangles": 208,
+        "triangles": 288,
         "sizeM": [
           0.214,
           0.466,
@@ -79075,8 +79075,8 @@
           "color": "#17191c",
           "parts": [
             "foot--1--1",
-            "foot-1--1",
             "foot--1-1",
+            "foot-1--1",
             "foot-1-1",
             "slot",
             "vent-0",
@@ -79130,9 +79130,9 @@
         "retro"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/electronics/game-console.kcad.ts",
+      "source": "catalog/kits/electronics/game-console.py",
       "preview": "/assets/electronics-game-console.png",
-      "sourceSha256": "138b49457e1c2fac8850734a86a33773d439f9675fa4394fe98da9c3bd993786",
+      "sourceSha256": "5f65d2673c32046406a523c71de9c115225c5e8fffd9057af3f5b5c47ffdbb78",
       "triangleBudget": 520,
       "params": [
         {
@@ -79272,9 +79272,9 @@
         "study"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/electronics/keyboard.kcad.ts",
+      "source": "catalog/kits/electronics/keyboard.py",
       "preview": "/assets/electronics-keyboard.png",
-      "sourceSha256": "7566d8845890ddb95baccc8f5302b56d106c05c76484dc6b0bf492bdb42cafa1",
+      "sourceSha256": "0cfe8cf81d082814c952d4130331053335c28ec0db78eaa87d6ab347d264fe8b",
       "triangleBudget": 2000,
       "params": [
         {
@@ -79513,9 +79513,9 @@
         "cafe"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/electronics/laptop.kcad.ts",
+      "source": "catalog/kits/electronics/laptop.py",
       "preview": "/assets/electronics-laptop.png",
-      "sourceSha256": "08613e4d2ef0080970494b83fc81d35376bef4296870657e01220c0446bd2483",
+      "sourceSha256": "eed0ee4e83d434d168f564d2a8fb724d7804a5ef999700871600a4f035b31ffd",
       "triangleBudget": 160,
       "params": [
         {
@@ -79658,9 +79658,9 @@
         "bedroom"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/electronics/retro-radio.kcad.ts",
+      "source": "catalog/kits/electronics/retro-radio.py",
       "preview": "/assets/electronics-retro-radio.png",
-      "sourceSha256": "47ba9e15a82b2d38ec7800c7cdaad51e55a4bc5e2fa5893e72fbdf57ee68acc6",
+      "sourceSha256": "c9fb3c9c99a97920aae0c4d52d13ac413c1b7d62e234cb0323416d2010a8be77",
       "triangleBudget": 280,
       "params": [
         {
@@ -79712,7 +79712,7 @@
         }
       },
       "stats": {
-        "triangles": 240,
+        "triangles": 248,
         "sizeM": [
           0.354,
           0.42,
@@ -79787,9 +79787,9 @@
         "cafe"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/electronics/smartphone.kcad.ts",
+      "source": "catalog/kits/electronics/smartphone.py",
       "preview": "/assets/electronics-smartphone.png",
-      "sourceSha256": "03ff26045966f06d4c1ae357838c6bcecfc728073f63df23f88e4ded143d0aab",
+      "sourceSha256": "002828b820aa90915ab7341c6c2bda81f1f3214f96c6846362bd834d2b6fbee0",
       "triangleBudget": 140,
       "params": [
         {
@@ -79927,10 +79927,10 @@
         "bedroom"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/electronics/wifi-router.kcad.ts",
+      "source": "catalog/kits/electronics/wifi-router.py",
       "preview": "/assets/electronics-wifi-router.png",
-      "sourceSha256": "06e6b95a3cc5a32b8a7634e42701f4df3a570ebcc9cd8b303b1d926d80a57d3a",
-      "triangleBudget": 290,
+      "sourceSha256": "6a08a87e19aad4ea3568f34fffa4b0c6f5e714d914fb21158a0ca3e0edd0be64",
+      "triangleBudget": 500,
       "params": [
         {
           "name": "antennas",
@@ -79983,7 +79983,7 @@
         }
       },
       "stats": {
-        "triangles": 244,
+        "triangles": 392,
         "sizeM": [
           0.291683,
           0.199435,
@@ -80005,9 +80005,12 @@
           "name": "vent",
           "color": "#3c3f45",
           "parts": [
+            "network-port-0",
+            "network-port-1",
+            "network-port-2",
             "foot--1--1",
-            "foot-1--1",
             "foot--1-1",
+            "foot-1--1",
             "foot-1-1",
             "vent-0",
             "vent-1",

@@ -1,0 +1,492 @@
+[
+  {
+    "id": "bookshelf-speaker",
+    "command": [
+      "npx",
+      "tsx",
+      "scripts/checkCatalogAsset.ts",
+      "catalog/kits/electronics/bookshelf-speaker.py",
+      "--png",
+      "/data/tmp/andrii/tmpo5cq1m08.png"
+    ],
+    "python": "/home/andrii/.venvs/cadgenbench/bin/python3",
+    "source_sha256": "3a80bf0226df08b8c403083aa3d3c2ff9938f9622bd70965b682daf212563f17",
+    "stdout": "{\"id\":\"bookshelf-speaker\",\"triangles\":324,\"budget\":400,\"sizeM\":[0.18,0.31,0.263],\"minUpM\":0,\"materials\":1,\"knobs\":[\"size:choice\",\"grille:choice\",\"cabinet:color\",\"baffle:color\",\"cone:color\",\"trim:color\",\"cloth:color\"],\"palette\":[\"cabinet=#6a4126\",\"baffle=#202124\",\"trim=#b1b5bb\",\"cone=#34363a\"]}\nwrote /data/tmp/andrii/tmpo5cq1m08.png\n",
+    "stderr": "(node:787673) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+    "stats": {
+      "id": "bookshelf-speaker",
+      "triangles": 324,
+      "budget": 400,
+      "sizeM": [
+        0.18,
+        0.31,
+        0.263
+      ],
+      "minUpM": 0,
+      "materials": 1,
+      "knobs": [
+        "size:choice",
+        "grille:choice",
+        "cabinet:color",
+        "baffle:color",
+        "cone:color",
+        "trim:color",
+        "cloth:color"
+      ],
+      "palette": [
+        "cabinet=#6a4126",
+        "baffle=#202124",
+        "trim=#b1b5bb",
+        "cone=#34363a"
+      ]
+    }
+  },
+  {
+    "id": "boombox",
+    "command": [
+      "npx",
+      "tsx",
+      "scripts/checkCatalogAsset.ts",
+      "catalog/kits/electronics/boombox.py",
+      "--png",
+      "/data/tmp/andrii/tmpw71v78_c.png"
+    ],
+    "python": "/home/andrii/.venvs/cadgenbench/bin/python3",
+    "source_sha256": "0cea5c55141e14b8e41116403d885f5079b8bb20c67a461f5a0b2e67d5d7eab2",
+    "stdout": "{\"id\":\"boombox\",\"triangles\":428,\"budget\":480,\"sizeM\":[0.738,0.368,0.178],\"minUpM\":0,\"materials\":1,\"knobs\":[\"decks:choice\",\"body:color\",\"speaker:color\",\"trim:color\",\"deck:color\"],\"palette\":[\"body=#2c2e32\",\"speaker=#17181a\",\"trim=#b8bcc2\",\"deck=#50555c\"]}\nwrote /data/tmp/andrii/tmpw71v78_c.png\n",
+    "stderr": "(node:789762) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+    "stats": {
+      "id": "boombox",
+      "triangles": 428,
+      "budget": 480,
+      "sizeM": [
+        0.738,
+        0.368,
+        0.178
+      ],
+      "minUpM": 0,
+      "materials": 1,
+      "knobs": [
+        "decks:choice",
+        "body:color",
+        "speaker:color",
+        "trim:color",
+        "deck:color"
+      ],
+      "palette": [
+        "body=#2c2e32",
+        "speaker=#17181a",
+        "trim=#b8bcc2",
+        "deck=#50555c"
+      ]
+    }
+  },
+  {
+    "id": "computer-monitor",
+    "command": [
+      "npx",
+      "tsx",
+      "scripts/checkCatalogAsset.ts",
+      "catalog/kits/electronics/computer-monitor.py",
+      "--png",
+      "/data/tmp/andrii/tmprruhimp0.png"
+    ],
+    "python": "/home/andrii/.venvs/cadgenbench/bin/python3",
+    "source_sha256": "88a635ce0437222831e11905aa1fad8d2e9e7979760e5c5695e0df61d5137ff1",
+    "stdout": "{\"id\":\"computer-monitor\",\"triangles\":72,\"budget\":90,\"sizeM\":[0.551312,0.452863,0.19],\"minUpM\":0,\"materials\":1,\"knobs\":[\"sizeIn:choice\",\"aspect:choice\",\"frame:color\",\"screen:color\",\"stand:color\",\"light:color\"],\"palette\":[\"stand=#3a3c40\",\"frame=#232427\",\"screen=#2b5a86\",\"light=#5fd4ff\"]}\nwrote /data/tmp/andrii/tmprruhimp0.png\n",
+    "stderr": "(node:791060) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+    "stats": {
+      "id": "computer-monitor",
+      "triangles": 72,
+      "budget": 90,
+      "sizeM": [
+        0.551312,
+        0.452863,
+        0.19
+      ],
+      "minUpM": 0,
+      "materials": 1,
+      "knobs": [
+        "sizeIn:choice",
+        "aspect:choice",
+        "frame:color",
+        "screen:color",
+        "stand:color",
+        "light:color"
+      ],
+      "palette": [
+        "stand=#3a3c40",
+        "frame=#232427",
+        "screen=#2b5a86",
+        "light=#5fd4ff"
+      ]
+    }
+  },
+  {
+    "id": "crt-television",
+    "command": [
+      "npx",
+      "tsx",
+      "scripts/checkCatalogAsset.ts",
+      "catalog/kits/electronics/crt-television.py",
+      "--png",
+      "/data/tmp/andrii/tmp4tpj272b.png"
+    ],
+    "python": "/home/andrii/.venvs/cadgenbench/bin/python3",
+    "source_sha256": "d24a82a3f6203c1ff847aa613b0a095428043d08bb2706d89f0afb0b40bc7ba0",
+    "stdout": "{\"id\":\"crt-television\",\"triangles\":384,\"budget\":460,\"sizeM\":[0.620728,0.8395,0.44672],\"minUpM\":0,\"materials\":1,\"knobs\":[\"sizeIn:choice\",\"antenna:choice\",\"cabinet:color\",\"bezel:color\",\"screen:color\",\"dials:color\",\"rods:color\"],\"palette\":[\"cabinet=#6e4a2e\",\"bezel=#2a2a2c\",\"screen=#40534d\",\"dials=#c9c1b0\",\"rods=#a7aaae\"]}\nwrote /data/tmp/andrii/tmp4tpj272b.png\n",
+    "stderr": "(node:791986) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+    "stats": {
+      "id": "crt-television",
+      "triangles": 384,
+      "budget": 460,
+      "sizeM": [
+        0.620728,
+        0.8395,
+        0.44672
+      ],
+      "minUpM": 0,
+      "materials": 1,
+      "knobs": [
+        "sizeIn:choice",
+        "antenna:choice",
+        "cabinet:color",
+        "bezel:color",
+        "screen:color",
+        "dials:color",
+        "rods:color"
+      ],
+      "palette": [
+        "cabinet=#6e4a2e",
+        "bezel=#2a2a2c",
+        "screen=#40534d",
+        "dials=#c9c1b0",
+        "rods=#a7aaae"
+      ]
+    }
+  },
+  {
+    "id": "desk-phone",
+    "command": [
+      "npx",
+      "tsx",
+      "scripts/checkCatalogAsset.ts",
+      "catalog/kits/electronics/desk-phone.py",
+      "--png",
+      "/data/tmp/andrii/tmpi887fqsx.png"
+    ],
+    "python": "/home/andrii/.venvs/cadgenbench/bin/python3",
+    "source_sha256": "ef1dd8ef8dc77c555c71609cdc3338ab12cba8806d0e3276987e9b8c006c7cd7",
+    "stdout": "{\"id\":\"desk-phone\",\"triangles\":264,\"budget\":900,\"sizeM\":[0.24,0.084,0.2],\"minUpM\":0,\"materials\":1,\"knobs\":[\"style:choice\",\"body:color\",\"handset:color\",\"keys:color\",\"display:color\"],\"palette\":[\"body=#2c2d31\",\"keys=#c8cbd0\",\"display=#9cc4a8\",\"handset=#45484f\"]}\nwrote /data/tmp/andrii/tmpi887fqsx.png\n",
+    "stderr": "(node:793549) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+    "stats": {
+      "id": "desk-phone",
+      "triangles": 264,
+      "budget": 900,
+      "sizeM": [
+        0.24,
+        0.084,
+        0.2
+      ],
+      "minUpM": 0,
+      "materials": 1,
+      "knobs": [
+        "style:choice",
+        "body:color",
+        "handset:color",
+        "keys:color",
+        "display:color"
+      ],
+      "palette": [
+        "body=#2c2d31",
+        "keys=#c8cbd0",
+        "display=#9cc4a8",
+        "handset=#45484f"
+      ]
+    }
+  },
+  {
+    "id": "desktop-tower",
+    "command": [
+      "npx",
+      "tsx",
+      "scripts/checkCatalogAsset.ts",
+      "catalog/kits/electronics/desktop-tower.py",
+      "--png",
+      "/data/tmp/andrii/tmp3bsw3v80.png"
+    ],
+    "python": "/home/andrii/.venvs/cadgenbench/bin/python3",
+    "source_sha256": "daec0d5663058cdf3caa9b2ba7debe60873acfba95d2caf20c6ec71bfccebaef",
+    "stdout": "{\"id\":\"desktop-tower\",\"triangles\":288,\"budget\":340,\"sizeM\":[0.214,0.466,0.445],\"minUpM\":0,\"materials\":1,\"knobs\":[\"style:choice\",\"size:choice\",\"case:color\",\"front:color\",\"accent:color\",\"dark:color\"],\"palette\":[\"case=#2b2d31\",\"dark=#17191c\",\"front=#3c3f45\",\"accent=#39c0ff\"]}\nwrote /data/tmp/andrii/tmp3bsw3v80.png\n",
+    "stderr": "(node:794897) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+    "stats": {
+      "id": "desktop-tower",
+      "triangles": 288,
+      "budget": 340,
+      "sizeM": [
+        0.214,
+        0.466,
+        0.445
+      ],
+      "minUpM": 0,
+      "materials": 1,
+      "knobs": [
+        "style:choice",
+        "size:choice",
+        "case:color",
+        "front:color",
+        "accent:color",
+        "dark:color"
+      ],
+      "palette": [
+        "case=#2b2d31",
+        "dark=#17191c",
+        "front=#3c3f45",
+        "accent=#39c0ff"
+      ]
+    }
+  },
+  {
+    "id": "game-console",
+    "command": [
+      "npx",
+      "tsx",
+      "scripts/checkCatalogAsset.ts",
+      "catalog/kits/electronics/game-console.py",
+      "--png",
+      "/data/tmp/andrii/tmph626bqdn.png"
+    ],
+    "python": "/home/andrii/.venvs/cadgenbench/bin/python3",
+    "source_sha256": "5f65d2673c32046406a523c71de9c115225c5e8fffd9057af3f5b5c47ffdbb78",
+    "stdout": "{\"id\":\"game-console\",\"triangles\":248,\"budget\":520,\"sizeM\":[0.483315,0.074,0.307564],\"minUpM\":0,\"materials\":1,\"knobs\":[\"style:choice\",\"controllers:choice\",\"console:color\",\"accent:color\",\"pad:color\",\"buttons:color\"],\"palette\":[\"console=#1e1f23\",\"buttons=#cfd2d8\",\"pad=#2b2d32\",\"accent=#2f8cff\"]}\nwrote /data/tmp/andrii/tmph626bqdn.png\n",
+    "stderr": "(node:795738) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+    "stats": {
+      "id": "game-console",
+      "triangles": 248,
+      "budget": 520,
+      "sizeM": [
+        0.483315,
+        0.074,
+        0.307564
+      ],
+      "minUpM": 0,
+      "materials": 1,
+      "knobs": [
+        "style:choice",
+        "controllers:choice",
+        "console:color",
+        "accent:color",
+        "pad:color",
+        "buttons:color"
+      ],
+      "palette": [
+        "console=#1e1f23",
+        "buttons=#cfd2d8",
+        "pad=#2b2d32",
+        "accent=#2f8cff"
+      ]
+    }
+  },
+  {
+    "id": "keyboard",
+    "command": [
+      "npx",
+      "tsx",
+      "scripts/checkCatalogAsset.ts",
+      "catalog/kits/electronics/keyboard.py",
+      "--png",
+      "/data/tmp/andrii/tmp7bh49rdk.png"
+    ],
+    "python": "/home/andrii/.venvs/cadgenbench/bin/python3",
+    "source_sha256": "0cfe8cf81d082814c952d4130331053335c28ec0db78eaa87d6ab347d264fe8b",
+    "stdout": "{\"id\":\"keyboard\",\"triangles\":1360,\"budget\":2000,\"sizeM\":[0.373663,0.032899,0.149825],\"minUpM\":0,\"materials\":1,\"knobs\":[\"layout:choice\",\"caseABS:color\",\"keycapPBT:color\",\"accentPBT:color\",\"legendInk:color\"],\"palette\":[\"caseABS=#1f2023\",\"keycapPBT=#5d616a\",\"legendInk=#d9d7ce\",\"accentPBT=#d0533e\"]}\nwrote /data/tmp/andrii/tmp7bh49rdk.png\n",
+    "stderr": "(node:797221) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+    "stats": {
+      "id": "keyboard",
+      "triangles": 1360,
+      "budget": 2000,
+      "sizeM": [
+        0.373663,
+        0.032899,
+        0.149825
+      ],
+      "minUpM": 0,
+      "materials": 1,
+      "knobs": [
+        "layout:choice",
+        "caseABS:color",
+        "keycapPBT:color",
+        "accentPBT:color",
+        "legendInk:color"
+      ],
+      "palette": [
+        "caseABS=#1f2023",
+        "keycapPBT=#5d616a",
+        "legendInk=#d9d7ce",
+        "accentPBT=#d0533e"
+      ]
+    }
+  },
+  {
+    "id": "laptop",
+    "command": [
+      "npx",
+      "tsx",
+      "scripts/checkCatalogAsset.ts",
+      "catalog/kits/electronics/laptop.py",
+      "--png",
+      "/data/tmp/andrii/tmpxqowqi63.png"
+    ],
+    "python": "/home/andrii/.venvs/cadgenbench/bin/python3",
+    "source_sha256": "eed0ee4e83d434d168f564d2a8fb724d7804a5ef999700871600a4f035b31ffd",
+    "stdout": "{\"id\":\"laptop\",\"triangles\":132,\"budget\":160,\"sizeM\":[0.347087,0.232285,0.316892],\"minUpM\":0,\"materials\":1,\"knobs\":[\"sizeIn:choice\",\"lidAngle:choice\",\"body:color\",\"keys:color\",\"bezel:color\",\"screen:color\"],\"palette\":[\"body=#b9bcc1\",\"keys=#2a2b2f\",\"bezel=#1b1c1f\",\"screen=#2f6aa0\"]}\nwrote /data/tmp/andrii/tmpxqowqi63.png\n",
+    "stderr": "(node:798763) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+    "stats": {
+      "id": "laptop",
+      "triangles": 132,
+      "budget": 160,
+      "sizeM": [
+        0.347087,
+        0.232285,
+        0.316892
+      ],
+      "minUpM": 0,
+      "materials": 1,
+      "knobs": [
+        "sizeIn:choice",
+        "lidAngle:choice",
+        "body:color",
+        "keys:color",
+        "bezel:color",
+        "screen:color"
+      ],
+      "palette": [
+        "body=#b9bcc1",
+        "keys=#2a2b2f",
+        "bezel=#1b1c1f",
+        "screen=#2f6aa0"
+      ]
+    }
+  },
+  {
+    "id": "retro-radio",
+    "command": [
+      "npx",
+      "tsx",
+      "scripts/checkCatalogAsset.ts",
+      "catalog/kits/electronics/retro-radio.py",
+      "--png",
+      "/data/tmp/andrii/tmphxngju89.png"
+    ],
+    "python": "/home/andrii/.venvs/cadgenbench/bin/python3",
+    "source_sha256": "c9fb3c9c99a97920aae0c4d52d13ac413c1b7d62e234cb0323416d2010a8be77",
+    "stdout": "{\"id\":\"retro-radio\",\"triangles\":248,\"budget\":280,\"sizeM\":[0.354,0.42,0.224],\"minUpM\":0,\"materials\":1,\"knobs\":[\"style:choice\",\"wood:color\",\"cloth:color\",\"dial:color\",\"knobs:color\"],\"palette\":[\"wood=#7a4524\",\"cloth=#d9c79a\",\"dial=#efdca6\",\"knobs=#2e2119\"]}\nwrote /data/tmp/andrii/tmphxngju89.png\n",
+    "stderr": "(node:800629) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+    "stats": {
+      "id": "retro-radio",
+      "triangles": 248,
+      "budget": 280,
+      "sizeM": [
+        0.354,
+        0.42,
+        0.224
+      ],
+      "minUpM": 0,
+      "materials": 1,
+      "knobs": [
+        "style:choice",
+        "wood:color",
+        "cloth:color",
+        "dial:color",
+        "knobs:color"
+      ],
+      "palette": [
+        "wood=#7a4524",
+        "cloth=#d9c79a",
+        "dial=#efdca6",
+        "knobs=#2e2119"
+      ]
+    }
+  },
+  {
+    "id": "smartphone",
+    "command": [
+      "npx",
+      "tsx",
+      "scripts/checkCatalogAsset.ts",
+      "catalog/kits/electronics/smartphone.py",
+      "--png",
+      "/data/tmp/andrii/tmp1wpxryqc.png"
+    ],
+    "python": "/home/andrii/.venvs/cadgenbench/bin/python3",
+    "source_sha256": "002828b820aa90915ab7341c6c2bda81f1f3214f96c6846362bd834d2b6fbee0",
+    "stdout": "{\"id\":\"smartphone\",\"triangles\":124,\"budget\":140,\"sizeM\":[0.0732,0.153131,0.070176],\"minUpM\":0,\"materials\":1,\"knobs\":[\"pose:choice\",\"size:choice\",\"body:color\",\"screen:color\",\"camera:color\",\"stand:color\"],\"palette\":[\"body=#2a2c30\",\"screen=#3a78c2\",\"camera=#121315\",\"stand=#c9ccd1\"]}\nwrote /data/tmp/andrii/tmp1wpxryqc.png\n",
+    "stderr": "(node:802730) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+    "stats": {
+      "id": "smartphone",
+      "triangles": 124,
+      "budget": 140,
+      "sizeM": [
+        0.0732,
+        0.153131,
+        0.070176
+      ],
+      "minUpM": 0,
+      "materials": 1,
+      "knobs": [
+        "pose:choice",
+        "size:choice",
+        "body:color",
+        "screen:color",
+        "camera:color",
+        "stand:color"
+      ],
+      "palette": [
+        "body=#2a2c30",
+        "screen=#3a78c2",
+        "camera=#121315",
+        "stand=#c9ccd1"
+      ]
+    }
+  },
+  {
+    "id": "wifi-router",
+    "command": [
+      "npx",
+      "tsx",
+      "scripts/checkCatalogAsset.ts",
+      "catalog/kits/electronics/wifi-router.py",
+      "--png",
+      "/data/tmp/andrii/tmp4c1o0m2r.png"
+    ],
+    "python": "/home/andrii/.venvs/cadgenbench/bin/python3",
+    "source_sha256": "6a08a87e19aad4ea3568f34fffa4b0c6f5e714d914fb21158a0ca3e0edd0be64",
+    "stdout": "{\"id\":\"wifi-router\",\"triangles\":392,\"budget\":500,\"sizeM\":[0.291683,0.199435,0.174251],\"minUpM\":0,\"materials\":1,\"knobs\":[\"antennas:choice\",\"body:color\",\"rod:color\",\"vent:color\",\"light:color\"],\"palette\":[\"body=#1f2124\",\"vent=#3c3f45\",\"light=#3cf07a\",\"rod=#2c2e33\"]}\nwrote /data/tmp/andrii/tmp4c1o0m2r.png\n",
+    "stderr": "(node:805522) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n",
+    "stats": {
+      "id": "wifi-router",
+      "triangles": 392,
+      "budget": 500,
+      "sizeM": [
+        0.291683,
+        0.199435,
+        0.174251
+      ],
+      "minUpM": 0,
+      "materials": 1,
+      "knobs": [
+        "antennas:choice",
+        "body:color",
+        "rod:color",
+        "vent:color",
+        "light:color"
+      ],
+      "palette": [
+        "body=#1f2124",
+        "vent=#3c3f45",
+        "light=#3cf07a",
+        "rod=#2c2e33"
+      ]
+    }
+  }
+]
