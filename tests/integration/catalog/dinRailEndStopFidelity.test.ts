@@ -1,18 +1,20 @@
 // SPDX-License-Identifier: MIT
 // Illustrative TH35 low-poly clip identity; explicitly NOT a certified fit test.
 import { beforeAll, describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, relative } from 'node:path';
 import { resolve } from 'node:path';
 import { NodeIO } from '@gltf-transform/core';
 import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
 import { buildCatalogAssetWithGlb } from '../../../src/agent/catalog/buildCatalog';
-import { runAndExport } from '../../../src/agent/script-runtime/export';
+import { evalBuild123dCatalogAsset } from '../../../src/agent/catalog/build123dCatalogAsset';
 import sharp from 'sharp';
 import { renderManufacturingCatalogPreview } from '../../../scripts/lib/manufacturingCatalogPreview';
 import { pixelDiff, previewMatches } from '../../../scripts/lib/catalogPreviewGate';
 type V=[number,number,number]; type Tri=[V,V,V];
 const root=resolve(import.meta.dirname,'../../..');
-const file='catalog/kits/standard-components/din-rail-end-stop.kcad.ts';
+const file='catalog/kits/standard-components/din-rail-end-stop.py';
 const source=readFileSync(resolve(root,file),'utf8');
 const sub=(a:V,b:V):V=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
 const dot=(a:V,b:V)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
@@ -41,10 +43,14 @@ async function triangles(bytes:Uint8Array):Promise<Map<string,Tri[]>> {
  }
  return out;
 }
-async function variant(code:string) {
- const exp=await runAndExport({code,fileName:'din-rail-end-stop.kcad.ts',scriptDir:resolve(root,'catalog/kits/standard-components'),format:'glb',options:{format:'glb',style:'lowpoly',lowpoly:{maxTriangles:500}}});
- expect(exp.diagnostics.filter(d=>d.severity==='error')).toEqual([]);
- return triangles(exp.bytes);
+async function variant(src:string) {
+ const dir=mkdtempSync(join(tmpdir(),'din-rail-end-stop-fidelity-'));
+ try {
+  const file=join(dir,'din-rail-end-stop.py');
+  writeFileSync(file,src);
+  const e=await evalBuild123dCatalogAsset(root,relative(root,file),{maxTriangles:500});
+  return triangles(e.glb);
+ } finally { rmSync(dir,{recursive:true,force:true}); }
 }
 const clipName='under-lip-clip-and-stop-face';
 const screwName='separate-slotted-clamping-screw';
@@ -85,20 +91,20 @@ describe('illustrative TH35 DIN rail end stop geometry',()=>{
   expect(parts.get(screwName)!.length).toBeGreaterThan(100);
  },30000);
  it('rejects a solid foot presented as a clip',async()=>{
-  const broken=source.replace('housing = housing.union(block(-12,15.3,-1.4,24,5.5,1.1));', 'housing = housing.union(block(-12,-20.8,-1.4,24,41.6,1.1));');
+  const broken=source.replace('housing = housing + block(-12,15.3,-1.4,24,5.5,1.1)', 'housing = housing + block(-12,-20.8,-1.4,24,41.6,1.1)');
   expect(broken).not.toEqual(source);
   const t=(await variant(broken)).get(clipName)!;
   expect(rayHit(t,point(-30,0,-.8),[1,0,0])).toBe(true);
  },30000);
  it('rejects missing opposite retaining hooks',async()=>{
-  const broken=source.replace('housing = housing.union(block(-12,15.3,-1.4,24,5.5,1.1));', '// hook intentionally deleted');
+  const broken=source.replace('housing = housing + block(-12,15.3,-1.4,24,5.5,1.1)', '# hook intentionally deleted');
   expect(broken).not.toEqual(source);
   const t=(await variant(broken)).get(clipName)!;
   expect(rayHit(t,point(-30,16.5,-.8),[1,0,0])).toBe(false);
  },30000);
  it('preserves rail envelope features across both scale presets',async()=>{
   for(const [scale,s] of [['compact',.75],['large',1.25]] as const) {
-   const t=(await variant(source.replace("param('size', 'standard'",`param('size', '${scale}'`))).get(clipName)!;
+   const t=(await variant(source.replace('param("size", "standard"',`param("size", "${scale}"`))).get(clipName)!;
    checkCrossSection(t,s);
   }
  },60000);

@@ -1,6 +1,6 @@
 # Standard Components
 
-Original parametric low-poly components for workshop, industrial, and mechanical scenes. Assets are standalone build123d `.py` or legacy kernelCAD `.kcad.ts` models in millimetres, with its base on Z = 0 and centered X/Y bounds. These generic scene assets are not vendor part-number geometry.
+Original parametric low-poly components for workshop, industrial, and mechanical scenes. Each asset is a standalone build123d `.py` or legacy kernelCAD `.kcad.ts` model in millimetres, with its base on Z = 0 and centered X/Y bounds. These generic scene assets are not vendor part-number geometry.
 
 Each model keeps its compact / standard / large size choice and exposes 2–4 independently editable, material-named visual color zones. Named appearance presets provide alternate palettes. Color labels identify visual zones; they do not certify physical material properties.
 
@@ -86,19 +86,19 @@ models, not vendor specifications or manufacturing evidence.
 
 | ID | Component | Description | Color controls | Default triangles | Preview |
 | --- | --- | --- | --- | ---: | --- |
-| [`angle-bracket`](angle-bracket.kcad.ts) | Angle bracket | Low-poly right-angle mounting bracket with two drilled legs and a reinforcing web. | Steel, Stainless steel | 232 | [PNG](previews/angle-bracket.png) |
-| [`base-mounting-plate`](base-mounting-plate.kcad.ts) | Base mounting plate | Square equipment foot plate with a raised locating boss, four- or eight-hole layout and optional socket-head bolts. | Plate steel, Brass boss, Zinc-plated bolts | 264 | [PNG](previews/base-mounting-plate.png) |
-| [`beam-coupling`](beam-coupling.kcad.ts) | Beam coupling | Slender beam-style flexible shaft coupling with two end hubs and a slotted center sleeve. | Steel, Aluminum | 428 | [PNG](previews/beam-coupling.png) |
-| [`blind-flange`](blind-flange.kcad.ts) | Blind flange | Solid pipe-end closure with raised sealing face, four/eight-hole bolt circle and optional installed bolts. | Cast iron, Bronze face, Zinc-plated bolts | 296 | [PNG](previews/blind-flange.png) |
-| [`bulkhead-adapter`](bulkhead-adapter.kcad.ts) | Bulkhead adapter | Hollow through-wall brass barrel with paired stainless flanges, rubber sealing washer and six-flat locknut. | Stainless steel, Brass, Sealing rubber | 456 | [PNG](previews/bulkhead-adapter.png) |
-| [`cable-clamp`](cable-clamp.kcad.ts) | Cable clamp | Low-profile cable saddle with two fixing ears and a rounded cable guide. | Steel, Rubber | 132 | [PNG](previews/cable-clamp.png) |
-| [`cable-gland`](cable-gland.kcad.ts) | Cable gland | Ribbed polymer gland with selectable cable diameter, stainless compression cap, rubber seal and cable stub. | Polymer, Stainless steel, Rubber, PVC cable | 812 | [PNG](previews/cable-gland.png) |
-| [`caster-wheel`](caster-wheel.kcad.ts) | Caster wheel | Single low-poly swivel caster with a fork, mounting plate and centered wheel. | Steel, Zinc-plated steel, Rubber | 200 | [PNG](previews/caster-wheel.png) |
-| [`clevis-pin`](clevis-pin.kcad.ts) | Clevis pin | Round headed clevis pin with a straight shank and cross-hole collar. | Steel, Stainless steel | 156 | [PNG](previews/clevis-pin.png) |
-| [`din-rail`](din-rail.kcad.ts) | DIN rail | Short symmetric top-hat rail profile with a flat web and raised edge lips. | Steel, Stainless steel, Aluminum | 48 | [PNG](previews/din-rail.png) |
-| [`din-rail-end-stop`](din-rail-end-stop.kcad.ts) | DIN rail end stop | Small rail-end stop with a raised clamp block and front-facing tightening boss. | Steel, Zinc-plated steel | 80 | [PNG](previews/din-rail-end-stop.png) |
-| [`din-rail-terminal-block`](din-rail-terminal-block.kcad.ts) | DIN rail terminal block | Insulated housing with slotted clamp screws, visible copper cages and an undercut rail clip. | Engineering polymer, Steel, Copper | 444 | [PNG](previews/din-rail-terminal-block.png) |
-| [`door-hinge`](door-hinge.kcad.ts) | Door hinge | Upright two-leaf butt hinge with alternating barrel knuckles, a brass pin and visible fasteners. | Steel, Brass, Fasteners | 1440 | [PNG](previews/door-hinge.png) |
+| [`angle-bracket`](angle-bracket.py) | Angle bracket | Low-poly right-angle mounting bracket with two drilled legs and a reinforcing web. | Steel, Stainless steel | 232 | [PNG](previews/angle-bracket.png) |
+| [`base-mounting-plate`](base-mounting-plate.py) | Base mounting plate | Square equipment foot plate with a raised locating boss, four- or eight-hole layout and optional socket-head bolts. | Plate steel, Brass boss, Zinc-plated bolts | 264 | [PNG](previews/base-mounting-plate.png) |
+| [`beam-coupling`](beam-coupling.py) | Beam coupling | Slender beam-style flexible shaft coupling with two end hubs and a slotted center sleeve. | Steel, Aluminum | 640 | [PNG](previews/beam-coupling.png) |
+| [`blind-flange`](blind-flange.py) | Blind flange | Solid pipe-end closure with raised sealing face, four/eight-hole bolt circle and optional installed bolts. | Cast iron, Bronze face, Zinc-plated bolts | 296 | [PNG](previews/blind-flange.png) |
+| [`bulkhead-adapter`](bulkhead-adapter.py) | Bulkhead adapter | Hollow through-wall brass barrel with paired stainless flanges, rubber sealing washer and six-flat locknut. | Stainless steel, Brass, Sealing rubber | 456 | [PNG](previews/bulkhead-adapter.png) |
+| [`cable-clamp`](cable-clamp.py) | Cable clamp | Low-profile cable saddle with two fixing ears and a rounded cable guide. | Steel, Rubber | 260 | [PNG](previews/cable-clamp.png) |
+| [`cable-gland`](cable-gland.py) | Cable gland | Ribbed polymer gland with selectable cable diameter, stainless compression cap, rubber seal and cable stub. | Polymer, Stainless steel, Rubber, PVC cable | 788 | [PNG](previews/cable-gland.png) |
+| [`caster-wheel`](caster-wheel.py) | Caster wheel | Single low-poly swivel caster with a fork, mounting plate and centered wheel. | Steel, Zinc-plated steel, Rubber | 636 | [PNG](previews/caster-wheel.png) |
+| [`clevis-pin`](clevis-pin.py) | Clevis pin | Round headed clevis pin with a straight shank and cross-hole collar. | Steel, Stainless steel | 156 | [PNG](previews/clevis-pin.png) |
+| [`din-rail`](din-rail.py) | DIN rail | Short symmetric top-hat rail profile with a flat web and raised edge lips. | Steel, Stainless steel, Aluminum | 256 | [PNG](previews/din-rail.png) |
+| [`din-rail-end-stop`](din-rail-end-stop.py) | DIN rail end stop | Small rail-end stop with a raised clamp block and front-facing tightening boss. | Steel, Zinc-plated steel | 254 | [PNG](previews/din-rail-end-stop.png) |
+| [`din-rail-terminal-block`](din-rail-terminal-block.py) | DIN rail terminal block | Insulated housing with slotted clamp screws, visible copper cages and an undercut rail clip. | Engineering polymer, Steel, Copper | 444 | [PNG](previews/din-rail-terminal-block.png) |
+| [`door-hinge`](door-hinge.py) | Door hinge | Upright two-leaf butt hinge with alternating barrel knuckles, a brass pin and visible fasteners. | Steel, Brass, Fasteners | 1744 | [PNG](previews/door-hinge.png) |
 | [`drawer-slide-channel`](drawer-slide-channel.kcad.ts) | Drawer slide channel | Nested low-poly slide rails with C-channel lips for a telescoping drawer track. | Steel, Stainless steel | 60 | [PNG](previews/drawer-slide-channel.png) |
 | [`flange-bearing-housing`](flange-bearing-housing.kcad.ts) | Flange bearing housing | Two-hole cast-iron flange base with a raised boss, steel race, rubber lip seal and through-bore. | Cast iron, Bearing steel, Seal rubber | 456 | [PNG](previews/flange-bearing-housing.png) |
 | [`flat-joining-plate`](flat-joining-plate.kcad.ts) | Flat joining plate | Selectable three/four/five-hole strap with matching through-bores and installed fasteners. | Painted steel, Zinc-plated fasteners | 572 | [PNG](previews/flat-joining-plate.png) |
@@ -124,6 +124,7 @@ models, not vendor specifications or manufacturing evidence.
 | [`pipe-union`](pipe-union.kcad.ts) | Pipe union | Straight-through fitting with hollow steel sockets, six-flat brass nut and visible rubber joint seal. | Steel, Brass, Seal rubber | 360 | [PNG](previews/pipe-union.png) |
 | [`retaining-ring`](retaining-ring.kcad.ts) | Retaining ring | Open circlip with pierced plier ears and a selectable installation gap. | Spring steel, Stainless ear finish | 228 | [PNG](previews/retaining-ring.png) |
 | [`rubber-bumper`](rubber-bumper.kcad.ts) | Rubber bumper | Stepped vibration isolator with a broad foot and selectable male stud or recessed threaded insert. | Rubber, Stud steel, Zinc-plated hardware | 332 | [PNG](previews/rubber-bumper.png) |
+<<<<<<< HEAD
 | [`shaft-collar`](shaft-collar.py) | Shaft collar | Bored collar with radial set-screw retention. | Steel, Zinc-plated fasteners | 236 | [PNG](previews/shaft-collar.png) |
 | [`shaft-coupling`](shaft-coupling.py) | Shaft coupling sleeve | Two through-bored steel hubs around a bronze center band, with selectable set-screw or split-clamp retention. | Steel, Bronze, Zinc-plated set screws | 536 | [PNG](previews/shaft-coupling.png) |
 | [`shim-pack`](shim-pack.py) | Shim pack | Stack of thin rectangular alignment shims with small offset pull tabs. | Steel, Stainless steel, Brass | 60 | [PNG](previews/shim-pack.png) |
@@ -138,6 +139,20 @@ models, not vendor specifications or manufacturing evidence.
 | [`v-belt-pulley`](v-belt-pulley.py) | V-belt pulley | Two tapered V grooves and a separate through-bore bushing. | Cast iron, Steel | 336 | [PNG](previews/v-belt-pulley.png) |
 
 The [build123d batch 4 handoff](../../../artifacts/catalog-demos/standard-components-build123d-batch4/README.md) records local evaluation of the eleven migrated assets.
+=======
+| [`shaft-collar`](shaft-collar.kcad.ts) | Shaft collar | Bored collar with selectable split-clamp/cross-bolt or radial set-screw retention. | Steel, Zinc-plated fasteners | 416 | [PNG](previews/shaft-collar.png) |
+| [`shaft-coupling`](shaft-coupling.kcad.ts) | Shaft coupling sleeve | Two through-bored steel hubs around a bronze center band, with selectable set-screw or split-clamp retention. | Steel, Bronze, Zinc-plated set screws | 536 | [PNG](previews/shaft-coupling.png) |
+| [`shim-pack`](shim-pack.kcad.ts) | Shim pack | Stack of thin rectangular alignment shims with small offset pull tabs. | Steel, Stainless steel, Brass | 60 | [PNG](previews/shim-pack.png) |
+| [`split-shaft-collar`](split-shaft-collar.kcad.ts) | Split shaft collar | Split clamp collar with a through bore and a raised clamp lug. | Steel, Zinc-plated steel | 112 | [PNG](previews/split-shaft-collar.png) |
+| [`square-mounting-flange`](square-mounting-flange.kcad.ts) | Square mounting flange | Four-hole cast flange with selectable through-bore, stainless neck, rubber seal and installed socket heads. | Cast iron, Stainless steel, Rubber, Zinc-plated steel | 764 | [PNG](previews/square-mounting-flange.png) |
+| [`t-slot-angle-bracket`](t-slot-angle-bracket.kcad.ts) | T-slot angle bracket | Compact external corner bracket for joining two perpendicular framing profiles. | Steel, Aluminum | 40 | [PNG](previews/t-slot-angle-bracket.png) |
+| [`t-slot-end-cap`](t-slot-end-cap.kcad.ts) | T-slot end cap | Polymer end cap with locating ribs seated in a short grooved aluminum extrusion profile. | Aluminum, Engineering polymer | 156 | [PNG](previews/t-slot-end-cap.png) |
+| [`timing-belt-pulley`](timing-belt-pulley.kcad.ts) | Timing belt pulley | Twenty-tooth crown with paired bolted retaining flanges and a keyed shaft bore. | Aluminum, Steel, Flange hardware | 1236 | [PNG](previews/timing-belt-pulley.png) |
+| [`tube-clamp`](tube-clamp.kcad.ts) | Tube clamp | Two-hole clamp with a semicircular lined saddle, paired side cheeks, and a raised retainer bridge. | Steel, Zinc-plated steel, Rubber | 164 | [PNG](previews/tube-clamp.png) |
+| [`tubular-spacer`](tubular-spacer.kcad.ts) | Tubular spacer | Hollow sleeve with polymer bore liner, chamfered ends, plated rims, and selectable length. | Steel, Engineering polymer, Zinc-plated steel | 432 | [PNG](previews/tubular-spacer.png) |
+| [`u-bracket`](u-bracket.py) | U bracket | Open-top channel mounting bracket with a flat back and two parallel side ears. | Steel, Stainless steel | 184 | [PNG](previews/u-bracket.png) |
+| [`v-belt-pulley`](v-belt-pulley.kcad.ts) | V-belt pulley | Two V-shaped belt valleys, paired retaining flanges, keyed bore and locking screw. | Cast iron, Steel key, Zinc-plated hardware | 518 | [PNG](previews/v-belt-pulley.png) |
+>>>>>>> origin/develop
 
 ## Validate and preview
 
@@ -164,3 +179,5 @@ Every source in this kit is dedicated to the public domain under [CC0 1.0](https
 ## Provenance
 
 All geometry is original kernelCAD source. No downloaded, traced, converted, or decimated meshes, textures, or palettes are used.
+
+The Batch 1 build123d source evaluations and GLB render replay are retained in the [local evaluation bundle](../../../artifacts/catalog-demos/standard-components-build123d-batch1/README.md). These are local geometry and visualization checks, not hardware acceptance.

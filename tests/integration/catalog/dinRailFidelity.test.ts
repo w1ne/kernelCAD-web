@@ -1,17 +1,19 @@
 // SPDX-License-Identifier: MIT
 // Geometry identity of an illustrative CC0 DIN TH35 scene prop, not IEC certification.
 import { beforeAll, describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, relative } from 'node:path';
 import { resolve } from 'node:path';
 import { NodeIO } from '@gltf-transform/core';
 import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
 import { buildCatalogAssetWithGlb } from '../../../src/agent/catalog/buildCatalog';
-import { runAndExport } from '../../../src/agent/script-runtime/export';
+import { evalBuild123dCatalogAsset } from '../../../src/agent/catalog/build123dCatalogAsset';
 
 type V=[number,number,number];
 type Tri=[V,V,V];
 const root=resolve(import.meta.dirname,'../../..');
-const path='catalog/kits/standard-components/din-rail.kcad.ts';
+const path='catalog/kits/standard-components/din-rail.py';
 const code=readFileSync(resolve(root,path),'utf8');
 const sub=(a:V,b:V):V=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
 const dot=(a:V,b:V)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
@@ -41,9 +43,13 @@ async function triangles(bytes:Uint8Array):Promise<Map<string,Tri[]>> {
   return out;
 }
 async function variant(src:string):Promise<Tri[]> {
-  const exp=await runAndExport({code:src,fileName:'din-rail.kcad.ts',scriptDir:resolve(root,'catalog/kits/standard-components'),format:'glb',options:{format:'glb',style:'lowpoly',lowpoly:{maxTriangles:450}}});
-  expect(exp.diagnostics.filter(d=>d.severity==='error')).toEqual([]);
-  return (await triangles(exp.bytes)).get('connected-steel-top-hat-rail')!;
+ const dir=mkdtempSync(join(tmpdir(),'din-rail-fidelity-'));
+ try {
+  const file=join(dir,'din-rail.py');
+  writeFileSync(file,src);
+  const e=await evalBuild123dCatalogAsset(root,relative(root,file),{maxTriangles:450});
+  return (await triangles(e.glb)).get('connected-steel-top-hat-rail')!;
+ } finally { rmSync(dir,{recursive:true,force:true}); }
 }
 function accept(t:Tri[],s:number) {
   expect(t.length).toBeGreaterThan(150);
@@ -68,7 +74,7 @@ describe('illustrative DIN TH35 rail geometric identity',()=>{
     accept(parts.get('connected-steel-top-hat-rail')!,1);
   },30000);
   it('detects solid rather than drilled crown',async()=>{
-    const broken=code.replace('rail = rail.subtract(opening);','// no holes');
+    const broken=code.replace('rail = rail - opening','# no holes');
     expect(broken).not.toBe(code);
     const t=await variant(broken);
     expect(rayHit(t,[0,-1,0],[0,1,0])).toBe(true);
@@ -81,6 +87,6 @@ describe('illustrative DIN TH35 rail geometric identity',()=>{
   },30000);
   it('preserves slots and open hat profile at both size variants',async()=>{
     for(const [name,s] of [['compact',.75],['large',1.25]] as const)
-      accept(await variant(code.replace("param('size', 'standard'",`param('size', '${name}'`)),s);
+      accept(await variant(code.replace('param("size", "standard"',`param("size", "${name}"`)),s);
   },60000);
 });

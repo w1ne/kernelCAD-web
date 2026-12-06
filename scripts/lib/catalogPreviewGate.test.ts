@@ -59,7 +59,7 @@ describe('build123d (.py) catalog sources', () => {
   it('previews a .py asset from its GLB, also in the standard-components kit', () => {
     expect(isBuild123dSource(pyRows[0]!)).toBe(true);
     expect(isBuild123dSource(rows[0]!)).toBe(false);
-    expect(usesManufacturingCard(pyRows[1]!)).toBe(false);
+    expect(usesManufacturingCard(pyRows[1]!)).toBe(true);
     expect(usesManufacturingCard(rows[0]!)).toBe(true);
     expect(usesManufacturingCard({ kit: 'city-street', source: 'catalog/kits/city-street/park-bench.kcad.ts' })).toBe(false);
   });

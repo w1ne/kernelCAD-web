@@ -2,7 +2,7 @@
 // Structural regressions found while reviewing #1279. Check native-exported
 // geometry and connectivity, not just title/parameter/PNG transport metadata.
 import { beforeAll, describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { NodeIO } from '@gltf-transform/core';
 import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
@@ -32,7 +32,7 @@ async function sourceMeshes(glb:Uint8Array, python = false) {
     for(const primitive of mesh.listPrimitives()) {
       const pos=primitive.getAttribute('POSITION')!,index=primitive.getIndices();
       const count=index?index.getCount():pos.getCount();
-      for(let i=0;i<count;i+=3)tris.push([0,1,2].map(k=>(() => { const v=pos.getElement(index?index.getScalar(i+k):i+k,[]); return (python ? [v[0]!*1000,-v[2]!*1000,v[1]!*1000] : v) as V; })()) as Tri);
+      for(let i=0;i<count;i+=3)tris.push([0,1,2].map(k=>((v:number[])=>python ? [v[0]!*1000,-v[2]!*1000,v[1]!*1000] as V : v as V)(pos.getElement(index?index.getScalar(i+k):i+k,[]))) as Tri);
     }
     out.set(node.getName(),tris);
   }
@@ -105,7 +105,7 @@ beforeAll(async()=>{await initOcct();},30000);
 describe('standard-component interfaces and connected bodies',()=>{
   for(const id of ['caster-wheel','pillow-block-housing','piano-hinge','t-slot-angle-bracket']) {
     it(`${id}: connected supports and open interfaces at default and both size limits`,async()=>{
-      const python=id==='t-slot-angle-bracket';
+      const python = existsSync(resolve(root, `catalog/kits/standard-components/${id}.py`));
       const sourcePath=`catalog/kits/standard-components/${id}.${python ? 'py' : 'kcad.ts'}`;
       const source=readFileSync(resolve(root,sourcePath),'utf8');
       const built=await buildCatalogAssetWithGlb(root,sourcePath);
@@ -127,6 +127,6 @@ describe('standard-component interfaces and connected bodies',()=>{
         for(const tris of parts.values())for(const tri of tris)for(const point of tri)for(let i=0;i<3;i++)point[i]/=scale;
         verify(id,parts);
       }
-    },60000);
+    },120000);
   }
 });
