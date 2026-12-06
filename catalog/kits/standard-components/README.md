@@ -1,6 +1,6 @@
 # Standard Components
 
-Original parametric low-poly components for workshop, industrial, and mechanical scenes. Each asset is a standalone kernelCAD `.kcad.ts` or build123d `.py` model in millimetres, with its base on Z = 0 and centered X/Y bounds. These generic scene assets are not vendor part-number geometry.
+Original parametric low-poly components for workshop, industrial, and mechanical scenes. Each asset is a standalone build123d `.py` or legacy kernelCAD `.kcad.ts` model in millimetres, with its base on Z = 0 and centered X/Y bounds. These generic scene assets are not vendor part-number geometry.
 
 Each model keeps its compact / standard / large size choice and exposes 2–4 independently editable, material-named visual color zones. Named appearance presets provide alternate palettes. Color labels identify visual zones; they do not certify physical material properties.
 
@@ -124,6 +124,22 @@ models, not vendor specifications or manufacturing evidence.
 | [`pipe-union`](pipe-union.kcad.ts) | Pipe union | Straight-through fitting with hollow steel sockets, six-flat brass nut and visible rubber joint seal. | Steel, Brass, Seal rubber | 360 | [PNG](previews/pipe-union.png) |
 | [`retaining-ring`](retaining-ring.kcad.ts) | Retaining ring | Open circlip with pierced plier ears and a selectable installation gap. | Spring steel, Stainless ear finish | 228 | [PNG](previews/retaining-ring.png) |
 | [`rubber-bumper`](rubber-bumper.kcad.ts) | Rubber bumper | Stepped vibration isolator with a broad foot and selectable male stud or recessed threaded insert. | Rubber, Stud steel, Zinc-plated hardware | 332 | [PNG](previews/rubber-bumper.png) |
+<<<<<<< HEAD
+| [`shaft-collar`](shaft-collar.py) | Shaft collar | Bored collar with radial set-screw retention. | Steel, Zinc-plated fasteners | 236 | [PNG](previews/shaft-collar.png) |
+| [`shaft-coupling`](shaft-coupling.py) | Shaft coupling sleeve | Two through-bored steel hubs around a bronze center band, with selectable set-screw or split-clamp retention. | Steel, Bronze, Zinc-plated set screws | 536 | [PNG](previews/shaft-coupling.png) |
+| [`shim-pack`](shim-pack.py) | Shim pack | Stack of thin rectangular alignment shims with small offset pull tabs. | Steel, Stainless steel, Brass | 60 | [PNG](previews/shim-pack.png) |
+| [`split-shaft-collar`](split-shaft-collar.py) | Split shaft collar | Split clamp collar with a through bore, radial slot, opposed lugs and crosswise screw. | Steel, Zinc-plated steel | 364 | [PNG](previews/split-shaft-collar.png) |
+| [`square-mounting-flange`](square-mounting-flange.py) | Square mounting flange | Four-hole cast flange with selectable through-bore, stainless neck, rubber seal and installed socket heads. | Cast iron, Stainless steel, Rubber, Zinc-plated steel | 764 | [PNG](previews/square-mounting-flange.png) |
+| [`t-slot-angle-bracket`](t-slot-angle-bracket.py) | T-slot angle bracket | Compact external corner bracket for joining two perpendicular framing profiles. | Steel, Aluminum | 248 | [PNG](previews/t-slot-angle-bracket.png) |
+| [`t-slot-end-cap`](t-slot-end-cap.py) | T-slot end cap | Polymer end cap with locating ribs seated in a short grooved aluminum extrusion profile. | Aluminum, Engineering polymer | 156 | [PNG](previews/t-slot-end-cap.png) |
+| [`timing-belt-pulley`](timing-belt-pulley.py) | Timing belt pulley | Twenty-tooth crown with paired bolted retaining flanges and a keyed shaft bore. | Aluminum, Steel, Flange hardware | 1236 | [PNG](previews/timing-belt-pulley.png) |
+| [`tube-clamp`](tube-clamp.py) | Tube clamp | Two-hole clamp with a semicircular lined saddle, paired side cheeks, and a raised retainer bridge. | Steel, Zinc-plated steel, Rubber | 164 | [PNG](previews/tube-clamp.png) |
+| [`tubular-spacer`](tubular-spacer.py) | Tubular spacer | Hollow sleeve with polymer bore liner, chamfered ends, plated rims, and selectable length. | Steel, Engineering polymer, Zinc-plated steel | 432 | [PNG](previews/tubular-spacer.png) |
+| [`u-bracket`](u-bracket.kcad.ts) | U bracket | Open-top channel mounting bracket with a flat back and two parallel side ears. | Steel, Stainless steel | 80 | [PNG](previews/u-bracket.png) |
+| [`v-belt-pulley`](v-belt-pulley.py) | V-belt pulley | Two tapered V grooves and a separate through-bore bushing. | Cast iron, Steel | 336 | [PNG](previews/v-belt-pulley.png) |
+
+The [build123d batch 4 handoff](../../../artifacts/catalog-demos/standard-components-build123d-batch4/README.md) records local evaluation of the eleven migrated assets.
+=======
 | [`shaft-collar`](shaft-collar.kcad.ts) | Shaft collar | Bored collar with selectable split-clamp/cross-bolt or radial set-screw retention. | Steel, Zinc-plated fasteners | 416 | [PNG](previews/shaft-collar.png) |
 | [`shaft-coupling`](shaft-coupling.kcad.ts) | Shaft coupling sleeve | Two through-bored steel hubs around a bronze center band, with selectable set-screw or split-clamp retention. | Steel, Bronze, Zinc-plated set screws | 536 | [PNG](previews/shaft-coupling.png) |
 | [`shim-pack`](shim-pack.kcad.ts) | Shim pack | Stack of thin rectangular alignment shims with small offset pull tabs. | Steel, Stainless steel, Brass | 60 | [PNG](previews/shim-pack.png) |
@@ -136,6 +152,7 @@ models, not vendor specifications or manufacturing evidence.
 | [`tubular-spacer`](tubular-spacer.kcad.ts) | Tubular spacer | Hollow sleeve with polymer bore liner, chamfered ends, plated rims, and selectable length. | Steel, Engineering polymer, Zinc-plated steel | 432 | [PNG](previews/tubular-spacer.png) |
 | [`u-bracket`](u-bracket.py) | U bracket | Open-top channel mounting bracket with a flat back and two parallel side ears. | Steel, Stainless steel | 184 | [PNG](previews/u-bracket.png) |
 | [`v-belt-pulley`](v-belt-pulley.kcad.ts) | V-belt pulley | Two V-shaped belt valleys, paired retaining flanges, keyed bore and locking screw. | Cast iron, Steel key, Zinc-plated hardware | 518 | [PNG](previews/v-belt-pulley.png) |
+>>>>>>> origin/develop
 
 ## Validate and preview
 
