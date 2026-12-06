@@ -7,12 +7,13 @@ import { resolve } from 'node:path';
 import { NodeIO } from '@gltf-transform/core';
 import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
 import { buildCatalogAssetWithGlb } from '../../../src/agent/catalog/buildCatalog';
+import { evalBuild123dCatalogAsset } from '../../../src/agent/catalog/build123dCatalogAsset';
 import { runAndExport } from '../../../src/agent/script-runtime/export';
 
 type V = [number, number, number];
 type Tri = [V, V, V];
 const root = resolve(import.meta.dirname, '../../..');
-const sourcePath = 'catalog/kits/standard-components/retaining-ring.kcad.ts';
+const sourcePath = 'catalog/kits/standard-components/retaining-ring.py';
 const sub = (a: V, b: V): V => [a[0]-b[0], a[1]-b[1], a[2]-b[2]];
 const dot = (a: V, b: V) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const cross = (a: V, b: V): V => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
@@ -26,7 +27,7 @@ function rayHits(tris: Tri[], start: V, direction: V): boolean {
     return u>=-1e-7&&v>=-1e-7&&u+v<=1+1e-7&&distance>1e-6&&distance<200;
   });
 }
-async function readMeshes(glb: Uint8Array, scale: number): Promise<Map<string,Tri[]>> {
+async function readMeshes(glb: Uint8Array, scale: number, python = true): Promise<Map<string,Tri[]>> {
   // Low-poly positions are authored millimetres before scene-axis conversion.
   const doc=await new NodeIO().readBinary(glb), parts=new Map<string,Tri[]>();
   for(const node of doc.getRoot().listNodes()) {
@@ -36,7 +37,7 @@ async function readMeshes(glb: Uint8Array, scale: number): Promise<Map<string,Tr
       const pos=primitive.getAttribute('POSITION')!, indices=primitive.getIndices();
       const count=indices?indices.getCount():pos.getCount();
       for(let i=0;i<count;i+=3)tris.push([0,1,2].map(k=>
-        pos.getElement(indices?indices.getScalar(i+k):i+k,[]).map(v=>v/scale) as V
+        ((v: number[]) => python ? [v[0]!*1000/scale, -v[2]!*1000/scale, v[1]!*1000/scale] : v.map(x=>x/scale))(pos.getElement(indices?indices.getScalar(i+k):i+k,[])) as V
       ) as Tri);
     }
     parts.set(node.getName(),tris);
@@ -80,15 +81,9 @@ beforeAll(async()=>{await initOcct();},30000);
 describe('retaining-ring integral ears and actual plier holes',()=>{
  for(const [size,scale] of [['standard',1],['compact',0.75],['large',1.25]] as const) {
   it(`${size}: one continuous ring, both plier holes through, clear gap`,async()=>{
-   const source=readFileSync(resolve(root,sourcePath),'utf8');
    const built=await buildCatalogAssetWithGlb(root,sourcePath);
-   const code=source.replace("param('size', 'standard'",`param('size', '${size}'`);
-   const exported=size==='standard'?{bytes:built.glb,diagnostics:[]}:await runAndExport({
-    code,fileName:'retaining-ring.kcad.ts',scriptDir:resolve(root,'catalog/kits/standard-components'),format:'glb',
-    options:{format:'glb',style:'lowpoly',lowpoly:{maxTriangles:built.asset.triangleBudget}}
-   });
-   expect(exported.diagnostics.filter(d=>d.severity==='error')).toEqual([]);
-   verify(await readMeshes(exported.bytes,scale));
+   const exported=await evalBuild123dCatalogAsset(root,sourcePath,{params:{size:size},maxTriangles:built.asset.triangleBudget});
+   verify(await readMeshes(exported.glb,scale));
    expect(built.asset.description).toMatch(/one connected spring body/i);
    expect(built.asset.description).toMatch(/two integral plier ears with real through-holes/i);
    expect(built.asset.description).toMatch(/not manufacturer-grade CAD/i);
@@ -100,7 +95,7 @@ describe('retaining-ring integral ears and actual plier holes',()=>{
   const source=readFileSync(resolve(root,'docs/quality/evidence/retaining-ring-20261113/original-source.kcad.ts'),'utf8');
   const exported=await runAndExport({code:source,fileName:'original-ring.kcad.ts',scriptDir:resolve(root,'catalog/kits/standard-components'),format:'glb',options:{format:'glb',style:'lowpoly',lowpoly:{maxTriangles:300}}});
   expect(exported.diagnostics.filter(d=>d.severity==='error')).toEqual([]);
-  const parts=await readMeshes(exported.bytes,1);
+  const parts=await readMeshes(exported.bytes,1,false);
   expect(parts.size).toBe(3);
   expect(faceHit([...parts.values()].flat(),-6,20.5)).toBe(true);
   expect(faceHit([...parts.values()].flat(),6,20.5)).toBe(true);
