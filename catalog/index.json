@@ -314965,9 +314965,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/shaft-collar.kcad.ts",
+      "source": "catalog/kits/standard-components/shaft-collar.py",
       "preview": "/assets/standard-components-shaft-collar.png",
-      "sourceSha256": "948d7f6435c1561a9f8249ec5d346a2498bfa66e7daa3ba6deab9f5e1c2d539f",
+      "sourceSha256": "1db267db0a656090be908043bf8a4077a04890d138539dffc8efa3ba0d4ec774",
       "triangleBudget": 300,
       "params": [
         {
@@ -315057,9 +315057,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/shaft-coupling.kcad.ts",
+      "source": "catalog/kits/standard-components/shaft-coupling.py",
       "preview": "/assets/standard-components-shaft-coupling.png",
-      "sourceSha256": "6f3986ddbed7a69a91827b852f76554c393af44cc20b1b5c956c3889de390845",
+      "sourceSha256": "6e5d8df79031e04ea15580e86df35b9bf03c6c02a1cb5b0fe02551978e9fa339",
       "triangleBudget": 620,
       "params": [
         {
@@ -315178,9 +315178,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/shim-pack.kcad.ts",
+      "source": "catalog/kits/standard-components/shim-pack.py",
       "preview": "/assets/standard-components-shim-pack.png",
-      "sourceSha256": "fcba8cf93a1f7b655e475458ee14348de501e2443dcac6c0861dcc35464bcbdf",
+      "sourceSha256": "16cc0f16e3cbba512ad3842ffc8ac4a53337c21342a5e870f6de6b0aac458e5e",
       "triangleBudget": 280,
       "params": [
         {
@@ -315292,9 +315292,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/split-shaft-collar.kcad.ts",
+      "source": "catalog/kits/standard-components/split-shaft-collar.py",
       "preview": "/assets/standard-components-split-shaft-collar.png",
-      "sourceSha256": "a767037b46ecfda9b55a479658bedde86153db98bbbe40835f0895bcde1d1314",
+      "sourceSha256": "fc2761d65b7d99560cf93cf7ced504723a086253f0f1e8a9aa9c2e959e6f8b89",
       "triangleBudget": 400,
       "params": [
         {
@@ -315338,9 +315338,9 @@
       "stats": {
         "triangles": 364,
         "sizeM": [
-          0.035962,
+          0.035957,
           0.01,
-          0.039991
+          0.04
         ],
         "minUpM": 0,
         "materials": 1
@@ -315384,9 +315384,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/square-mounting-flange.kcad.ts",
+      "source": "catalog/kits/standard-components/square-mounting-flange.py",
       "preview": "/assets/standard-components-square-mounting-flange.png",
-      "sourceSha256": "20d875d0202ac99bd31352b509d24b5f95a0e171fe2a94e7f257df69f2ea33e6",
+      "sourceSha256": "8388eb8db4ffd660f1da0a336d5dce761f4c286a2bbd67123fd97747881e1e19",
       "triangleBudget": 860,
       "params": [
         {
@@ -315528,9 +315528,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/t-slot-angle-bracket.kcad.ts",
+      "source": "catalog/kits/standard-components/t-slot-angle-bracket.py",
       "preview": "/assets/standard-components-t-slot-angle-bracket.png",
-      "sourceSha256": "5ac7195ba5782361d986a00d8791f96b0ed8093771caab9cba8c4346b4e1a640",
+      "sourceSha256": "17659b6702c2a187cd5c0b1c3f77675beb3551591bb04c8674ee100c09c204ad",
       "triangleBudget": 600,
       "params": [
         {
@@ -315622,9 +315622,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/t-slot-end-cap.kcad.ts",
+      "source": "catalog/kits/standard-components/t-slot-end-cap.py",
       "preview": "/assets/standard-components-t-slot-end-cap.png",
-      "sourceSha256": "cafa5c749eb25ebbbe8c5bc33a50106b2d933ea95fa23268522765cdc407d179",
+      "sourceSha256": "a9ed851543c0e4ddc8ca812f651d89b38a4f5f56e04cfdf9c5393234631da3c6",
       "triangleBudget": 300,
       "params": [
         {
@@ -315718,9 +315718,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/timing-belt-pulley.kcad.ts",
+      "source": "catalog/kits/standard-components/timing-belt-pulley.py",
       "preview": "/assets/standard-components-timing-belt-pulley.png",
-      "sourceSha256": "fe95e0c69268bb962747fab7870f653f044dddc6d7da9510befdc9da6a984815",
+      "sourceSha256": "e6ccb708885f7cc114038ab7fc1c5c437323dc928ca4fc541b97a458480e8476",
       "triangleBudget": 1380,
       "params": [
         {
@@ -315836,9 +315836,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/tube-clamp.kcad.ts",
+      "source": "catalog/kits/standard-components/tube-clamp.py",
       "preview": "/assets/standard-components-tube-clamp.png",
-      "sourceSha256": "0c3bcf45c5f72b1b375e577271d2d321a4c10ac1a0b94f256316bf4430bbe23d",
+      "sourceSha256": "0be5fe6f0ead60db50d46a31bd8273a035692cda17402daaf6db0f3152ccf517",
       "triangleBudget": 340,
       "params": [
         {
@@ -315948,9 +315948,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/tubular-spacer.kcad.ts",
+      "source": "catalog/kits/standard-components/tubular-spacer.py",
       "preview": "/assets/standard-components-tubular-spacer.png",
-      "sourceSha256": "50f6c7ac55cd55e32dba9deeed86139029dad80c84423e7fe27ec0d8433e5491",
+      "sourceSha256": "dd8af5a55b54dce0c0570bfcf94a5c841fc6fe2d3c3d800ca95c9c6b5d8de131",
       "triangleBudget": 520,
       "params": [
         {
@@ -316168,9 +316168,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/v-belt-pulley.kcad.ts",
+      "source": "catalog/kits/standard-components/v-belt-pulley.py",
       "preview": "/assets/standard-components-v-belt-pulley.png",
-      "sourceSha256": "f2a15772bc395f3e207f20097957196f79a634d0ef68c2c5e3a338da3e88745e",
+      "sourceSha256": "9c09facc1481ebb5bde7b7e3380515e3563a7ada77a49c0538f4ce4a442abc30",
       "triangleBudget": 420,
       "params": [
         {

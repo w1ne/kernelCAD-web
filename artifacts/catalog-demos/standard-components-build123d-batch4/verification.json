@@ -1,0 +1,189 @@
+[
+  {
+    "id": "shaft-collar",
+    "stats": {
+      "triangles": 236,
+      "sizeM": [
+        0.038,
+        0.012,
+        0.04
+      ],
+      "minUpM": 0,
+      "materials": 1,
+      "drawCalls": 2,
+      "parts": 2,
+      "hasRig": false,
+      "hasIk": false
+    }
+  },
+  {
+    "id": "shaft-coupling",
+    "stats": {
+      "triangles": 536,
+      "sizeM": [
+        0.038,
+        0.038,
+        0.038
+      ],
+      "minUpM": 0,
+      "materials": 1,
+      "drawCalls": 5,
+      "parts": 5,
+      "hasRig": false,
+      "hasIk": false
+    }
+  },
+  {
+    "id": "shim-pack",
+    "stats": {
+      "triangles": 60,
+      "sizeM": [
+        0.049,
+        0.008,
+        0.032
+      ],
+      "minUpM": 0,
+      "materials": 1,
+      "drawCalls": 5,
+      "parts": 5,
+      "hasRig": false,
+      "hasIk": false
+    }
+  },
+  {
+    "id": "split-shaft-collar",
+    "stats": {
+      "triangles": 364,
+      "sizeM": [
+        0.035957,
+        0.01,
+        0.04
+      ],
+      "minUpM": 0,
+      "materials": 1,
+      "drawCalls": 2,
+      "parts": 2,
+      "hasRig": false,
+      "hasIk": false
+    }
+  },
+  {
+    "id": "square-mounting-flange",
+    "stats": {
+      "triangles": 764,
+      "sizeM": [
+        0.072,
+        0.016,
+        0.072
+      ],
+      "minUpM": 0,
+      "materials": 1,
+      "drawCalls": 11,
+      "parts": 11,
+      "hasRig": false,
+      "hasIk": false
+    }
+  },
+  {
+    "id": "t-slot-angle-bracket",
+    "stats": {
+      "triangles": 248,
+      "sizeM": [
+        0.048,
+        0.039,
+        0.04
+      ],
+      "minUpM": 0,
+      "materials": 1,
+      "drawCalls": 4,
+      "parts": 4,
+      "hasRig": false,
+      "hasIk": false
+    }
+  },
+  {
+    "id": "t-slot-end-cap",
+    "stats": {
+      "triangles": 156,
+      "sizeM": [
+        0.044,
+        0.054,
+        0.044
+      ],
+      "minUpM": 0,
+      "materials": 1,
+      "drawCalls": 6,
+      "parts": 6,
+      "hasRig": false,
+      "hasIk": false
+    }
+  },
+  {
+    "id": "timing-belt-pulley",
+    "stats": {
+      "triangles": 1236,
+      "sizeM": [
+        0.048,
+        0.02615,
+        0.048
+      ],
+      "minUpM": 0,
+      "materials": 1,
+      "drawCalls": 12,
+      "parts": 12,
+      "hasRig": false,
+      "hasIk": false
+    }
+  },
+  {
+    "id": "tube-clamp",
+    "stats": {
+      "triangles": 164,
+      "sizeM": [
+        0.052,
+        0.024,
+        0.036
+      ],
+      "minUpM": 0,
+      "materials": 1,
+      "drawCalls": 5,
+      "parts": 5,
+      "hasRig": false,
+      "hasIk": false
+    }
+  },
+  {
+    "id": "tubular-spacer",
+    "stats": {
+      "triangles": 432,
+      "sizeM": [
+        0.0307,
+        0.036,
+        0.0307
+      ],
+      "minUpM": 0,
+      "materials": 1,
+      "drawCalls": 4,
+      "parts": 4,
+      "hasRig": false,
+      "hasIk": false
+    }
+  },
+  {
+    "id": "v-belt-pulley",
+    "stats": {
+      "triangles": 336,
+      "sizeM": [
+        0.072,
+        0.04,
+        0.072
+      ],
+      "minUpM": 0,
+      "materials": 1,
+      "drawCalls": 2,
+      "parts": 2,
+      "hasRig": false,
+      "hasIk": false
+    }
+  }
+]

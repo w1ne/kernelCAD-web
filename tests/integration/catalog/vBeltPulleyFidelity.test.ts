@@ -7,12 +7,13 @@ import { resolve } from 'node:path';
 import { NodeIO } from '@gltf-transform/core';
 import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
 import { buildCatalogAssetWithGlb } from '../../../src/agent/catalog/buildCatalog';
+import { evalBuild123dCatalogAsset } from '../../../src/agent/catalog/build123dCatalogAsset';
 import { runAndExport } from '../../../src/agent/script-runtime/export';
 
 type V = [number, number, number];
 type Tri = [V, V, V];
 const root = resolve(import.meta.dirname, '../../..');
-const sourcePath = 'catalog/kits/standard-components/v-belt-pulley.kcad.ts';
+const sourcePath = 'catalog/kits/standard-components/v-belt-pulley.py';
 const sub = (a: V, b: V): V => [a[0]-b[0], a[1]-b[1], a[2]-b[2]];
 const dot = (a: V, b: V) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const cross = (a: V, b: V): V => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
@@ -26,8 +27,8 @@ function rayHits(tris: Tri[], start: V, direction: V): boolean {
     return u>=-1e-7&&v>=-1e-7&&u+v<=1+1e-7&&distance>1e-6&&distance<200;
   });
 }
-async function readMeshes(glb: Uint8Array, scale: number): Promise<Map<string,Tri[]>> {
-  // Low-poly positions are authored millimetres before scene-axis conversion.
+async function readMeshes(glb: Uint8Array, scale: number, python = true): Promise<Map<string,Tri[]>> {
+  // Normalize Python GLB metres/Y-up or legacy source millimetres to CAD coordinates.
   const doc=await new NodeIO().readBinary(glb), parts=new Map<string,Tri[]>();
   for(const node of doc.getRoot().listNodes()) {
     const mesh=node.getMesh(); if(!mesh)continue;
@@ -36,7 +37,7 @@ async function readMeshes(glb: Uint8Array, scale: number): Promise<Map<string,Tr
       const pos=primitive.getAttribute('POSITION')!, indices=primitive.getIndices();
       const count=indices?indices.getCount():pos.getCount();
       for(let i=0;i<count;i+=3)tris.push([0,1,2].map(k=>
-        pos.getElement(indices?indices.getScalar(i+k):i+k,[]).map(v=>v/scale) as V
+        (() => { const v=pos.getElement(indices?indices.getScalar(i+k):i+k,[]); return (python ? [v[0]!*1000, -v[2]!*1000, v[1]!*1000] : v).map(x=>x/scale) as V; })()
       ) as Tri);
     }
     parts.set(node.getName(),tris);
@@ -53,7 +54,7 @@ function components(tris: Tri[]): number {
   }
   return new Set([...parent.keys()].map(find)).size;
 }
-// The low-poly GLB POSITION accessor is authored Z-up; node world transform converts for the renderer.
+// The normalized coordinates below are millimetres and Z-up.
 function radialMaterial(tris: Tri[], r: number, z: number): boolean {
   return rayHits(tris,[r,0,z],[1,0,0]);
 }
@@ -99,15 +100,9 @@ beforeAll(async()=>{await initOcct();},30000);
 describe('illustrative double V-belt pulley native identity',()=>{
   for(const [size,scale] of [['standard',1],['compact',0.75],['large',1.25]] as const) {
     it(`${size}: two genuine tapered V grooves and coaxial open bore`, async()=>{
-      const source=readFileSync(resolve(root,sourcePath),'utf8');
       const built=await buildCatalogAssetWithGlb(root,sourcePath);
-      const code=source.replace("param('size', 'standard'",`param('size', '${size}'`);
-      const exported=size==='standard'?{bytes:built.glb,diagnostics:[]}:await runAndExport({
-        code,fileName:'v-belt-pulley.kcad.ts',scriptDir:resolve(root,'catalog/kits/standard-components'),
-        format:'glb',options:{format:'glb',style:'lowpoly',lowpoly:{maxTriangles:built.asset.triangleBudget}},
-      });
-      expect(exported.diagnostics.filter(d=>d.severity==='error')).toEqual([]);
-      verify(await readMeshes(exported.bytes,scale));
+      const glb=size==='standard' ? built.glb : (await evalBuild123dCatalogAsset(root, sourcePath, { params: { size }, maxTriangles: built.asset.triangleBudget })).glb;
+      verify(await readMeshes(glb,scale));
       expect(built.asset.description).toMatch(/illustrative CC0/i);
       expect(built.asset.description).toMatch(/two tapered annular grooves/i);
       expect(built.asset.description).toMatch(/not manufacturer-grade CAD/i);
@@ -124,7 +119,7 @@ describe('illustrative double V-belt pulley native identity',()=>{
       options:{format:'glb',style:'lowpoly',lowpoly:{maxTriangles:420}},
     });
     expect(exported.diagnostics.filter(d=>d.severity==='error')).toEqual([]);
-    const parts=await readMeshes(exported.bytes,1),all=[...parts.values()].flat();
+    const parts=await readMeshes(exported.bytes,1,false),all=[...parts.values()].flat();
     expect(parts.size).toBe(4);
     expect(radialMaterial(all,28,8.75),'original flat-step cannot form correct first groove flank').toBe(false);
     expect(radialMaterial(all,28,11),'original same-depth flat bottom').toBe(false);

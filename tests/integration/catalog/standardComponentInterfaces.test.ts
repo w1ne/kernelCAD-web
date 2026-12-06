@@ -7,6 +7,7 @@ import { resolve } from 'node:path';
 import { NodeIO } from '@gltf-transform/core';
 import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
 import { buildCatalogAssetWithGlb } from '../../../src/agent/catalog/buildCatalog';
+import { evalBuild123dCatalogAsset } from '../../../src/agent/catalog/build123dCatalogAsset';
 import { runAndExport } from '../../../src/agent/script-runtime/export';
 type V = [number, number, number];
 type Tri = [V,V,V];
@@ -22,9 +23,8 @@ function hit(tris:Tri[],start:V,dir:V):boolean {
     return u>=-1e-7&&b>=-1e-7&&u+b<=1+1e-7&&distance>1e-6&&distance<2000;
   });
 }
-async function sourceMeshes(glb:Uint8Array) {
-  // Exported mesh positions retain source millimetres; conversion to metres
-  // and Y-up occurs at the scene root. Normalize supported scale below.
+async function sourceMeshes(glb:Uint8Array, python = false) {
+  // Normalize Python GLB metres/Y-up and legacy source millimetres to CAD coordinates.
   const doc=await new NodeIO().readBinary(glb),out=new Map<string,Tri[]>();
   for(const node of doc.getRoot().listNodes()) {
     const mesh=node.getMesh();if(!mesh)continue;
@@ -32,7 +32,7 @@ async function sourceMeshes(glb:Uint8Array) {
     for(const primitive of mesh.listPrimitives()) {
       const pos=primitive.getAttribute('POSITION')!,index=primitive.getIndices();
       const count=index?index.getCount():pos.getCount();
-      for(let i=0;i<count;i+=3)tris.push([0,1,2].map(k=>pos.getElement(index?index.getScalar(i+k):i+k,[]) as V) as Tri);
+      for(let i=0;i<count;i+=3)tris.push([0,1,2].map(k=>(() => { const v=pos.getElement(index?index.getScalar(i+k):i+k,[]); return (python ? [v[0]!*1000,-v[2]!*1000,v[1]!*1000] : v) as V; })()) as Tri);
     }
     out.set(node.getName(),tris);
   }
@@ -105,7 +105,8 @@ beforeAll(async()=>{await initOcct();},30000);
 describe('standard-component interfaces and connected bodies',()=>{
   for(const id of ['caster-wheel','pillow-block-housing','piano-hinge','t-slot-angle-bracket']) {
     it(`${id}: connected supports and open interfaces at default and both size limits`,async()=>{
-      const sourcePath=`catalog/kits/standard-components/${id}.kcad.ts`;
+      const python=id==='t-slot-angle-bracket';
+      const sourcePath=`catalog/kits/standard-components/${id}.${python ? 'py' : 'kcad.ts'}`;
       const source=readFileSync(resolve(root,sourcePath),'utf8');
       const built=await buildCatalogAssetWithGlb(root,sourcePath);
       expect(built.asset.description).toMatch(/illustrative CC0/i);
@@ -113,10 +114,16 @@ describe('standard-component interfaces and connected bodies',()=>{
       expect(built.asset.stats.triangles).toBeLessThanOrEqual(built.asset.triangleBudget);
       for(const [size,scale] of [['standard',1],['compact',0.75],['large',1.25]] as const) {
         const code=source.replace("param('size', 'standard'",`param('size', '${size}'`);
-        const exported=size==='standard'?{bytes:built.glb,diagnostics:[]}:await runAndExport({code,fileName:`${id}.kcad.ts`,scriptDir:resolve(root,'catalog/kits/standard-components'),
-          format:'glb',options:{format:'glb',style:'lowpoly',lowpoly:{maxTriangles:built.asset.triangleBudget}}});
-        expect(exported.diagnostics.filter(d=>d.severity==='error')).toEqual([]);
-        const parts=await sourceMeshes(exported.bytes);
+        let glb: Uint8Array;
+        if (size === 'standard') glb = built.glb;
+        else if (python) glb = (await evalBuild123dCatalogAsset(root, sourcePath, { params: { size }, maxTriangles: built.asset.triangleBudget })).glb;
+        else {
+          const exported=await runAndExport({code,fileName:`${id}.kcad.ts`,scriptDir:resolve(root,'catalog/kits/standard-components'),
+            format:'glb',options:{format:'glb',style:'lowpoly',lowpoly:{maxTriangles:built.asset.triangleBudget}}});
+          expect(exported.diagnostics.filter(d=>d.severity==='error')).toEqual([]);
+          glb=exported.bytes;
+        }
+        const parts=await sourceMeshes(glb, python);
         for(const tris of parts.values())for(const tri of tris)for(const point of tri)for(let i=0;i<3;i++)point[i]/=scale;
         verify(id,parts);
       }
