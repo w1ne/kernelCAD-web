@@ -338685,9 +338685,9 @@
         "construction"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/adjustable-wrench.kcad.ts",
+      "source": "catalog/kits/tools-equipment/adjustable-wrench.py",
       "preview": "/assets/tools-equipment-adjustable-wrench.png",
-      "sourceSha256": "9a7b9fafa63e6c76966a92a861e83d435f1a0f65fc298b906f9cf94f86c0c537",
+      "sourceSha256": "4111d3dd245163495ad41915de63587a66a447152f87c23e162986437aff25f6",
       "triangleBudget": 280,
       "params": [
         {
@@ -338741,7 +338741,7 @@
         }
       },
       "stats": {
-        "triangles": 264,
+        "triangles": 200,
         "sizeM": [
           0.261,
           0.014,
@@ -338805,9 +338805,9 @@
         "farm"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/chainsaw.kcad.ts",
+      "source": "catalog/kits/tools-equipment/chainsaw.py",
       "preview": "/assets/tools-equipment-chainsaw.png",
-      "sourceSha256": "c5f62cbe605b56ae2cf87bb89291219bf21b7e3f8f77ef97bc8eb47bfaeb9996",
+      "sourceSha256": "aaf33611d9fa8299c89d951e636490a030060860087a6f5317df3eccaae97fcc",
       "triangleBudget": 380,
       "params": [
         {
@@ -338943,9 +338943,9 @@
         "construction"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/claw-hammer.kcad.ts",
+      "source": "catalog/kits/tools-equipment/claw-hammer.py",
       "preview": "/assets/tools-equipment-claw-hammer.png",
-      "sourceSha256": "55719b925937fb809e86d85dd0fb05d6f0d2c80ea52bf7a5c54b921aa31a6b42",
+      "sourceSha256": "9695a63a27b9695d03be7ffc2bd7fa1b93e2f629510c39472093f82ee045d955",
       "triangleBudget": 220,
       "params": [
         {
@@ -339001,7 +339001,7 @@
         }
       },
       "stats": {
-        "triangles": 168,
+        "triangles": 144,
         "sizeM": [
           0.33,
           0.03,
@@ -339062,9 +339062,9 @@
         "garage"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/garden-spade.kcad.ts",
+      "source": "catalog/kits/tools-equipment/garden-spade.py",
       "preview": "/assets/tools-equipment-garden-spade.png",
-      "sourceSha256": "ac6b0c7c8bdcf4c482cbedd485c78d23bfc65ab432dfbecd760d4ab949e3028e",
+      "sourceSha256": "e7b671b5e254e5f9e2681f3df944dcb18c95ae81ab0eb5a7be075c085d153e06",
       "triangleBudget": 200,
       "params": [
         {
@@ -339179,9 +339179,9 @@
         "construction"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/hand-saw.kcad.ts",
+      "source": "catalog/kits/tools-equipment/hand-saw.py",
       "preview": "/assets/tools-equipment-hand-saw.png",
-      "sourceSha256": "8a97e640eef10bb232d92a71534aa3671b8fce11cfec48df21fb2c452f446971",
+      "sourceSha256": "c7d4bf4d0d95b2cfb18e3b98afc957731a5e86c9b388e2cf946ae8c99a1150e5",
       "triangleBudget": 420,
       "params": [
         {
@@ -339237,7 +339237,7 @@
         }
       },
       "stats": {
-        "triangles": 332,
+        "triangles": 260,
         "sizeM": [
           0.7,
           0.026,
@@ -339303,9 +339303,9 @@
         "fantasy"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/pickaxe.kcad.ts",
+      "source": "catalog/kits/tools-equipment/pickaxe.py",
       "preview": "/assets/tools-equipment-pickaxe.png",
-      "sourceSha256": "0d918fff28da8f8e24c28ba037e96e12e7c492b095e9501cd706018fa04fe8a7",
+      "sourceSha256": "437ce37cb1a0a92fc76165e89f5074fc9e094a8d71ad9a32b6f2e3a7286ba7b6",
       "triangleBudget": 160,
       "params": [
         {
@@ -339421,9 +339421,9 @@
         "construction"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/pliers.kcad.ts",
+      "source": "catalog/kits/tools-equipment/pliers.py",
       "preview": "/assets/tools-equipment-pliers.png",
-      "sourceSha256": "0572e722ec82e573a6b1de466f7537c47f516f6f38a0711a6be1c3e1c13caf86",
+      "sourceSha256": "ea3ed8615327b4235d999a537da1a40fb349cc6e29d43e7276c3e018523ae42c",
       "triangleBudget": 200,
       "params": [
         {
@@ -339465,7 +339465,7 @@
         }
       },
       "stats": {
-        "triangles": 140,
+        "triangles": 124,
         "sizeM": [
           0.25683,
           0.017,
@@ -339527,9 +339527,9 @@
         "construction"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/power-drill.kcad.ts",
+      "source": "catalog/kits/tools-equipment/power-drill.py",
       "preview": "/assets/tools-equipment-power-drill.png",
-      "sourceSha256": "353eb98499b633cadaaf0f3ad91decf654e408b3024205c309fe78ca5dc051c1",
+      "sourceSha256": "bd1a62099154d3a5f46605ccdc288dc3e4ec2547c291126dadb81465e0958a66",
       "triangleBudget": 220,
       "params": [
         {
@@ -339665,9 +339665,9 @@
         "industrial"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/rolling-tool-chest.kcad.ts",
+      "source": "catalog/kits/tools-equipment/rolling-tool-chest.py",
       "preview": "/assets/tools-equipment-rolling-tool-chest.png",
-      "sourceSha256": "391828d5368568545f97d2c7ad7f5c98888fda93da6d120a497b97f908d4a426",
+      "sourceSha256": "c5c46566eff81f708aa5aa874ab9ffae413b7879a4df134fb102e6833a29f479",
       "triangleBudget": 540,
       "params": [
         {
@@ -339830,9 +339830,9 @@
         "construction"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/sawhorse.kcad.ts",
+      "source": "catalog/kits/tools-equipment/sawhorse.py",
       "preview": "/assets/tools-equipment-sawhorse.png",
-      "sourceSha256": "7376f0cdb5b4b2a900335008a348ce9b942f04d52a983ceb913ef97de806de28",
+      "sourceSha256": "05d26f565512e8d1a6a9ff7de2efcb7c47d080a785de34660360e62f25162514",
       "triangleBudget": 340,
       "params": [
         {
@@ -339956,9 +339956,9 @@
         "construction"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/screwdriver.kcad.ts",
+      "source": "catalog/kits/tools-equipment/screwdriver.py",
       "preview": "/assets/tools-equipment-screwdriver.png",
-      "sourceSha256": "a0e54fdfb4422a7696c919682aeb637847389f28d2f6b9d0cf4f9ded99f9cf26",
+      "sourceSha256": "5725838af9eafa166950bb363e7e9d53cb8c9f99ddf6e30c1894f920953e9570",
       "triangleBudget": 400,
       "params": [
         {
@@ -340074,9 +340074,9 @@
         "farm"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/sledgehammer.kcad.ts",
+      "source": "catalog/kits/tools-equipment/sledgehammer.py",
       "preview": "/assets/tools-equipment-sledgehammer.png",
-      "sourceSha256": "7f2503ef0e01a019a5c631bedce2c5199d5e270206671120f618d416f59862a7",
+      "sourceSha256": "3d3dc0ef914234d0182e2f31e26360a857a855a3f6478c78378c43ec22f81b1a",
       "triangleBudget": 140,
       "params": [
         {
