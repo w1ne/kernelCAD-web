@@ -309,9 +309,9 @@ jobs:
     runs-on: ubuntu-latest
     needs: changes
     if: needs.changes.outputs.docs_only != 'true' && needs.changes.outputs.push_gate != 'true' && needs.changes.outputs.light != 'true'
-    # Slow example-sweep tests were replaced by fast smoke tests, so each
-    # shard now has a 10-minute budget.
-    timeout-minutes: 10
+    # Catalog-link samples evaluate both legacy and build123d assets. Allow
+    # headroom for slower runners without changing the normal shard runtime.
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
