@@ -1,2 +1,0 @@
-{"id":"caster-wheel","triangles":636,"budget":800,"sizeM":[0.05,0.051,0.038],"minUpM":0,"materials":1,"knobs":["size:choice","steel:color","zinc:color","rubber:color"],"palette":["steel=#85929a","zinc=#cbd1d5","rubber=#353a3d"]}
-wrote artifacts/catalog-demos/standard-components-build123d-batch1/caster-wheel.png

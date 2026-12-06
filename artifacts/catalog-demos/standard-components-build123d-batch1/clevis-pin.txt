@@ -1,2 +1,0 @@
-{"id":"clevis-pin","triangles":156,"budget":280,"sizeM":[0.02,0.039,0.02],"minUpM":0,"materials":1,"knobs":["size:choice","steel:color","stainless:color"],"palette":["steel=#85929a","stainless=#b8c1c6"]}
-wrote artifacts/catalog-demos/standard-components-build123d-batch1/clevis-pin.png

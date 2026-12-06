@@ -1,2 +1,0 @@
-{"id":"beam-coupling","triangles":640,"budget":1000,"sizeM":[0.018,0.03,0.018],"minUpM":0,"materials":1,"knobs":["size:choice","metal:color"],"palette":["metal=#aebac0"]}
-wrote artifacts/catalog-demos/standard-components-build123d-batch1/beam-coupling.png

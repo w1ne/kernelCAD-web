@@ -1,2 +1,0 @@
-{"id":"u-bracket","triangles":184,"budget":320,"sizeM":[0.056,0.033,0.04],"minUpM":0,"materials":1,"knobs":["size:choice","steel:color","stainless:color"],"palette":["steel=#85929a","stainless=#b8c1c6"]}
-wrote artifacts/catalog-demos/standard-components-build123d-batch1/u-bracket.png

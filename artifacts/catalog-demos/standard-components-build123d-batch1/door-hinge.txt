@@ -1,2 +1,0 @@
-{"id":"door-hinge","triangles":1744,"budget":1800,"sizeM":[0.064,0.04,0.009862],"minUpM":0,"materials":1,"knobs":["size:choice","steel:color","brass:color","fasteners:color"],"palette":["steel=#52778e","fasteners=#d1d7d9","brass=#c38b3d"]}
-wrote artifacts/catalog-demos/standard-components-build123d-batch1/door-hinge.png
