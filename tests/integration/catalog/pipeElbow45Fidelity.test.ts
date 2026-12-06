@@ -32,7 +32,7 @@ describe('CC0 45-degree elbow geometry (illustrative, not pressure-rated)', () =
   beforeAll(async () => { await initOcct(); });
   it('has a continuous hollow centerline, actual annular walls and open terminal ports', async () => {
     const {asset,glb}=await buildCatalogAssetWithGlb(resolve(import.meta.dirname,'../../..'),
-      'catalog/kits/standard-components/pipe-elbow-45.kcad.ts');
+      'catalog/kits/standard-components/pipe-elbow-45.py');
     expect(asset.stats.triangles).toBeLessThanOrEqual(asset.triangleBudget);
     expect(asset.description).toMatch(/not specified pressure fittings/i);
     // Export is in meters with Y up. The original solid center cap fails both

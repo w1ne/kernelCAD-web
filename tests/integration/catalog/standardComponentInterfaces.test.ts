@@ -2,12 +2,14 @@
 // Structural regressions found while reviewing #1279. Check native-exported
 // geometry and connectivity, not just title/parameter/PNG transport metadata.
 import { beforeAll, describe, expect, it } from 'vitest';
-import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { NodeIO } from '@gltf-transform/core';
 import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
 import { buildCatalogAssetWithGlb } from '../../../src/agent/catalog/buildCatalog';
-import { evalBuild123dCatalogAsset } from '../../../src/agent/catalog/build123dCatalogAsset';
+import { build123dPython, evalBuild123dCatalogAsset } from '../../../src/agent/catalog/build123dCatalogAsset';
 import { runAndExport } from '../../../src/agent/script-runtime/export';
 type V = [number, number, number];
 type Tri = [V,V,V];
@@ -24,7 +26,8 @@ function hit(tris:Tri[],start:V,dir:V):boolean {
   });
 }
 async function sourceMeshes(glb:Uint8Array, python = false) {
-  // Normalize Python GLB metres/Y-up and legacy source millimetres to CAD coordinates.
+  // Exported mesh positions retain source millimetres; conversion to metres
+  // and Y-up occurs at the scene root. Normalize supported scale below.
   const doc=await new NodeIO().readBinary(glb),out=new Map<string,Tri[]>();
   for(const node of doc.getRoot().listNodes()) {
     const mesh=node.getMesh();if(!mesh)continue;
@@ -32,7 +35,7 @@ async function sourceMeshes(glb:Uint8Array, python = false) {
     for(const primitive of mesh.listPrimitives()) {
       const pos=primitive.getAttribute('POSITION')!,index=primitive.getIndices();
       const count=index?index.getCount():pos.getCount();
-      for(let i=0;i<count;i+=3)tris.push([0,1,2].map(k=>((v:number[])=>python ? [v[0]!*1000,-v[2]!*1000,v[1]!*1000] as V : v as V)(pos.getElement(index?index.getScalar(i+k):i+k,[]))) as Tri);
+      for(let i=0;i<count;i+=3)tris.push([0,1,2].map(k=>((v: number[]) => python ? [v[0]!*1000, -v[2]!*1000, v[1]!*1000] : v)(pos.getElement(index?index.getScalar(i+k):i+k,[])) as V) as Tri);
     }
     out.set(node.getName(),tris);
   }
@@ -48,7 +51,7 @@ function components(tris:Tri[]):number {
   }
   return new Set([...parent.keys()].map(find)).size;
 }
-function verify(id:string,parts:Map<string,Tri[]>) {
+function verify(id:string,parts:Map<string,Tri[]>, castingCrown?:number) {
   const all=[...parts.values()].flat();
   const range=(name:string,axis:number,low:number,high:number)=>{
     expect(parts.has(name),name).toBe(true);
@@ -66,9 +69,9 @@ function verify(id:string,parts:Map<string,Tri[]>) {
     range('pillow-block-casting',0,-42,42);
     const castingPoints=parts.get('pillow-block-casting')!.flat();
     expect(Math.min(...castingPoints.map(p=>p[2]))).toBeCloseTo(0,3);
-    // The low-poly mesh samples the nominal R22 crown; allow 0.5 mm
-    // chordal envelope error, not the exact BREP extremum at Z=50.
-    expect(Math.max(...castingPoints.map(p=>p[2]))).toBeCloseTo(50,0);
+    // Use the exact STEP bound for Python: coarse tessellation can miss the crown.
+    // Legacy meshes retain the original chordal-envelope check.
+    expect(castingCrown ?? Math.max(...castingPoints.map(p=>p[2]))).toBeCloseTo(50,0);
   } else if(id==='piano-hinge') {
     expect([...parts.keys()].sort()).toEqual(['hinge-pin','left-leaf','right-leaf']);
     for(const name of ['left-leaf','right-leaf']) {
@@ -114,18 +117,23 @@ describe('standard-component interfaces and connected bodies',()=>{
       expect(built.asset.stats.triangles).toBeLessThanOrEqual(built.asset.triangleBudget);
       for(const [size,scale] of [['standard',1],['compact',0.75],['large',1.25]] as const) {
         const code=source.replace("param('size', 'standard'",`param('size', '${size}'`);
-        let glb: Uint8Array;
-        if (size === 'standard') glb = built.glb;
-        else if (python) glb = (await evalBuild123dCatalogAsset(root, sourcePath, { params: { size }, maxTriangles: built.asset.triangleBudget })).glb;
-        else {
-          const exported=await runAndExport({code,fileName:`${id}.kcad.ts`,scriptDir:resolve(root,'catalog/kits/standard-components'),
-            format:'glb',options:{format:'glb',style:'lowpoly',lowpoly:{maxTriangles:built.asset.triangleBudget}}});
-          expect(exported.diagnostics.filter(d=>d.severity==='error')).toEqual([]);
-          glb=exported.bytes;
-        }
-        const parts=await sourceMeshes(glb, python);
+        const evaluated=python ? await evalBuild123dCatalogAsset(root,sourcePath,{params:{size},maxTriangles:built.asset.triangleBudget,step:id==='pillow-block-housing'}) : undefined;
+        const exported=evaluated ? {bytes:evaluated.glb,diagnostics:[]} : size==='standard'?{bytes:built.glb,diagnostics:[]}:await runAndExport({code,fileName:`${id}.kcad.ts`,scriptDir:resolve(root,'catalog/kits/standard-components'),
+          format:'glb',options:{format:'glb',style:'lowpoly',lowpoly:{maxTriangles:built.asset.triangleBudget}}});
+        expect(exported.diagnostics.filter(d=>d.severity==='error')).toEqual([]);
+        const parts=await sourceMeshes(exported.bytes,python);
         for(const tris of parts.values())for(const tri of tris)for(const point of tri)for(let i=0;i<3;i++)point[i]/=scale;
-        verify(id,parts);
+        let castingCrown: number | undefined;
+        if(evaluated?.step) {
+          const dir=mkdtempSync(join(tmpdir(),'kcad-pillow-step-'));
+          try {
+            const stepPath=join(dir,'asset.step');
+            writeFileSync(stepPath,evaluated.step);
+            const script="import sys; from build123d import import_step; s=import_step(sys.argv[1]); print(next(p.bounding_box().max.Z for p in s.children if p.label == 'pillow-block-casting'))";
+            castingCrown=Number(execFileSync(build123dPython(),['-I','-c',script,stepPath],{encoding:'utf8'}))/scale;
+          } finally { rmSync(dir,{recursive:true,force:true}); }
+        }
+        verify(id,parts,castingCrown);
       }
     },120000);
   }

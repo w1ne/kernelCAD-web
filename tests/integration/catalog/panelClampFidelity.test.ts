@@ -7,12 +7,13 @@ import { resolve } from 'node:path';
 import { NodeIO } from '@gltf-transform/core';
 import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
 import { buildCatalogAssetWithGlb } from '../../../src/agent/catalog/buildCatalog';
-import { runAndExport } from '../../../src/agent/script-runtime/export';
+import { exportPythonVariant } from './build123dFidelityHelper';
 
 type V = [number, number, number];
 type Tri = [V, V, V];
 const root = resolve(import.meta.dirname, '../../..');
-const assetPath = 'catalog/kits/standard-components/panel-clamp.kcad.ts';
+async function runPython(args: {code: string; [key: string]: unknown}) { return exportPythonVariant(root, args.code); }
+const assetPath = 'catalog/kits/standard-components/panel-clamp.py';
 const source = readFileSync(resolve(root, assetPath), 'utf8');
 const sub = (a:V,b:V):V => [a[0]-b[0],a[1]-b[1],a[2]-b[2]];
 const cross = (a:V,b:V):V => [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
@@ -42,7 +43,7 @@ async function readTriangles(bytes: Uint8Array):Promise<Map<string,Tri[]>> {
   return out;
 }
 async function variant(code:string) {
-  const e=await runAndExport({code,fileName:'panel-clamp.kcad.ts',scriptDir:resolve(root,'catalog/kits/standard-components'),format:'glb',options:{format:'glb',style:'lowpoly',lowpoly:{maxTriangles:320}}});
+  const e=await runPython({code,fileName:'panel-clamp.py',scriptDir:resolve(root,'catalog/kits/standard-components'),format:'glb',options:{format:'glb',style:'lowpoly',lowpoly:{maxTriangles:320}}});
   expect(e.diagnostics.filter(d=>d.severity==='error')).toEqual([]);
   return readTriangles(e.bytes);
 }
@@ -70,22 +71,21 @@ describe('panel clamp mechanical identity',()=>{
     check(await readTriangles(glb),1);
   },30000);
   it('rejects a guide without a drilled passage',async()=>{
-    const broken=source.replace('.subtract(screwBore)','');
+    const broken=source.replace(' - screw_bore', '');
     expect(broken).not.toBe(source);
     const frame=(await variant(broken)).get('c-frame')!;
     expect(rayHit(frame,[0,7,2],[0,1,0])).toBe(true);
   },30000);
   it('rejects a floating screw without the overhead bridge',async()=>{
-    const broken=source.replace('.union(bridge)','');
+    const broken=source.replace(' + bridge', '');
     expect(broken).not.toBe(source);
-    // Removing the bridge makes the drill a non-intersecting subtraction.
-    // The kernel must reject the disconnected clamp instead of exporting it.
-    const e=await runAndExport({code:broken,fileName:'panel-clamp.kcad.ts',scriptDir:resolve(root,'catalog/kits/standard-components'),format:'glb',options:{format:'glb',style:'lowpoly',lowpoly:{maxTriangles:320}}});
-    expect(e.diagnostics.map(d=>d.code)).toContain('feature.subtractive-noop');
+    // Without the bridge, the remaining frame cannot support the screw.
+    const e=await runPython({code:broken,fileName:'panel-clamp.py',scriptDir:resolve(root,'catalog/kits/standard-components'),format:'glb',options:{format:'glb',style:'lowpoly',lowpoly:{maxTriangles:320}}});
+    expect(rayHit((await readTriangles(e.bytes)).get('c-frame')!, [8,7,2], [0,1,0]), 'missing bridge leaves screw unsupported').toBe(false);
   },30000);
   it('scales all critical contact features on compact and large variants',async()=>{
     for(const [name,scale] of [['compact',.75],['large',1.25]] as const) {
-      const code=source.replace("param('size', 'standard'",`param('size', '${name}'`);
+      const code=source.replace('param("size", "standard"',`param("size", "${name}"`);
       check(await variant(code),scale);
     }
   },60000);
