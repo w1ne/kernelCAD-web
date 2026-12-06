@@ -1,14 +1,15 @@
 // SPDX-License-Identifier: MIT
 // CC0 geometry identity only. Does not assert load capacity or tolerances.
 import { beforeAll, describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, relative, resolve } from 'node:path';
 import { NodeIO } from '@gltf-transform/core';
 import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
 import { buildCatalogAssetWithGlb } from '../../../src/agent/catalog/buildCatalog';
-import { runAndExport } from '../../../src/agent/script-runtime/export';
+import { evalBuild123dCatalogAsset } from '../../../src/agent/catalog/build123dCatalogAsset';
 const root=resolve(import.meta.dirname,'../../..');
-const file='catalog/kits/standard-components/u-bracket.kcad.ts';
+const file='catalog/kits/standard-components/u-bracket.py';
 const source=readFileSync(resolve(root,file),'utf8');
 type V=[number,number,number];type T=[V,V,V];
 async function triangles(glb:Uint8Array) {
@@ -53,12 +54,16 @@ function accept(p:Map<string,T[]>,s:number){
   expect(hit(ear,[(x-7)*s,28*s,0],[1,0,0])).toBe(true);
  }
 }
-async function variant(code:string){
- const e=await runAndExport({code,fileName:'u-bracket.kcad.ts',
-  scriptDir:resolve(root,'catalog/kits/standard-components'),format:'glb',
-  options:{format:'glb',style:'lowpoly',lowpoly:{maxTriangles:320}}});
- expect(e.diagnostics.filter(d=>d.severity==='error')).toEqual([]);
- return triangles(e.bytes);
+async function variant(code:string, size?:string){
+ const dir=mkdtempSync(join(tmpdir(),'u-bracket-fidelity-'));
+ try {
+  const path=join(dir,'u-bracket.py');
+  writeFileSync(path,code);
+  const e=await evalBuild123dCatalogAsset(root,relative(root,path),{
+   maxTriangles:320,...(size ? {params:{size}} : {}),
+  });
+  return triangles(e.glb);
+ } finally { rmSync(dir,{recursive:true,force:true}); }
 }
 beforeAll(async()=>{await initOcct();},30000);
 describe('U-bracket pin and real bores',()=>{
@@ -69,8 +74,8 @@ describe('U-bracket pin and real bores',()=>{
   accept(await triangles(glb),1);
  },30000);
  it('rejects the original wrong X-axis placement of the pin',async()=>{
-  const old=source.replace('cylinder(56*s,4*s,16)\n  .rotateY(90).translate(-28*s,0,19*s)',
-   'cylinder(40*s,4*s,10).rotateX(90).translate(0,20*s,19*s)');
+  const old=source.replace('axial_cylinder(-28*s, 56*s, 4*s, 19*s)',
+   'Pos(0, 20*s, 19*s) * Rot(X=90) * Cylinder(4*s, 40*s, align=(Align.CENTER, Align.CENTER, Align.MIN))');
   expect(old).not.toBe(source);
   const p=await variant(old),[a,b]=xlim(p.get('cross-pin')!);
   expect(a).toBeGreaterThan(-5);expect(b).toBeLessThan(5);
@@ -78,6 +83,6 @@ describe('U-bracket pin and real bores',()=>{
  },30000);
  it('preserves open bores and pin overlap across size extremes',async()=>{
   for(const [size,s] of [['compact',.75],['large',1.25]] as const)
-   accept(await variant(source.replace("param('size', 'standard'","param('size', '"+size+"'")),s);
+   accept(await variant(source,size),s);
  },60000);
 });

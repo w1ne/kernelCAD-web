@@ -2,7 +2,7 @@
 // Structural regressions found while reviewing #1279. Check native-exported
 // geometry and connectivity, not just title/parameter/PNG transport metadata.
 import { beforeAll, describe, expect, it } from 'vitest';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -108,7 +108,7 @@ beforeAll(async()=>{await initOcct();},30000);
 describe('standard-component interfaces and connected bodies',()=>{
   for(const id of ['caster-wheel','pillow-block-housing','piano-hinge','t-slot-angle-bracket']) {
     it(`${id}: connected supports and open interfaces at default and both size limits`,async()=>{
-      const python = id === 'piano-hinge' || id === 'pillow-block-housing';
+      const python = existsSync(resolve(root, `catalog/kits/standard-components/${id}.py`));
       const sourcePath=`catalog/kits/standard-components/${id}.${python ? 'py' : 'kcad.ts'}`;
       const source=readFileSync(resolve(root,sourcePath),'utf8');
       const built=await buildCatalogAssetWithGlb(root,sourcePath);
@@ -135,6 +135,6 @@ describe('standard-component interfaces and connected bodies',()=>{
         }
         verify(id,parts,castingCrown);
       }
-    },60000);
+    },120000);
   }
 });
