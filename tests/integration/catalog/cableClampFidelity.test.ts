@@ -1,17 +1,19 @@
 // SPDX-License-Identifier: MIT
 // A CC0 scene prop only. Verify geometric identity, not load capacity or tolerances.
 import { beforeAll, describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, relative } from 'node:path';
 import { resolve } from 'node:path';
 import { NodeIO } from '@gltf-transform/core';
 import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
 import { buildCatalogAssetWithGlb } from '../../../src/agent/catalog/buildCatalog';
-import { runAndExport } from '../../../src/agent/script-runtime/export';
+import { evalBuild123dCatalogAsset } from '../../../src/agent/catalog/build123dCatalogAsset';
 
 type V = [number,number,number];
 type Tri = [V,V,V];
 const root = resolve(import.meta.dirname, '../../..');
-const path = 'catalog/kits/standard-components/cable-clamp.kcad.ts';
+const path = 'catalog/kits/standard-components/cable-clamp.py';
 const code = readFileSync(resolve(root,path),'utf8');
 const sub = (a:V,b:V):V => [a[0]-b[0],a[1]-b[1],a[2]-b[2]];
 const dot = (a:V,b:V) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
@@ -41,9 +43,13 @@ async function triangles(bytes:Uint8Array):Promise<Map<string,Tri[]>> {
   return out;
 }
 async function variant(src:string) {
-  const exp=await runAndExport({code:src,fileName:'cable-clamp.kcad.ts',scriptDir:resolve(root,'catalog/kits/standard-components'),format:'glb',options:{format:'glb',style:'lowpoly',lowpoly:{maxTriangles:420}}});
-  expect(exp.diagnostics.filter(d=>d.severity==='error')).toEqual([]);
-  return triangles(exp.bytes);
+ const dir=mkdtempSync(join(tmpdir(),'cable-clamp-fidelity-'));
+ try {
+  const file=join(dir,'cable-clamp.py');
+  writeFileSync(file,src);
+  const e=await evalBuild123dCatalogAsset(root,relative(root,file),{maxTriangles:420});
+  return triangles(e.glb);
+ } finally { rmSync(dir,{recursive:true,force:true}); }
 }
 function accept(parts:Map<string,Tri[]>,s:number) {
   expect([...parts.keys()].sort()).toEqual(['connected-steel-frame','separate-rubber-liner']);
@@ -71,19 +77,19 @@ describe('cable clamp CC0 structural fidelity',()=>{
     accept(await triangles(glb),1);
   },30000);
   it('rejects a plate that covers the two mounting holes',async()=>{
-    const broken=code.replace('frame = frame.subtract(hole);','');
+    const broken=code.replace('frame = frame - hole','');
     expect(broken).not.toBe(code);
     const steel=(await variant(broken)).get('connected-steel-frame')!;
     expect(rayHit(steel,[18,-2,0],[0,1,0])).toBe(true);
   },30000);
   it('rejects a closed solid arch that plugs the cable path',async()=>{
-    const broken=code.replace('.subtract(cylinder(21*s, 8.5*s, 32).translate(0, 0, -s))','');
+    const broken=code.replace(' - cyl(8.5*s,21*s,0,0,-s)','');
     expect(broken).not.toBe(code);
     const steel=(await variant(broken)).get('connected-steel-frame')!;
     expect(rayHit(steel,[0,15,-20],[0,0,1])).toBe(true);
   },30000);
   it('preserves mount, steel arch and liner across compact and large variants',async()=>{
     for(const [name,s] of [['compact',.75],['large',1.25]] as const)
-      accept(await variant(code.replace("param('size', 'standard'",`param('size', '${name}'`)),s);
+      accept(await variant(code.replace('param("size", "standard"',`param("size", "${name}"`)),s);
   },60000);
 });

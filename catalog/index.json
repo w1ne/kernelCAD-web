@@ -311033,9 +311033,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/angle-bracket.kcad.ts",
+      "source": "catalog/kits/standard-components/angle-bracket.py",
       "preview": "/assets/standard-components-angle-bracket.png",
-      "sourceSha256": "bfa233e87b62be5c5e279f4790bbdf011b6ebafaf391019f9eab731af7a45b28",
+      "sourceSha256": "af02f0e54f88fb8553e9db667f97e88d9fb078a93656036593fbc33ae0ad24a1",
       "triangleBudget": 360,
       "params": [
         {
@@ -311126,9 +311126,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/base-mounting-plate.kcad.ts",
+      "source": "catalog/kits/standard-components/base-mounting-plate.py",
       "preview": "/assets/standard-components-base-mounting-plate.png",
-      "sourceSha256": "9b0ffee21e8a9c61e3e378d8229c326ee5a7cc09ae96e0c540de79537021303c",
+      "sourceSha256": "3dbf6e4a235d7283df2c13453bb7cdcb55856ccf2478383d50c5451512d36b7a",
       "triangleBudget": 1300,
       "params": [
         {
@@ -311254,9 +311254,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/beam-coupling.kcad.ts",
+      "source": "catalog/kits/standard-components/beam-coupling.py",
       "preview": "/assets/standard-components-beam-coupling.png",
-      "sourceSha256": "05bd36abfe771f271e54147b74ec439aca6c6b5ad078f3b26f39f5cbdbf17795",
+      "sourceSha256": "308b00ce31a1f76925a2c8be6cfa0390abdfc41a91cd265d81f03a81d1bae79a",
       "triangleBudget": 1000,
       "params": [
         {
@@ -311289,7 +311289,7 @@
         }
       },
       "stats": {
-        "triangles": 628,
+        "triangles": 640,
         "sizeM": [
           0.018,
           0.03,
@@ -311303,7 +311303,7 @@
           "name": "metal",
           "color": "#aebac0",
           "parts": [
-            "part"
+            "coupling"
           ],
           "param": "metal"
         }
@@ -311329,9 +311329,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/blind-flange.kcad.ts",
+      "source": "catalog/kits/standard-components/blind-flange.py",
       "preview": "/assets/standard-components-blind-flange.png",
-      "sourceSha256": "f3d6d70823b6d4c33352185acfe7b485b93574d31948145c8c4adc2b9ebbf05f",
+      "sourceSha256": "16d51147ec69af3b9c6a5bea041d992b18b6f4eb37242141546b5e0704c5bc62",
       "triangleBudget": 1500,
       "params": [
         {
@@ -311455,9 +311455,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/bulkhead-adapter.kcad.ts",
+      "source": "catalog/kits/standard-components/bulkhead-adapter.py",
       "preview": "/assets/standard-components-bulkhead-adapter.png",
-      "sourceSha256": "d9d04322a7035a74b6c55fcc8c9b92c37569cc49fdaf255fe93b4d0a8efba0b5",
+      "sourceSha256": "71b3c1cabc0b093a741923f651ea5b223bfac5fc6b4874f320491e56a5b98dda",
       "triangleBudget": 620,
       "params": [
         {
@@ -311566,9 +311566,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/cable-clamp.kcad.ts",
+      "source": "catalog/kits/standard-components/cable-clamp.py",
       "preview": "/assets/standard-components-cable-clamp.png",
-      "sourceSha256": "c085b524edf90fc1face82d7c5d759a75783a424ceb4e09a08b21196df6c86ac",
+      "sourceSha256": "37f8bed1589931cbd41b90ad52e0001e785119cd7af134779626c75083920450",
       "triangleBudget": 420,
       "params": [
         {
@@ -311658,9 +311658,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/cable-gland.kcad.ts",
+      "source": "catalog/kits/standard-components/cable-gland.py",
       "preview": "/assets/standard-components-cable-gland.png",
-      "sourceSha256": "c441ec560cf3eed47a9dff208b72f6d1d6765b72ba3b37be8368b19b143c4370",
+      "sourceSha256": "a4774da6616ce2f22c51159b90441eea82c4ebbe2b01a6b76e6b486abdace99f",
       "triangleBudget": 900,
       "params": [
         {
@@ -311731,7 +311731,7 @@
         }
       },
       "stats": {
-        "triangles": 812,
+        "triangles": 788,
         "sizeM": [
           0.04,
           0.047,
@@ -311796,9 +311796,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/caster-wheel.kcad.ts",
+      "source": "catalog/kits/standard-components/caster-wheel.py",
       "preview": "/assets/standard-components-caster-wheel.png",
-      "sourceSha256": "1a150f94d257d8989ee425fde84074eead4e376e31a016ef1045858d199f2a22",
+      "sourceSha256": "f365a911680a53ed090bc45ffbff74e69307ad3c3afb061cf7c19bd0f9c47fe3",
       "triangleBudget": 800,
       "params": [
         {
@@ -311907,9 +311907,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/clevis-pin.kcad.ts",
+      "source": "catalog/kits/standard-components/clevis-pin.py",
       "preview": "/assets/standard-components-clevis-pin.png",
-      "sourceSha256": "70b2e15e74a916cf23ae0aea672fe7232ffee5539d07e54baac02599960647d9",
+      "sourceSha256": "2327c88173b2d0f8e4ea803ddfdd71cf9e5d28161ee8e88724d54bf9ebfc3764",
       "triangleBudget": 280,
       "params": [
         {
@@ -312002,9 +312002,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/din-rail-end-stop.kcad.ts",
+      "source": "catalog/kits/standard-components/din-rail-end-stop.py",
       "preview": "/assets/standard-components-din-rail-end-stop.png",
-      "sourceSha256": "05b42efe4272f5f0f50b26bf93d300901b00eadeb1a6030b1496b43d12b6ef5e",
+      "sourceSha256": "b1bf3c8df3919b6730a0b4debd60e2c77a4c54fd277dece432a7f2f108dc7c12",
       "triangleBudget": 500,
       "params": [
         {
@@ -312094,9 +312094,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/din-rail-terminal-block.kcad.ts",
+      "source": "catalog/kits/standard-components/din-rail-terminal-block.py",
       "preview": "/assets/standard-components-din-rail-terminal-block.png",
-      "sourceSha256": "3e57448c2ed3c278aa0a402d8f2fc3445b2c215e428fbde8782017ff681f9dc1",
+      "sourceSha256": "1a24989df77a2041f58e4b9eedfc52b2880a58cc0147b1c68281a151364cc3ce",
       "triangleBudget": 500,
       "params": [
         {
@@ -312213,9 +312213,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/din-rail.kcad.ts",
+      "source": "catalog/kits/standard-components/din-rail.py",
       "preview": "/assets/standard-components-din-rail.png",
-      "sourceSha256": "9bb5043f4f1e8925e2fbacded94dd9e6b348a472398b3eecc93484f64e246d3f",
+      "sourceSha256": "acdd9809e9ccf1d9acca64b7e6e51ee5d91cc20e6eb6bcb5b52c6f3e40d5b275",
       "triangleBudget": 450,
       "params": [
         {
@@ -312288,9 +312288,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/door-hinge.kcad.ts",
+      "source": "catalog/kits/standard-components/door-hinge.py",
       "preview": "/assets/standard-components-door-hinge.png",
-      "sourceSha256": "e87c1401e9629a5a8953090ff25ad43c97191626eebbc4d1ada6579774522f15",
+      "sourceSha256": "7c85a4e175c67009a2a0c7ec874d3fa05fef1bbe174767b29c1d0b3b1b211658",
       "triangleBudget": 1800,
       "params": [
         {
@@ -312341,7 +312341,7 @@
         }
       },
       "stats": {
-        "triangles": 1756,
+        "triangles": 1744,
         "sizeM": [
           0.064,
           0.04,
@@ -316077,9 +316077,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/u-bracket.kcad.ts",
+      "source": "catalog/kits/standard-components/u-bracket.py",
       "preview": "/assets/standard-components-u-bracket.png",
-      "sourceSha256": "f7d7c42f32c921ab876ac3306ebe56c3b774ba9485dd026f7f3e6bdad1badc82",
+      "sourceSha256": "c3e49ebfdc5aea921e4a9223a208e5c43ecf9b5f09b625bb70dfd32fb24bf926",
       "triangleBudget": 320,
       "params": [
         {
@@ -338685,9 +338685,9 @@
         "construction"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/adjustable-wrench.kcad.ts",
+      "source": "catalog/kits/tools-equipment/adjustable-wrench.py",
       "preview": "/assets/tools-equipment-adjustable-wrench.png",
-      "sourceSha256": "9a7b9fafa63e6c76966a92a861e83d435f1a0f65fc298b906f9cf94f86c0c537",
+      "sourceSha256": "4111d3dd245163495ad41915de63587a66a447152f87c23e162986437aff25f6",
       "triangleBudget": 280,
       "params": [
         {
@@ -338741,7 +338741,7 @@
         }
       },
       "stats": {
-        "triangles": 264,
+        "triangles": 200,
         "sizeM": [
           0.261,
           0.014,
@@ -338805,9 +338805,9 @@
         "farm"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/chainsaw.kcad.ts",
+      "source": "catalog/kits/tools-equipment/chainsaw.py",
       "preview": "/assets/tools-equipment-chainsaw.png",
-      "sourceSha256": "c5f62cbe605b56ae2cf87bb89291219bf21b7e3f8f77ef97bc8eb47bfaeb9996",
+      "sourceSha256": "aaf33611d9fa8299c89d951e636490a030060860087a6f5317df3eccaae97fcc",
       "triangleBudget": 380,
       "params": [
         {
@@ -338943,9 +338943,9 @@
         "construction"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/claw-hammer.kcad.ts",
+      "source": "catalog/kits/tools-equipment/claw-hammer.py",
       "preview": "/assets/tools-equipment-claw-hammer.png",
-      "sourceSha256": "55719b925937fb809e86d85dd0fb05d6f0d2c80ea52bf7a5c54b921aa31a6b42",
+      "sourceSha256": "9695a63a27b9695d03be7ffc2bd7fa1b93e2f629510c39472093f82ee045d955",
       "triangleBudget": 220,
       "params": [
         {
@@ -339001,7 +339001,7 @@
         }
       },
       "stats": {
-        "triangles": 168,
+        "triangles": 144,
         "sizeM": [
           0.33,
           0.03,
@@ -339062,9 +339062,9 @@
         "garage"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/garden-spade.kcad.ts",
+      "source": "catalog/kits/tools-equipment/garden-spade.py",
       "preview": "/assets/tools-equipment-garden-spade.png",
-      "sourceSha256": "ac6b0c7c8bdcf4c482cbedd485c78d23bfc65ab432dfbecd760d4ab949e3028e",
+      "sourceSha256": "e7b671b5e254e5f9e2681f3df944dcb18c95ae81ab0eb5a7be075c085d153e06",
       "triangleBudget": 200,
       "params": [
         {
@@ -339179,9 +339179,9 @@
         "construction"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/hand-saw.kcad.ts",
+      "source": "catalog/kits/tools-equipment/hand-saw.py",
       "preview": "/assets/tools-equipment-hand-saw.png",
-      "sourceSha256": "8a97e640eef10bb232d92a71534aa3671b8fce11cfec48df21fb2c452f446971",
+      "sourceSha256": "c7d4bf4d0d95b2cfb18e3b98afc957731a5e86c9b388e2cf946ae8c99a1150e5",
       "triangleBudget": 420,
       "params": [
         {
@@ -339237,7 +339237,7 @@
         }
       },
       "stats": {
-        "triangles": 332,
+        "triangles": 260,
         "sizeM": [
           0.7,
           0.026,
@@ -339303,9 +339303,9 @@
         "fantasy"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/pickaxe.kcad.ts",
+      "source": "catalog/kits/tools-equipment/pickaxe.py",
       "preview": "/assets/tools-equipment-pickaxe.png",
-      "sourceSha256": "0d918fff28da8f8e24c28ba037e96e12e7c492b095e9501cd706018fa04fe8a7",
+      "sourceSha256": "437ce37cb1a0a92fc76165e89f5074fc9e094a8d71ad9a32b6f2e3a7286ba7b6",
       "triangleBudget": 160,
       "params": [
         {
@@ -339421,9 +339421,9 @@
         "construction"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/pliers.kcad.ts",
+      "source": "catalog/kits/tools-equipment/pliers.py",
       "preview": "/assets/tools-equipment-pliers.png",
-      "sourceSha256": "0572e722ec82e573a6b1de466f7537c47f516f6f38a0711a6be1c3e1c13caf86",
+      "sourceSha256": "ea3ed8615327b4235d999a537da1a40fb349cc6e29d43e7276c3e018523ae42c",
       "triangleBudget": 200,
       "params": [
         {
@@ -339465,7 +339465,7 @@
         }
       },
       "stats": {
-        "triangles": 140,
+        "triangles": 124,
         "sizeM": [
           0.25683,
           0.017,
@@ -339527,9 +339527,9 @@
         "construction"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/power-drill.kcad.ts",
+      "source": "catalog/kits/tools-equipment/power-drill.py",
       "preview": "/assets/tools-equipment-power-drill.png",
-      "sourceSha256": "353eb98499b633cadaaf0f3ad91decf654e408b3024205c309fe78ca5dc051c1",
+      "sourceSha256": "bd1a62099154d3a5f46605ccdc288dc3e4ec2547c291126dadb81465e0958a66",
       "triangleBudget": 220,
       "params": [
         {
@@ -339665,9 +339665,9 @@
         "industrial"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/rolling-tool-chest.kcad.ts",
+      "source": "catalog/kits/tools-equipment/rolling-tool-chest.py",
       "preview": "/assets/tools-equipment-rolling-tool-chest.png",
-      "sourceSha256": "391828d5368568545f97d2c7ad7f5c98888fda93da6d120a497b97f908d4a426",
+      "sourceSha256": "c5c46566eff81f708aa5aa874ab9ffae413b7879a4df134fb102e6833a29f479",
       "triangleBudget": 540,
       "params": [
         {
@@ -339830,9 +339830,9 @@
         "construction"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/sawhorse.kcad.ts",
+      "source": "catalog/kits/tools-equipment/sawhorse.py",
       "preview": "/assets/tools-equipment-sawhorse.png",
-      "sourceSha256": "7376f0cdb5b4b2a900335008a348ce9b942f04d52a983ceb913ef97de806de28",
+      "sourceSha256": "05d26f565512e8d1a6a9ff7de2efcb7c47d080a785de34660360e62f25162514",
       "triangleBudget": 340,
       "params": [
         {
@@ -339956,9 +339956,9 @@
         "construction"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/screwdriver.kcad.ts",
+      "source": "catalog/kits/tools-equipment/screwdriver.py",
       "preview": "/assets/tools-equipment-screwdriver.png",
-      "sourceSha256": "a0e54fdfb4422a7696c919682aeb637847389f28d2f6b9d0cf4f9ded99f9cf26",
+      "sourceSha256": "5725838af9eafa166950bb363e7e9d53cb8c9f99ddf6e30c1894f920953e9570",
       "triangleBudget": 400,
       "params": [
         {
@@ -340074,9 +340074,9 @@
         "farm"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/sledgehammer.kcad.ts",
+      "source": "catalog/kits/tools-equipment/sledgehammer.py",
       "preview": "/assets/tools-equipment-sledgehammer.png",
-      "sourceSha256": "7f2503ef0e01a019a5c631bedce2c5199d5e270206671120f618d416f59862a7",
+      "sourceSha256": "3d3dc0ef914234d0182e2f31e26360a857a855a3f6478c78378c43ec22f81b1a",
       "triangleBudget": 140,
       "params": [
         {

@@ -2,17 +2,16 @@
 // Native regressions for the illustrative hinge: a plausible PNG is not proof
 // that its separate pivot pin has an open passage through connected leaves.
 import { beforeAll, describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { NodeIO } from '@gltf-transform/core';
 import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
 import { buildCatalogAssetWithGlb } from '../../../src/agent/catalog/buildCatalog';
-import { runAndExport } from '../../../src/agent/script-runtime/export';
+import { evalBuild123dCatalogAsset } from '../../../src/agent/catalog/build123dCatalogAsset';
 
 type V = [number, number, number];
 type Tri = [V, V, V];
 const root = resolve(import.meta.dirname, '../../..');
-const sourcePath = 'catalog/kits/standard-components/door-hinge.kcad.ts';
+const sourcePath = 'catalog/kits/standard-components/door-hinge.py';
 const sub = (a: V, b: V): V => [a[0]-b[0], a[1]-b[1], a[2]-b[2]];
 const dot = (a: V, b: V) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const cross = (a: V, b: V): V => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
@@ -36,7 +35,7 @@ async function readMeshes(glb: Uint8Array, scale: number): Promise<Map<string,Tr
       const pos=primitive.getAttribute('POSITION')!, indices=primitive.getIndices();
       const count=indices?indices.getCount():pos.getCount();
       for(let i=0;i<count;i+=3)tris.push([0,1,2].map(k=>
-        pos.getElement(indices?indices.getScalar(i+k):i+k,[]).map(v=>v/scale) as V
+        ((v:number[]) => [v[0]!*1000/scale, -v[2]!*1000/scale, v[1]!*1000/scale] as V)(pos.getElement(indices?indices.getScalar(i+k):i+k,[]))
       ) as Tri);
     }
     parts.set(node.getName(),tris);
@@ -90,15 +89,9 @@ beforeAll(async()=>{await initOcct();},30000);
 describe('illustrative door hinge pivot clearance',()=>{
   for(const [size,scale] of [['standard',1],['compact',0.75],['large',1.25]] as const) {
     it(`${size}: open pivot and mounting bores, connected leaves, separate pin`,async()=>{
-      const source=readFileSync(resolve(root,sourcePath),'utf8');
       const built=await buildCatalogAssetWithGlb(root,sourcePath);
-      const code=source.replace("param('size', 'standard'",`param('size', '${size}'`);
-      const exported=size==='standard'?{bytes:built.glb,diagnostics:[]}:await runAndExport({
-        code,fileName:'door-hinge.kcad.ts',scriptDir:resolve(root,'catalog/kits/standard-components'),
-        format:'glb',options:{format:'glb',style:'lowpoly',lowpoly:{maxTriangles:built.asset.triangleBudget}},
-      });
-      expect(exported.diagnostics.filter(d=>d.severity==='error')).toEqual([]);
-      verify(await readMeshes(exported.bytes,scale));
+      const exported=size==='standard'?built.glb:(await evalBuild123dCatalogAsset(root,sourcePath,{params:{size},maxTriangles:built.asset.triangleBudget})).glb;
+      verify(await readMeshes(exported,scale));
       expect(built.asset.description).toMatch(/illustrative CC0/i);
       expect(built.asset.stats.triangles).toBeLessThanOrEqual(built.asset.triangleBudget);
       expect(built.asset.stats.minUpM).toBeCloseTo(0,6);
