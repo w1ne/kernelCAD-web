@@ -313738,9 +313738,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/piano-hinge.kcad.ts",
+      "source": "catalog/kits/standard-components/piano-hinge.py",
       "preview": "/assets/standard-components-piano-hinge.png",
-      "sourceSha256": "ec834ce0dc1c580cf1b533d57ec7cbee2d986ffb2645ab5ce9bb9da31dfea9e2",
+      "sourceSha256": "e32985daa5eb8893857392a7c23f7f605fcf97af90e01ac52fed0e339170a36f",
       "triangleBudget": 1900,
       "params": [
         {
@@ -313782,10 +313782,10 @@
         }
       },
       "stats": {
-        "triangles": 1582,
+        "triangles": 1492,
         "sizeM": [
           0.09,
-          0.007947,
+          0.007941,
           0.062
         ],
         "minUpM": 0,
@@ -313831,9 +313831,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/pillow-block-housing.kcad.ts",
+      "source": "catalog/kits/standard-components/pillow-block-housing.py",
       "preview": "/assets/standard-components-pillow-block-housing.png",
-      "sourceSha256": "9a35b9c4bdffd1512c60e413547eee13f77bca23fabaf1a3a2dc71ad4949af16",
+      "sourceSha256": "3f3636ca299dc72ce7c00cf38f217e641ffbbcd99d53803fe335823e6dd4bfa8",
       "triangleBudget": 480,
       "params": [
         {
@@ -313884,7 +313884,7 @@
         }
       },
       "stats": {
-        "triangles": 404,
+        "triangles": 396,
         "sizeM": [
           0.084,
           0.054,
@@ -313940,9 +313940,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/pipe-coupling.kcad.ts",
+      "source": "catalog/kits/standard-components/pipe-coupling.py",
       "preview": "/assets/standard-components-pipe-coupling.png",
-      "sourceSha256": "20622b727b2c849d6a586a5f7d93b2cd7997a673908ecd31b35c7c6926522150",
+      "sourceSha256": "b44f9b0ddad63d4533951ccd0e8b65a61109d2396af6e9397b3d25c1cfe12d1b",
       "triangleBudget": 640,
       "params": [
         {
@@ -314066,9 +314066,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/pipe-elbow-45.kcad.ts",
+      "source": "catalog/kits/standard-components/pipe-elbow-45.py",
       "preview": "/assets/standard-components-pipe-elbow-45.png",
-      "sourceSha256": "4123ba6cbff11ca8de38454263347b8049cfe0db32203219f7d035b42a70a0f4",
+      "sourceSha256": "77092c28c0609f521d999845b63b2b431ed1767b014c70321a70f67d7528b380",
       "triangleBudget": 560,
       "params": [
         {
@@ -314110,7 +314110,7 @@
         }
       },
       "stats": {
-        "triangles": 458,
+        "triangles": 454,
         "sizeM": [
           0.043406,
           0.050406,
@@ -314159,9 +314159,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/pipe-elbow-90.kcad.ts",
+      "source": "catalog/kits/standard-components/pipe-elbow-90.py",
       "preview": "/assets/standard-components-pipe-elbow-90.png",
-      "sourceSha256": "03243e39827ae2cce6d2c934ea0a146265b8067ec634c0006215ceca705833b9",
+      "sourceSha256": "cef403d57d8f44ae2c96fffd9c6e39f8ac9a12b3a612e14164f4697e78a0ff1d",
       "triangleBudget": 560,
       "params": [
         {
@@ -314203,7 +314203,7 @@
         }
       },
       "stats": {
-        "triangles": 446,
+        "triangles": 448,
         "sizeM": [
           0.041,
           0.042,
@@ -314252,9 +314252,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/pipe-flange.kcad.ts",
+      "source": "catalog/kits/standard-components/pipe-flange.py",
       "preview": "/assets/standard-components-pipe-flange.png",
-      "sourceSha256": "e8b1d432e4a8d8d3c61b860c784b0143cd9e46ea8adc77de4f6899dd0f44e026",
+      "sourceSha256": "45e3e7f24110623c118a618906148946b5fbcbf3e05578cca55aed887df3d3f0",
       "triangleBudget": 1500,
       "params": [
         {
@@ -314378,9 +314378,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/pipe-reducer.kcad.ts",
+      "source": "catalog/kits/standard-components/pipe-reducer.py",
       "preview": "/assets/standard-components-pipe-reducer.png",
-      "sourceSha256": "899dcaec7598db2922954ac85f463b2902447e9d118dda813200e74f7b37dbb3",
+      "sourceSha256": "89c4db4588df63bbcd6cc5c02bfe7e3712cec5f62e624614117cfdb891368d83",
       "triangleBudget": 520,
       "params": [
         {
@@ -314471,9 +314471,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/pipe-saddle-clamp.kcad.ts",
+      "source": "catalog/kits/standard-components/pipe-saddle-clamp.py",
       "preview": "/assets/standard-components-pipe-saddle-clamp.png",
-      "sourceSha256": "387d2bc0875d05518d71961c8d6dcb990defe5dd8bf4f1a791760ac60b8c9778",
+      "sourceSha256": "88cea66c0b9b924a233578b13430b19bbaa0db2d30c948f132832a4ebc3a4766",
       "triangleBudget": 1500,
       "params": [
         {
@@ -314515,7 +314515,7 @@
         }
       },
       "stats": {
-        "triangles": 1012,
+        "triangles": 1008,
         "sizeM": [
           0.064,
           0.033599,
@@ -314567,9 +314567,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/pipe-tee.kcad.ts",
+      "source": "catalog/kits/standard-components/pipe-tee.py",
       "preview": "/assets/standard-components-pipe-tee.png",
-      "sourceSha256": "330a9d391c96723f7a14086e79e40ab52a4235c673c8acfcf8dd745e76e2425b",
+      "sourceSha256": "4410b91231bbeffacf3bea4d524c3581963a77bc142fb4b0a5c66e3c56ac0de6",
       "triangleBudget": 520,
       "params": [
         {
@@ -314611,7 +314611,7 @@
         }
       },
       "stats": {
-        "triangles": 354,
+        "triangles": 348,
         "sizeM": [
           0.026,
           0.044,
@@ -314662,9 +314662,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/pipe-union.kcad.ts",
+      "source": "catalog/kits/standard-components/pipe-union.py",
       "preview": "/assets/standard-components-pipe-union.png",
-      "sourceSha256": "64734ca1f7ca5dd752d830f786d1c878edf4491dabc28aec91353eeb1dbec4fb",
+      "sourceSha256": "fcf73b9436eb541a128dbf6e4837af621da12f67709425465ff731a049d64cbc",
       "triangleBudget": 800,
       "params": [
         {
@@ -314769,9 +314769,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/retaining-ring.kcad.ts",
+      "source": "catalog/kits/standard-components/retaining-ring.py",
       "preview": "/assets/standard-components-retaining-ring.png",
-      "sourceSha256": "4e89a844178dffeae337dd987e98ca6f090ec3f3c3a913939114d76f9faf3c94",
+      "sourceSha256": "3a0c977c73bd866bb68155c76836fe298e1d826bde3e9b579d53a66749f9f066",
       "triangleBudget": 300,
       "params": [
         {
@@ -314804,11 +314804,11 @@
         }
       },
       "stats": {
-        "triangles": 220,
+        "triangles": 216,
         "sizeM": [
-          0.039743,
+          0.039655,
           0.003,
-          0.043758
+          0.043412
         ],
         "minUpM": 0,
         "materials": 1
@@ -314844,9 +314844,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/rubber-bumper.kcad.ts",
+      "source": "catalog/kits/standard-components/rubber-bumper.py",
       "preview": "/assets/standard-components-rubber-bumper.png",
-      "sourceSha256": "ca5fe840fc64788e8586450c2b34b6eba192e2fc884b7da6dc242bd799d89d20",
+      "sourceSha256": "69e8c6676f075a77b4f789d03bad47fab61a09412e576882ca79198af4637f5b",
       "triangleBudget": 420,
       "params": [
         {
