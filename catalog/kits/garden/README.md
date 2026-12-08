@@ -61,3 +61,5 @@ Every asset in this kit and any GLB or ES module exported from it is dedicated t
 ## Provenance
 
 Every model is original parametric `.kcad.ts` geometry authored for the kernelCAD catalog. No downloaded, traced, converted or decimated meshes, textures or palettes are used. Garden references informed names and scene roles only.
+
+The garden pinwheel places four distinct paddles in the vertical rotor plane around the hub. Its default and scale endpoints are checked against native GLB geometry. This is a static scene prop, not a validated rotating mechanism.

@@ -113728,7 +113728,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/garden/garden-pinwheel.kcad.ts",
       "preview": "/assets/garden-garden-pinwheel.png",
-      "sourceSha256": "1e36c658f966deb535591c6d317722f236a7e6e5938fdd2d306c0655c0052435",
+      "sourceSha256": "d6dc1a7261634ed5e93a94b9add4ad9efe65df7d99ba9e4e0dade5d551ee73aa",
       "triangleBudget": 220,
       "params": [
         {
@@ -113772,9 +113772,9 @@
       "stats": {
         "triangles": 214,
         "sizeM": [
-          0.300387,
-          1.072,
-          0.282843
+          0.345,
+          1.1825,
+          0.11807
         ],
         "minUpM": 0,
         "materials": 1
