@@ -26,10 +26,10 @@ const addPart = (name: string, shape: ReturnType<typeof box>) => {
 };
 
 addPart('base', box(L + 120, 220, 65, true).translate(0, 0, 32.5).color(body));
-addPart('pivot-left', cylinder(90, 65).translate(-L / 2 + 70, 0, 110).color(body));
-addPart('pivot-right', cylinder(90, 65).translate(L / 2 - 160, 0, 110).color(body));
+addPart('pivot-left', cylinder(140, 65).translate(-L / 2 + 70, 0, 60).color(body));
+addPart('pivot-right', cylinder(140, 65).translate(L / 2 - 160, 0, 60).color(body));
 addPart('spray-bar', box(L, 55, 65, true).translate(0, 0, 180).color(bar));
 for (let i = 0; i < 9; i++) addPart(`nozzle-${i}`, box(42, 42, 35, true).translate(-L * 0.42 + i * L * 0.105, 0, 225).color(nozzle));
-addPart('inlet', cylinder(130, 38).rotateX(90).translate(0, -135, 55).color(nozzle));
+addPart('inlet', cylinder(165, 38).rotateX(90).translate(0, -100, 55).color(nozzle));
 
 return a.model();
