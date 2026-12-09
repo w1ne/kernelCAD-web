@@ -29,7 +29,7 @@ Original low-poly garden structures and props for backyard, greenhouse, patio an
 | `grow-bag-planter` | Grow bag planter | Flexible cylindrical fabric grow bag with a rolled rim, reinforced handles and dark soil surface. | Diameter (mm), Fabric, Soil, Handles | 156 |
 | `insect-hotel` | Insect hotel | Timber insect hotel with small nest cavities, bundled reeds and a deep overhanging roof. | Timber frame, Nesting material, Roof | 360 |
 | `mini-greenhouse` | Mini greenhouse | Small walk-in garden greenhouse with a pitched roof, glazed wall panels and a framed door. | Length (mm), Frame, Glazing | 204 |
-| `oscillating-sprinkler` | Oscillating sprinkler | Long oscillating garden sprinkler bar on a weighted base with a row of spray nozzles. | Spray bar length (mm), Body, Nozzles, Spray bar | 264 |
+| `oscillating-sprinkler` | Oscillating sprinkler | Long oscillating garden sprinkler bar with connected pivot supports and hose inlet on a weighted base, with a row of spray nozzles. | Spray bar length (mm), Body, Nozzles, Spray bar | 264 |
 | `plant-label-set` | Garden plant label set | Cluster of five blank plant labels on pointed stakes for a vegetable bed or seed tray. | Stakes, Labels, Marker tips | 180 |
 | `plant-obelisk` | Plant obelisk | Tapered timber climbing frame with reducing square rings and a small top cap. | Height (mm), Timber, Top cap | 332 |
 | `potting-bench` | Potting bench | Outdoor potting bench with a deep worktop, lower storage shelf, back rail and hanging hooks. | Worktop width (mm), Timber, Hardware | 144 |
