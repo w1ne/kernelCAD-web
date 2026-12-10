@@ -166035,7 +166035,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/lab-infrastructure/wet-lab-sink-bench.kcad.ts",
       "preview": "/assets/lab-infrastructure-wet-lab-sink-bench.png",
-      "sourceSha256": "3e5e770e2de26e7b65cf72ccfa937b405ecf5daa23eb621a5dcbb22f5bf3eea7",
+      "sourceSha256": "ba93c9aafc7c9826ba19d20974a2a6c14ea8574a45ad51010d17dfe2ba6e310a",
       "triangleBudget": 1800,
       "params": [
         {
@@ -166087,7 +166087,7 @@
         }
       },
       "stats": {
-        "triangles": 188,
+        "triangles": 228,
         "sizeM": [
           1.5,
           1.275,
@@ -166103,7 +166103,6 @@
           "parts": [
             "worktop",
             "sink-basin",
-            "sink-well",
             "faucet-riser",
             "faucet-spout"
           ],

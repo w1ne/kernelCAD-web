@@ -1,0 +1,14 @@
+{
+  "scope": "one existing CC0 scene prop; static geometry only",
+  "source": "catalog/kits/lab-infrastructure/wet-lab-sink-bench.kcad.ts",
+  "original_commit": "7c53fcde29f116e93ab542461d0da7845c328396",
+  "original_source_sha256": "3e5e770e2de26e7b65cf72ccfa937b405ecf5daa23eb621a5dcbb22f5bf3eea7",
+  "candidate_source_sha256": "ba93c9aafc7c9826ba19d20974a2a6c14ea8574a45ad51010d17dfe2ba6e310a",
+  "geometry": "Open 470 x 275 mm rectangular bowl, 10 mm floor, 20 mm sides; cavity clear through counter and cabinet. Faucet, worktop, backsplash and handles attach at tested shared interior points.",
+  "tests": "4/4 candidate pass, 4/4 original expected failures; scales 0.7/1/1.3 and both palette inputs; 228 triangles; original 1.5 x 1.275 x .7 m envelope; preview parity 0 pixels changed, targeted lint pass",
+  "visual_review": "Decoded three actual frames of each MP4. Before flat blocked counter and floating rear panel. After visible basin and panel connected to worktop. All views show complete prop; no fluid/structural/manufacturer acceptance.",
+  "limitations": [
+    "No drain or plumbing route, structural calculations, real cabinet joinery, or manufacturer acceptance.",
+    "Color inputs exercised but exact palette appearance not separately asserted."
+  ]
+}
