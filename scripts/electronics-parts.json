@@ -273,15 +273,26 @@
       "name": "STM32F103 BluePill",
       "family": "STM32",
       "mpn": "STM32F103C8T6-BluePill",
-      "url": "https://cdn.jsdelivr.net/gh/piit79/Kicad-STM32@master/Packages3d/YAAJ_BluePill_PinHeaders_V_SWD.zip",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v1/bluepill-board.step",
+      "sha256": "d795a9c0f01f22c355ae8af1c8aa4c10cfb5c649e238430673018279393f8661",
+      "source_url": "https://stm32-base.org/boards/STM32F103C8T6-Blue-Pill.html",
       "tags": [
+        "board",
         "bluepill",
         "stm32",
         "f103",
         "dev-board"
       ],
-      "license": "upstream-unspecified (community KiCad library; no SPDX on piit79/Kicad-STM32 — retain attribution; re-review for commercial redistrib)",
-      "attribution": "KiCad-STM32 BluePill 3D by piit79 / yet-another-average-joe (github.com/piit79/Kicad-STM32), PinHeaders_V_SWD variant"
+      "attributes": {
+        "massG": 9,
+        "massProvenance": "listing_verified",
+        "massSource": "https://www.sunrobotics.in/products/stm32f103c8t6-minimum-system-board",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/bluepill_board.py",
+        "mountingHoles": 0
+      },
+      "license": "MIT",
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/bluepill_board.py"
     },
     {
       "id": "arduino-uno-board",
@@ -419,10 +430,12 @@
     },
     {
       "id": "ssd1306-oled-096",
-      "name": "SSD1306 0.96\" I2C OLED display module (27×27×4mm)",
+      "name": "SSD1306 0.96\" 128x64 I2C OLED module (27.8x27.3 mm, 4x M2)",
       "family": "Display",
       "mpn": "generic SSD1306 0.96in OLED breakout",
-      "kcad_source": "scripts/parts/authored/ssd1306-oled-096.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v1/ssd1306-oled-096.step",
+      "sha256": "a7502ea8bab5ba6b922c3f8d294b1efe26531ee83ab08ebf4e9dfffebeceebd0",
+      "source_url": "https://www.buydisplay.com/download/manual/ER-OLEDM0.96-1_Series_Datasheet.pdf",
       "tags": [
         "display",
         "oled",
@@ -431,8 +444,17 @@
         "096inch",
         "128x64"
       ],
+      "attributes": {
+        "massG": 4,
+        "massProvenance": "listing_verified",
+        "massSource": "https://www.tinytronics.nl/en/displays/oled/0.96-inch-oled-display-128*64-pixels-blue-i2c",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/ssd1306_oled_096.py",
+        "mountingHoles": 4,
+        "mountingHoleDrillMm": 2.0
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/ssd1306_oled_096.py"
     },
     {
       "id": "dht22",
@@ -1868,6 +1890,123 @@
       ],
       "license": "MIT",
       "attribution": "Adafruit_CAD_Parts (github.com/adafruit/Adafruit_CAD_Parts), MIT"
+    },
+    {
+      "id": "esp32-s3-devkitc-1-board",
+      "name": "Espressif ESP32-S3-DevKitC-1",
+      "family": "ESP32",
+      "mpn": "ESP32-S3-DevKitC-1",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v1/esp32-s3-devkitc-1-board.step",
+      "sha256": "09111f831251300fa2ec95719c688d2114862340af07b49bb171251a2df1d07b",
+      "source_url": "https://dl.espressif.com/dl/schematics/esp_idf/DXF_ESP32-S3-DevKitC-1_V1.1_20220429.dxf",
+      "tags": [
+        "board",
+        "esp32",
+        "esp32-s3",
+        "devkitc",
+        "wroom-1",
+        "mcu"
+      ],
+      "attributes": {
+        "massG": 12,
+        "massProvenance": "listing_verified",
+        "massSource": "https://www.tinytronics.nl/en/development-boards/microcontroller-boards/with-wi-fi/espressif-esp32-s3-devkitc-1-n8r8-8mb-flash-8mb-psram",
+        "bodyProvenance": "datasheet_verified",
+        "bodySource": "scripts/parts/build123d/esp32_s3_devkitc_board.py",
+        "mountingHoles": 0
+      },
+      "license": "MIT",
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/esp32_s3_devkitc_board.py"
+    },
+    {
+      "id": "sn65hvd230-can-board",
+      "name": "SN65HVD230 CAN transceiver breakout (blue, 27x11 mm)",
+      "family": "Interface",
+      "mpn": "SN65HVD230 CAN board",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v1/sn65hvd230-can-board.step",
+      "sha256": "61a1483db210e909bb031b435ff8a428a20fb83980f3d3e77b6f06da085b7cae",
+      "source_url": "https://robiz.net/en-gb/sn65hvd230dip",
+      "tags": [
+        "can",
+        "transceiver",
+        "sn65hvd230",
+        "breakout",
+        "module"
+      ],
+      "attributes": {
+        "massG": 3,
+        "massProvenance": "listing_verified",
+        "massSource": "https://robiz.net/en-gb/sn65hvd230dip",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/sn65hvd230_can_board.py",
+        "mountingHoles": 0
+      },
+      "license": "MIT",
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/sn65hvd230_can_board.py"
+    },
+    {
+      "id": "dc-barrel-jack-5521",
+      "name": "DC barrel jack 5.5x2.1 mm, horizontal THT",
+      "family": "Connector",
+      "mpn": "PJ-002A class 5.5x2.1 jack",
+      "model": "Connector_BarrelJack.3dshapes/BarrelJack_Horizontal.step",
+      "sha256": "53f1b2714ed169b5e314b9b42cc9943303769e29e0debdfb4ef7a0e2c4f369dd",
+      "tags": [
+        "connector",
+        "power",
+        "barrel-jack",
+        "dc-jack",
+        "5.5x2.1"
+      ],
+      "attributes": {
+        "massG": 1.8,
+        "massProvenance": "listing_verified",
+        "massSource": "https://uk.farnell.com/same-sky/pj-002a/dc-pwr-conn-r-a-jack-2mm-2-5a/dp/4803713",
+        "bodyProvenance": "assumed",
+        "bodySource": "KiCad packages3D generic BarrelJack_Horizontal (not a named vendor part)"
+      }
+    },
+    {
+      "id": "led-5mm-tht",
+      "name": "5 mm THT LED (T-1 3/4)",
+      "family": "LED",
+      "mpn": "generic 5 mm LED",
+      "model": "LED_THT.3dshapes/LED_D5.0mm.step",
+      "sha256": "7cc5086e6ee1fb4853d1fb74675a61a436c8811204094823b31f04ce788e5d40",
+      "tags": [
+        "led",
+        "tht",
+        "5mm",
+        "indicator"
+      ],
+      "attributes": {
+        "massG": 0.305,
+        "massProvenance": "listing_verified",
+        "massSource": "https://uk.farnell.com/led-technology/l07r5000q1/led-5mm-bright-red/dp/1208855",
+        "bodyProvenance": "assumed",
+        "bodySource": "KiCad packages3D LED_D5.0mm (generic 5 mm package)"
+      }
+    },
+    {
+      "id": "led-3mm-tht",
+      "name": "3 mm THT LED (T-1)",
+      "family": "LED",
+      "mpn": "generic 3 mm LED",
+      "model": "LED_THT.3dshapes/LED_D3.0mm.step",
+      "sha256": "e83c2186ad887c36d869f44e28c7b80646ea10cb388697b4380f5a2777268371",
+      "tags": [
+        "led",
+        "tht",
+        "3mm",
+        "indicator"
+      ],
+      "attributes": {
+        "massG": 0.116,
+        "massProvenance": "listing_verified",
+        "massSource": "https://uk.farnell.com/vishay/tlhr4205/led-3mm-he-red/dp/1045464",
+        "bodyProvenance": "assumed",
+        "bodySource": "KiCad packages3D LED_D3.0mm (generic 3 mm package)"
+      }
     }
   ]
 }
