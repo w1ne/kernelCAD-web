@@ -274,7 +274,7 @@
       "family": "STM32",
       "mpn": "STM32F103C8T6-BluePill",
       "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v1/bluepill-board.step",
-      "sha256": "27d025ab3498a82d51aa59e49d09806be11dfe8df275daf9374f0e344d31c83f",
+      "sha256": "d795a9c0f01f22c355ae8af1c8aa4c10cfb5c649e238430673018279393f8661",
       "source_url": "https://stm32-base.org/boards/STM32F103C8T6-Blue-Pill.html",
       "tags": [
         "board",
@@ -434,7 +434,7 @@
       "family": "Display",
       "mpn": "generic SSD1306 0.96in OLED breakout",
       "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v1/ssd1306-oled-096.step",
-      "sha256": "a597e9b6857ad546b8943c26b8b7e4a02ef3fb4da065036bd7b45738c126bfa5",
+      "sha256": "a7502ea8bab5ba6b922c3f8d294b1efe26531ee83ab08ebf4e9dfffebeceebd0",
       "source_url": "https://www.buydisplay.com/download/manual/ER-OLEDM0.96-1_Series_Datasheet.pdf",
       "tags": [
         "display",
@@ -1897,7 +1897,7 @@
       "family": "ESP32",
       "mpn": "ESP32-S3-DevKitC-1",
       "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v1/esp32-s3-devkitc-1-board.step",
-      "sha256": "6149da467e13dec9fea93e3e844fd70f6700a27d0962b4a5d0652d8e11b2ae76",
+      "sha256": "09111f831251300fa2ec95719c688d2114862340af07b49bb171251a2df1d07b",
       "source_url": "https://dl.espressif.com/dl/schematics/esp_idf/DXF_ESP32-S3-DevKitC-1_V1.1_20220429.dxf",
       "tags": [
         "board",
@@ -1924,7 +1924,7 @@
       "family": "Interface",
       "mpn": "SN65HVD230 CAN board",
       "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v1/sn65hvd230-can-board.step",
-      "sha256": "b7964ba4f89193adbae798ac8fe32c8da238170bf156bd6c87823f753525cbcb",
+      "sha256": "61a1483db210e909bb031b435ff8a428a20fb83980f3d3e77b6f06da085b7cae",
       "source_url": "https://robiz.net/en-gb/sn65hvd230dip",
       "tags": [
         "can",

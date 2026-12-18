@@ -21,7 +21,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "recolor"))
-from _recolor import BLACK, GOLD, METAL, WHITE, add_part, bd, new_doc, rgb, write_step  # noqa: E402,F401
+from _recolor import BLACK, GOLD, METAL, WHITE, add_part, bake, bd, new_doc, rgb, write_step  # noqa: E402,F401
 from OCP.XCAFDoc import XCAFDoc_ColorSurf  # noqa: E402
 
 # g/cm^3 == mg/mm^3
@@ -53,8 +53,13 @@ class Body:
     def write(self, dst):
         doc, shapes, colors = new_doc()
         for name, shape, color, _ in self.parts:
-            label = add_part(shapes, shape, f"{self.name}:{name}")
-            colors.SetColor(label, rgb(color), XCAFDoc_ColorSurf)
+            # One baked solid per label: a located shape is written as an instance of an
+            # uncoloured prototype, and a multi-solid compound as uncoloured components.
+            solids = shape.solids()
+            for i, solid in enumerate(solids):
+                suffix = f"_{i + 1}" if len(solids) > 1 else ""
+                label = add_part(shapes, bake({"shape": solid}), f"{self.name}:{name}{suffix}")
+                colors.SetColor(label, rgb(color), XCAFDoc_ColorSurf)
         write_step(doc, dst)
         box = bd.Compound([s for _, s, _, _ in self.parts]).bounding_box()
         print(f"{dst}: {len(self.parts)} solids, mass {self.mass_g():.2f} g, "
