@@ -65,7 +65,15 @@ function loadOcct() {
  * Returns the number of distinct materials (colors) emitted — >1 proves colors
  * survived; 1 means the source STEP carried no usable face colors.
  */
-export async function stepToColoredGlb(stepPath: string, outPath: string): Promise<number> {
+/** Y-up rotation (-90° about X) for a Z-up STEP, as a glTF quaternion. */
+const Z_UP_TO_Y_UP: [number, number, number, number] = [-Math.SQRT1_2, 0, 0, Math.SQRT1_2];
+
+/**
+ * `boardId` puts the mesh under one node named after the board and rotated Z-up
+ * to Y-up, in millimetres — the frame every served board GLB uses. Without it
+ * the node keeps the raw STEP frame, as non-board parts always have.
+ */
+export async function stepToColoredGlb(stepPath: string, outPath: string, boardId?: string): Promise<number> {
   const occt = await loadOcct();
   const bytes = new Uint8Array(readFileSync(stepPath));
   const result = occt.ReadStepFile(bytes, null);
@@ -76,7 +84,7 @@ export async function stepToColoredGlb(stepPath: string, outPath: string): Promi
   const doc = new Document();
   const buffer = doc.createBuffer();
   const scene = doc.createScene();
-  const node = doc.createNode();
+  const node = boardId === undefined ? doc.createNode() : doc.createNode(boardId).setRotation(Z_UP_TO_Y_UP);
   scene.addChild(node);
   const glMesh = doc.createMesh();
   node.setMesh(glMesh);
@@ -120,14 +128,17 @@ export async function stepToColoredGlb(stepPath: string, outPath: string): Promi
     const indexArr = mesh.index?.array;
     const faces = mesh.brep_faces;
 
-    // Path A: split triangles by per-face color (KiCad/Adafruit AP214).
+    // Path A: split triangles by per-face color (KiCad/Adafruit AP214). A face
+    // without its own color inherits the body's, as in the STEP (e.g. a green
+    // PCB whose pads alone carry gold).
+    const bodyColor = normColor(mesh.color) ?? GREY;
     if (faces && faces.length > 0 && indexArr && indexArr.length >= 3) {
       const byColor = new Map<string, { color: [number, number, number]; tris: number[] }>();
       let coloredFaces = 0;
       for (const face of faces) {
         const parsed = normColor(face.color);
         if (parsed) coloredFaces += 1;
-        const color = parsed ?? GREY;
+        const color = parsed ?? bodyColor;
         const key = colorKey(color);
         let bucket = byColor.get(key);
         if (!bucket) { bucket = { color, tris: [] }; byColor.set(key, bucket); }
@@ -165,7 +176,7 @@ export async function stepToColoredGlb(stepPath: string, outPath: string): Promi
     // Path B: whole-mesh color (or grey fallback).
     const wholeColor = normColor(mesh.color)
       ?? normColor(faces?.find((f) => f.color && f.color.length >= 3)?.color)
-      ?? GREY;
+      ?? bodyColor;
     const idx = indexArr
       ? Array.from(indexArr)
       : Array.from({ length: posArr.length / 3 }, (_, i) => i);
@@ -182,12 +193,12 @@ export async function stepToColoredGlb(stepPath: string, outPath: string): Promi
 
 const invokedDirectly = process.argv[1] !== undefined && /stepToColoredGlb\.(ts|js)$/.test(process.argv[1]);
 if (invokedDirectly) {
-  const [stepPath, outPath] = process.argv.slice(2);
-  if (!stepPath || !outPath) {
-    console.error('usage: stepToColoredGlb <in.step> <out.glb>');
+  const [stepPath, outPath, flag, boardId] = process.argv.slice(2);
+  if (!stepPath || !outPath || (flag !== undefined && (flag !== '--board' || !boardId))) {
+    console.error('usage: stepToColoredGlb <in.step> <out.glb> [--board <id>]');
     process.exit(1);
   }
-  stepToColoredGlb(stepPath, outPath)
+  stepToColoredGlb(stepPath, outPath, boardId)
     .then((n) => console.log(`wrote ${outPath} with ${n} material(s)`))
     .catch((e) => { console.error(e instanceof Error ? e.message : e); process.exit(1); });
 }

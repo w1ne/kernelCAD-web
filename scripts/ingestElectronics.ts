@@ -23,6 +23,7 @@ import { mkdtempSync, writeFileSync, mkdirSync, readFileSync, existsSync, copyFi
 import { basename, join, resolve, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { unzipSync } from 'fflate';
 import {
   AuthoredManifestError,
@@ -73,6 +74,12 @@ interface ManifestPart {
   /** Full model URL (overrides baseModelUrl + model) — for parts from a
    *  different CC-licensed source than the default catalog base. */
   url?: string;
+  /** SHA-256 the fetched STEP must match. Pins a `url` that serves a prepared
+   *  copy (e.g. a recoloured vendor STEP built by scripts/parts/recolor/) so a
+   *  catalog rebuild serves exactly those bytes; any mismatch stops the release. */
+  sha256?: string;
+  /** Where a pinned, prepared `url` came from — the original vendor model. */
+  source_url?: string;
   /** Path to a kernelCAD `.kcad.ts` authored source (relative to repo root).
    *  When set, the ingest step compiles the script and exports it to STEP using
    *  the bundled kernelCAD CLI (`node dist/cli/index.js export -f step …`).
@@ -221,10 +228,12 @@ export async function ingestElectronics(
       const url = part.url ?? `${manifest.baseModelUrl.replace(/\/$/, '')}/${part.model}`;
       const res = await fetch(url);
       if (!res.ok) {
+        if (part.sha256 !== undefined) throw new Error(`ingestElectronics: pinned ${part.id}: fetch ${url} -> HTTP ${res.status}`);
         console.warn(`SKIP ${part.id}: fetch ${url} -> HTTP ${res.status}`);
         continue;
       }
       buf = Buffer.from(await res.arrayBuffer());
+      assertPinnedSha256(part, buf);
       // Some vendors ship the STEP inside a ZIP (e.g. Raspberry Pi's Pico model
       // is served as a redirect to a .zip). Transparently extract it if so.
       const unzipped = extractStepFromZip(buf);
@@ -275,6 +284,16 @@ export async function ingestElectronics(
 
   mergeCatalog(tmpOut, outDir, records);
   return records;
+}
+
+/** A pinned model must arrive byte-identical, or the release stops: serving
+ *  whatever the URL returns today would silently swap a prepared model. */
+export function assertPinnedSha256(part: Pick<ManifestPart, 'id' | 'sha256'>, buf: Buffer): void {
+  if (part.sha256 === undefined) return;
+  const actual = createHash('sha256').update(buf).digest('hex');
+  if (actual !== part.sha256) {
+    throw new Error(`ingestElectronics: ${part.id} STEP sha256 ${actual} does not match the pinned ${part.sha256}`);
+  }
 }
 
 interface SeedRecordLike {
