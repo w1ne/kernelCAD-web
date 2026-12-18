@@ -53,8 +53,21 @@ const LED_GREEN   = '#28a838'; // LD2 user + ST-Link status LEDs
 
 const parts: [string, Shape][] = [];
 
+// Mounting holes, from UM1724 Rev 17 Fig. 5 (MB1136 mechanical dimensions). The board
+// carries three of the Arduino Uno R3 holes (3.2 mm, M3), located by the printed
+// dimensions: hole 1 on the CN8 (analog) column 10.87 mm from the left edge, 13.97 mm
+// before CN6 pin 1; hole 2 on the CN5/CN9 column (48.26 mm across), 3.56 mm before
+// D15; hole 3 33.02 mm across from CN8, 2.54 mm past the A5/D0 row. The drawing's
+// rows sit 13.73 mm (measured on the figure, +/-0.3 mm) below Arduino x=0, so
+// X = arduinoX + 13.73 from the ST-LINK edge; Y is measured from the left edge of
+// the top view (CN7/CN8 side), which keeps the frame right-handed with +Z up.
+const HOLE_R = 1.6;
+const HOLES: [number, number][] = [[27.70, 10.87], [28.97, 59.13], [79.77, 43.89]];
+
 // PCB slab (corner-anchored: spans [0,82.5] x [0,70] x [0,1.6]).
-parts.push(['pcb', box(PCB_L, PCB_W, PCB_T).color(PCB_GREEN)]);
+parts.push(['pcb', box(PCB_L, PCB_W, PCB_T)
+  .subtract(...HOLES.map(([x, y]) => cylinder(PCB_T + 2, HOLE_R, 32).translate(x, y, -1)))
+  .color(PCB_GREEN)]);
 
 // Snap-off break line: a thin dark silkscreen strip across the full width at
 // X≈25.6, sitting on the +Z face (does NOT split the board).
@@ -90,13 +103,13 @@ parts.push(['pcb', box(PCB_L, PCB_W, PCB_T).color(PCB_GREEN)]);
 //   world X = local Y  -> mouth (local Y -5.8) lands at world X -5.8 (off edge)
 //   world Y = -local X -> 9.8mm shell across the board, centered on rowY
 //   world Z = local Z  -> body stays flat on the +Z face
-// Translate +2 in X so the mounting body sits on the PCB while the mouth
-// overhangs the X=0 short edge; seat flat at Z=PCB_T.
+// UM1724 Fig. 5 puts CN1 at Y 43.2..51.1 (centre 47.1) with the mouth ~1.5 mm past
+// the X=0 short edge, so translate X +4.3, Y 47.1; seat flat at Z=PCB_T.
 {
   const usb = (await lib.fromSTEP('components/usb_mini_b.step'))
     .rotate([0, 0, 1], -90)
     .color(USB_SILVER)
-    .translate(2.0, PCB_W / 2, PCB_T);
+    .translate(4.3, 47.1, PCB_T);
   parts.push(['stlink-mini-usb', usb]);
 }
 
@@ -139,19 +152,20 @@ parts.push(['pcb', box(PCB_L, PCB_W, PCB_T).color(PCB_GREEN)]);
 //     world Z = local Z + PCB_T -> body 1.6..10.1 (proud, taller than board)
 {
   const socketZ = PCB_T; // body bottom (local Z0) flush on PCB top face
-  // Inner (Y≈12) edge: digital headers, 1x08 (D0..D7) + 1x10 (D8..D15).
+  // Arduino R3 pin-1 positions from UM1724 Fig. 5 (X = arduinoX + 13.73, see HOLES):
+  // CN6 power 27.94, CN8 A0 50.80 on the Y=10.87 column; CN5 D15 18.80, CN9 D7 45.72
+  // on the Y=59.13 column (48.26 mm across).
   const sockA = (await lib.fromSTEP('components/pinsocket_1x08.step'))
-    .rotate([0, 0, 1], 90).color(SOCKET_BLACK).translate(28.0, 12.0, socketZ);
+    .rotate([0, 0, 1], 90).color(SOCKET_BLACK).translate(59.45, 59.13, socketZ);
   parts.push(['arduino-cn9-1x08', sockA]);
   const sockB = (await lib.fromSTEP('components/pinsocket_1x10.step'))
-    .rotate([0, 0, 1], 90).color(SOCKET_BLACK).translate(51.0, 12.0, socketZ);
+    .rotate([0, 0, 1], 90).color(SOCKET_BLACK).translate(32.53, 59.13, socketZ);
   parts.push(['arduino-cn5-1x10', sockB]);
-  // Outer (Y≈58) edge: power 1x08 + analog 1x06 (A0..A5).
   const sockC = (await lib.fromSTEP('components/pinsocket_1x08.step'))
-    .rotate([0, 0, 1], 90).color(SOCKET_BLACK).translate(28.0, 58.0, socketZ);
+    .rotate([0, 0, 1], 90).color(SOCKET_BLACK).translate(41.67, 10.87, socketZ);
   parts.push(['arduino-cn6-1x08', sockC]);
   const sockD = (await lib.fromSTEP('components/pinsocket_1x06.step'))
-    .rotate([0, 0, 1], 90).color(SOCKET_BLACK).translate(52.0, 58.0, socketZ);
+    .rotate([0, 0, 1], 90).color(SOCKET_BLACK).translate(64.53, 10.87, socketZ);
   parts.push(['arduino-cn8-1x06', sockD]);
 }
 
