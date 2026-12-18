@@ -1920,7 +1920,7 @@
     },
     {
       "id": "sn65hvd230-can-board",
-      "name": "SN65HVD230 CAN transceiver breakout (blue, 27x11 mm)",
+      "name": "SN65HVD230 CAN transceiver breakout (blue, 28.3x11 mm)",
       "family": "Interface",
       "mpn": "SN65HVD230 CAN board",
       "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v1/sn65hvd230-can-board.step",
