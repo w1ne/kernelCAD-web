@@ -1,9 +1,9 @@
 # kernelCAD extension
 
 The `kernelcad` MCP server is hosted at https://mcp.kernelcad.com/mcp; no local
-CAD install is needed. For CAD requests: search `lookup_cookbook` first, write
-`.kcad.ts` source, check it with `evaluate_script` and `design_loop` until green,
-show it once with `open_in_studio`, and export with `export`.
+CAD install is needed. For CAD requests: read
+`lookup_authoring_skill({ query: "build123d" })`, write build123d Python, check it
+with `evaluate_script` and `verify` until green, show it once with `open_in_studio`, and export with `export`.
 
 Use the bundled skills in `skills/`:
 
