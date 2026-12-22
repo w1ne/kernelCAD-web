@@ -1,0 +1,14 @@
+   × carries the ladder, cage, landing, roof and nozzles on the tank at scale 0.65 476ms
+   × carries the ladder, cage, landing, roof and nozzles on the tank at scale 1 216ms
+   × carries the ladder, cage, landing, roof and nozzles on the tank at scale 1.35 216ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/catalog/verticalStorageTankLadder.test.ts > carries the ladder, cage, landing, roof and nozzles on the tank at scale 0.65
+ FAIL  tests/integration/catalog/verticalStorageTankLadder.test.ts > carries the ladder, cage, landing, roof and nozzles on the tank at scale 1
+ FAIL  tests/integration/catalog/verticalStorageTankLadder.test.ts > carries the ladder, cage, landing, roof and nozzles on the tank at scale 1.35
+- Expected
++ Received
+  [
+    "roof",
+    "shell",
+    true,
+      Tests  3 failed (3)

@@ -10,6 +10,7 @@
 import { evaluateAndBuildScript, type EvaluateInput } from '../../cli/commands/evaluate';
 import type { Assembly } from '../../../modeling/capture/assembly';
 import { checkSweptCollision } from '../../../kinematic';
+import { isKernelError } from '../../../shared/intent/kernelError';
 import type {
   SweptCollidingPose,
   SweptCollisionOpts,
@@ -22,9 +23,9 @@ export interface CheckSweptCollisionInput extends EvaluateInput {
   assembly?: string;
   /** Joint name to sweep; omit to sweep every declared joint. */
   joint?: string;
-  /** Inclusive [lower, upper, step] in joint-native units (deg or mm). */
+  /** Inclusive [start, end, step] in joint-native units (deg or mm). */
   range?: [number, number, number];
-  /** BREP boolean-intersection tolerance for pair contact (mm^3). */
+  /** Finite, nonnegative overlap volume cutoff in mm³ (default 0.01). */
   collision_tolerance_mm3?: number;
 }
 
@@ -43,7 +44,10 @@ export type CheckSweptCollisionOutput =
  * `check_swept_collision` MCP tool. Sweeps the declared joint range(s) and
  * reports measured poses where a moving pair exceeds the configured overlap
  * cutoff, including the worst hit for pairs found only during refinement.
- * Pairs with a known fixed relative pose are left to the static check.
+ * Structurally rigid pairs with consistent measurements are left to the static
+ * check. Hybrid and connect-placed assemblies retain measured contacts. This
+ * wrapper exposes ranges, not explicit samples. An equal-bound range checks
+ * a single position and retains its measured contacts.
  * Overlap-walk boundaries expose the same cutoff. Local in-process compute;
  * no network round-trip.
  */
@@ -75,15 +79,12 @@ export async function checkSweptCollisionTool(
     range: input.range,
     collisionToleranceMm3: input.collision_tolerance_mm3,
   };
-  const result = await checkSweptCollision(arm, opts);
-  return {
-    ok: result.ok,
-    source: result.source,
-    posesSampled: result.posesSampled,
-    collidingPoses: result.collidingPoses,
-    ...(result.walks === undefined ? {} : { walks: result.walks }),
-    diagnostics: result.diagnostics,
-  };
+  try {
+    return await checkSweptCollision(arm, opts);
+  } catch (error) {
+    if (!isKernelError(error) || error.code !== 'feature.invalid-args') throw error;
+    return { ok: false, source: 'local', error: error.message, errorCode: error.code };
+  }
 }
 
 function selectAssembly(

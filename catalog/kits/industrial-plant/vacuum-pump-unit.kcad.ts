@@ -28,7 +28,8 @@ p.part('motor', cylinder(230.4, 62.9, 12).rotate([0, 1, 0], 90).translate(-268.8
 p.part('vacuum-pump-head', box(170, 140, 135, true).translate(153.6, 0, 240.5).scale(scale).color(steel));
 p.part('silencer', cylinder(150, 54, 10).rotate([0, 1, 0], 90).translate(155.4, 0, 325.6).scale(scale).color(safetyPaint));
 p.part('intake-filter', cylinder(96, 52, 10).translate(-198.4, 0, 284.9).scale(scale).color(safetyPaint));
-p.part('pressure-gauge', cylinder(22, 38, 10).rotate([1, 0, 0], 90).translate(160, -101, 255.3).scale(scale).color(gaugeGlass));
+p.part('pressure-gauge', cylinder(22, 38, 10).rotate([1, 0, 0], 90).translate(160, -101, 255.3).scale(scale).color(steel));
+p.part('pressure-gauge-lens', cylinder(3, 30, 10).rotate([1, 0, 0], 90).translate(160, -122, 255.3).scale(scale).color(gaugeGlass));
 p.part('air-line', cylinder(179.2, 18, 10).rotate([0, 1, 0], 90).translate(108.8, 0, 159.1).scale(scale).color(steel));
 p.part('vent-slot-0', box(9, 22, 118.4, true).translate(-179.2, -163.2, 185).scale(scale).color(safetyPaint));
 p.part('vent-slot-1', box(9, 22, 118.4, true).translate(-157.2, -163.2, 185).scale(scale).color(safetyPaint));

@@ -2,9 +2,11 @@
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
 // src/agent/catalog/buildCatalog.ts
 //
-// Build the asset catalog index from `catalog/kits/<kit>/*.kcad.ts`: evaluate
-// each source for its declared metadata, knobs and presets, export it as a
-// low-poly GLB inside its triangle budget, and record what the file measures.
+// Build the asset catalog index from `catalog/kits/<kit>/<id>.py` (build123d,
+// required for new assets) and `catalog/kits/<kit>/<id>.kcad.ts` (legacy):
+// evaluate each source for its declared metadata, knobs and presets, export it
+// as a low-poly GLB inside its triangle budget, and record what the file
+// measures.
 
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -22,9 +24,9 @@ import {
   type CatalogPaletteZone,
 } from '../../shared/assets/catalogSchema';
 import type { ParamEntry } from '../../shared/runtime/paramTable';
-import type { AssetMetadata, AssetRig } from '../../shared/assets/assetSchema';
-
-const ASSET_SUFFIX = '.kcad.ts';
+import { AssetMetadataInputSchema, type AssetMetadata, type AssetRig } from '../../shared/assets/assetSchema';
+import { catalogSourceId, catalogSourceLanguage } from '../../shared/assets/catalogSource';
+import { evalBuild123dCatalogAsset } from './build123dCatalogAsset';
 
 interface GlbKernelcadExtras {
   stats: {
@@ -50,6 +52,25 @@ export function listCatalogKitIds(repoRoot: string): string[] {
 }
 
 /**
+ * Catalog sources of one kit, as sorted repo-relative paths: the `.py` and
+ * `.kcad.ts` files directly inside `catalog/kits/<kit>/`. Files in deeper
+ * folders (demo and check scripts) are not assets.
+ */
+export function listCatalogSources(repoRoot: string, kitId: string): string[] {
+  const kitDir = join(repoRoot, 'catalog', 'kits', kitId);
+  const files = readdirSync(kitDir, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && catalogSourceId(entry.name) !== undefined)
+    .map((entry) => entry.name)
+    .sort();
+  const ids = files.map((file) => catalogSourceId(file));
+  const clash = ids.find((id, index) => ids.indexOf(id) !== index);
+  if (clash !== undefined) {
+    throw new CatalogBuildError(`catalog/kits/${kitId}: asset '${clash}' has both a .py and a .kcad.ts source; keep one.`);
+  }
+  return files.map((file) => relative(repoRoot, join(kitDir, file)));
+}
+
+/**
  * Build the kits under `<repoRoot>/catalog/kits`: all of them, or only
  * `onlyKits` (used to split the full-catalog freshness check across runners).
  */
@@ -61,10 +82,9 @@ export async function buildCatalogIndex(repoRoot: string, onlyKits?: readonly st
   for (const [kitIndex, kitId] of kitIds.entries()) {
     const kitDir = join(kitsDir, kitId);
     const kitFile = CatalogKitFileSchema.parse(JSON.parse(readFileSync(join(kitDir, 'kit.json'), 'utf8')));
-    const sources = readdirSync(kitDir).filter((name) => name.endsWith(ASSET_SUFFIX)).sort();
     const kitAssets: CatalogAsset[] = [];
-    for (const file of sources) {
-      kitAssets.push(await buildCatalogAsset(repoRoot, relative(repoRoot, join(kitDir, file))));
+    for (const source of listCatalogSources(repoRoot, kitId)) {
+      kitAssets.push(await buildCatalogAsset(repoRoot, source));
     }
     kits.push({ id: kitId, ...kitFile, assets: kitAssets.map((asset) => asset.id) });
     assets.push(...kitAssets);
@@ -93,13 +113,13 @@ export async function buildCatalogAssetWithGlb(
   const code = readFileSync(absolute, 'utf8');
   const fileName = basename(source);
   const scriptDir = dirname(absolute);
-  const id = fileName.slice(0, -ASSET_SUFFIX.length);
+  const id = catalogSourceId(fileName);
+  if (id === undefined) throw new CatalogBuildError(`${source}: a catalog source must end with .py or .kcad.ts.`);
   const kit = basename(scriptDir);
-
-  const run = await runScript({ code, fileName, scriptDir });
-  const meta = requireCatalogMeta(source, run.session.assetMetadata, id, kit);
-  const params = run.paramTable.list().map(catalogParam);
-  const glb = await exportLowPoly(source, { code, fileName, scriptDir }, meta.triangleBudget);
+  const built = catalogSourceLanguage(fileName) === 'build123d'
+    ? await evaluateBuild123d(repoRoot, source, id, kit)
+    : await evaluateKcad(source, { code, fileName, scriptDir }, id, kit);
+  const { meta, params } = built;
 
   const asset = CatalogAssetSchema.parse({
     id,
@@ -115,20 +135,82 @@ export async function buildCatalogAssetWithGlb(
     sourceSha256: createHash('sha256').update(code).digest('hex'),
     triangleBudget: meta.triangleBudget,
     params,
+    presets: built.presets,
+    ...(built.rig === undefined ? {} : { rig: built.rig }),
+    stats: built.stats,
+    palette: built.palette.map((zone) => paletteZone(zone, params)),
+    ...(existsSync(join(repoRoot, 'catalog', 'kits', kit, 'previews', `${id}.png`))
+      ? { preview: `/assets/${kit}-${id}.png` }
+      : {}),
+  });
+  return { asset, glb: built.glb };
+}
+
+/** What either source language yields for one catalog row. */
+interface EvaluatedSource {
+  meta: CatalogMeta;
+  params: CatalogParam[];
+  presets: Record<string, unknown>;
+  rig?: AssetRig;
+  stats: { triangles: number; sizeM: [number, number, number]; minUpM: number; materials: number };
+  palette: Array<{ name: string; color: string; parts: string[] }>;
+  glb: Uint8Array;
+}
+
+async function evaluateKcad(
+  source: string,
+  script: { code: string; fileName: string; scriptDir: string },
+  id: string,
+  kit: string,
+): Promise<EvaluatedSource> {
+  const run = await runScript(script);
+  const meta = requireCatalogMeta(source, run.session.assetMetadata, id, kit);
+  const glb = await exportLowPoly(source, script, meta.triangleBudget);
+  return {
+    meta,
+    params: run.paramTable.list().map(catalogParam),
     presets: run.session.assetPresets ?? {},
-    ...(glb.extras.rig === undefined ? {} : { rig: glb.extras.rig }),
+    rig: glb.extras.rig,
     stats: {
       triangles: glb.extras.stats.triangles,
       sizeM: glb.extras.stats.sizeM,
       minUpM: glb.extras.stats.minUpM,
       materials: glb.materials,
     },
-    palette: (glb.extras.palette ?? []).map((zone) => paletteZone(zone, params)),
-    ...(existsSync(join(repoRoot, 'catalog', 'kits', kit, 'previews', `${id}.png`))
-      ? { preview: `/assets/${kit}-${id}.png` }
-      : {}),
+    palette: glb.extras.palette ?? [],
+    glb: glb.bytes,
+  };
+}
+
+async function evaluateBuild123d(repoRoot: string, source: string, id: string, kit: string): Promise<EvaluatedSource> {
+  const output = await evalBuild123dCatalogAsset(repoRoot, source).catch((err: unknown) => {
+    throw new CatalogBuildError(`${source}: ${err instanceof Error ? err.message : String(err)}`);
   });
-  return { asset, glb: glb.bytes };
+  const { result } = output;
+  const parsed = result.meta === null ? undefined : AssetMetadataInputSchema.safeParse(result.meta);
+  if (parsed !== undefined && !parsed.success) {
+    const detail = parsed.error.issues.map((issue) => `meta.${issue.path.join('.')}: ${issue.message}`).join('; ');
+    throw new CatalogBuildError(`${source}: ${detail}.`);
+  }
+  const meta = requireCatalogMeta(source, parsed === undefined ? undefined : { schemaVersion: 1, ...parsed.data }, id, kit);
+  if (result.stats.triangles > meta.triangleBudget) {
+    throw new CatalogBuildError(
+      `${source}: low-poly GLB has ${result.stats.triangles} triangles, above triangleBudget ${meta.triangleBudget}.`,
+    );
+  }
+  return {
+    meta,
+    params: result.params,
+    presets: result.presets,
+    stats: {
+      triangles: result.stats.triangles,
+      sizeM: result.stats.sizeM,
+      minUpM: result.stats.minUpM,
+      materials: result.stats.materials,
+    },
+    palette: result.palette,
+    glb: output.glb,
+  };
 }
 
 type CatalogMeta = AssetMetadata & { category: NonNullable<AssetMetadata['category']>; triangleBudget: number };

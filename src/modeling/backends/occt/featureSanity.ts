@@ -144,8 +144,10 @@ function safeVolume(shape: OcctBackend): number | undefined {
 }
 
 /** `shell(t)` with t > 0 hollows inward (the lowerer's convention); a
- *  negative thickness grows the wall outward, which may add volume. */
+ *  negative thickness or `direction: 'outward'` grows the wall outside the
+ *  body, which adds volume. */
 function isInwardShell(r: FeatureRecord): boolean {
+  if (r.metadata?.shellDirection === 'outward') return false;
   const t = (r.params as { thickness?: { evaluated?: unknown } } | undefined)?.thickness?.evaluated;
   return typeof t === 'number' && t > 0;
 }

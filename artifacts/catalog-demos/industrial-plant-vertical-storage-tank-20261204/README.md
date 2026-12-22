@@ -1,0 +1,27 @@
+# Vertical storage tank ladder, cage and cone roof
+
+The original preview showed a side ladder that stood about 90 mm clear of the 300 mm radius shell, with no brackets. Its rails stopped 64 mm above grade and 114 mm below the roof edge. The "rungs" were 14 mm stubs between rails 39 mm apart, so the ladder had no usable rungs. The description said "domed-looking roof", but the roof was a flat disc on a yellow ring. The four legs only touched the shell bottom face.
+
+The tank now has a low cone roof (revolved profile) with a breather vent and weather hood, and a top curb ring. The ladder runs from grade to 80 mm above a roof-edge landing. It has nine rungs that span the rails and is held off the shell by three U-brackets. A safety cage encloses the ladder from 430 mm up to just below the landing: four half hoops set out 95 mm behind the rungs, joined to the rails by flared side bars and tied by three straps. The grating landing sits on the roof edge against the ladder rails, carried by two knee plates off the shell and curb, with a guardrail on each side. A bolted manway is added low on the +Y side. The legs now run 10 mm into the shell. The colour controls are unchanged. The asset has 1,782 triangles; the budget is raised from 1,400 to 1,800 to match.
+
+The [before](before.png), [after](after.png), [weathered variant](variant.png) and [comparison](comparison.png) are local software renders. The [workflow video](demo.mp4) records a local source export and then shows its generated renders; [capture source](capture.ts), [recording settings](record-workflow.sh) and [video metadata](video-probe.json) are kept. Frames at 3 s, 15 s and 22 s were inspected: the terminal runs the export, the weathered variant shows darker steel and paint, and the comparison shows the detached ladder on the left and the bracketed, caged ladder, landing and cone roof on the right. Two further views (yaw -70° and 140°) were rendered and inspected locally: the brackets meet the shell, and the manway and side nozzle stand on the shell. This is a scene prop. It makes no capacity, pressure, code-compliance or structural-load claim.
+
+## Five-preview ledger
+
+The local previews at `47314bc75` were inspected on 2026-12-04. None was the subject of an open issue or PR at selection. These observations are limited to the shown view and source.
+
+| Asset | Observation |
+| --- | --- |
+| Vertical storage tank | Ladder stands clear of the shell with no brackets and no real rungs; flat roof described as domed. Corrected here. |
+| Industrial stair tower | Only two posts, both on the centre line; both 310 mm deep landings cantilever from them, and the stair has no handrail. Best next fix. |
+| Electric pallet jack | Forks, load rollers, tiller and a small power unit. The steer wheel is hidden under the unit and there is no battery hood or control head, so it reads as a manual jack. Not changed. |
+| Burner management skid | Control cabinet and a gas header with three actuated valves on one post and a plate. Plausible from this view; the header joints were not checked. |
+| Steel access gate | Two posts, rails, five bars and a kick plate. Plausible; no hinges or latch are shown. |
+
+## Verification
+
+The [geometry regression](../../../tests/integration/catalog/verticalStorageTankLadder.test.ts) checks at scales 0.65, 1 and 1.35 that each of 36 joints has a witness point inside both exported faceted meshes. The joints are: roof, curb ring and both stiffeners to the shell; vent to roof and hood to vent; nozzle to shell and flange to nozzle; manway neck to shell and cover to neck; each leg to the shell and its foot; each bracket arm to the shell and the ladder; cage to ladder; landing to roof, ladder and curb; each guardrail to the landing. It also checks that the ladder starts at grade and rises more than 60 mm (scaled) above the landing, that the cage stands more than 80 mm (scaled) behind the ladder and reaches 880 mm (scaled), and that the roof cone stays below the landing top. All three cases [fail on the original](baseline-test.txt), but only because the original lacks the `roof` part; that record is not evidence about the detached ladder geometry. The ledger observation and the before render are that evidence. Lowering the new landing by 6 mm makes the test fail at a joint check.
+
+During development the GLB export rejected two disconnected unions: bracket arms with no tie, and the two landing guardrails in one part. Each bracket now has a cross tie and each guardrail is its own part. An independent review of the first revision then found that the landing stood 3 mm clear of the ladder with an unsupported 40 mm overhang, that the roof cone rose up to 1.9 mm through the grating, that the cage stood only 41-49 mm behind the rungs and stopped 86 mm below the landing, and that the original clearance was misstated as 114 mm. All four are corrected above; the cage and landing changes added 136 triangles.
+
+A first full catalog run also found that one cage hoop shape was transformed four times, which `catalogFreshShapes.test.ts` rejects; each hoop is now built fresh. The full `tests/integration/catalog/` run on the final revision passed (262 files, 466 tests, 826 s). The asset entry was regenerated with `scripts/rebuildCatalogEntries.ts industrial-plant/vertical-storage-tank` and its preview re-rendered. The kit README row is updated by hand. `checkCatalogQuality.py --kit industrial-plant` passes 59 of 60; the failing `roller-conveyor-line` is not changed here.

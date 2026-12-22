@@ -1,0 +1,15 @@
+{
+  "settings": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "sceneSeconds": 3,
+    "scenes": 3,
+    "codec": "H.264 CRF 26 yuv420p"
+  },
+  "renderer": "kernelcad render (dist/cli), --preset studio and --separate",
+  "fixtureSha256": "e60b26a55538c880642a2e3435bc1877414aa9bd6c79d2d64b140b03f27ecab8",
+  "verificationSha256": "31bca6bb4e025dc46f68e1fb57ac767a0c08f031f3355db63948d6702350b296",
+  "videoSha256": "deb8df18206b85fee73bc51de97037ccaba882fffdaa7f962008cbb7875929c9",
+  "videoBytes": 105144
+}

@@ -1,0 +1,72 @@
+{
+  "recordedDate": "2026-12-04",
+  "scope": "Local OCCT recompute of the fixture; not deployed behavior or a fabricated part.",
+  "fixture": "slot-plate.kcad.ts",
+  "fixtureSha256": "bbeb6bcad889dc8397e21025c7d70cc68bc43a6c233ec194f469d9c42009d07d",
+  "before": {
+    "slotGrowMm": 0,
+    "bossGrowMm": 0,
+    "errors": [],
+    "volumeMm3": 29492.531,
+    "faces": 23,
+    "cornerRadiiMm": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "solids": 1,
+    "valid": true
+  },
+  "slotOnly": {
+    "slotGrowMm": -1,
+    "bossGrowMm": 0,
+    "errors": [],
+    "volumeMm3": 28850.336,
+    "faces": 23,
+    "cornerRadiiMm": [
+      4,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      5
+    ],
+    "solids": 1,
+    "valid": true
+  },
+  "after": {
+    "slotGrowMm": -1,
+    "bossGrowMm": 1,
+    "errors": [],
+    "volumeMm3": 29653.08,
+    "faces": 23,
+    "cornerRadiiMm": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "solids": 1,
+    "valid": true
+  },
+  "analytic": {
+    "slotDeltaMm3": -642.195,
+    "bossDeltaMm3": 802.743
+  },
+  "measured": {
+    "slotDeltaMm3": -642.195,
+    "bossDeltaMm3": 802.744
+  },
+  "onDevelopBeforeChange": "offsetFaces threw feature.face-edit.rejected (FACE_EDIT_INCONSISTENT: select one cylindrical face at a time)"
+}

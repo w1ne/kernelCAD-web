@@ -6,6 +6,8 @@ import { OcctBackend } from './occtBackend';
 import { countSolids, isTopologicallyValid } from './edgeFeatureValidity';
 import { volumeOf } from './booleanRecovery';
 import { buildNurbsSketchOnPlane } from './pathNurbsLowerer';
+import { thickenPolyhedralShell } from './thickenPolyhedralShell';
+import { thickenCreasedShell } from './thickenCreasedShell';
 import { clampedUniformKnots, decomposeKnots } from './nurbsKnots';
 import type { SketchCommand } from '../../../shared/capture/sketchCommand';
 import type { Vec3 } from '../../../shared/intent/types';
@@ -353,7 +355,41 @@ function thickenedResultProblem(raw: unknown, area: number, t: number): string |
   return null;
 }
 
-/** Build a validated thickened solid from an open shell, trying both
+/**
+ * `MakeThickSolidBySimple` returns its solid inside-out (negative signed
+ * volume) on every input tried, flat patch included. Booleans then treat the
+ * part as the space outside it: a hole cut removes nothing and a union loses
+ * material. Reverse it so the material lies inside the boundary.
+ */
+function outwardSolid(raw: unknown): unknown {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const oc = getOC() as any;
+  const props = new oc.GProp_GProps_1();
+  try {
+    oc.BRepGProp.VolumeProperties_1(raw, props, false, false, false);
+    return props.Mass() < 0 ? (raw as { Reversed: () => unknown }).Reversed() : raw;
+  } finally {
+    props.delete?.();
+  }
+}
+
+/** The join-offset solid when it passes validation, else null. A rejected
+ *  join offset must not hide the simple offset on the same side. */
+function acceptedCreasedThicken(shellTopo: unknown, t: number, area: number): unknown | null {
+  const raw = thickenCreasedShell(shellTopo, t);
+  if (raw === null) return null;
+  let problem: string | null = 'unchecked';
+  try {
+    problem = thickenedResultProblem(raw, area, t);
+  } finally {
+    if (problem !== null) (raw as { delete?: () => void }).delete?.();
+  }
+  return problem === null ? raw : null;
+}
+
+/** Build a validated thickened solid from an open shell (polyhedral shells
+ *  via {@link thickenPolyhedralShell}, other multi-face shells via
+ *  {@link thickenCreasedShell}), trying both
  *  orientations before failing. Throws {@link ThickenedSolidError}. */
 function thickenShellRaw(shellTopo: unknown, t: number): OcctBackend {
   const area = rawSurfaceArea(shellTopo);
@@ -363,11 +399,12 @@ function thickenShellRaw(shellTopo: unknown, t: number): OcctBackend {
     const candidate = reversed ?? shellTopo;
     let raw: unknown = null;
     try {
-      raw = buildThickSolidRaw(candidate, t);
+      raw = thickenPolyhedralShell(candidate, t) ?? acceptedCreasedThicken(candidate, t, area);
+      raw ??= buildThickSolidRaw(candidate, t);
       const problem = thickenedResultProblem(raw, area, t);
       if (problem === null) {
-        const accepted = raw;
-        raw = null;
+        const accepted = outwardSolid(raw);
+        if (accepted === raw) raw = null;
         return new OcctBackend(replicad.cast(accepted) as replicad.Shape3D);
       }
       reasons.push(problem);

@@ -1,0 +1,16 @@
+{
+  "base": "f8fafce67cc68fc414aa23464deaa3fcc127e273",
+  "original_source_sha256": "1e36c658f966deb535591c6d317722f236a7e6e5938fdd2d306c0655c0052435",
+  "candidate_source_sha256": "d6dc1a7261634ed5e93a94b9add4ad9efe65df7d99ba9e4e0dade5d551ee73aa",
+  "capture": "capture.ts; native OCCT GLB lowpoly maxTriangles220, fixed framing 1.28m, 16 yaw frames at 4fps, ffmpeg one thread",
+  "visual_review": "Three views per clip: original looks like one horizontal paddle; candidate shows four separate radial paddles around the yellow hub and a horizontal spindle on the stake. No motion or load accepted.",
+  "default_stats": {
+    "triangles": 214,
+    "sizeM": [
+      0.345,
+      1.1825,
+      0.11807
+    ]
+  },
+  "scope": "CC0 static scene prop, not functional wind rotor or manufacturing CAD"
+}

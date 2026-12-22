@@ -1,0 +1,22 @@
+$ npx vitest run tests/unit/kinematic/checkSweptCollisionRefine.test.ts -t raises an unmeasured diagnostic --reporter=verbose --no-color
+
+ RUN  v4.0.18 /data/worktrees/hermes-kernelcad-web-qa-20261110
+
+ ↓ tests/unit/kinematic/checkSweptCollisionRefine.test.ts > checkSweptCollision overlap refinement (#1680) > uses the requested finite refinement count on a measured overlap
+ ↓ tests/unit/kinematic/checkSweptCollisionRefine.test.ts > checkSweptCollision overlap refinement (#1680) > brackets the start and end of the overlap stretch and names the worst pose
+ ↓ tests/unit/kinematic/checkSweptCollisionRefine.test.ts > checkSweptCollision overlap refinement (#1680) > brackets a slider pin passing through a block in mm
+ ↓ tests/unit/kinematic/checkSweptCollisionRefine.test.ts > checkSweptCollision overlap refinement (#1680) > finds a slider collision at the upper limit of a partial final step
+ ↓ tests/unit/kinematic/checkSweptCollisionRefine.test.ts > checkSweptCollision overlap refinement (#1680) > returns a witness inside a non-convex shared overlap
+ ↓ tests/unit/kinematic/checkSweptCollisionRefine.test.ts > checkSweptCollision overlap refinement (#1680) > reports a pose whose exact check fails as unknown, never clear
+ ↓ tests/unit/kinematic/checkSweptCollisionRefine.test.ts > checkSweptCollision overlap refinement (#1680) > reports a loop-closure stop at a coarse pose as unknown
+ ✓ tests/unit/kinematic/checkSweptCollisionRefine.test.ts > checkSweptCollision overlap refinement (#1680) > raises an unmeasured diagnostic when an exact refinement probe fails 457ms
+ ✓ tests/unit/kinematic/checkSweptCollisionRefine.test.ts > checkSweptCollision overlap refinement (#1680) > raises an unmeasured diagnostic when a refinement pose cannot close 55ms
+ ↓ tests/unit/kinematic/checkSweptCollisionRefine.test.ts > checkSweptCollision overlap refinement (#1680) > leaves pairs that keep their relative pose to the static check
+ ↓ tests/unit/kinematic/checkSweptCollisionRefine.test.ts > checkSweptCollision overlap refinement (#1680) > does not fail a sweep only because a fixed pair overlaps
+ ↓ tests/unit/kinematic/checkSweptCollisionRefine.test.ts > checkSweptCollision overlap refinement (#1680) > reports an overlap found only by another pair's refinement step
+ ↓ tests/unit/kinematic/checkSweptCollisionRefine.test.ts > checkSweptCollision overlap refinement (#1680) > does not refine an explicit pose list
+
+ Test Files  1 passed (1)
+      Tests  2 passed | 11 skipped (13)
+   Start at  03:33:16
+   Duration  4.34s (transform 3.14s, setup 95ms, import 3.63s, tests 514ms, environment 0ms)

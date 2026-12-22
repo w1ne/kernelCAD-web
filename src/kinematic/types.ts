@@ -96,23 +96,24 @@ export interface MountingHoleResult extends KinematicResultBase {
 // ===== checkSweptCollision =====
 
 export interface SweptCollisionOpts {
-  /** Joint or articulated mate name to sweep (the only driven joint; on a
-   *  closed loop the loop solver poses the rest). Omit to walk every
-   *  joint-graph joint and every articulated mate with limits. (v1 accepts
-   *  string only; the type position is widened in a follow-up slice once
-   *  the Query DSL ships — see workstream notes.) */
+  /** Name of a joint or mate that supports a scalar sweep (the loop solver
+   *  poses the rest on a closed loop). Omit to walk supported joints and
+   *  independent articulated mates with declared limits. */
   readonly joint?: string;
-  /** Inclusive [lo, hi, step] in joint-native units (deg or mm).
-   *  The final sample is hi even when the last interval is shorter than step. */
+  /** Inclusive [start, end, step] in joint-native units (deg or mm).
+   *  Values must be finite and the nonzero step must run toward end. A range
+   *  may request at most 2000 coarse poses per joint.
+   *  The final sample is end even when the last interval is shorter than the step. */
   readonly range?: readonly [number, number, number];
   /** Explicit pose enumeration that overrides joint/range. */
   readonly samples?: ReadonlyArray<NumericPoses>;
-  /** Interference tolerance in mm^3 (default 0.01). */
+  /** Finite, nonnegative overlap volume cutoff in mm³ (default 0.01). */
   readonly collisionToleranceMm3?: number;
   /** Pairs to skip during interference detection. */
   readonly ignored?: ReadonlySet<string>;
-  /** Bisection rounds where a pair changes state between two samples
-   *  (default 6, i.e. interval width / 64). 0 reports unrefined stretches. */
+  /** Integer bisection rounds from 0 to 64 where a pair changes state
+   *  between samples (default 6, i.e. interval width / 64).
+   *  0 reports unrefined stretches. */
   readonly refineRounds?: number;
 }
 
@@ -142,13 +143,15 @@ export interface SweptOverlapStretch {
   readonly startsAtFirstSample: boolean;
   /** The overlap still holds at the last position the walk sampled. */
   readonly endsAtLastSample: boolean;
-  /** No position before `start` measured this pair: the positions there were
-   *  unknown up to the walk's first sample, so the overlap may start earlier
-   *  than `start - startResolution`. */
+  /** No position before `start` measured this pair clear: the positions
+   *  there were unknown up to the walk's first sample or up to another
+   *  overlap, so the overlap may start earlier than `start - startResolution`. */
   readonly startUnbounded?: true;
-  /** No position after `end` measured this pair (for example a closed-loop
-   *  walk stopped there), so the overlap may continue past
-   *  `end + endResolution`. */
+  /** No position after `end` measured this pair clear (for example a
+   *  closed-loop walk stopped there, or unknown poses lead to another
+   *  overlap), so the overlap may continue past `end + endResolution`.
+   *  A stretch on the walk's first or last sample is reported by
+   *  `startsAtFirstSample` / `endsAtLastSample`, not by these flags. */
   readonly endUnbounded?: true;
 }
 
@@ -184,11 +187,13 @@ export interface SweptWalkReport {
   readonly samples: number;
   readonly refineRounds: number;
   readonly refinementSamples: number;
-  /** Part pairs whose relative pose changes along the walk; these are the
-   *  pairs the report covers. Absent when the walk carried no pose keys. */
+  /** Part pairs not assigned to the fixed-pair check. This includes pairs
+   *  with too few or incomplete measurements to establish matching poses,
+   *  so it does not necessarily mean their relative pose changed. Absent
+   *  when the walk carried no pose keys. */
   readonly movingPairs?: number;
-  /** Pairs with a known unchanged relative pose at all coarse and refined
-   *  positions and no exact-check failure. They are left to the static check. */
+  /** Structurally rigid pairs with unchanged relative pose at all coarse and
+   *  refined positions and no exact-check failure, left to the static check. */
   readonly fixedPairs?: number;
   readonly overlaps: ReadonlyArray<SweptOverlapPair>;
   readonly unknown: ReadonlyArray<SweptUnknownPose>;

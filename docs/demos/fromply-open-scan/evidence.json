@@ -1,0 +1,75 @@
+{
+  "scope": "Local .kcad.ts API capture and OCCT B-rep recompute; no solver simulation, deployed behavior or hardware acceptance.",
+  "invocation": "node --import tsx docs/demos/fromply-open-scan/capture-demo.mts",
+  "script": "import-open-tube.kcad.ts",
+  "sourceSha256": "ac77f78147dcbdfe296af188eebd932dab71a5c14795cdf12914cbf6564d9118",
+  "implementation": {
+    "src/modeling/parts/fromMeshFormats.ts": "65144b2c137c9fbacd6a84a20b2baf94b9c26ed6a9833a724272e49616bb210a",
+    "src/kernel/backends/occt/importObj.ts": "65ce5e9a0ea79eaf2a3ef86f35418311426e26e2b735517245024b2f662a335f",
+    "src/kernel/backends/occt/importPly.ts": "1473eb488413d3223f3f34211156b618c9a180c35b747b5b5cb5aec69b29f1c1",
+    "src/kernel/backends/occt/importPolygonMesh.ts": "dd9979a5a9e481dd76e29ff473bcc9ee5e5ff721b0b459d96df10d49b63b2d93",
+    "src/kernel/backends/occt/surfaceSewLowerer.ts": "3ed5f89a321128da689eac506cb76d9f5b7717bd6e89086f0c65f436629e7096"
+  },
+  "fixtures": {
+    "open-tube.ply": "7a56b599435b78124858d1dc5036e446591d8c5f3aca2ee624b41604c559b071",
+    "open-tube.obj": "7c63709e2d1594bcc82aacba8f3d17c8134512ea25115d4f9c49e3d6acbd4699"
+  },
+  "fixtureSource": "generate-fixture.py (Blender 4.0.2 cylinder, 32 sides, r 20 mm, h 30 mm, no end caps)",
+  "defaultCall": {
+    "message": "lib.fromPLY: could not import ./open-tube.ply: PLY mesh is open, non-manifold, or inconsistently oriented; a closed solid is required.",
+    "hint": "kernel-failed.lib.fromPLY.not-solid — export a closed, consistently oriented mesh with outward-facing normals; raise { tolerance } if shared vertices are not bit-identical, or pass { allowOpen: true } to accept an open surface mesh as a shell."
+  },
+  "expected": {
+    "surfaceAreaMm2": 3763.8581886551274,
+    "boundaryEdges": 64
+  },
+  "imported": [
+    {
+      "file": "open-tube.ply",
+      "isSolid": false,
+      "polygonFaces": 32,
+      "triangles": 64,
+      "brepFaces": 64,
+      "boundaryEdges": 64,
+      "surfaceAreaMm2": 3763.8581702650154,
+      "boundsMm": {
+        "min": [
+          -20,
+          -20,
+          0
+        ],
+        "max": [
+          20,
+          20,
+          30
+        ]
+      }
+    },
+    {
+      "file": "open-tube.obj",
+      "isSolid": false,
+      "polygonFaces": 32,
+      "triangles": 64,
+      "brepFaces": 64,
+      "boundaryEdges": 64,
+      "surfaceAreaMm2": 3763.858202858649,
+      "boundsMm": {
+        "min": [
+          -20,
+          -20,
+          0
+        ],
+        "max": [
+          20,
+          20,
+          30
+        ]
+      }
+    }
+  ],
+  "diagnostics": [],
+  "geometryFile": "geometry.json",
+  "deployed": false,
+  "simulationRun": false,
+  "hardwareAccepted": false
+}

@@ -6,6 +6,7 @@ import { namedSurfaceFeatureIds, type SurfaceProxy } from './capture/surfaceProx
 import type { Curve3D } from './capture/curveProxy';
 import type { Sketch } from './capture/sketch';
 import type { Vec3 } from '../shared/intent/types';
+import type { BoundaryContinuity } from '../shared/intent/surfaceRecord';
 import { KernelError } from '../shared/intent/kernelError';
 import { invalidArgs } from '../shared/intent/invalidArgs';
 import { solveHermiteG2 } from '../kernel/geometry/hermiteG2';
@@ -26,6 +27,10 @@ const OPTION_KEY_ARGS = {
   surfaceFromBoundary: 'curves',
   sew: 'surfaces',
 } as const;
+
+/** Practical upper bound for one filled patch. A closed CAD boundary loop
+ *  beyond this is a modelling error; refusing it avoids a 9000-segment fit. */
+const MAX_FILL_BOUNDARY_CURVES = 64;
 
 function optionSignature(
   api: 'nurbsSurface' | 'nurbsCurve' | 'spline3d' | 'variableSweep' | 'surfaceFromBoundary' | 'sew',
@@ -319,45 +324,46 @@ export function makeSweepMethods(
     surfaceFromBoundary(curves, opts) {
       // 1. Curve-count gate. Producing a SurfaceProxy here would force the
       //    caller into a wrong-arity contract, so we throw KernelError up
-      //    front (matches the surfaceFromCurves pattern).
-      if (!Array.isArray(curves) || curves.length < 4) {
+      //    front (matches the surfaceFromCurves pattern). Three curves is the
+      //    smallest closed loop; there is no four-edge cap.
+      if (!Array.isArray(curves) || curves.length < 3) {
         throw new KernelError(
           'feature.surface-from-boundary.too-few-curves',
-          `surfaceFromBoundary: need 4 boundary curves; got ${curves?.length ?? 0}.`,
+          `surfaceFromBoundary: need at least 3 boundary curves; got ${curves?.length ?? 0}.`,
           undefined,
-          'surface-from-boundary.too-few-curves — pass an array of 4 Curve3D refs in walk order (bottom, right, top, left).',
+          'surface-from-boundary.too-few-curves — pass 3 or more Curve3D refs in loop order (each curve starts where the previous one ends).',
         );
       }
-      if (curves.length > 4) {
+      if (curves.length > MAX_FILL_BOUNDARY_CURVES) {
         throw new KernelError(
           'feature.surface-from-boundary.too-many-curves',
-          `surfaceFromBoundary: need exactly 4 boundary curves; got ${curves.length}.`,
+          `surfaceFromBoundary: got ${curves.length} boundary curves; the maximum is ${MAX_FILL_BOUNDARY_CURVES}.`,
           undefined,
-          'surface-from-boundary.too-many-curves — if the loop has more than 4 sides, split the patch into adjacent quads.',
+          `surface-from-boundary.too-many-curves — split a loop with more than ${MAX_FILL_BOUNDARY_CURVES} sides into adjacent patches.`,
         );
       }
       assertOptionKeys('surfaceFromBoundary', ['continuity', 'sampling'], "surfaceFromBoundary([bottom, right, top, left], { continuity: 'C1', sampling: 30 })", opts);
-      // 2. Continuity normalisation: a single grade applies to all 4 edges;
-      //    an array must be length 4.
+      // 2. Continuity normalisation: a single grade applies to every edge;
+      //    an array must carry exactly one grade per curve.
       const contIn = opts?.continuity;
-      let contArr: ['C0' | 'C1' | 'C2', 'C0' | 'C1' | 'C2', 'C0' | 'C1' | 'C2', 'C0' | 'C1' | 'C2'];
+      let contArr: BoundaryContinuity[];
       if (contIn === undefined) {
-        contArr = ['C0', 'C0', 'C0', 'C0'];
+        contArr = curves.map(() => 'C0' as const);
       } else if (Array.isArray(contIn)) {
-        if (contIn.length !== 4) {
+        if (contIn.length !== curves.length) {
           throw new KernelError(
             'feature.invalid-args',
-            `surfaceFromBoundary: continuity array must be length 4; got ${contIn.length}.`,
+            `surfaceFromBoundary: continuity array must have one grade per curve; got ${contIn.length} for ${curves.length} curves.`,
             undefined,
-            'invalid-args.surfaceFromBoundary.continuity — pass a single grade or an array of 4 grades (one per edge).',
+            'invalid-args.surfaceFromBoundary.continuity — pass a single grade or an array with one grade per boundary curve.',
           );
         }
-        contArr = [contIn[0], contIn[1], contIn[2], contIn[3]];
+        contArr = [...contIn];
       } else {
-        contArr = [contIn, contIn, contIn, contIn];
+        contArr = curves.map(() => contIn);
       }
       return session.addSurfaceFromBoundary({
-        curveIds: [curves[0].id, curves[1].id, curves[2].id, curves[3].id],
+        curveIds: curves.map((curve) => curve.id),
         continuity: contArr,
         ...(opts?.sampling !== undefined ? { sampling: opts.sampling } : {}),
       });

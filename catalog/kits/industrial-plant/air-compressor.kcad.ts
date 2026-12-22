@@ -100,7 +100,7 @@ add('motor-fan-cover', alongX(34, 61, 18).translate(-278, 0, motorZ).color(pumpI
 add('motor-terminal-box', blk(-154, 0, motorZ + 65, 92, 78, 44).color(motorPaint));
 for (let i = 0; i < 9; i++) {
   const x = -240 + i * 20;
-  add(`motor-cooling-fin-${i}`, alongX(7, 59, 16).translate(x, 0, motorZ).color(receiverSteel));
+  add(`motor-cooling-fin-${i}`, alongX(7, 59, 16).translate(x, 0, motorZ).color(motorPaint));
 }
 
 const headPositions = pumpArrangement.value === 'twin' ? [72, 190] : [132];

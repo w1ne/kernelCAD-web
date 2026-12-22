@@ -191,10 +191,9 @@ describe('list_api drift sentinels', () => {
     const entry = r.globals!.find(g => g.name === 'surfaceFromBoundary');
     expect(entry).toBeDefined();
     expect(entry!.description).toMatch(/filling surface/i);
-    expect(entry!.description).toContain('`curves[0]` = bottom');
-    expect(entry!.description).toContain('`curves[1]` = right');
-    expect(entry!.description).toContain('`curves[2]` = top');
-    expect(entry!.description).toContain('`curves[3]` = left');
+    expect(entry!.description).toContain('closed loop of 3 or more boundary curves');
+    expect(entry!.description).toContain('each curve starts where the previous one ends');
+    expect(entry!.description).toContain('Four curves keep the historical bottom/right/top/left order');
     expect(entry!.description).not.toMatch(/Coons/i);
   });
 });

@@ -1,0 +1,57 @@
+{
+  "bundleVersion": 1,
+  "scriptPath": "catalog/kits/industrial-plant/cyclone-separator.kcad.ts",
+  "generatedAt": "2026-12-03T16:01:18.619Z",
+  "requestedChannels": [
+    "rgb"
+  ],
+  "emittedChannels": [
+    "rgb"
+  ],
+  "viewport": {
+    "width": 512,
+    "height": 512
+  },
+  "views": [
+    "front",
+    "left",
+    "top",
+    "iso"
+  ],
+  "bounds": {
+    "min": [
+      -395,
+      -269.9764709472656,
+      0
+    ],
+    "max": [
+      276,
+      269.9764709472656,
+      1066
+    ]
+  },
+  "command": {
+    "name": "kernelcad render inspect",
+    "channels": [
+      "rgb"
+    ],
+    "views": [
+      "front",
+      "left",
+      "top",
+      "iso"
+    ],
+    "screenshotTimeoutMs": 12000
+  },
+  "caveats": [
+    "Channels are view-dependent and reflect the same camera, visibility filter, tail-feature filtering, and reference-image visibility used for RGB."
+  ],
+  "channels": {
+    "rgb": {
+      "front": "channels/rgb/front.png",
+      "left": "channels/rgb/left.png",
+      "top": "channels/rgb/top.png",
+      "iso": "channels/rgb/iso.png"
+    }
+  }
+}

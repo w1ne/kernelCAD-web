@@ -406,6 +406,15 @@ export class Sketch {
    *   (`BRepOffsetAPI_MakePipeShell.SetMode_5`). More than two rails, or a
    *   rail that misses a section, emit `feature.loft.rail-miss`.
    *
+   * Sections may carry holes: a sketch profile is one outer loop plus any
+   * inner loops. The outer loops loft into the wall and each matching hole
+   * loop lofts into a through-cutter that is subtracted, so a tapered tube is
+   * one feature. Every section must carry the same number of loops, paired by
+   * loop order (outer first, then holes); a mismatch is refused with
+   * `feature.invalid-args` instead of pairing the wrong wires. Holed sections
+   * cannot use `startPoint`/`endPoint`, and rail-guided lofts reject holes
+   * (loft the outer wall, then cut the bore).
+   *
    * Returns a `Shape` (3D solid). Validation (section count, planes length)
    * happens at lowering and surfaces as `feature.loft.*` diagnostics.
    */

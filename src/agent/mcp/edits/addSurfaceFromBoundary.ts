@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
 // src/agent/mcp/edits/addSurfaceFromBoundary.ts
 //
-// NURBS Slice C Task 7: insert a `surfaceFromBoundary([c1, c2, c3, c4], opts?)`
+// NURBS Slice C Task 7: insert a `surfaceFromBoundary([c1, c2, ...], opts?)`
 // binding into a .kcad.ts script immediately before the last top-level
 // `return`. Pure string manipulation — mirrors addNurbsCurve / addVariableSweep.
 
@@ -11,14 +11,15 @@ import type { AddFeatureResult } from './addFeature';
 import { isValidIdentifier, bindingExists } from './sourceEditUtils';
 
 /**
- * Inputs for `add_surface_from_boundary`. `curve_bindings` is a tuple of 4
- * existing Curve3D variable names declared earlier in the script (bottom,
- * right, top, left in that order). All other fields are optional knobs
- * forwarded verbatim to the `surfaceFromBoundary(curves, opts)` runtime call.
+ * Inputs for `add_surface_from_boundary`. `curve_bindings` is an array of 3 or
+ * more existing Curve3D variable names declared earlier in the script, in
+ * loop (walk) order: each curve starts where the previous one ends. All other
+ * fields are optional knobs forwarded verbatim to the
+ * `surfaceFromBoundary(curves, opts)` runtime call.
  */
 export interface AddSurfaceFromBoundaryInput {
   code: string;
-  curve_bindings: [string, string, string, string];
+  curve_bindings: string[];
   continuity?: 'C0' | 'C1' | 'C2' | Array<'C0' | 'C1' | 'C2'>;
   sampling?: number;
   binding_name?: string;
@@ -37,7 +38,7 @@ export interface AddSurfaceFromBoundaryInput {
 export function addSurfaceFromBoundary(input: AddSurfaceFromBoundaryInput): AddFeatureResult {
   const bindingsError = validateCurveBindings(input);
   if (bindingsError !== null) return { ok: false, error: bindingsError };
-  const continuityError = validateContinuity(input.continuity);
+  const continuityError = validateContinuity(input.continuity, input.curve_bindings.length);
   if (continuityError !== null) return { ok: false, error: continuityError };
   const samplingError = validateSampling(input.sampling);
   if (samplingError !== null) return { ok: false, error: samplingError };
@@ -47,8 +48,8 @@ export function addSurfaceFromBoundary(input: AddSurfaceFromBoundaryInput): AddF
 }
 
 function validateCurveBindings(input: AddSurfaceFromBoundaryInput): string | null {
-  if (!Array.isArray(input.curve_bindings) || input.curve_bindings.length !== 4) {
-    return 'add_surface_from_boundary: curve_bindings must be a tuple of exactly 4 Curve3D variable names.';
+  if (!Array.isArray(input.curve_bindings) || input.curve_bindings.length < 3) {
+    return 'add_surface_from_boundary: curve_bindings must be an array of at least 3 Curve3D variable names.';
   }
   for (const name of input.curve_bindings) {
     if (typeof name !== 'string' || !isValidIdentifier(name)) {
@@ -63,11 +64,14 @@ function validateCurveBindings(input: AddSurfaceFromBoundaryInput): string | nul
   return null;
 }
 
-function validateContinuity(continuity: AddSurfaceFromBoundaryInput['continuity']): string | null {
+function validateContinuity(
+  continuity: AddSurfaceFromBoundaryInput['continuity'],
+  curveCount: number,
+): string | null {
   if (continuity === undefined) return null;
   if (Array.isArray(continuity)) {
-    if (continuity.length !== 4) {
-      return `add_surface_from_boundary: continuity array must be length 4; got ${continuity.length}.`;
+    if (continuity.length !== curveCount) {
+      return `add_surface_from_boundary: continuity array must have one grade per curve; got ${continuity.length} for ${curveCount} curves.`;
     }
     for (const c of continuity) {
       if (c !== 'C0' && c !== 'C1' && c !== 'C2') {
@@ -79,7 +83,7 @@ function validateContinuity(continuity: AddSurfaceFromBoundaryInput['continuity'
     continuity !== 'C1' &&
     continuity !== 'C2'
   ) {
-    return `add_surface_from_boundary: continuity must be 'C0' | 'C1' | 'C2' or an array of 4; got ${JSON.stringify(continuity)}.`;
+    return `add_surface_from_boundary: continuity must be 'C0' | 'C1' | 'C2' or an array with one grade per curve; got ${JSON.stringify(continuity)}.`;
   }
   return null;
 }

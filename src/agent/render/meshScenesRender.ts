@@ -143,6 +143,7 @@ async function renderScenes<T>(
   try {
     const handle = await openDemoPlayerPage({
       baseUrl: base.baseUrl,
+      ...(process.env.PW_CDP_URL ? { cdpUrl: process.env.PW_CDP_URL, requireCdpAttachment: true } : {}),
       viewport: HEADLESS_VIEWPORT,
       extraQueryParts,
     });

@@ -19,6 +19,53 @@ location. Correct the elevation in the original drawing before re-exporting.
 The [LINE elevation replay](../demos/dxf-line-elevation/README.md) shows the
 diagnostic and the resulting solid after the endpoint is corrected.
 
+Standalone `ARC` and `CIRCLE` entities also need their center at Z = 0.
+An elevated arc can look connected to its neighboring edges in a top view,
+and an elevated circle can look like a through-hole. Correct the elevation
+in the original drawing before re-exporting. The
+[circular profile replay](../demos/dxf-circular-elevation/README.md) shows
+both diagnostics and the resulting plate with its round end and two bores.
+
+Standalone `LWPOLYLINE` and legacy 2D `POLYLINE` entities need zero
+elevation, stored in group `38` or in group `30` on the `POLYLINE` header,
+respectively. An omitted elevation is treated as zero. If an outline or
+cutout sits off the sketch plane, set its elevation to zero in the source
+drawing before re-exporting. The [slotted plate replay](../demos/dxf-2d-polyline-elevation/README.md)
+shows both diagnostics and the solid made from the corrected profile.
+
+A straight 3D `POLYLINE` can form a profile when every vertex lies at
+Z = 0 in model space or in its block definition. A flat `INSERT` maps
+block vertices into world XY using its base point, rotation, scale, and
+placement. A polyline's edges can close a loop on their own or join other
+edges. Raised vertices, fitted 3D curves, and meshes produce diagnostics.
+The [mounting-plate replay](../demos/dxf-flat-3d-polyline/README.md)
+shows import and extrusion from model space. The
+[block replay](../demos/dxf-block-flat-3d-polyline/README.md) shows a
+rotated, scaled mounting plate with two through-bores.
+
+A DXF `SOLID` can describe a filled triangle or quadrilateral. Its corners
+must lie at Z = 0 and its thickness must be zero. KernelCAD imports each
+outline as a closed profile, including SOLIDs inside flat blocks. The
+extrusion direction can be `+Z` or `-Z`. The
+[SOLID mounting-plate replay](../demos/dxf-flat-solid/README.md) shows a
+mirrored trapezoid extruded with two through-bores.
+
+Block definitions and `INSERT` references must also lie at Z = 0. A
+non-zero insertion Z on `INSERT`, a non-zero base-point Z on `BLOCK`, or a
+raised `ARC`, `CIRCLE`, `LWPOLYLINE`, or legacy 2D `POLYLINE` inside a block
+is refused with a diagnostic that names the block and the stored Z. Before,
+these values were silently flattened, so a raised block or internal curve
+imported as a plausible flat profile. Zero-elevation block imports, including
+nested blocks and MINSERT grids, are unchanged. The
+[block-elevation replay](../demos/dxf-block-elevation/README.md) shows both
+diagnostics and the plate imported from the flat drawing.
+
+Application-defined records delimited by group `102` do not supply profile
+coordinates, placement, or other entity fields. A flat `INSERT` uses its
+own XY location. A raised `INSERT` still reports its actual Z, even when
+its application data contains a point with Z = 0. See the
+[application-data replay](../demos/dxf-application-data/README.md).
+
 The importer returns `Sketch[]`, ordered by enclosed area. A drawing does not
 tell us whether an inner loop is a hole or a separate part, so the script
 chooses how to use each profile:

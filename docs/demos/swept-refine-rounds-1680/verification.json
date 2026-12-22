@@ -1,0 +1,126 @@
+{
+  "scope": "local in-process CAD geometry",
+  "command": "npx tsx docs/demos/swept-refine-rounds-1680/capture-demo.mts",
+  "node": "v24.22.2",
+  "sourceSha256": {
+    "src/kinematic/checkSweptCollision.ts": "cb5d605c1b6edd83b7b11d50022449652641c4d98f38dd9ec642b87b0d0fcd01",
+    "docs/demos/swept-refine-rounds-1680/capture-demo.mts": "b86b683a000275b48dd3adf6f5145a7ca2478079e5a7cf200b799cb2b8986a6a"
+  },
+  "request": {
+    "joint": "swing",
+    "range": [
+      15,
+      30,
+      15
+    ]
+  },
+  "invalid": "Infinity",
+  "rejected": {
+    "code": "feature.invalid-args",
+    "message": "kinematic.checkSweptCollision(arm, opts): opts.refineRounds — got Infinity; requires an integer from 0 to 64. Example: await kinematic.checkSweptCollision(arm, { refineRounds: 6 })"
+  },
+  "valid": {
+    "refineRounds": 2,
+    "result": {
+      "ok": false,
+      "collidingPoses": [
+        {
+          "pose": {
+            "swing": 30
+          },
+          "contacts": [
+            {
+              "partA": "base",
+              "partB": "bar",
+              "volumeMm3": 1.173411907479061
+            }
+          ]
+        }
+      ],
+      "posesSampled": 2,
+      "walks": [
+        {
+          "joint": "swing",
+          "from": 15,
+          "to": 30,
+          "step": 15,
+          "collisionToleranceMm3": 0.01,
+          "samples": 2,
+          "refineRounds": 2,
+          "refinementSamples": 2,
+          "movingPairs": 1,
+          "fixedPairs": 0,
+          "overlaps": [
+            {
+              "partA": "base",
+              "partB": "bar",
+              "stretches": [
+                {
+                  "start": 30,
+                  "end": 30,
+                  "startResolution": 3.75,
+                  "endResolution": 0,
+                  "startsAtFirstSample": false,
+                  "endsAtLastSample": true
+                }
+              ],
+              "worstVolumeMm3": 1.173411907479061,
+              "worstPose": {
+                "swing": 30
+              },
+              "overlapBounds": {
+                "min": [
+                  35.17691453623979,
+                  28,
+                  8
+                ],
+                "max": [
+                  36,
+                  28.475208614068023,
+                  14
+                ]
+              },
+              "witness": [
+                36,
+                28,
+                8
+              ]
+            }
+          ],
+          "unknown": [],
+          "clearNote": "Overlap state uses volume > 0.01 mm³; reported resolution is the final bisection bracket at that threshold, not a bound on sub-threshold geometric slivers. Pairs not listed in overlaps did not exceed the cutoff at any position checked (step 15). An overlap shorter than one step with no state change at a sample can be missed; positions in unknown were not measured."
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "kinematic.collision.swept.sample-density-warning",
+          "severity": "warn",
+          "message": "Sample density on joint 'swing' is below the safe floor for the joint type (range=[15, 30, 15]). The swept-collision result may miss mid-range collisions.",
+          "hint": "Sample density below the safe floor (revolute < 36 samples or prismatic < 25 samples across the requested range). The result may miss mid-range collisions. Tighten opts.range step, or extend the range to span more of the joint limits.",
+          "nextAction": {
+            "kind": "fix-arg",
+            "field": "opts.range"
+          },
+          "element": "swing",
+          "source": "local"
+        },
+        {
+          "code": "kinematic.collision.swept",
+          "severity": "error",
+          "message": "Swept-collision sweep found 1 pose(s) at which two parts interpenetrate (first: base ↔ bar at swing=30). Inspect result.collidingPoses for the full list.",
+          "hint": "Swept-collision found one or more poses at which two parts interpenetrate. Inspect result.collidingPoses[] for (pose, contacts[]) pairs; narrow joint limits, reshape the colliding parts, or insert clearance and re-run checkSweptCollision.",
+          "nextAction": {
+            "kind": "rewrite-feature",
+            "guidance": "narrow joint limits or reshape parts to eliminate the listed colliding poses"
+          },
+          "source": "local",
+          "poseContext": {
+            "swing": 30
+          },
+          "element": "swing"
+        }
+      ],
+      "source": "local"
+    }
+  }
+}

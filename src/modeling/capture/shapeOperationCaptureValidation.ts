@@ -110,6 +110,19 @@ function assertDraftOptions(opts: unknown, featureId: FeatureId): void {
       featureId,
     });
   }
+  const face = (opts as { face?: unknown }).face;
+  const faces = Array.isArray(face) ? face : [face];
+  if (faces.length === 0 || faces.some((f) => f === undefined || f === null || f === '' || Array.isArray(f))) {
+    invalidArgs({
+      api: 'draft(angleDeg, { face })',
+      path: 'opts.face',
+      got: face,
+      requires:
+        "the face to taper, as a canonical name ('front'), a label, a FaceSelector query, or a non-empty array of those to taper several faces together",
+      example: "box(40, 30, 10).draft(3, { face: ['front', 'back'] })",
+      featureId,
+    });
+  }
 }
 
 export function createVariableEdgeFeatureCaptureSpec(

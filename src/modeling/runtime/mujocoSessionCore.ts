@@ -26,6 +26,8 @@
 // The MJCF emitter converts kernelCAD's mm/deg up-front; downstream
 // criterion code converts back as needed for diagnostic messages.
 
+import { readCompiledJointLimitFlags } from './mujocoJointLimits';
+
 // We type the mujoco module loosely; the generated package declarations
 // add little safety to this small host-independent session surface.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -101,7 +103,9 @@ export interface CompiledJointState {
     /** Index of this scalar coordinate in `qpos`. */
     readonly qposAdr: number;
     readonly qpos: number;
+    /** Compiled per-joint enable flag, independent of global constraint disableflags. */
     readonly limited: boolean;
+    /** Compiled bounds; a disabled joint can retain a nonzero range. */
     readonly range: readonly [number, number];
 }
 
@@ -239,6 +243,7 @@ export class MujocoSession {
     private readonly jointOrder: readonly { mjcfName: string; mateName: string }[];
     private disposed = false;
     private stepFailure: string | undefined;
+    private compiledJointLimitFlags: readonly boolean[] | undefined;
 
     constructor(
         mujoco: MujocoModule,
@@ -633,16 +638,21 @@ export class MujocoSession {
      * coordinate (qpos0 until `setPose`). Range is the compiled limit.
      * Free and ball joints are omitted: their qpos is not one scalar.
      *
-     * `jnt_limited` is a bool array this WASM build cannot read. An
-     * unlimited joint keeps the zero range the compiler allocates; a
-     * limited joint stores a real interval. A locked limit of exactly
-     * (0, 0) is indistinguishable from unlimited.
+     * `limited` reads the compiled per-joint flag, not the range. It is
+     * independent of global constraint disableflags. If the WASM bool
+     * view is unavailable, the official compiled-model inspection API
+     * supplies the flag; unsupported or malformed inspection fails.
+     * Flags are cached for this owned compiled model. The session exposes
+     * no joint-limit mutation; recompile into a new session to change them.
+     * Positions and ranges are read afresh on every call.
      */
     compiledJointStates(): CompiledJointState[] {
         this.assertAlive();
         const njnt = modelCount(this.model, 'njnt');
         const qpos = this.data.qpos as ArrayLike<number>;
         const mateByJoint = new Map(this.jointOrder.map((joint) => [joint.mjcfName, joint.mateName]));
+        const limitFlags = this.compiledJointLimitFlags
+            ??= readCompiledJointLimitFlags(this.mujoco, this.model, njnt);
         const out: CompiledJointState[] = [];
         for (let id = 0; id < njnt; id++) {
             const type = modelAt(this.model.jnt_type, id);
@@ -651,7 +661,7 @@ export class MujocoSession {
             const adr = modelAt(this.model.jnt_qposadr, id);
             const lower = modelAt(this.model.jnt_range, id * 2);
             const upper = modelAt(this.model.jnt_range, id * 2 + 1);
-            const limited = upper > lower || (lower !== 0 && lower === upper);
+            const limited = limitFlags[id];
             out.push({
                 name,
                 mate: mateByJoint.get(name) ?? name,

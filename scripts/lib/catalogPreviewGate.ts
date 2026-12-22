@@ -18,8 +18,23 @@ export interface TouchedAsset {
   previewChanged: boolean;
 }
 
+/** The committed preview of an asset; the same path for `.py` and `.kcad.ts` sources. */
 export function previewPathFor(row: GateRow): string {
   return `catalog/kits/${row.kit}/previews/${row.id}.png`;
+}
+
+/** True for a build123d (`.py`) source, false for a legacy `.kcad.ts` one. */
+export function isBuild123dSource(row: Pick<GateRow, 'source'>): boolean {
+  return row.source.endsWith('.py');
+}
+
+/**
+ * Standard-component assets use the manufacturing card preview. Python
+ * sources supply their evaluated build123d GLB to the same publish renderer.
+ * Other kits use their low-poly GLB software preview.
+ */
+export function usesManufacturingCard(row: Pick<GateRow, 'kit' | 'source'>): boolean {
+  return row.kit === 'standard-components';
 }
 
 /** Map changed repo paths to the catalog assets whose source or preview they are. */
@@ -103,7 +118,7 @@ export function pixelSha256(image: RgbaImage): string {
 }
 
 export interface PreviewException {
-  /** sha256 of the reviewed .kcad.ts source bytes. */
+  /** sha256 of the reviewed source bytes (`.py` or `.kcad.ts`). */
   sourceSha256: string;
   /** pixelSha256 of the reviewed committed preview. */
   previewPixelsSha256: string;

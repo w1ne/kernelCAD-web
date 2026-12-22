@@ -42,8 +42,44 @@ describe('enumeratePoses range boundaries', () => {
     { range: [0, 0.3, 0.1] as const, expected: [0, 0.1, 0.2, 0.3] },
     { range: [2, 2.5, 1] as const, expected: [2, 2.5] },
     { range: [2, 2, 1] as const, expected: [2] },
+    { range: [2.5, 0, -1] as const, expected: [2.5, 1.5, 0.5, 0] },
+    { range: [2, 2, -1] as const, expected: [2] },
   ])('checks both limits exactly once for $range', ({ range, expected }) => {
     const { poses } = enumeratePoses(gearPair(), { joint: 'input', range });
     expect(poses.map((pose) => pose.input)).toEqual(expected);
+  });
+
+  it.each([
+    { range: [2, 0, 1] as const },
+    { range: [0, 2, -1] as const },
+    { range: [0, 2, 0] as const },
+    { range: [0, Infinity, 1] as const },
+    { range: [0, 2, NaN] as const },
+  ])('rejects invalid bounds or step in $range', ({ range }) => {
+    expect(() => enumeratePoses(gearPair(), { joint: 'input', range })).toThrow(
+      expect.objectContaining({ code: 'feature.invalid-args' }),
+    );
+  });
+
+  it('uses explicit pose samples independently of joint and range options', () => {
+    const samples = [{ input: 2 }, { input: 0 }];
+    const { poses } = enumeratePoses(gearPair(), { samples, joint: 'missing', range: [2, 0, 1] });
+    expect(poses).toEqual(samples);
+  });
+
+  it('rejects a range that requests billions of coarse poses before allocating them', () => {
+    expect(() => enumeratePoses(gearPair(), { joint: 'input', range: [0, 1, 1e-10] }))
+      .toThrow(expect.objectContaining({ code: 'feature.invalid-args' }));
+  });
+
+  it('counts the endpoint in the per-joint coarse-pose limit', () => {
+    expect(enumeratePoses(gearPair(), { joint: 'input', range: [0, 1999, 1] }).poses).toHaveLength(2000);
+    expect(enumeratePoses(gearPair(), { joint: 'input', range: [0, 1998.5, 1] }).poses.at(-1)).toEqual({ input: 1998.5 });
+    expect(() => enumeratePoses(gearPair(), { joint: 'input', range: [0, 1999.5, 1] }))
+      .toThrow(expect.objectContaining({ code: 'feature.invalid-args' }));
+    expect(() => enumeratePoses(gearPair(), { joint: 'input', range: [2000, 0, -1] }))
+      .toThrow(expect.objectContaining({ code: 'feature.invalid-args' }));
+    expect(() => enumeratePoses(gearPair(), { joint: 'input', range: [-1e308, 1e308, 1e308] }))
+      .toThrow(expect.objectContaining({ code: 'feature.invalid-args' }));
   });
 });

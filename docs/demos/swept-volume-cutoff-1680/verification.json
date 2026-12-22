@@ -1,0 +1,175 @@
+{
+  "scope": "local kernelCAD MCP stdio replay",
+  "command": "node dist/cli/index.js mcp",
+  "serverInfo": {
+    "name": "kernelcad",
+    "version": "0.17.4"
+  },
+  "request": {
+    "check": "swept-collision",
+    "file": "docs/demos/swept-refinement-only-contacts-1680/hinge-stop.kcad.ts",
+    "joint": "swing",
+    "range": [
+      25,
+      25,
+      1
+    ]
+  },
+  "sourceSha256": {
+    "docs/demos/swept-refinement-only-contacts-1680/hinge-stop.kcad.ts": "0b169d5301a3b22f6c045396e4556bf6611b3da1a7d0e5072c8f604300c5dc1e",
+    "src/kinematic/checkSweptCollision.ts": "e058f4faab313599848a843ae09b750cfd6e422b1fdb6bc8a62899f8442ea835"
+  },
+  "overflow": {
+    "cutoffLiteral": "1e309",
+    "result": {
+      "ok": false,
+      "source": "local",
+      "error": "kinematic.checkSweptCollision(arm, opts): opts.collisionToleranceMm3 — got Infinity; requires a finite nonnegative number (mm³). Example: await kinematic.checkSweptCollision(arm, { collisionToleranceMm3: 0.01 })",
+      "errorCode": "feature.invalid-args"
+    }
+  },
+  "zero": {
+    "cutoffLiteral": "0",
+    "result": {
+      "ok": false,
+      "collidingPoses": [
+        {
+          "pose": {
+            "swing": 25
+          },
+          "contacts": [
+            {
+              "partA": "bar",
+              "partB": "pin",
+              "volumeMm3": 5.999999999999998
+            }
+          ]
+        }
+      ],
+      "posesSampled": 1,
+      "walks": [
+        {
+          "joint": "swing",
+          "from": 25,
+          "to": 25,
+          "step": 1,
+          "collisionToleranceMm3": 0,
+          "samples": 1,
+          "refineRounds": 6,
+          "refinementSamples": 0,
+          "movingPairs": 3,
+          "fixedPairs": 0,
+          "overlaps": [
+            {
+              "partA": "bar",
+              "partB": "pin",
+              "stretches": [
+                {
+                  "start": 25,
+                  "end": 25,
+                  "startResolution": 0,
+                  "endResolution": 0,
+                  "startsAtFirstSample": true,
+                  "endsAtLastSample": true
+                }
+              ],
+              "worstVolumeMm3": 5.999999999999998,
+              "worstPose": {
+                "swing": 25
+              },
+              "overlapBounds": {
+                "min": [
+                  41.84,
+                  22.89,
+                  8
+                ],
+                "max": [
+                  42.84,
+                  23.89,
+                  14
+                ]
+              },
+              "witness": [
+                41.84,
+                22.89,
+                8
+              ]
+            }
+          ],
+          "unknown": [],
+          "clearNote": "Overlap state uses volume > 0 mm³; reported resolution is the final bisection bracket at that threshold, not a bound on sub-threshold geometric slivers. Pairs not listed in overlaps did not exceed the cutoff at any position checked (step 1). An overlap shorter than one step with no state change at a sample can be missed; positions in unknown were not measured."
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "kinematic.collision.swept.sample-density-warning",
+          "severity": "warn",
+          "message": "Sample density on joint 'swing' is below the safe floor for the joint type (range=[25, 25, 1]). The swept-collision result may miss mid-range collisions.",
+          "hint": "Sample density below the safe floor (revolute < 36 samples or prismatic < 25 samples across the requested range). The result may miss mid-range collisions. Tighten opts.range step, or extend the range to span more of the joint limits.",
+          "nextAction": {
+            "kind": "fix-arg",
+            "field": "opts.range"
+          },
+          "element": "swing",
+          "source": "local"
+        },
+        {
+          "code": "kinematic.collision.swept",
+          "severity": "error",
+          "message": "Swept-collision sweep found 1 pose(s) at which two parts interpenetrate (first: bar ↔ pin at swing=25). Inspect result.collidingPoses for the full list.",
+          "hint": "Swept-collision found one or more poses at which two parts interpenetrate. Inspect result.collidingPoses[] for (pose, contacts[]) pairs; narrow joint limits, reshape the colliding parts, or insert clearance and re-run checkSweptCollision.",
+          "nextAction": {
+            "kind": "rewrite-feature",
+            "guidance": "narrow joint limits or reshape parts to eliminate the listed colliding poses"
+          },
+          "source": "local",
+          "poseContext": {
+            "swing": 25
+          },
+          "element": "swing"
+        }
+      ],
+      "source": "local"
+    }
+  },
+  "seven": {
+    "cutoffLiteral": "7",
+    "result": {
+      "ok": true,
+      "collidingPoses": [],
+      "posesSampled": 1,
+      "walks": [
+        {
+          "joint": "swing",
+          "from": 25,
+          "to": 25,
+          "step": 1,
+          "collisionToleranceMm3": 7,
+          "samples": 1,
+          "refineRounds": 6,
+          "refinementSamples": 0,
+          "movingPairs": 3,
+          "fixedPairs": 0,
+          "overlaps": [],
+          "unknown": [],
+          "clearNote": "Overlap state uses volume > 7 mm³; reported resolution is the final bisection bracket at that threshold, not a bound on sub-threshold geometric slivers. Pairs not listed in overlaps did not exceed the cutoff at any position checked (step 1). An overlap shorter than one step with no state change at a sample can be missed; positions in unknown were not measured."
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "kinematic.collision.swept.sample-density-warning",
+          "severity": "warn",
+          "message": "Sample density on joint 'swing' is below the safe floor for the joint type (range=[25, 25, 1]). The swept-collision result may miss mid-range collisions.",
+          "hint": "Sample density below the safe floor (revolute < 36 samples or prismatic < 25 samples across the requested range). The result may miss mid-range collisions. Tighten opts.range step, or extend the range to span more of the joint limits.",
+          "nextAction": {
+            "kind": "fix-arg",
+            "field": "opts.range"
+          },
+          "element": "swing",
+          "source": "local"
+        }
+      ],
+      "source": "local"
+    }
+  }
+}

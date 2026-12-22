@@ -5,7 +5,6 @@ import { OcctBackend } from '../../../../kernel/backends/occt/occtBackend';
 import { lookupSourceColor, lookupSourceMaterial } from '../../../../kernel/backends/occt/lookupSourceColor';
 import { memberMaterialsByFace } from '../../../../kernel/backends/occt/memberMaterials';
 import type { SceneBackend, SceneBackendPart } from '../../../../kernel/backends/sceneBackend';
-import type { RigConnector, RigMate, SolvedRigAssembly } from '../../../../kernel/export/rigHierarchy';
 import type { FeatureRecord } from '../../../../shared/intent/featureRecord';
 import { KernelError } from '../../../../shared/intent/kernelError';
 import type { FeatureId, Param, Vec3, Vec3Param } from '../../../../shared/intent/types';
@@ -22,6 +21,7 @@ import { mateFk, mateFkWithPlacedParts, type ResolvedMatePart } from '../../../m
 import { drivenMateNames } from '../../../mates/loopAdapter';
 import type { LoopPin } from '../../../../shared/kinematics/loopClosure';
 import { propagateConnectedPartMotion, propagateConnectedSolvedPartMotion } from './connectedPartMotion';
+import { buildMateSceneRig, resolveSceneRig } from './assemblyJointRig';
 import { resolveTopologyFrameOnBackend } from '../connectorTopology';
 import { finished, noShape, type LowerContext, type LowerOutcome } from './context';
 import { createPartPrototypeResolver } from './partPrototype';
@@ -154,49 +154,6 @@ function resolveMateParts(
   return resolvedParts;
 }
 
-/** Preserve the exact connector frames and rest transforms used by mate FK. */
-function buildSceneRig(
-  sceneParts: readonly SceneBackendPart[],
-  resolvedParts: readonly ResolvedMatePart[],
-  mates: readonly MateRecord[],
-  poses: NumericPoses,
-  couplings: readonly MateCouplingRecord[],
-): SolvedRigAssembly {
-  const connectorsByPartName: Record<string, RigConnector[]> = Object.create(null) as Record<string, RigConnector[]>;
-  for (const part of resolvedParts) {
-    connectorsByPartName[part.name] = part.connectors.flatMap((connector) => {
-      if (connector.origin.kind !== 'vec3') return [];
-      return [{
-        name: connector.name,
-        type: connector.type,
-        origin: connector.origin.value,
-        ...(connector.axis !== undefined ? { axis: connector.axis } : {}),
-        ...(connector.normal !== undefined ? { normal: connector.normal } : {}),
-      }];
-    });
-  }
-  const couplingByDriven = new Map(couplings.map((coupling) => [coupling.driven, coupling]));
-  const rigMates: RigMate[] = mates.map((mate) => {
-    const coupling = couplingByDriven.get(mate.name);
-    return {
-      name: mate.name,
-      type: mate.type,
-      a: mate.a,
-      b: mate.b,
-      ...(typeof poses[mate.name] === 'number' ? { pose: poses[mate.name] as number } : {}),
-      ...(mate.limitsDeg !== undefined ? { limitsDeg: mate.limitsDeg } : {}),
-      ...(mate.limitsMm !== undefined ? { limitsMm: mate.limitsMm } : {}),
-      ...(coupling !== undefined ? { coupling: { source: coupling.source, ratio: coupling.ratio } } : {}),
-    };
-  });
-  return {
-    groundedPart: resolvedParts[0]?.name ?? sceneParts[0]!.name,
-    parts: sceneParts.map((part) => ({ name: part.name, worldTransform: part.worldTransform.toMat4() })),
-    mates: rigMates,
-    connectorsByPartName,
-  };
-}
-
 /** Connectors in the placed part's frame. Vec3 origins gain `at`. Topology
  *  is read on the placed solid. Point-placed holes also receive `at` inside
  *  the hole-axis resolver (`bakedTranslation`); face-sampled mouths already
@@ -303,13 +260,14 @@ export function lowerAssemblyModel(ctx: LowerContext, r: FeatureRecord): LowerOu
   propagateConnectedPartMotion(worldT, inputs.partIds, inputs.records, inputs.encodedMates);
 
   const sceneParts = buildAssemblyModelSceneParts(ctx, inputs, worldT);
+  const rig = buildMateSceneRig(
+    sceneParts, inputs.resolvedMateParts, inputs.resolvedMates, inputs.resolvedMatePoses, inputs.mateCouplings,
+  );
   const sceneBackend: SceneBackend = {
     target: ctx.target,
     assemblyName: inputs.assemblyName,
     parts: sceneParts,
-    ...(inputs.resolvedMateParts !== undefined && inputs.resolvedMates !== undefined
-      ? { rig: buildSceneRig(sceneParts, inputs.resolvedMateParts, inputs.resolvedMates, inputs.resolvedMatePoses ?? {}, inputs.mateCouplings) }
-      : {}),
+    ...(rig !== undefined ? { rig } : {}),
     _kind: 'scene',
   };
   // Early-return: SceneBackend is not a ShapeBackend, so the post-hoc
@@ -627,8 +585,49 @@ export function lowerSolvedAssembly(ctx: LowerContext, r: FeatureRecord): LowerO
     });
     return noShape();
   }
+  const partNameById = new Map<FeatureId, string>();
+  const sceneParts = buildSolvedSceneParts({ ctx, r, partEntries, partIds, worldT, records, partNameById });
+  const assemblyName =
+    (r.metadata as { assemblyName?: string } | undefined)?.assemblyName ?? 'unnamed';
+  const rig = resolveSceneRig({
+    sceneParts,
+    resolvedMateParts: solvedRigParts,
+    resolvedMates: solvedRigMates,
+    resolvedMatePoses: solvedRigPoses,
+    mateCouplings,
+    joints,
+    numericPoses,
+    partNameById,
+  });
+  const sceneBackend: SceneBackend = {
+    target: ctx.target,
+    assemblyName,
+    parts: sceneParts,
+    ...(rig !== undefined ? { rig } : {}),
+    _kind: 'scene',
+  };
+  // Early-return: SceneBackend is not a ShapeBackend, so the post-hoc
+  // `r.transforms` loop cannot be applied to it. Task 7 widens the
+  // dispatch signature to LoweringResult; today we cast cleanly at
+  // the boundary so existing ShapeBackend-typed call sites (recompute
+  // engine's shapes map, meshing) keep compiling. Consumers that need
+  // the SceneBackend at runtime use isSceneBackend(...) to discriminate.
+  return finished(sceneBackend as unknown as ShapeBackend);
+}
+
+/** Scene parts for a solved assembly, with names recorded for rig synthesis. */
+function buildSolvedSceneParts(args: {
+  ctx: LowerContext;
+  r: FeatureRecord;
+  partEntries: readonly PartEntry[];
+  partIds: readonly FeatureId[];
+  worldT: ReadonlyMap<FeatureId, Transform>;
+  records: readonly FeatureRecord[];
+  partNameById: Map<FeatureId, string>;
+}): SceneBackendPart[] {
+  const { ctx, r, partEntries, partIds, worldT, records, partNameById } = args;
   const partPrototype = createPartPrototypeResolver(ctx, records);
-  const sceneParts: SceneBackendPart[] = partEntries.map(([, partShape], i) => {
+  return partEntries.map(([, partShape], i) => {
     const partId = partIds[i];
     const T = worldT.get(partId);
     if (!T) {
@@ -642,6 +641,7 @@ export function lowerSolvedAssembly(ctx: LowerContext, r: FeatureRecord): LowerO
     const partRec = records.find((rec) => rec.id === partId)!;
     const partMeta = partRec.metadata as { partName?: string } | undefined;
     const partName = partMeta?.partName ?? partId;
+    partNameById.set(partId, partName);
     const color = lookupSourceColor(partRec, records);
     const material = lookupSourceMaterial(partRec, records);
     const materialName = partMaterialName(partRec);
@@ -658,24 +658,6 @@ export function lowerSolvedAssembly(ctx: LowerContext, r: FeatureRecord): LowerO
       ...(prototype !== undefined ? { prototype } : {}),
     };
   });
-  const assemblyName =
-    (r.metadata as { assemblyName?: string } | undefined)?.assemblyName ?? 'unnamed';
-  const sceneBackend: SceneBackend = {
-    target: ctx.target,
-    assemblyName,
-    parts: sceneParts,
-    ...(solvedRigParts !== undefined && solvedRigMates !== undefined
-      ? { rig: buildSceneRig(sceneParts, solvedRigParts, solvedRigMates, solvedRigPoses ?? {}, mateCouplings) }
-      : {}),
-    _kind: 'scene',
-  };
-  // Early-return: SceneBackend is not a ShapeBackend, so the post-hoc
-  // `r.transforms` loop cannot be applied to it. Task 7 widens the
-  // dispatch signature to LoweringResult; today we cast cleanly at
-  // the boundary so existing ShapeBackend-typed call sites (recompute
-  // engine's shapes map, meshing) keep compiling. Consumers that need
-  // the SceneBackend at runtime use isSceneBackend(...) to discriminate.
-  return finished(sceneBackend as unknown as ShapeBackend);
 }
 
 /** Minimal `AssemblyPartStored` stubs for `forwardKinematics`. */
@@ -730,6 +712,8 @@ function reconstructJoints(
       jointKind: 'revolute' | 'prismatic' | 'fixed' | 'ball';
       axis?: Vec3;
       origin: Vec3;
+      limitsDeg?: [number, number];
+      limitsMm?: [number, number];
     };
     const aRef = jointRec.inputs.a as { id: FeatureId } | undefined;
     const bRef = jointRec.inputs.b as { id: FeatureId } | undefined;
@@ -752,6 +736,8 @@ function reconstructJoints(
       childPartId: bRef.id,
       ...(jm.axis !== undefined ? { axis: jm.axis } : {}),
       origin: jm.origin,
+      ...(jm.limitsDeg !== undefined ? { limitsDeg: jm.limitsDeg } : {}),
+      ...(jm.limitsMm !== undefined ? { limitsMm: jm.limitsMm } : {}),
     });
   }
   return joints;

@@ -271,20 +271,23 @@ lib.from3MF(path: string, opts?: {
 lib.fromOBJ(path: string, opts?: {
   tolerance?: number;     // vertex-merge distance, mm (default 1e-6)
   maxTriangles?: number;  // triangles after triangulation (default 200000)
+  allowOpen?: boolean;    // sew a mesh with boundary edges into an open shell (isSolid false)
 }): Promise<Shape>;
 
-// ASCII or binary little-endian PLY polygon mesh -> validated faceted B-rep
+// ASCII or binary (little- or big-endian) PLY polygon mesh -> validated faceted B-rep
 // solids. PLY has no standard length unit here; coordinates are read as mm.
 // Planar simple polygons are ear-clipped, including non-convex caps. Scalar
-// vertex/face attributes (colours, normals, material ids) are ignored. Only
-// vertex and face elements are supported; faces use a vertex_indices or
-// vertex_index list. Non-planar/self-intersecting polygons, open, non-manifold
-// or inward-facing meshes, unsupported elements and big-endian encoding fail.
+// vertex/face attributes (colours, normals, material ids) and a face texcoord
+// list with two values per vertex are ignored. Textures are not retained. Other
+// elements, such as Blender loose-edge records, are read and discarded; faces use
+// a vertex_indices or vertex_index list. Non-planar/self-intersecting polygons,
+// open, non-manifold or inward-facing meshes fail.
 // metadata.triangleCount counts triangles after triangulation;
 // metadata.faceCount counts the source polygon faces.
 lib.fromPLY(path: string, opts?: {
   tolerance?: number;     // vertex-merge tolerance, mm (default 1e-6)
   maxTriangles?: number;  // triangles after triangulation (default 200000)
+  allowOpen?: boolean;    // sew a mesh with boundary edges into an open shell (isSolid false)
 }): Promise<Shape>;
 
 // ASCII or binary DXF 2D profiles — returns Sketch[] ordered by descending enclosed
@@ -312,8 +315,12 @@ lib.fromPLY(path: string, opts?: {
 // point, insertion point, rotation and scale; an arc under a non-uniform
 // block scale becomes an exact rational elliptical arc. External-reference
 // blocks fail with a named diagnostic.
-// ARC, CIRCLE, LWPOLYLINE, POLYLINE and zero-elevation HATCH with extrusion
+// ARC, CIRCLE, LWPOLYLINE, 2D POLYLINE and zero-elevation HATCH with extrusion
 // direction (0, 0, -1) negate object X to obtain world X. Directions off Z fail.
+// Straight 3D POLYLINE vertices must all lie at Z = 0 in model space or in
+// the block definition. A flat INSERT places the block vertices in world XY.
+// Each flat, zero-thickness DXF SOLID is a triangular or quadrilateral
+// profile. The extrusion direction may be +Z or -Z.
 const profiles: Sketch[] = await lib.fromDXF('plate.dxf', { units: 'mm' });
 const [outline, ...holes] = profiles;
 let plate = outline.extrude(3);
@@ -670,6 +677,9 @@ shape, not a copy.
 .shell(thickness: number, { face: ['top', 'bottom'] }): Shape  // e.g. { face: ['top', 'bottom'] }
 // Sealed hollow body: keep every face and leave an internal cavity.
 .shell(thickness: number, { closed: true }): Shape  // e.g. box(40, 30, 20).shell(2, { closed: true })
+// Outward wall: the body stays as the cavity and each face moves out by the
+// wall (sharp edges stay sharp). Needs `face`; refused with `closed`.
+.shell(thickness: number, { face, direction: 'outward' }): Shape  // e.g. box(40, 30, 20).shell(2, { face: 'top', direction: 'outward' })
 // Direct face edit. Positive distance / an outward vector grows the solid.
 // A planar face slides along its normal. A FULL 360° cylindrical face changes
 // radius: on a bore the wall normal points at the axis, so +1 mm narrows a
@@ -691,16 +701,20 @@ shape, not a copy.
 //   bore.offsetFaces({ ofSurfaceType: 'CYLINDER' }, 1)              // Ø10 bore -> Ø8
 //   box(40, 30, 10).moveFaces(kc.q.face(kc.q.createdBy(plateId)), [0, 0, -1])
 // Draft — taper faces for mold release (Slice E). angleDeg: 0–90.
-// neutralPlane names the PLANAR face where the drafted face keeps its original
+// face accepts one selector or an array; every selected face shares one pull
+// direction and one neutral plane, so the result matches tapering them in turn.
+// neutralPlane names the PLANAR face where the drafted faces keep their original
 // position: a canonical face name or a face label. It is honored exactly there
 // (box(40, 30, 20).draft(10, { face: 'front', neutralPlane: 'top' }) keeps the
 // top edge fixed); omit it to derive the plane at the body extent opposite the
 // pull direction. An unknown or non-planar neutralPlane fails with
 // feature.invalid-args; a plane parallel to the drafted face fails with
-// feature.draft.failed. pullDir defaults to the face-derived demoulding axis.
+// feature.draft.failed. pullDir defaults to the direction derived from the
+// first selected face.
 // Any key other than face, neutralPlane and pullDir throws feature.invalid-args
 // (e.g. pullDirection is not pullDir).
-.draft(angleDeg: Editable<number>, opts: { face: FaceSelector | string; neutralPlane?: string; pullDir?: [number, number, number] }): Shape
+.draft(angleDeg: Editable<number>, opts: { face: FaceSelector | string | (FaceSelector | string)[]; neutralPlane?: string; pullDir?: [number, number, number] }): Shape
+//   box(40, 30, 20).draft(2, { face: ['front', 'back', 'left', 'right'], neutralPlane: 'bottom', pullDir: [0, 0, 1] })
 
 // Lattice infill (TPMS) — LAST step of a body chain; the result is a mesh solid.
 // type: 'gyroid' | 'schwarzP' | 'diamond' | 'neovius' (default gyroid);
@@ -853,6 +867,13 @@ A `Sketch` is produced by `path()...close()`. All Sketch methods return a `Shape
   rails?: Curve3D[];
 }): Shape
 
+// Sections may carry holes (one outer loop plus inner loops, as produced by
+// the sketch booleans). The outer loops loft into the wall and each matching
+// hole loop lofts into a through-cutter, so a tapered tube is one feature.
+// Give every section the same loop count; holes are paired by position, not
+// by the reader's raw loop order. Holed sections cannot use startPoint /
+// endPoint, and rail-guided lofts reject holes (loft the wall, then cut).
+
 // Reflect this sketch's path across an axis, returning a new Sketch.
 // 'x' negates y-coords; 'y' negates x-coords; { axis, offset } reflects across a parallel axis.
 // Arc winding is inverted automatically. Labels are preserved. Reflection stays
@@ -926,7 +947,7 @@ const blade = root.loft(tip, {
 });
 ```
 
-**Rail-guided loft limitation.** `opts.rails` currently neither supports section rotation (any non-zero `twistDeg` or `rotationDeg` is rejected with a `feature.invalid-args` lowering error) nor applies `planes[].origin` to NURBS sections — use line/arc section sketches or drop the rails if you need either.
+**Rail-guided loft limitation.** `opts.rails` currently neither supports section rotation (any non-zero `twistDeg` or `rotationDeg` is rejected with a `feature.invalid-args` lowering error) nor applies `planes[].origin` to NURBS sections — use line/arc section sketches or drop the rails if you need either. Rails also reject sections with holes; loft the outer wall first, then cut each bore as its own lofted cutter.
 
 ### PathBuilder methods
 

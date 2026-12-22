@@ -2,17 +2,18 @@
 // The CC0 prop is not a rated collar, but its claimed set screw must have
 // a drilled radial passage. Validate exported geometry, not just labels.
 import { beforeAll, describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { resolve, relative, join } from 'node:path';
 import { NodeIO } from '@gltf-transform/core';
 import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
 import { buildCatalogAssetWithGlb } from '../../../src/agent/catalog/buildCatalog';
-import { runAndExport } from '../../../src/agent/script-runtime/export';
+import { evalBuild123dCatalogAsset } from '../../../src/agent/catalog/build123dCatalogAsset';
 
 type V = [number, number, number];
 type Tri = [V,V,V];
 const root = resolve(import.meta.dirname, '../../..');
-const sourcePath='catalog/kits/standard-components/shaft-collar.kcad.ts';
+const sourcePath='catalog/kits/standard-components/shaft-collar.py';
 const source=readFileSync(resolve(root,sourcePath),'utf8');
 const sub=(a:V,b:V):V=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
 const cross=(a:V,b:V):V=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
@@ -55,9 +56,14 @@ function assertPassage(parts:Map<string,Tri[]>,scale:number):void {
   expect(rayHit(ring,[5*scale,6*scale,0],opening),'surrounding wall survives drilling').toBe(true);
   expect(rayHit(ring,center,[1,0,0]),'annular wall survives outside the radial bore').toBe(true);
 }
-async function variant(code:string):Promise<Map<string,Tri[]>>{
-  const e=await runAndExport({code,fileName:'shaft-collar.kcad.ts',scriptDir:resolve(root,'catalog/kits/standard-components'),format:'glb',options:{format:'glb',style:'lowpoly',lowpoly:{maxTriangles:300}}});
-  expect(e.diagnostics.filter(d=>d.severity==='error')).toEqual([]);return meshes(e.bytes);
+async function variant(params: Record<string, string> = {}, code?: string): Promise<Map<string,Tri[]>> {
+  if (code === undefined) return meshes((await evalBuild123dCatalogAsset(root, sourcePath, { params })).glb);
+  const dir = mkdtempSync(join(tmpdir(), 'collar-negative-'));
+  try {
+    const file = join(dir, 'shaft-collar.py');
+    writeFileSync(file, code);
+    return meshes((await evalBuild123dCatalogAsset(root, relative(root, file), { params })).glb);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 beforeAll(async()=>{await initOcct();},30000);
 describe('shaft collar radial set screw fidelity',()=>{
@@ -69,17 +75,16 @@ describe('shaft collar radial set screw fidelity',()=>{
     assertPassage(await meshes(glb),1);
   },30000);
   it('fails the original solid-wall negative control',async()=>{
-    const broken=source.replace('.subtract(radialBore)','');
+    const broken=source.replace(' - radial_bore', '');
     expect(broken).not.toBe(source);
-    const ring=(await variant(broken)).get('collar-ring')!;
+    const ring=(await variant({}, broken)).get('collar-ring')!;
     const center:V=[0,6,0];
     expect(rayHit(ring,center,[0,0,1])).toBe(true);
     expect(rayHit(ring,center,[0,0,-1])).toBe(true);
   },30000);
   it('keeps the passage, screw and intact walls for both scaled props',async()=>{
     for(const [name,scale] of [['compact',.75],['large',1.25]] as const) {
-      const code=source.replace("param('size', 'standard'",`param('size', '${name}'`);
-      assertPassage(await variant(code),scale);
+      assertPassage(await variant({ size: name }),scale);
     }
   },60000);
 });

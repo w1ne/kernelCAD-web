@@ -1,0 +1,79 @@
+{
+  "recordedDate": "2026-12-04",
+  "scope": "Local OCCT recompute of the fixture; not deployed behavior or a moulded part.",
+  "fixture": "rounded-housing.kcad.ts",
+  "fixtureSha256": "3fbf24c4162a0b572a4549a04dc28d0990364cc6dcc0b0755f4bacdcb0359f29",
+  "filletThenDraft": {
+    "volumeMm3": 21550.049,
+    "faces": 10,
+    "solids": 1,
+    "valid": true,
+    "bboxMm": {
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        40,
+        30,
+        20
+      ]
+    },
+    "diagnostics": [
+      {
+        "code": "feature.draft.tangent-propagated",
+        "severity": "warn",
+        "message": "draft(5): 1 selected face(s) are tangent to other faces, so the taper also drafted 7 unselected face(s), 3 of them planar walls.",
+        "details": {
+          "selectedFaces": 1,
+          "propagatedFaces": 7,
+          "propagatedPlanarFaces": 3
+        }
+      }
+    ]
+  },
+  "sharpDraft": {
+    "volumeMm3": 23300.091,
+    "faces": 6,
+    "solids": 1,
+    "valid": true,
+    "bboxMm": {
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        40,
+        30,
+        20
+      ]
+    },
+    "diagnostics": []
+  },
+  "draftThenFillet": {
+    "volumeMm3": 23145.282,
+    "faces": 10,
+    "solids": 1,
+    "valid": true,
+    "bboxMm": {
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        40,
+        30,
+        20
+      ]
+    },
+    "diagnostics": []
+  },
+  "analytic": {
+    "wallLoopDraftedMm3": 21550.049,
+    "sharpFrontDraftedMm3": 23300.091
+  },
+  "onDevelopBeforeChange": "Same geometry; the fillet-then-draft build returned no diagnostic."
+}

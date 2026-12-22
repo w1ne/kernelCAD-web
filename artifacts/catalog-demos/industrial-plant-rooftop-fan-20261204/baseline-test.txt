@@ -1,0 +1,51 @@
+
+ RUN  v4.0.18 /data/worktrees/legacy-migrated/kernelcad-catalog-2000
+
+ ❯ tests/integration/catalog/rooftopAirHandlerFans.test.ts (3 tests | 3 failed) 770ms
+   × places three horizontal fan faces above the roof at scale 0.65 257ms
+   × places three horizontal fan faces above the roof at scale 1 138ms
+   × places three horizontal fan faces above the roof at scale 1.35 121ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/catalog/rooftopAirHandlerFans.test.ts > places three horizontal fan faces above the roof at scale 0.65
+AssertionError: expected 26.00000234750603 to be greater than 100
+ ❯ tests/integration/catalog/rooftopAirHandlerFans.test.ts:28:16
+     26|     const [dx, dy, dz] = fan.max.map((v, axis) => (v - fan.min[axis]!)…
+     27|     expect(dx).toBeGreaterThan(100);
+     28|     expect(dy).toBeGreaterThan(100);
+       |                ^
+     29|     expect(dz).toBeLessThan(10);
+     30|     expect((fan.max[2] - roof.max[2]) / scale).toBeGreaterThan(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/integration/catalog/rooftopAirHandlerFans.test.ts > places three horizontal fan faces above the roof at scale 1
+AssertionError: expected 26.000000000000043 to be greater than 100
+ ❯ tests/integration/catalog/rooftopAirHandlerFans.test.ts:28:16
+     26|     const [dx, dy, dz] = fan.max.map((v, axis) => (v - fan.min[axis]!)…
+     27|     expect(dx).toBeGreaterThan(100);
+     28|     expect(dy).toBeGreaterThan(100);
+       |                ^
+     29|     expect(dz).toBeLessThan(10);
+     30|     expect((fan.max[2] - roof.max[2]) / scale).toBeGreaterThan(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/integration/catalog/rooftopAirHandlerFans.test.ts > places three horizontal fan faces above the roof at scale 1.35
+AssertionError: expected 26.000004521122705 to be greater than 100
+ ❯ tests/integration/catalog/rooftopAirHandlerFans.test.ts:28:16
+     26|     const [dx, dy, dz] = fan.max.map((v, axis) => (v - fan.min[axis]!)…
+     27|     expect(dx).toBeGreaterThan(100);
+     28|     expect(dy).toBeGreaterThan(100);
+       |                ^
+     29|     expect(dz).toBeLessThan(10);
+     30|     expect((fan.max[2] - roof.max[2]) / scale).toBeGreaterThan(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  09:44:31
+   Duration  6.83s (transform 4.42s, setup 82ms, import 5.86s, tests 770ms, environment 0ms)

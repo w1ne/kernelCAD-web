@@ -1,0 +1,5 @@
+# Full-turn swept collision: local verification
+
+Run `python3 docs/demos/swept-rigidity-1965/capture.py` from the repository root. The script instruments temporary copies of the real B-rep regression and MCP integration test, runs them, and renders their measured results to [demo.mp4](demo.mp4). It removes the temporary fixtures afterward. [verification.txt](verification.txt) contains the complete test output; [video.json](video.json) records the encoding. The video is a rendering of captured results, not a screen recording.
+
+The `verify` range `[45, 405, 360]` reports the bar/base overlap at both endpoints. A separate local fixture includes a fixed overlapping clamp: both moving contacts remain visible, while the base/clamp pair is assigned to the static interference check. The sweep samples positions and does not prove clearance between them. The replay is local geometry validation; it does not demonstrate deployed behavior or hardware acceptance. The [earlier reproduction](../swept-full-turn-regression-1965/README.md) records the pre-repair false clear.

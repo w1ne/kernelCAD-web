@@ -37,7 +37,7 @@ import { exportSingleStl } from './exportSingleStl';
 import { exportShapeDxf } from './exportSheetMetalDxf';
 import {
   dracoConflictDiagnostic,
-  glbLowPolyDiagnostic,
+  glbGateDiagnostic,
   notWatertightDiagnostic,
   sliceShapeToGcode,
   threeMfBedDiagnostics,
@@ -463,7 +463,7 @@ export async function exportSceneBackend(
     return exportSceneGlb(input, scene, targetId, diagnostics, featureCount);
   }
   if (format === 'asset-pack') {
-    return exportSceneAssetPack(input, scene, run, diagnostics, featureCount);
+    return exportSceneAssetPack(input, scene, targetId, run, diagnostics, featureCount);
   }
   if (format === 'ply') {
     return exportScenePly(input, scene, diagnostics, featureCount);
@@ -595,7 +595,7 @@ export async function exportSceneGlb(
     }
   } catch (e) {
     const dracoDiag = dracoConflictDiagnostic(e, diagnostics, featureCount, targetId)
-      ?? glbLowPolyDiagnostic(e, diagnostics, featureCount, targetId);
+      ?? glbGateDiagnostic(e, diagnostics, featureCount, targetId);
     if (dracoDiag) return dracoDiag;
     throw e;
   }
@@ -928,7 +928,7 @@ async function exportSingleGlb(
     return { bytes, featureCount, diagnostics };
   } catch (e) {
     const dracoDiag = dracoConflictDiagnostic(e, diagnostics, featureCount, targetId)
-      ?? glbLowPolyDiagnostic(e, diagnostics, featureCount, targetId);
+      ?? glbGateDiagnostic(e, diagnostics, featureCount, targetId);
     if (dracoDiag) return dracoDiag;
     throw e;
   }

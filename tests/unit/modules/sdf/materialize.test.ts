@@ -46,9 +46,9 @@ describe('sdf.materialize (capture side)', () => {
     const shape = result.shapes.get(s.id);
     expect(shape).toBeDefined();
     const v = shape!.volume();
-    // Marching cubes at res=20 under-approximates by 5-15 %.
-    expect(v).toBeGreaterThan(85);
-    expect(v).toBeLessThan(120);
+    // Surface nets at res=20 sits about 1.6 % under (chords inside the
+    // sphere); the unpadded grid lost 19 %.
+    expect(Math.abs(v - 113.1) / 113.1).toBeLessThan(0.03);
   }, 120_000);
 
   it('captures the field aabb in record metadata', () => {

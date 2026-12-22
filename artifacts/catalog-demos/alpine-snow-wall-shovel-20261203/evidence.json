@@ -1,0 +1,16 @@
+{
+  "source": "catalog/kits/alpine-expedition/snow-wall-shovel.kcad.ts",
+  "base": "fd9e5713c9a9c8c4860041052b2a0a584e6e9c2f",
+  "source_sha256": "979acbc647efd29614985b5a3447ca34615a5b005ee5520b9141985f08a4af51",
+  "scope": "CC0 scene-prop connectivity; not manufacturing acceptance",
+  "before_native": "Original source exported with OCCT lowpoly maxTriangles2400",
+  "after_native": "Candidate source exported with same settings",
+  "render": "glbSoftwareRender:512px,16yawframes,4fps,libx264,one thread",
+  "validation": {
+    "geometry_scales_and_palettes": "4/4 PASS",
+    "original_source_negative": "4/4 expected failures at blade/shaft",
+    "standard_preview_gate": "PASS zero changed pixels",
+    "targeted_lint": "PASS"
+  },
+  "visual_review": "Original shaft floats clear of blade; candidate shaft enters blade and grip in three inspected views."
+}

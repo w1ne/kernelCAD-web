@@ -1,0 +1,82 @@
+{
+  "scope": "Local lib.fromDXF, extrusion, software render, and OCCT B-rep validation",
+  "invocation": "node --import tsx docs/demos/dxf-flat-solid/capture.mts",
+  "sha256": {
+    "examples/interoperability/dxf-flat-solid/mounting-plate.dxf": "3194d7ac806c3e66558c24170bd3613231188cc853c33b63bab788068f672a5a",
+    "examples/interoperability/dxf-flat-solid/import-mounting-plate.kcad.ts": "5b80e269d0207d25ccd8ced46314056fbf9512d616526a24ea718b2f584c5f67",
+    "docs/demos/dxf-flat-solid/capture.mts": "067625d47a9642c108975fc02379bfa76fe0418cfcf2510af0a7ba6ef7eb0996",
+    "docs/demos/dxf-flat-solid/demo.mp4": "acc91f6d86f0bd5c9a3d3689b4f41c52666163a457293f209e9ca5e0b51188c2"
+  },
+  "measurements": {
+    "validBrep": true,
+    "solids": 1,
+    "boundsMm": {
+      "min": [
+        -45,
+        4,
+        0
+      ],
+      "max": [
+        -5,
+        24,
+        4
+      ]
+    },
+    "outerEdgesPerCap": [
+      4,
+      4
+    ],
+    "boreDiametersMmPerCap": [
+      [
+        6,
+        7.999999999999997
+      ],
+      [
+        6,
+        7.999999999999997
+      ]
+    ],
+    "volumeMm3": 2365.8407346410213,
+    "analyticVolumeMm3": 2365.840734641021
+  },
+  "meshSettings": {
+    "tolerance": 0.02,
+    "angularTolerance": 0.15
+  },
+  "renderSettings": {
+    "size": 540,
+    "background": "#142532"
+  },
+  "views": [
+    {
+      "yawDeg": 0,
+      "pitchDeg": 90
+    },
+    {
+      "yawDeg": 23,
+      "pitchDeg": 48
+    }
+  ],
+  "settings": {
+    "width": 1280,
+    "height": 720,
+    "secondsPerCard": 5,
+    "fps": 24,
+    "crf": 21
+  },
+  "probe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1"
+      }
+    ],
+    "format": {
+      "duration": "10.000000"
+    }
+  }
+}

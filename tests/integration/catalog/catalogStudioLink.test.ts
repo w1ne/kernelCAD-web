@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
 //
-// `/studio?catalog=<kit>/<id>` end to end, short of the browser: read the
-// served catalog, resolve the ref, load the source, evaluate it, and check the
-// param table Studio's Params tab renders holds that asset's knobs.
+// Resolve and load catalog links, then verify each source's parameter table
+// with its own evaluator. Studio's script runner evaluates legacy .kcad.ts;
+// build123d Python assets are evaluated by the catalog's Python pipeline.
 
 import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -11,6 +11,8 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
 import { runScript } from '../../../src/composition/runScript';
 import { buildCatalogIndex, serializeCatalogIndex } from '../../../src/agent/catalog/buildCatalog';
+import { evalBuild123dCatalogAsset } from '../../../src/agent/catalog/build123dCatalogAsset';
+import { catalogSourceLanguage } from '../../../src/shared/assets/catalogSource';
 import {
   CATALOG_STUDIO_PARAM,
   catalogStudioPath,
@@ -43,7 +45,7 @@ async function openInStudio(url: string, fetchText: CatalogTextFetcher) {
   return { loaded, params: run.paramTable.serialize() };
 }
 
-describe('open a catalog asset in Studio by ?catalog=<kit>/<id>', () => {
+describe('resolve catalog sources by ?catalog=<kit>/<id>', () => {
   let fixtureIndex: CatalogIndex;
 
   beforeAll(async () => {
@@ -95,7 +97,7 @@ describe('open a catalog asset in Studio by ?catalog=<kit>/<id>', () => {
   // checked there for the whole catalog. Re-evaluating all of them through the
   // Studio path here only re-ran that same geometry: on the 2,100-asset catalog
   // this one case cost ~156 s, the single largest cost in the entire suite.
-  // Keep the Studio-specific coverage (ref resolution -> load -> evaluate) on a
+  // Keep link resolution, source loading and format-specific evaluation on a
   // deterministic sample that still touches every kit, so no kit is unverified.
   function representativeSample(assets: CatalogIndex['assets']): CatalogIndex['assets'] {
     const seen = new Set<string>();
@@ -114,16 +116,25 @@ describe('open a catalog asset in Studio by ?catalog=<kit>/<id>', () => {
     return sample;
   }
 
-  it('a kit-representative sample opens with exactly the knobs its index row lists', async () => {
+  it('a kit-representative sample loads and evaluates with exactly the knobs its index row lists', async () => {
     const committed = JSON.parse(readFileSync(join(repoRoot, 'catalog/index.json'), 'utf8')) as CatalogIndex;
     expect(committed.assets.length).toBeGreaterThan(0);
     const sample = representativeSample(committed.assets);
     // Guard the sample itself: it must cover every kit, not silently collapse.
     expect(new Set(sample.map((asset) => asset.kit)).size).toBe(committed.kits.length);
     for (const asset of sample) {
-      const { loaded, params } = await openInStudio(catalogStudioPath(asset), servedCatalog(repoRoot));
-      expect(loaded.asset.id, asset.id).toBe(asset.id);
-      expect(Object.keys(params), asset.id).toEqual(asset.params.map((p) => p.name));
+      if (catalogSourceLanguage(asset.source) === 'build123d') {
+        // The browser's Studio runner does not execute Python. Verify the
+        // fetched source and the actual build123d evaluator separately.
+        const loaded = await loadCatalogAsset(`${asset.kit}/${asset.id}`, BASE, servedCatalog(repoRoot));
+        expect(loaded.asset.id, asset.id).toBe(asset.id);
+        const evaluated = await evalBuild123dCatalogAsset(repoRoot, asset.source);
+        expect(evaluated.result.params, asset.id).toEqual(asset.params);
+      } else {
+        const { loaded, params } = await openInStudio(catalogStudioPath(asset), servedCatalog(repoRoot));
+        expect(loaded.asset.id, asset.id).toBe(asset.id);
+        expect(Object.keys(params), asset.id).toEqual(asset.params.map((p) => p.name));
+      }
     }
   }, 600_000);
 

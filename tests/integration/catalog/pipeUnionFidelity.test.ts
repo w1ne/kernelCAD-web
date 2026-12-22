@@ -3,14 +3,12 @@
 // Verify the exported BREP-derived GLB, not its title, knobs or PNG metadata.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
-import { readFileSync } from 'node:fs';
 import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
 import { buildCatalogAssetWithGlb } from '../../../src/agent/catalog/buildCatalog';
-import { runAndExport } from '../../../src/agent/script-runtime/export';
+import { evalBuild123dCatalogAsset } from '../../../src/agent/catalog/build123dCatalogAsset';
 import { glbTriangles, type SoftTriangle } from '../../../scripts/lib/glbSoftwareRender';
 
 const root = resolve(import.meta.dirname, '../../..');
-const file = resolve(root, 'catalog/kits/standard-components/pipe-union.kcad.ts');
 
 type Gltf = {
   nodes: Array<{ name?: string; mesh?: number }>;
@@ -25,7 +23,7 @@ function bounds(glb: Uint8Array | Buffer) {
   for (const n of gltf.nodes) {
     if (!n.name || n.mesh === undefined) continue;
     const a = gltf.accessors[gltf.meshes[n.mesh]!.primitives[0]!.attributes.POSITION]!;
-    if (a.min && a.max) out.set(n.name, { min: a.min, max: a.max });
+    if (a.min && a.max) out.set(n.name, { min: [a.min[0]!*1000, -a.max[2]!*1000, a.min[1]!*1000], max: [a.max[0]!*1000, -a.min[2]!*1000, a.max[1]!*1000] });
   }
   return out;
 }
@@ -66,7 +64,7 @@ function verify(glb: Uint8Array | Buffer, size: number, tris: SoftTriangle[]) {
 beforeAll(async () => { await initOcct(); });
 describe('CC0 pipe union scene identity and geometry', () => {
   it('has four actual separate bodies, open bore and a six-sided coupling nut', async () => {
-    const { asset, glb } = await buildCatalogAssetWithGlb(root, 'catalog/kits/standard-components/pipe-union.kcad.ts');
+    const { asset, glb } = await buildCatalogAssetWithGlb(root, 'catalog/kits/standard-components/pipe-union.py');
     expect(asset.category).toBe('attachment');
     expect(asset.description).toMatch(/illustrative CC0 low-poly/i);
     expect(asset.description).toMatch(/not verified manufacturing details/i);
@@ -77,14 +75,9 @@ describe('CC0 pipe union scene identity and geometry', () => {
     verify(glb,1,triangles);
   }, 30000);
   it('retains distinct interfaces for both size limits', async () => {
-    const source = readFileSync(file,'utf8');
     for (const [name, scale] of [['compact',0.75],['large',1.25]] as const) {
-      const code = source.replace("param('size', 'standard'",`param('size', '${name}'`);
-      expect(code).not.toBe(source);
-      const result=await runAndExport({code,fileName:'pipe-union.kcad.ts',scriptDir:resolve(file,'..'),
-        format:'glb',options:{format:'glb',style:'lowpoly',lowpoly:{maxTriangles:800}}});
-      expect(result.diagnostics.filter(d=>d.severity==='error')).toEqual([]);
-      verify(result.bytes,scale,await glbTriangles(result.bytes));
+      const result=await evalBuild123dCatalogAsset(root,'catalog/kits/standard-components/pipe-union.py',{params:{size:name},maxTriangles:800});
+      verify(result.glb,scale,await glbTriangles(result.glb));
     }
   },30000);
 });

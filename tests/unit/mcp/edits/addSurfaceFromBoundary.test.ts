@@ -46,15 +46,28 @@ describe('addSurfaceFromBoundary', () => {
     expect(r.new_code).toContain('continuity: ["C0","C1","C2","C2"]');
   });
 
-  it('rejects a non-tuple curve_bindings verbatim', () => {
+  it('rejects a curve_bindings list with fewer than 3 entries', () => {
     expect(addSurfaceFromBoundary({ code: CODE, curve_bindings: 'x' as never })).toEqual({
       ok: false,
-      error: 'add_surface_from_boundary: curve_bindings must be a tuple of exactly 4 Curve3D variable names.',
+      error: 'add_surface_from_boundary: curve_bindings must be an array of at least 3 Curve3D variable names.',
     });
-    expect(addSurfaceFromBoundary({ code: CODE, curve_bindings: ['a', 'b', 'c'] as never })).toEqual({
+    expect(addSurfaceFromBoundary({ code: CODE, curve_bindings: ['bottom', 'right'] })).toEqual({
       ok: false,
-      error: 'add_surface_from_boundary: curve_bindings must be a tuple of exactly 4 Curve3D variable names.',
+      error: 'add_surface_from_boundary: curve_bindings must be an array of at least 3 Curve3D variable names.',
     });
+  });
+
+  it('accepts a five-curve loop', () => {
+    const code = CODE.replace(
+      'return bottom;',
+      'const extra1 = nurbsCurve([[0,0,0]]);\nreturn bottom;',
+    );
+    const r = addSurfaceFromBoundary({
+      code,
+      curve_bindings: ['bottom', 'right', 'top', 'left', 'extra1'],
+    });
+    expect(r.ok).toBe(true);
+    expect(r.new_code).toContain('surfaceFromBoundary([bottom, right, top, left, extra1])');
   });
 
   it('rejects non-identifier curve bindings verbatim', () => {
@@ -78,14 +91,14 @@ describe('addSurfaceFromBoundary', () => {
   it('rejects a bad scalar continuity verbatim', () => {
     expect(addSurfaceFromBoundary({ code: CODE, curve_bindings: FOUR, continuity: 'C3' as never })).toEqual({
       ok: false,
-      error: "add_surface_from_boundary: continuity must be 'C0' | 'C1' | 'C2' or an array of 4; got \"C3\".",
+      error: "add_surface_from_boundary: continuity must be 'C0' | 'C1' | 'C2' or an array with one grade per curve; got \"C3\".",
     });
   });
 
-  it('rejects a continuity array of the wrong length verbatim', () => {
+  it('rejects a continuity array whose length does not match the loop', () => {
     expect(addSurfaceFromBoundary({ code: CODE, curve_bindings: FOUR, continuity: ['C0', 'C1', 'C2'] as never })).toEqual({
       ok: false,
-      error: 'add_surface_from_boundary: continuity array must be length 4; got 3.',
+      error: 'add_surface_from_boundary: continuity array must have one grade per curve; got 3 for 4 curves.',
     });
   });
 

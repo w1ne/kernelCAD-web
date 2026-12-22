@@ -1,0 +1,132 @@
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/data/worktrees/kernelCAD-web/foundation-parity-20261111[39m
+
+ [31m×[39m tests/integration/filledSurfaceNBoundary.test.ts[2m > [22msurfaceFromBoundary() with an N-sided loop[2m > [22maccepts a three-curve triangular loop[32m 7[2mms[22m[39m
+[31m   → surfaceFromBoundary: need at least 3 boundary curves; got 3.[39m
+ [31m×[39m tests/integration/filledSurfaceNBoundary.test.ts[2m > [22msurfaceFromBoundary() with an N-sided loop[2m > [22maccepts a five-curve loop[32m 1[2mms[22m[39m
+[31m   → surfaceFromBoundary: got 5 boundary curves; the maximum is 4.[39m
+ [31m×[39m tests/integration/filledSurfaceNBoundary.test.ts[2m > [22msurfaceFromBoundary() with an N-sided loop[2m > [22mbuilds a valid triangular patch with the polygon area and a prism volume[32m 1[2mms[22m[39m
+[31m   → surfaceFromBoundary: need at least 3 boundary curves; got 3.[39m
+ [31m×[39m tests/integration/filledSurfaceNBoundary.test.ts[2m > [22msurfaceFromBoundary() with an N-sided loop[2m > [22mbuilds a valid five-sided patch with the polygon area and a prism volume[32m 1[2mms[22m[39m
+[31m   → surfaceFromBoundary: got 5 boundary curves; the maximum is 4.[39m
+ [31m×[39m tests/integration/filledSurfaceNBoundary.test.ts[2m > [22msurfaceFromBoundary() with an N-sided loop[2m > [22maccepts a per-edge continuity array of the same length as the loop[32m 0[2mms[22m[39m
+[31m   → surfaceFromBoundary: need at least 3 boundary curves; got 3.[39m
+ [31m×[39m tests/integration/filledSurfaceNBoundary.test.ts[2m > [22msurfaceFromBoundary() with an N-sided loop[2m > [22mrejects a continuity array whose length does not match the loop[32m 4[2mms[22m[39m
+[31m   → expected 'feature.surface-from-boundary.too-few…' to be 'feature.invalid-args' // Object.is equality[39m
+ [31m×[39m tests/integration/filledSurfaceNBoundary.test.ts[2m > [22msurfaceFromBoundary() with an N-sided loop[2m > [22mreports a corner mismatch on an N-sided loop[32m 0[2mms[22m[39m
+[31m   → surfaceFromBoundary: got 5 boundary curves; the maximum is 4.[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 7 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/integration/filledSurfaceNBoundary.test.ts[2m > [22msurfaceFromBoundary() with an N-sided loop[2m > [22maccepts a three-curve triangular loop
+[31m[1mKernelError[22m: surfaceFromBoundary: need at least 3 boundary curves; got 3.[39m
+[36m [2m❯[22m Object.surfaceFromBoundary src/modeling/apiSurfaceMethods.ts:[2m330:15[22m[39m
+    [90m328| [39m      [90m//    smallest closed loop; there is no four-edge cap.[39m
+    [90m329| [39m      [35mif[39m ([33m![39m[33mArray[39m[33m.[39m[34misArray[39m(curves) [33m||[39m curves[33m.[39mlength [33m<[39m [34m4[39m) {
+    [90m330| [39m        [35mthrow[39m [35mnew[39m [33mKernelError[39m(
+    [90m   | [39m              [31m^[39m
+    [90m331| [39m          [32m'feature.surface-from-boundary.too-few-curves'[39m[33m,[39m
+    [90m332| [39m          `surfaceFromBoundary: need at least 3 boundary curves; got $…
+[90m [2m❯[22m tests/integration/filledSurfaceNBoundary.test.ts:[2m51:26[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ code: 'feature.surface-from-boundary.too-few-curves', featureId: undefined, hint: 'surface-from-boundary.too-few-curves — pass 3 or more Curve3D refs in loop order (each curve starts where the previous one ends).', nextAction: undefined }[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/filledSurfaceNBoundary.test.ts[2m > [22msurfaceFromBoundary() with an N-sided loop[2m > [22maccepts a five-curve loop
+[31m[1mKernelError[22m: surfaceFromBoundary: got 5 boundary curves; the maximum is 4.[39m
+[36m [2m❯[22m Object.surfaceFromBoundary src/modeling/apiSurfaceMethods.ts:[2m338:15[22m[39m
+    [90m336| [39m      }
+    [90m337| [39m      [35mif[39m (curves[33m.[39mlength [33m>[39m [34m4[39m) {
+    [90m338| [39m        [35mthrow[39m [35mnew[39m [33mKernelError[39m(
+    [90m   | [39m              [31m^[39m
+    [90m339| [39m          [32m'feature.surface-from-boundary.too-many-curves'[39m[33m,[39m
+    [90m340| [39m          `surfaceFromBoundary: got ${curves.length} boundary curves; …
+[90m [2m❯[22m tests/integration/filledSurfaceNBoundary.test.ts:[2m65:26[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ code: 'feature.surface-from-boundary.too-many-curves', featureId: undefined, hint: 'surface-from-boundary.too-many-curves — split a loop with more than 4 sides into adjacent patches.', nextAction: undefined }[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/filledSurfaceNBoundary.test.ts[2m > [22msurfaceFromBoundary() with an N-sided loop[2m > [22mbuilds a valid triangular patch with the polygon area and a prism volume
+[31m[1mKernelError[22m: surfaceFromBoundary: need at least 3 boundary curves; got 3.[39m
+[36m [2m❯[22m Object.surfaceFromBoundary src/modeling/apiSurfaceMethods.ts:[2m330:15[22m[39m
+    [90m328| [39m      [90m//    smallest closed loop; there is no four-edge cap.[39m
+    [90m329| [39m      [35mif[39m ([33m![39m[33mArray[39m[33m.[39m[34misArray[39m(curves) [33m||[39m curves[33m.[39mlength [33m<[39m [34m4[39m) {
+    [90m330| [39m        [35mthrow[39m [35mnew[39m [33mKernelError[39m(
+    [90m   | [39m              [31m^[39m
+    [90m331| [39m          [32m'feature.surface-from-boundary.too-few-curves'[39m[33m,[39m
+    [90m332| [39m          `surfaceFromBoundary: need at least 3 boundary curves; got $…
+[90m [2m❯[22m tests/integration/filledSurfaceNBoundary.test.ts:[2m79:26[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ code: 'feature.surface-from-boundary.too-few-curves', featureId: undefined, hint: 'surface-from-boundary.too-few-curves — pass 3 or more Curve3D refs in loop order (each curve starts where the previous one ends).', nextAction: undefined }[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/filledSurfaceNBoundary.test.ts[2m > [22msurfaceFromBoundary() with an N-sided loop[2m > [22mbuilds a valid five-sided patch with the polygon area and a prism volume
+[31m[1mKernelError[22m: surfaceFromBoundary: got 5 boundary curves; the maximum is 4.[39m
+[36m [2m❯[22m Object.surfaceFromBoundary src/modeling/apiSurfaceMethods.ts:[2m338:15[22m[39m
+    [90m336| [39m      }
+    [90m337| [39m      [35mif[39m (curves[33m.[39mlength [33m>[39m [34m4[39m) {
+    [90m338| [39m        [35mthrow[39m [35mnew[39m [33mKernelError[39m(
+    [90m   | [39m              [31m^[39m
+    [90m339| [39m          [32m'feature.surface-from-boundary.too-many-curves'[39m[33m,[39m
+    [90m340| [39m          `surfaceFromBoundary: got ${curves.length} boundary curves; …
+[90m [2m❯[22m tests/integration/filledSurfaceNBoundary.test.ts:[2m95:26[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ code: 'feature.surface-from-boundary.too-many-curves', featureId: undefined, hint: 'surface-from-boundary.too-many-curves — split a loop with more than 4 sides into adjacent patches.', nextAction: undefined }[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/filledSurfaceNBoundary.test.ts[2m > [22msurfaceFromBoundary() with an N-sided loop[2m > [22maccepts a per-edge continuity array of the same length as the loop
+[31m[1mKernelError[22m: surfaceFromBoundary: need at least 3 boundary curves; got 3.[39m
+[36m [2m❯[22m Object.surfaceFromBoundary src/modeling/apiSurfaceMethods.ts:[2m330:15[22m[39m
+    [90m328| [39m      [90m//    smallest closed loop; there is no four-edge cap.[39m
+    [90m329| [39m      [35mif[39m ([33m![39m[33mArray[39m[33m.[39m[34misArray[39m(curves) [33m||[39m curves[33m.[39mlength [33m<[39m [34m4[39m) {
+    [90m330| [39m        [35mthrow[39m [35mnew[39m [33mKernelError[39m(
+    [90m   | [39m              [31m^[39m
+    [90m331| [39m          [32m'feature.surface-from-boundary.too-few-curves'[39m[33m,[39m
+    [90m332| [39m          `surfaceFromBoundary: need at least 3 boundary curves; got $…
+[90m [2m❯[22m tests/integration/filledSurfaceNBoundary.test.ts:[2m111:26[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ code: 'feature.surface-from-boundary.too-few-curves', featureId: undefined, hint: 'surface-from-boundary.too-few-curves — pass 3 or more Curve3D refs in loop order (each curve starts where the previous one ends).', nextAction: undefined }[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/filledSurfaceNBoundary.test.ts[2m > [22msurfaceFromBoundary() with an N-sided loop[2m > [22mrejects a continuity array whose length does not match the loop
+[31m[1mAssertionError[22m: expected 'feature.surface-from-boundary.too-few…' to be 'feature.invalid-args' // Object.is equality[39m
+
+Expected: [32m"feature.[7minvalid-arg[27ms"[39m
+Received: [31m"feature.[7msurface-from-boundary.too-few-curve[27ms"[39m
+
+[36m [2m❯[22m tests/integration/filledSurfaceNBoundary.test.ts:[2m134:24[22m[39m
+    [90m132| [39m      [34mexpect[39m([34misKernelError[39m(e))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m133| [39m      [35mif[39m ([34misKernelError[39m(e)) {
+    [90m134| [39m        [34mexpect[39m(e[33m.[39mcode)[33m.[39m[34mtoBe[39m([32m'feature.invalid-args'[39m)[33m;[39m
+    [90m   | [39m                       [31m^[39m
+    [90m135| [39m        expect(e.message).toMatch(/continuity array must have one grad…
+    [90m136| [39m      }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/filledSurfaceNBoundary.test.ts[2m > [22msurfaceFromBoundary() with an N-sided loop[2m > [22mreports a corner mismatch on an N-sided loop
+[31m[1mKernelError[22m: surfaceFromBoundary: got 5 boundary curves; the maximum is 4.[39m
+[36m [2m❯[22m Object.surfaceFromBoundary src/modeling/apiSurfaceMethods.ts:[2m338:15[22m[39m
+    [90m336| [39m      }
+    [90m337| [39m      [35mif[39m (curves[33m.[39mlength [33m>[39m [34m4[39m) {
+    [90m338| [39m        [35mthrow[39m [35mnew[39m [33mKernelError[39m(
+    [90m   | [39m              [31m^[39m
+    [90m339| [39m          [32m'feature.surface-from-boundary.too-many-curves'[39m[33m,[39m
+    [90m340| [39m          `surfaceFromBoundary: got ${curves.length} boundary curves; …
+[90m [2m❯[22m tests/integration/filledSurfaceNBoundary.test.ts:[2m148:26[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ code: 'feature.surface-from-boundary.too-many-curves', featureId: undefined, hint: 'surface-from-boundary.too-many-curves — split a loop with more than 4 sides into adjacent patches.', nextAction: undefined }[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m7 failed[39m[22m[90m (7)[39m
+[2m   Start at [22m 10:30:39
+[2m   Duration [22m 4.61s[2m (transform 3.44s, setup 106ms, import 4.07s, tests 315ms, environment 0ms)[22m
+

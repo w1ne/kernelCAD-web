@@ -1,0 +1,60 @@
+{
+  "feature": "Explicit rigid coupling for native remote FEA loads",
+  "demoKind": "Local native CalculiX solve; annotated actual field frames, not a temporal or hosted simulation",
+  "heroArtifact": "docs/demos/fea-rigid-coupling/demo.mp4",
+  "source": "examples/fea/rigid-load-fixture.kcad.ts",
+  "sourceCommit": "784ab654b4bf9856c47cf1da37e0112b17ef89a6",
+  "invocation": "node --import tsx docs/demos/fea-rigid-coupling/run-native.mts OUTPUT_DIR; python docs/demos/fea-rigid-coupling/render.py OUTPUT_DIR RENDER_DIR",
+  "settings": {
+    "solver": "CalculiX 2.21",
+    "mesher": "Gmsh 4.15.2",
+    "meshSizeMm": 4,
+    "material": "aluminum-6061",
+    "loadPointMm": [
+      105,
+      20,
+      4
+    ],
+    "forceN": [
+      0,
+      0,
+      -200
+    ],
+    "momentNmm": [
+      0,
+      400,
+      0
+    ],
+    "mesh": {
+      "structuralNodes": 9401,
+      "quadraticTetrahedra": 5070
+    },
+    "render": {
+      "deformationMagnification": 20,
+      "width": 1600,
+      "height": 900,
+      "fps": 24,
+      "durationSeconds": 18
+    }
+  },
+  "proof": {
+    "nativeResults": "native-proof.json",
+    "videoHashes": "render-receipt.json",
+    "regressions": [
+      "tests/unit/fea/remoteLoadBinding.integration.test.ts",
+      "tests/unit/fea/rigidCoupling.test.ts",
+      "tests/unit/fea/rigidCoupling.integration.test.ts"
+    ]
+  },
+  "inspection": {
+    "decodedVideoFramesSeconds": [
+      1,
+      6,
+      14
+    ],
+    "visuallyInspected": true,
+    "result": "Load annotation, both actual fields, shared displacement scale, reference translation/rotation and qualification limits are legible; no clipped or overlapping text. An earlier colorbar/caption overlap was corrected before this artifact."
+  },
+  "rendererSha256": "4fd5b0a8918a0a02f3097d25c4415a2a964c72eb9bf338e19b423af3a1f556ed",
+  "limits": "Linear static isotropic example. Rigid coupling is an explicit ideal kinematic assumption. Neither coupling mode is guaranteed conservative. The stress estimator is above its trust threshold; the demo does not accept strength, material, physical fit, manufacturing or deployed-service operation."
+}

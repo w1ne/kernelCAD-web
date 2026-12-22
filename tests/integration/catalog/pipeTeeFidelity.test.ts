@@ -2,14 +2,12 @@
 // A tee has THREE ports. Export success is not enough: the previous proposed
 // repair used two full crossing pipes, giving four open ports under this title.
 import { beforeAll, describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
 import { buildCatalogAssetWithGlb } from '../../../src/agent/catalog/buildCatalog';
-import { runAndExport } from '../../../src/agent/script-runtime/export';
+import { evalBuild123dCatalogAsset } from '../../../src/agent/catalog/build123dCatalogAsset';
 import { glbTriangles, type SoftTriangle } from '../../../scripts/lib/glbSoftwareRender';
 const root = resolve(import.meta.dirname, '../../..');
-const file = resolve(root, 'catalog/kits/standard-components/pipe-tee.kcad.ts');
 type V = [number, number, number];
 const sub = (a: V, b: V): V => [a[0]-b[0],a[1]-b[1],a[2]-b[2]];
 const dot = (a: V,b: V) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
@@ -42,21 +40,16 @@ function verify(tris: SoftTriangle[],scale: number) {
 beforeAll(async()=>{await initOcct();},30000);
 describe('pipe tee has three connected flow ports, not four',()=>{
   it('has two run ports, one side port and a closed back wall in actual exported geometry',async()=>{
-    const {asset,glb}=await buildCatalogAssetWithGlb(root,'catalog/kits/standard-components/pipe-tee.kcad.ts');
+    const {asset,glb}=await buildCatalogAssetWithGlb(root,'catalog/kits/standard-components/pipe-tee.py');
     expect(asset.license).toBe('CC0-1.0');
     expect(asset.description).toMatch(/illustrative/i);
     expect(asset.stats.triangles).toBeLessThanOrEqual(asset.triangleBudget);
     verify(await glbTriangles(glb),1);
   },30000);
   it('preserves all three openings and closed fourth side at both size limits',async()=>{
-    const source=readFileSync(file,'utf8');
     for(const [size,scale] of [['compact',0.75],['large',1.25]] as const){
-      const code=source.replace("param('size', 'standard'",`param('size', '${size}'`);
-      expect(code).not.toBe(source);
-      const result=await runAndExport({code,fileName:'pipe-tee.kcad.ts',scriptDir:resolve(file,'..'),
-        format:'glb',options:{format:'glb',style:'lowpoly',lowpoly:{maxTriangles:520}}});
-      expect(result.diagnostics.filter(d=>d.severity==='error')).toEqual([]);
-      verify(await glbTriangles(result.bytes),scale);
+      const result=await evalBuild123dCatalogAsset(root,'catalog/kits/standard-components/pipe-tee.py',{params:{size},maxTriangles:520});
+      verify(await glbTriangles(result.glb),scale);
     }
   },30000);
 });

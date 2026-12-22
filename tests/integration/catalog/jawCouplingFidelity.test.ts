@@ -8,12 +8,13 @@ import { resolve } from 'node:path';
 import { NodeIO } from '@gltf-transform/core';
 import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
 import { buildCatalogAssetWithGlb } from '../../../src/agent/catalog/buildCatalog';
-import { runAndExport } from '../../../src/agent/script-runtime/export';
+import { exportPythonVariant } from './build123dFidelityHelper';
 
 type Vec=[number,number];
 type Part={name:string; footprint:Vec[]; minY:number; maxY:number};
 const root=resolve(import.meta.dirname,'../../..');
-const file=resolve(root,'catalog/kits/standard-components/jaw-coupling.kcad.ts');
+async function runPython(args: {code: string; [key: string]: unknown}) { return exportPythonVariant(root, args.code); }
+const file=resolve(root,'catalog/kits/standard-components/jaw-coupling.py');
 const source=readFileSync(file,'utf8');
 
 function hull(points:Vec[]):Vec[] {
@@ -64,8 +65,8 @@ async function overlapPairs(glb:Uint8Array):Promise<{names:string[],pairs:string
   return {names:[...parts.keys()],pairs};
 }
 async function variant(code:string) {
-  const result=await runAndExport({
-    code,fileName:'jaw-coupling.kcad.ts',scriptDir:resolve(file,'..'),
+  const result=await runPython({
+    code,fileName:'jaw-coupling.py',scriptDir:resolve(file,'..'),
     format:'glb',options:{format:'glb',style:'lowpoly',lowpoly:{maxTriangles:520}},
   });
   expect(result.diagnostics.filter(d=>d.severity==='error')).toEqual([]);
@@ -75,7 +76,7 @@ async function variant(code:string) {
 beforeAll(async()=>{await initOcct();});
 describe('jaw coupling low-poly component identity',()=>{
   it('retains 6 metal jaws and 6 spider lobes without any material overlap',async()=>{
-    const {asset,glb}=await buildCatalogAssetWithGlb(root,'catalog/kits/standard-components/jaw-coupling.kcad.ts');
+    const {asset,glb}=await buildCatalogAssetWithGlb(root,'catalog/kits/standard-components/jaw-coupling.py');
     expect(asset.description).toMatch(/not a rated torque\/fatigue or vendor manufacturing model/i);
     expect(asset.stats.triangles).toBeLessThanOrEqual(asset.triangleBudget);
     expect(asset.stats.minUpM).toBeCloseTo(0,6);
@@ -85,14 +86,14 @@ describe('jaw coupling low-poly component identity',()=>{
     expect(actual.pairs).toEqual([]);
   },30000);
   it('detects all 6 collisions when the former co-rotated spider layout is restored',async()=>{
-    const broken=source.replace('rotateZ(i*60+30)','rotateZ(i*60)');
+    const broken=source.replace('i*60+30', 'i*60');
     expect(broken).not.toBe(source);
     const found=await variant(broken);
     expect(found.pairs).toHaveLength(6);
   },30000);
   it('keeps the cleared interfaces in both scaled variants',async()=>{
     for(const name of ['compact','large']){
-      const changed=source.replace("param('size', 'standard'",`param('size', '${name}'`);
+      const changed=source.replace('param("size", "standard"',`param("size", "${name}"`);
       expect(changed).not.toBe(source);
       expect((await variant(changed)).pairs).toEqual([]);
     }

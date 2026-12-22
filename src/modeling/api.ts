@@ -154,7 +154,7 @@ export interface PartsLib {
    * statements. Separate shells and sealed voids follow the 3MF rules.
    */
   fromOBJ(path: string, opts?: FromOBJOptions): Promise<Shape>;
-  /** Import a closed ASCII or binary little-endian PLY polygon mesh as validated faceted B-rep solids. */
+  /** Import a closed ASCII or binary PLY polygon mesh as validated faceted B-rep solids. */
   fromPLY(path: string, opts?: FromPLYOptions): Promise<Shape>;
   /**
    * Import IGES geometry by tessellating it and sewing the triangles into a
@@ -195,6 +195,10 @@ export interface PartsLib {
    * planar SPLINE entities with control points and knots. HATCH bulges and
    * arc edges map to exact arcs, elliptic-arc and spline edges to exact NURBS.
    * An omitted HATCH spline control-point weight defaults to 1.
+   * Straight 3D POLYLINE vertices must lie at Z = 0 in model space or in
+   * their block definition. Flat INSERTs place block polylines in world XY.
+   * A triangular or quadrilateral SOLID becomes one profile if its corners
+   * lie in XY and its thickness is zero. Both Z normals are supported.
    * A multi-path HATCH keeps its declared holes, so each filled area is ONE
    * sketch with its inner paths as holes. Partial elliptic arcs with
    * off-axis endpoints are resolved by boundary closure. Ambiguous arcs,
@@ -625,13 +629,16 @@ export interface KernelCadApi {
 
   /**
    * NURBS Slice C: build the shipped filling surface: one NURBS face through
-   * 4 boundary curves. The 4 curves must be passed in exact loop order:
-   *   curves[0] = bottom, curves[1] = right, curves[2] = top, curves[3] = left.
-   * Adjacent endpoints must coincide within 1e-6 mm (the kernel emits
-   * `feature.surface-from-boundary.corner-mismatch` otherwise).
+   * a closed loop of 3 or more boundary curves. Pass the curves in exact loop
+   * (walk) order; each curve must start where the previous one ends, and the
+   * last must end where the first starts. Adjacent endpoints must coincide
+   * within 1e-6 mm (the kernel emits
+   * `feature.surface-from-boundary.corner-mismatch` otherwise). Four curves
+   * keep the historical bottom/right/top/left order; a triangle is three
+   * curves, a pentagon five, and so on.
    *
-   * `opts.continuity` is either a single grade applied to all 4 edges, or an
-   * array of 4 grades (one per edge). Maps to OCCT's `GeomAbs_C0/C1/C2` on
+   * `opts.continuity` is either a single grade applied to every edge, or an
+   * array with one grade per curve. Maps to OCCT's `GeomAbs_C0/C1/C2` on
    * `BRepOffsetAPI_MakeFilling.Add_1(edge, order, true)`. `opts.sampling`
    * controls `NbPtsOnCur` (defaults to 15 at lower time).
    *
@@ -639,7 +646,7 @@ export interface KernelCadApi {
    * solid, or `.toShape()` to wrap as a zero-volume single-face shell.
    */
   surfaceFromBoundary(
-    curves: [Curve3D, Curve3D, Curve3D, Curve3D],
+    curves: Curve3D[],
     opts?: {
       continuity?: 'C0' | 'C1' | 'C2' | ('C0' | 'C1' | 'C2')[];
       sampling?: number;

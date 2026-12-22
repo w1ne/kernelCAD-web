@@ -995,19 +995,26 @@ export class Shape {
    * or more faces: `{ face: 'top' }` leaves a tray, and an array such as
    * `{ face: ['top', 'bottom'] }` leaves a sleeve open at both ends. Pass
    * `{ closed: true }` to keep every face and leave a sealed internal cavity.
-   * Any key other than `face` or `closed` (`faces`, `enabled`, `direction`)
-   * throws `feature.invalid-args`.
+   * `direction: 'outward'` keeps the body as the cavity and grows the wall
+   * outside it (each face offset by `thickness`, sharp edges stay sharp).
+   * Any other key (`faces`, `enabled`) throws `feature.invalid-args`.
    */
   shell(
     thickness: Editable<number>,
-    opts: { face?: FaceSelector | CanonicalFace | string | readonly (FaceSelector | CanonicalFace | string)[]; closed?: boolean },
+    opts: {
+      face?: FaceSelector | CanonicalFace | string | readonly (FaceSelector | CanonicalFace | string)[];
+      closed?: boolean;
+      direction?: 'inward' | 'outward';
+    },
   ): Shape {
     assertScalarEdgeValue('shell', 'thickness', thickness, this.id);
     const request = resolveShellRequest(opts, this.id);
     if (request.closed) return this.session.edgeFeature('shell', this, 'thickness', thickness);
     const list = request.faces;
-    return this.session.edgeFeature('shell', this, 'thickness', thickness, { face: list[0] },
-      list.length > 1 ? { extraFaces: list.slice(1) } : undefined);
+    return this.session.edgeFeature('shell', this, 'thickness', thickness, { face: list[0] }, {
+      ...(list.length > 1 ? { extraFaces: list.slice(1) } : {}),
+      ...(request.outward ? { shellOutward: true } : {}),
+    });
   }
 
   /**
@@ -1016,11 +1023,13 @@ export class Shape {
    * @param angleDeg  Draft angle in degrees. Must be in (0, 90).
    *                  Positive = taper outward from the pull direction.
    * @param opts.face      Face(s) to draft. Accepts a canonical name
-   *                       (`'front'`, `'top'`, …), a face label, or a
-   *                       `FaceSelector` query. Same selector shape as
-   *                       `.shell()` and `.hole()`.
-   * @param opts.neutralPlane  The planar face where the drafted face keeps
-   *                       its original position (the "parting line"), named
+   *                       (`'front'`, `'top'`, …), a face label, a
+   *                       `FaceSelector` query, or an array of those to
+   *                       taper several faces in one feature. The faces share
+   *                       one pull direction and one neutral plane, so the
+   *                       result matches tapering them one by one.
+   * @param opts.neutralPlane  The planar face where the drafted faces keep
+   *                       their original position (the "parting line"), named
    *                       by a canonical face name or a face label. It is
    *                       resolved on the base solid and used exactly there;
    *                       an unknown or non-planar name fails with
@@ -1029,15 +1038,19 @@ export class Shape {
    *                       direction. The lowerer passes it to
    *                       `BRepOffsetAPI_DraftAngle`.
    * @param opts.pullDir   Pull (demoulding) direction as a unit [x, y, z]
-   *                       vector. Defaults to the face normal at lower time
-   *                       when not supplied.
+   *                       vector. Defaults to a direction derived from the
+   *                       first selected face at lower time when not supplied.
    *
    * Lowering errors emit `feature.draft.failed` (Task 7).
    */
   draft(
     angleDeg: Editable<number>,
     opts: {
-      face: FaceSelector | CanonicalFace | string;
+      face:
+        | FaceSelector
+        | CanonicalFace
+        | string
+        | readonly (FaceSelector | CanonicalFace | string)[];
       neutralPlane?: CanonicalFace | string;
       pullDir?: [number, number, number];
     },
@@ -1049,8 +1062,10 @@ export class Shape {
   /**
    * Push or pull faces along their outward normals by `distance` mm. Positive
    * grows the solid. A planar face slides; a full 360° cylindrical face
-   * changes radius (a bore narrows, a boss widens). Partial cylinders, cones
-   * and free-form faces are rejected by name.
+   * changes radius (a bore narrows, a boss widens). Every wall of a closed
+   * loop of planes and partial cylinders (a rounded slot, an obround boss)
+   * offsets together as one ring. A partial cylinder outside such a loop,
+   * cones and free-form faces are rejected by name.
    */
   offsetFaces(faces: FaceEditInput, distance: Editable<number>): Shape {
     return captureOffsetFaces(this.session, this, faces, distance);

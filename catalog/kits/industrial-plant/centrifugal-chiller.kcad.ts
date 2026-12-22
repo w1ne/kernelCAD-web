@@ -7,7 +7,7 @@ meta({
   name: 'centrifugal-chiller',
   license: 'CC0-1.0',
   title: 'Centrifugal chiller',
-  description: 'Water-cooled chiller package with two dished shell-and-tube vessels, a centrifugal compressor and drive motor, connecting pipework, a controls cabinet and a supported skid. The compact/large shell choice changes vessel and frame geometry. Material controls separate shell steel, frame steel, compressor paint and pipework; plant, weathered, highVisibility and stainless presets.',
+  description: 'Water-cooled chiller package with two dished shell-and-tube vessels, a centrifugal compressor and drive motor, connecting pipework, a controls cabinet and a supported skid. The compact/large shell choice changes vessel and frame geometry. Material controls separate shell steel, frame steel, compressor paint and pipework, with dark rubber isolation pads; plant, weathered, highVisibility and stainless presets.',
   tags: ['industrial plant', 'factory', 'process equipment', 'chiller', 'centrifugal', 'heat exchanger', 'CC0'],
   kit: 'industrial-plant',
   category: 'prop',
@@ -74,14 +74,15 @@ const ringZ = (inner, outer, height, x, y, z) =>
   turned([[inner, 0], [outer, 0], [outer, height], [inner, height]]).translate(x, y, z);
 const pipeY = (length, radius, x, y, z) => cylinder(length, radius).rotateX(90).translate(x, y, z);
 
-// Welded skid, transverse cross members and isolator pads.
+// Welded skid and transverse cross members sit on dark rubber isolator pads.
+const isolationRubber = '#2b3030';
 add('skid-left-rail', block(0, -205, 38, baseLength, 50, 44), frameSteel);
 add('skid-right-rail', block(0, 205, 38, baseLength, 50, 44), frameSteel);
 for (const x of [-baseLength * 0.38, 0, baseLength * 0.38]) {
   add(`skid-crossmember-${key(x)}`, block(x, 0, 38, 48, 445, 44), frameSteel);
 }
 for (const x of [-baseLength * 0.38, baseLength * 0.38]) {
-  for (const y of [-205, 205]) add(`isolation-pad-${key(x)}-${key(y)}`, block(x, y, 12, 92, 78, 24), compressorPaint);
+  for (const y of [-205, 205]) add(`isolation-pad-${key(x)}-${key(y)}`, block(x, y, 12, 92, 78, 24), isolationRubber);
 }
 
 // Side stanchions and rails hold the upper vessel clear of the lower one.

@@ -1,0 +1,38 @@
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/data/worktrees/kernelCAD-web/foundation-parity-20261111[39m
+
+[33m[39m[31mx[39m[33m[39m[31mx[39m[33m[39m[32m·[39m[33m[39m[32m·[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/integration/modeling/draftMultipleFaces.test.ts[2m > [22mdraft multiple faces[2m > [22mtapers two opposite faces in one feature and records face_2
+[31m[1mAssertionError[22m: expected 23720.63384406602 to be close to 23441.267688132037, received difference is 279.36615593398164, but expected 0.000049999999999999996[39m
+[36m [2m❯[22m assertValidSingleSolid tests/integration/modeling/draftMultipleFaces.test.ts:[2m44:26[22m[39m
+    [90m 42| [39m
+    [90m 43| [39mfunction assertValidSingleSolid(shape: OcctBackend, expectedVolume: nu…
+    [90m 44| [39m  [34mexpect[39m(shape[33m.[39m[34mvolume[39m())[33m.[39m[34mtoBeCloseTo[39m(expectedVolume[33m,[39m [34m4[39m)[33m;[39m
+    [90m   | [39m                         [31m^[39m
+    [90m 45| [39m  [34mexpect[39m(shape[33m.[39m[34msolidComponents[39m())[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+    [90m 46| [39m  [35mconst[39m box [33m=[39m shape[33m.[39m[34mboundingBox[39m()[33m;[39m
+[90m [2m❯[22m tests/integration/modeling/draftMultipleFaces.test.ts:[2m74:7[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/modeling/draftMultipleFaces.test.ts[2m > [22mdraft multiple faces[2m > [22mtapers all four side walls in one feature and matches the per-wall sequence
+[31m[1mAssertionError[22m: expected 23720.63384406602 to be close to 23035.226029077952, received difference is 685.4078149880661, but expected 0.000049999999999999996[39m
+[36m [2m❯[22m tests/integration/modeling/draftMultipleFaces.test.ts:[2m107:35[22m[39m
+    [90m105| [39m    [35mconst[39m sequentialShape [33m=[39m [34mroot[39m(sequential)[33m;[39m
+    [90m106| [39m    [35mtry[39m {
+    [90m107| [39m      [34mexpect[39m(multiShape[33m.[39m[34mvolume[39m())[33m.[39m[34mtoBeCloseTo[39m([33mFOUR_FACE_VOLUME[39m[33m,[39m [34m4[39m)[33m;[39m
+    [90m   | [39m                                  [31m^[39m
+    [90m108| [39m      expect(multiShape.volume()).toBeCloseTo(sequentialShape.volume()…
+    [90m109| [39m      expect(multiShape.faceHashes()).toHaveLength(sequentialShape.fac…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 08:06:49
+[2m   Duration [22m 5.27s[2m (transform 3.83s, setup 128ms, import 4.42s, tests 414ms, environment 0ms)[22m
+

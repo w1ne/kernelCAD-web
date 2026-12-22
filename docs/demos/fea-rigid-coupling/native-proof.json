@@ -1,0 +1,349 @@
+{
+  "scope": "Local native FEA; no hosted or hardware acceptance",
+  "sourceCommit": "784ab654b4bf9856c47cf1da37e0112b17ef89a6",
+  "sourceSha256": "5cf8e1f00c0850d0d133f089a631aa73c735fe2c29f7a1f421042f56288d92cf",
+  "ccxVersion": "This is Version 2.21",
+  "gmshVersion": "4.15.2",
+  "cases": {
+    "distributed": {
+      "modelSha256": "7e309a49b2e88fb70629b0d5109296e34bc79b6151ba41de0150c7353ee63553",
+      "deckSha256": "26b3147c69ba3f48e6e77fb182434a9954ee1f732e95235922ebfd1e06fc86e1",
+      "summary": {
+        "study": "remote-fixture",
+        "material": {
+          "name": "aluminum-6061",
+          "E": 70000,
+          "nu": 0.33,
+          "yield": 270
+        },
+        "maxVonMisesMPa": 54.82763049771404,
+        "maxVonMisesAt": [
+          10.917468245269466,
+          20.625000000000064,
+          8.149269549812654
+        ],
+        "maxDisplacementMm": 0.42176951043410565,
+        "maxDisplacementAt": [
+          90,
+          20,
+          0
+        ],
+        "minSafetyFactor": 4.924524323757841,
+        "nodeCount": 9401,
+        "elementCount": 5070,
+        "meshSizeMm": 4,
+        "quality": {
+          "minSICN": 0.07929026762394589,
+          "meanSICN": 0.8162395379585478,
+          "lowQualityCount": 2,
+          "lowQualityThreshold": 0.1
+        },
+        "maxStressErrorPercent": 30.9905,
+        "trust": {
+          "meshTrusted": false,
+          "reasons": [
+            "the solver's own nodal stress-error estimate in the high-stress region peaks at 31.0% (above 25%), so the peak stress is mesh-limited"
+          ]
+        },
+        "hotSpots": [
+          {
+            "region": "@kc[fillet_1/face/f7]",
+            "maxVonMisesMPa": 54.82763049771404,
+            "nodeId": 3147,
+            "at": [
+              10.917468245269466,
+              20.625000000000064,
+              8.149269549812654
+            ],
+            "safetyFactor": 4.924524323757841
+          },
+          {
+            "region": "@kc[fillet_1/face/f1]",
+            "maxVonMisesMPa": 50.10652197934918,
+            "nodeId": 174,
+            "at": [
+              12,
+              26.250000000000043,
+              8
+            ],
+            "safetyFactor": 5.388520083498857
+          },
+          {
+            "region": "@kc[fillet_1/face/f5]",
+            "maxVonMisesMPa": 41.95121715202447,
+            "nodeId": 2219,
+            "at": [
+              16.90960533149069,
+              38.67043985200514,
+              0
+            ],
+            "safetyFactor": 6.436046873719143
+          },
+          {
+            "region": "@kc[fillet_1/face/f0]",
+            "maxVonMisesMPa": 41.815463769409426,
+            "nodeId": 91,
+            "at": [
+              17.761904761904763,
+              40,
+              0
+            ],
+            "safetyFactor": 6.456941419779769
+          },
+          {
+            "region": "@kc[fillet_1/face/f14]",
+            "maxVonMisesMPa": 28.46799865578534,
+            "nodeId": 7684,
+            "at": [
+              16.418640564181366,
+              1.4756582446354667,
+              6.8684552287040885
+            ],
+            "safetyFactor": 9.4843337343326
+          }
+        ],
+        "governingField": "away-from-supports",
+        "supportAdjacentNodeCount": 1967,
+        "supportZoneRadiusMm": {
+          "min": 3.188686291501015,
+          "max": 15.988686291501015
+        },
+        "peakAtSupportMPa": 50.74596447287741,
+        "peakAtSupportAt": [
+          12,
+          32.50000000000003,
+          8
+        ],
+        "peakAtSupportRegion": "@kc[fillet_1/face/f1]",
+        "maxStressErrorAtSupportPercent": 31.0793,
+        "appliedForceN": [
+          0,
+          0,
+          -200
+        ],
+        "appliedMomentNmm": [
+          0,
+          400,
+          0
+        ],
+        "reactionForceN": [
+          -1.047803e-8,
+          -4.271739e-11,
+          200
+        ],
+        "equilibriumResidual": 5.2390585379509846e-11,
+        "solveMs": 865,
+        "meshMs": 447
+      },
+      "diagnostics": [
+        {
+          "target": "export-occt",
+          "code": "fea.mesh.quality-low",
+          "severity": "warn",
+          "message": "feaStudy 'remote-fixture': the solver's own nodal stress-error estimate in the high-stress region peaks at 31.0% (above 25%), so the peak stress is mesh-limited. Displacement (0.4218 mm) is far less mesh-sensitive than the reported peak stress (54.8 MPa).",
+          "hint": "The tetrahedral mesh contains poorly shaped or inverted elements, or CalculiX's own nodal stress-error estimate is high, so the stress field should not be trusted as reported (displacement is far less sensitive). Re-run with a smaller meshSize, or simplify slivers and near-zero-width features in the geometry.",
+          "featureId": "fillet_1",
+          "nextAction": {
+            "kind": "retry-with-smaller-param",
+            "param": "feaStudy.meshSize",
+            "factor": 0.5
+          }
+        }
+      ],
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          90,
+          40,
+          65
+        ]
+      }
+    },
+    "rigid": {
+      "modelSha256": "5cf8e1f00c0850d0d133f089a631aa73c735fe2c29f7a1f421042f56288d92cf",
+      "deckSha256": "855a5dc14f8805efc5c771b99039e1154127168c60e30d48cc1e44a507c5a31d",
+      "summary": {
+        "study": "remote-fixture",
+        "rigidCouplings": [
+          {
+            "load": "fixture",
+            "pointMm": [
+              105,
+              20,
+              4
+            ],
+            "coupledNodeCount": 117,
+            "referenceNode": 9402,
+            "rotationNode": 9403,
+            "referenceDisplacementMm": [
+              -0.0007776697,
+              -0.00000513108,
+              -0.5395386
+            ],
+            "rotationRad": [
+              -1.797213e-7,
+              0.008049987,
+              -5.340905e-8
+            ],
+            "assumption": "Infinitely rigid selected faces with perfect load transfer; not a calibrated interface."
+          }
+        ],
+        "material": {
+          "name": "aluminum-6061",
+          "E": 70000,
+          "nu": 0.33,
+          "yield": 270
+        },
+        "maxVonMisesMPa": 54.80805422942284,
+        "maxVonMisesAt": [
+          10.917468245269466,
+          20.625000000000064,
+          8.149269549812654
+        ],
+        "maxDisplacementMm": 0.4200883343152136,
+        "maxDisplacementAt": [
+          90,
+          36,
+          0
+        ],
+        "minSafetyFactor": 4.926283258839989,
+        "nodeCount": 9401,
+        "elementCount": 5070,
+        "meshSizeMm": 4,
+        "quality": {
+          "minSICN": 0.07929026762394589,
+          "meanSICN": 0.8162395379585478,
+          "lowQualityCount": 2,
+          "lowQualityThreshold": 0.1
+        },
+        "maxStressErrorPercent": 30.9933,
+        "trust": {
+          "meshTrusted": false,
+          "reasons": [
+            "the solver's own nodal stress-error estimate in the high-stress region peaks at 31.0% (above 25%), so the peak stress is mesh-limited"
+          ]
+        },
+        "hotSpots": [
+          {
+            "region": "@kc[fillet_1/face/f7]",
+            "maxVonMisesMPa": 54.80805422942284,
+            "nodeId": 3147,
+            "at": [
+              10.917468245269466,
+              20.625000000000064,
+              8.149269549812654
+            ],
+            "safetyFactor": 4.926283258839989
+          },
+          {
+            "region": "@kc[fillet_1/face/f1]",
+            "maxVonMisesMPa": 50.094785986585535,
+            "nodeId": 174,
+            "at": [
+              12,
+              26.250000000000043,
+              8
+            ],
+            "safetyFactor": 5.3897824829973535
+          },
+          {
+            "region": "@kc[fillet_1/face/f5]",
+            "maxVonMisesMPa": 41.95504468925531,
+            "nodeId": 2219,
+            "at": [
+              16.90960533149069,
+              38.67043985200514,
+              0
+            ],
+            "safetyFactor": 6.435459716460438
+          },
+          {
+            "region": "@kc[fillet_1/face/f0]",
+            "maxVonMisesMPa": 41.81947117618806,
+            "nodeId": 91,
+            "at": [
+              17.761904761904763,
+              40,
+              0
+            ],
+            "safetyFactor": 6.456322674729028
+          },
+          {
+            "region": "@kc[fillet_1/face/f14]",
+            "maxVonMisesMPa": 28.47221079495008,
+            "nodeId": 7684,
+            "at": [
+              16.418640564181366,
+              1.4756582446354667,
+              6.8684552287040885
+            ],
+            "safetyFactor": 9.482930635224436
+          }
+        ],
+        "governingField": "away-from-supports",
+        "supportAdjacentNodeCount": 1967,
+        "supportZoneRadiusMm": {
+          "min": 3.188686291501015,
+          "max": 15.988686291501015
+        },
+        "peakAtSupportMPa": 50.746105054534844,
+        "peakAtSupportAt": [
+          12,
+          32.50000000000003,
+          8
+        ],
+        "peakAtSupportRegion": "@kc[fillet_1/face/f1]",
+        "maxStressErrorAtSupportPercent": 31.08,
+        "appliedForceN": [
+          0,
+          0,
+          -200
+        ],
+        "appliedMomentNmm": [
+          0,
+          400,
+          0
+        ],
+        "reactionForceN": [
+          7.350547e-10,
+          2.920579e-10,
+          200
+        ],
+        "equilibriumResidual": 3.95475419256526e-12,
+        "solveMs": 846,
+        "meshMs": 373
+      },
+      "diagnostics": [
+        {
+          "target": "export-occt",
+          "code": "fea.mesh.quality-low",
+          "severity": "warn",
+          "message": "feaStudy 'remote-fixture': the solver's own nodal stress-error estimate in the high-stress region peaks at 31.0% (above 25%), so the peak stress is mesh-limited. Displacement (0.4201 mm) is far less mesh-sensitive than the reported peak stress (54.8 MPa).",
+          "hint": "The tetrahedral mesh contains poorly shaped or inverted elements, or CalculiX's own nodal stress-error estimate is high, so the stress field should not be trusted as reported (displacement is far less sensitive). Re-run with a smaller meshSize, or simplify slivers and near-zero-width features in the geometry.",
+          "featureId": "fillet_1",
+          "nextAction": {
+            "kind": "retry-with-smaller-param",
+            "param": "feaStudy.meshSize",
+            "factor": 0.5
+          }
+        }
+      ],
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          90,
+          40,
+          65
+        ]
+      }
+    }
+  }
+}

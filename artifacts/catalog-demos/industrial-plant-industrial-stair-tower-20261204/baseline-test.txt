@@ -1,0 +1,25 @@
+ ❯ tests/integration/catalog/industrialStairTowerFrame.test.ts (3 tests | 3 failed) 877ms
+   × carries both flights and landings on the braced four-post frame at scale 0.65 279ms
+   × carries both flights and landings on the braced four-post frame at scale 1 158ms
+   × carries both flights and landings on the braced four-post frame at scale 1.35 141ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/catalog/industrialStairTowerFrame.test.ts > carries both flights and landings on the braced four-post frame at scale 0.65
+ FAIL  tests/integration/catalog/industrialStairTowerFrame.test.ts > carries both flights and landings on the braced four-post frame at scale 1
+ FAIL  tests/integration/catalog/industrialStairTowerFrame.test.ts > carries both flights and landings on the braced four-post frame at scale 1.35
+AssertionError: expected [ 'post-0', 'base-plate-0', …(3) ] to deeply equal [ 'post-0', 'base-plate-0', …(3) ]
+- Expected
++ Received
+@@ -4,8 +4,8 @@
+    [
+      -215,
+      -360,
+      5,
+    ],
+-   true,
+-   true,
++   false,
++   false,
+  ]
+ ❯ tests/integration/catalog/industrialStairTowerFrame.test.ts:68:101
+     66|   for (const [a, b, point] of joints) {
+     67|     const scaled = point.map((v) => v * scale) as [number, number, num…

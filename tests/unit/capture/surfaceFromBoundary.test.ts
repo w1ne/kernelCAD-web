@@ -50,15 +50,14 @@ describe('surfaceFromBoundary()', () => {
     expect(rec!.diagnostics?.some((d) => d.code === 'feature.surface-from-boundary.corner-mismatch')).toBe(true);
   });
 
-  it('throws feature.surface-from-boundary.too-few-curves with fewer than 4 curves', () => {
+  it('throws feature.surface-from-boundary.too-few-curves with fewer than 3 curves', () => {
     const session = new CaptureSession();
     const kcad = createModelingApi({ session });
     const c1 = kcad.nurbsCurve([[0, 0, 0], [10, 0, 0]], { degree: 1 });
     const c2 = kcad.nurbsCurve([[10, 0, 0], [10, 10, 0]], { degree: 1 });
-    const c3 = kcad.nurbsCurve([[10, 10, 0], [0, 0, 0]], { degree: 1 });
     try {
       // @ts-expect-error — intentionally passing wrong arity for runtime gate.
-      kcad.surfaceFromBoundary([c1, c2, c3]);
+      kcad.surfaceFromBoundary([c1, c2]);
       throw new Error('expected throw');
     } catch (e) {
       expect(isKernelError(e)).toBe(true);
@@ -68,23 +67,21 @@ describe('surfaceFromBoundary()', () => {
     }
   });
 
-  it('throws feature.surface-from-boundary.too-many-curves with more than 4 curves', () => {
+  it('accepts a five-curve loop', () => {
     const session = new CaptureSession();
     const kcad = createModelingApi({ session });
-    const c1 = kcad.nurbsCurve([[0, 0, 0], [5, 0, 0]], { degree: 1 });
-    const c2 = kcad.nurbsCurve([[5, 0, 0], [10, 0, 0]], { degree: 1 });
-    const c3 = kcad.nurbsCurve([[10, 0, 0], [10, 10, 0]], { degree: 1 });
-    const c4 = kcad.nurbsCurve([[10, 10, 0], [0, 10, 0]], { degree: 1 });
+    const c1 = kcad.nurbsCurve([[0, 0, 0], [10, 0, 0]], { degree: 1 });
+    const c2 = kcad.nurbsCurve([[10, 0, 0], [20, 5, 0]], { degree: 1 });
+    const c3 = kcad.nurbsCurve([[20, 5, 0], [10, 20, 0]], { degree: 1 });
+    const c4 = kcad.nurbsCurve([[10, 20, 0], [0, 10, 0]], { degree: 1 });
     const c5 = kcad.nurbsCurve([[0, 10, 0], [0, 0, 0]], { degree: 1 });
-    try {
-      // @ts-expect-error — intentionally passing wrong arity for runtime gate.
-      kcad.surfaceFromBoundary([c1, c2, c3, c4, c5]);
-      throw new Error('expected throw');
-    } catch (e) {
-      expect(isKernelError(e)).toBe(true);
-      if (isKernelError(e)) {
-        expect(e.code).toBe('feature.surface-from-boundary.too-many-curves');
-      }
+    const surface = kcad.surfaceFromBoundary([c1, c2, c3, c4, c5]);
+    const rec = session.getSurfaceRecord(surface.id);
+    if (rec?.data.kind === 'coonsPatch') {
+      expect(rec.data.curveIds).toHaveLength(5);
+      expect(rec.data.continuity).toEqual(['C0', 'C0', 'C0', 'C0', 'C0']);
+    } else {
+      throw new Error('expected coonsPatch record');
     }
   });
 
@@ -105,6 +102,17 @@ describe('surfaceFromBoundary()', () => {
     } else {
       throw new Error('expected coonsPatch record');
     }
+  });
+
+  it('rejects a continuity array with one grade per curve missing', () => {
+    const session = new CaptureSession();
+    const kcad = createModelingApi({ session });
+    const c1 = kcad.nurbsCurve([[0, 0, 0], [10, 0, 0]], { degree: 1 });
+    const c2 = kcad.nurbsCurve([[10, 0, 0], [10, 10, 0]], { degree: 1 });
+    const c3 = kcad.nurbsCurve([[10, 10, 0], [0, 0, 0]], { degree: 1 });
+    expect(() => kcad.surfaceFromBoundary([c1, c2, c3], {
+      continuity: ['C0', 'C0'],
+    })).toThrow(/continuity array must have one grade per curve; got 2 for 3 curves/);
   });
 });
 

@@ -61,6 +61,10 @@ export interface FeaLoadSpec {
   pointMm?: readonly [number, number, number];
   /** Moment about `pointMm`, shape frame, N·mm. Requires `pointMm`. */
   momentNmm?: readonly [number, number, number];
+  /** 'distributed' (default) preserves the wrench without stiffening faces.
+   * 'rigid' makes selected faces one ideal rigid body about pointMm.
+   * Rigid coupling requires the native CalculiX solver. */
+  coupling?: 'distributed' | 'rigid';
   /** Author-facing label echoed in diagnostics and the result summary. */
   name?: string;
   /** Provenance when the load was derived from a motion-load study. */
@@ -84,6 +88,8 @@ export interface FeaLoadsFromMotionSpec {
   /** Faces that distribute the remote wrench. Default: a query containing
    *  the joint origin. */
   faces?: FeaFaceSelectorInput;
+  /** Optional ideal rigid transfer of the sampled remote wrench. */
+  coupling?: 'distributed' | 'rigid';
 }
 
 export interface FeaStudySpec {
@@ -118,6 +124,7 @@ export interface FeaLoadMetadata {
   pointMm?: [number, number, number];
   /** Moment about `pointMm`, shape frame, N·mm. */
   momentNmm?: [number, number, number];
+  coupling?: 'distributed' | 'rigid';
   /** Provenance when the load came from a motion-load study. */
   fromMotion?: MotionPartLoadSample;
 }

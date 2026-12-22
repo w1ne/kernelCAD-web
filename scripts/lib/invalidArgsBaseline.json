@@ -30,7 +30,7 @@
   "src/modeling/backends/occt/lowerers/helpers.ts": 1,
   "src/modeling/backends/occt/lowerers/holes.ts": 3,
   "src/modeling/backends/occt/lowerers/imported.ts": 2,
-  "src/modeling/backends/occt/lowerers/loft.ts": 6,
+  "src/modeling/backends/occt/lowerers/loft.ts": 5,
   "src/modeling/backends/occt/lowerers/mirrorPattern.ts": 3,
   "src/modeling/backends/occt/lowerers/revolve.ts": 4,
   "src/modeling/backends/occt/lowerers/sketchExtrude.ts": 3,

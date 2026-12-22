@@ -4,7 +4,48 @@ Sixty original low-poly factory scene assets for process equipment, power and co
 
 The [industrial plant wave demo bundle](../../../artifacts/catalog-demos/industrial-plant-wave-20261102/README.md) retains the original kit capture and verification. The [2026-11-05 quality promotion bundle](../../../artifacts/catalog-demos/industrial-plant-quality-promotion-20261105/README.md) records the in-place material, preset, geometry, preview, and local validation work. Both bundles distinguish local source and preview checks from deployment and physical equipment acceptance.
 
+The [rooftop air handler](rooftop-air-handler.kcad.ts) has three decorative
+upward-facing fan faces with visible blades. The casing is solid underneath;
+the asset does not model airflow. Its [review bundle](../../../artifacts/catalog-demos/industrial-plant-rooftop-fan-20261204/README.md)
+records the preview audit, local before/after renders, and geometry checks.
+
+The [cartridge filter housing](cartridge-filter-housing.kcad.ts) carries a lid
+davit on two shell brackets in place of a detached miniature ladder, and shows
+its bottom drain. Its [review bundle](../../../artifacts/catalog-demos/industrial-plant-cartridge-filter-davit-20261204/README.md)
+records the preview audit, local before/after renders, and geometry checks.
+
 The [2026-11-17 bridge crane material review](../../../artifacts/catalog-demos/industrial-plant-bridge-crane-hoist-motor-material-review-20261117/README.md) records the hoist-motor control correction, its before/after preview and regression evidence.
+
+Open the [weigh hopper](weigh-hopper.kcad.ts) in Studio with
+`?catalog=industrial-plant/weigh-hopper`. View it from above to see the empty
+bin taper to the closed slide gate. Scale changes the bin, outlet and supports
+together. The [weigh-hopper demo](../../../artifacts/catalog-demos/industrial-plant-weigh-hopper-20261203/README.md)
+shows the cavity, underside and a smaller `weathered` variant.
+
+The [electrical control cabinet](electrical-control-cabinet.kcad.ts) has three
+front-facing indicator lenses on its left door. The existing display-and-indicator
+glass control changes their color. The [indicator review](../../../artifacts/catalog-demos/industrial-plant-control-cabinet-indicators-20261204/README.md)
+shows the local before/after export and scale checks.
+
+The [chemical metering skid](chemical-metering-skid.kcad.ts) has a visible
+control-box display driven by its `gaugeGlass` color. The [display review](../../../artifacts/catalog-demos/industrial-plant-chemical-metering-display-20261204/README.md)
+shows the local before/after export and scale checks. This simplified scene prop
+does not validate dosing equipment or its fluid connections.
+
+The [process blower](process-blower.kcad.ts) has an open inlet and discharge
+leading into an illustrative hollow casing. Its [review bundle](../../../artifacts/catalog-demos/industrial-plant-process-blower-openings-20261204/README.md)
+contains the before/after previews and geometry checks. It is a scene prop,
+not an airflow or manufacturing model.
+
+The [screw conveyor](screw-conveyor.kcad.ts) has two support legs that reach
+the tube and their feet. The [support review](../../../artifacts/catalog-demos/industrial-plant-screw-conveyor-supports-20261204/README.md)
+shows the local before/after export and records other known limitations.
+
+Open the [steam header manifold](steam-header-manifold.kcad.ts) in Studio with
+`?catalog=industrial-plant/steam-header-manifold`. View it from the front to
+see both steel saddles seat the header on the painted skid. The
+[steam header demo](../../../artifacts/catalog-demos/industrial-plant-steam-header-saddles-20261203/README.md)
+shows the supports at default scale and with the `weathered` preset at scale 0.80.
 
 The Nov 29 horizontal-pressure-vessel review corrects the buried service gauge
 into an externally mounted dial with separate steel case, light dial, glass
@@ -134,7 +175,7 @@ fresh catalog index and inspected MP4. The branch is not deployed.
 
 | id | asset | description | knobs |
 | --- | --- | --- | --- |
-| `vertical-storage-tank` | Vertical storage tank | Vertical liquid storage tank with a domed-looking roof, service ladder and foundation legs. | scale · steel · safety paint |
+| `vertical-storage-tank` | Vertical storage tank | Vertical liquid storage tank on four legs with a cone roof and breather vent, side nozzle, shell manway, and a caged access ladder bracketed to the shell up to a guarded roof landing. | scale · steel · safety paint |
 | `horizontal-pressure-vessel` | Horizontal pressure vessel | Horizontal pressure vessel on saddle supports with end flanges, top nozzles and an externally mounted dial gauge with a steel case, light dial and glass rim. | scale · steel · safety paint · gauge case · gauge glass |
 | `process-reactor-vessel` | Process reactor vessel | Tall process reactor with a bolted top head, access platforms, side ports and braced supports. | scale · steel · safety paint |
 | `distillation-column` | Distillation column | Trayed column at about real size: clad shell with elliptical heads on a skirt, manways and process nozzles, three part-circle platforms with handrails, full-height caged ladder, overhead vapour line and top davit. | scale · cladding · structure · piping · skirt |
@@ -142,13 +183,13 @@ fresh catalog index and inspected MP4. The branch is not deployed.
 | `shell-and-tube-exchanger` | Shell and tube heat exchanger | Horizontal shell-and-tube heat exchanger with tube sheets, saddle feet and paired process nozzles. | scale · steel · safety paint |
 | `plate-heat-exchanger` | Plate heat exchanger | Compact plate heat exchanger with a pack of cooling plates, tie bars and four connection ports. | scale · steel · safety paint |
 | `evaporative-cooling-tower` | Evaporative cooling tower | Industrial cooling tower with a broad basin, tapered-looking shell and rooftop fan assembly. | scale · steel · safety paint |
-| `flare-stack` | Flare stack | Braced flare stack with a service platform, ignition head and raised support frame. | scale · steel · safety paint |
+| `flare-stack` | Flare stack | Braced elevated flare stack with a flare tip, three pilot burners, side flare header inlet and a guarded service platform reached by a stack-mounted ladder. | scale · steel · safety paint · concrete · flare tip |
 | `process-water-silo` | Process water silo | Tall process silo with a roof cap, ring stiffeners, discharge hopper and four support legs. | scale · steel · safety paint |
 | `centrifugal-pump` | Centrifugal process pump | End-suction pump set at about real size: spiral volute with discharge neck and suction nozzle, bolted flanges, ribbed bearing frame, half-round coupling guard and finned TEFC motor on a drip-rim baseplate. | scale · casing · motor · base · metal |
 | `chemical-metering-skid` | Chemical metering skid | Chemical dosing skid with paired metering pumps, a shared manifold, gauges and a raised control box. | scale · steel · safety paint · gauge glass |
 | `positive-displacement-pump` | Positive displacement pump | Compact external-gear pump scene prop with a horizontal motor, guarded coupling, bolted circular head, raised suction/discharge flanges and a relief return. | scale · steel · motor enamel · safety finish |
 | `air-compressor` | Industrial air compressor | Horizontal receiver on saddles and skid with a belt-driven motor, finned single/twin pump, intake filter and pressure controls. | scale · receiver capacity · pump arrangement · receiver steel · pump iron · motor paint · rubber |
-| `vacuum-pump-unit` | Vacuum pump unit | Vacuum pump package with a horizontal motor, exhaust silencer, intake pipe and base rails. | scale · steel · safety paint · gauge glass |
+| `vacuum-pump-unit` | Vacuum pump unit | Vacuum pump package with a horizontal motor, exhaust silencer, intake pipe, base rails and steel gauge case with a glass lens. | scale · steel · safety paint · gauge glass |
 | `process-blower` | Process blower | Industrial process blower with a broad intake housing, drive motor and raised discharge duct. | scale · steel · safety paint · motor enamel |
 | `diesel-generator-set` | Diesel generator set | Packaged generator with a louvered radiator, isolated skid mounts, service door, controls and exhaust stack. | scale · louver count · enclosure paint · steel · radiator core · rubber |
 | `industrial-boiler` | Industrial boiler | Packaged firetube steam boiler at about real size: banded shell on saddles and skid, dished doors, burner and blower housing with gas train and control panel, rear stack, stop and safety valves, water column with gauge glass. | scale · shell · trim · piping · gauge glass |
@@ -158,8 +199,8 @@ fresh catalog index and inspected MP4. The branch is not deployed.
 | `centrifugal-chiller` | Centrifugal chiller | Water-cooled chiller package with two dished shell-and-tube vessels, a centrifugal compressor and drive motor, connecting pipework, controls cabinet and supported skid. | scale · shell package · shell steel · frame steel · compressor paint · pipework |
 | `axial-flow-fan` | Axial flow fan | Axial flow fan with a faceted shroud, central hub, support frame and adjustable service mount. | scale · steel · safety paint |
 | `baghouse-dust-collector` | Baghouse dust collector | Enclosed filter media inside a supported plenum, tapered dust hopper with outlet, service walkway and induced-draft fan. | scale · steel · safety paint |
-| `cartridge-filter-housing` | Cartridge filter housing | Vertical cartridge-filter vessel with a quick-access lid, inlet and outlet pipes and a drain. | scale · steel · safety paint |
-| `cyclone-separator` | Cyclone separator | Cyclone separator with a tangential inlet, tall outlet stack and a segmented dust hopper. | scale · steel · safety paint |
+| `cartridge-filter-housing` | Cartridge filter housing | Vertical cartridge-filter vessel with a quick-access lid, inlet and outlet pipes, a bottom drain and a lid davit. | scale · steel · safety paint |
+| `cyclone-separator` | Cyclone separator | Open rectangular tangential inlet, a central outlet tube that extends into the chamber, and an open tapered dust discharge. [Preview audit and demo](../../../artifacts/catalog-demos/industrial-plant-cyclone-separator-20261203/README.md) | scale · steel · safety paint |
 | `industrial-transformer` | Industrial distribution transformer | Oil-filled transformer with two fin banks, ribbed porcelain bushings, copper terminals, lifting lugs and wheel skids. | scale · radiator fin count · tank paint · steel · porcelain · copper |
 | `electrical-control-cabinet` | Electrical control cabinet | Floor-standing control cabinet with twin doors, vent slots, indicator lamps and a plinth. | scale · steel · safety paint · gauge glass |
 | `motor-control-center` | Motor control center | Motor-control-center lineup with three matching steel cabinet sections, operator panels and a shared cable base. | scale · steel · safety paint |
@@ -171,7 +212,7 @@ fresh catalog index and inspected MP4. The branch is not deployed.
 | `screw-conveyor` | Screw conveyor | Inclined screw conveyor with an enclosed tube, drive gearbox, feed hopper and support saddles. | scale · steel · safety paint |
 | `bucket-elevator` | Bucket elevator | Bucket elevator with a tall casing, front inspection cutaway showing the contained bucket belt, boot housing, head pulley cover and service ladder. | scale · steel · safety paint · belt rubber · bucket polymer |
 | `vibratory-feeder` | Vibratory feeder | Vibratory feeder with a wide feed pan, coil supports, drive unit and hopper transition. | scale · steel · safety paint |
-| `weigh-hopper` | Weigh hopper | Batch weigh hopper with a broad upper bin, load-cell supports, tapered rectangular discharge chute and outlet gate. | scale · steel · safety paint · wear liner |
+| `weigh-hopper` | Weigh hopper | Open-top batch weigh hopper with a tapered wear-lined cavity, four load-cell mounts and a closed discharge slide gate. | scale · steel · safety paint · wear liner |
 | `bulk-loading-spout` | Bulk loading spout | Bulk loading spout with a telescoping outlet meeting a flexible rubber dust skirt, overhead frame and hoist motor. | scale · steel · safety paint · dust skirt rubber |
 | `palletizer-robot-cell` | Palletizer robot cell | Guarded static palletizing cell with an articulated robot, mesh fence and gate, roller infeed, and timber pallet loaded with cartons. | scale · concrete · steel · safety paint · carton |
 | `bridge-crane` | Bridge crane | Double-girder top-running bridge crane in one runway bay at about real size: columns with corbels, runway beams and rails, end trucks, box girders, walkway, crab trolley with hoist drum, rope falls, hook block and pendant. | scale · girder · building · hoist · hook |
@@ -186,7 +227,7 @@ fresh catalog index and inspected MP4. The branch is not deployed.
 | `pipe-rack-bay` | Pipe rack bay | Pipe rack bay with cross-braced uprights, a raised service beam and three parallel utility lines. | scale · steel · safety paint |
 | `grating-walkway-module` | Grating walkway module | Industrial grated walkway module with bearer beams, support legs, kick plates and handrails. | scale · steel · safety paint |
 | `maintenance-platform` | Maintenance platform | Raised maintenance platform with toe boards, guarded perimeter, access ladder and braced legs. | scale · steel · safety paint |
-| `industrial-stair-tower` | Industrial stair tower | Compact industrial stair tower with two landings, open treads, guard rails and cross braces. | scale · steel · safety paint |
+| `industrial-stair-tower` | Industrial stair tower | Switchback stair tower on four braced corner posts: two flights of open grating treads on plate stringers climb from grade to a mid landing and back to a top landing, with handrails on both sides of each flight and guardrails round both landings. | scale · steel · grating · safety paint |
 | `vertical-cage-ladder` | Vertical cage ladder | Fixed vertical access ladder with evenly spaced rungs, side rails and a wraparound safety cage. | scale · steel · safety paint |
 | `steel-access-gate` | Steel access gate | Self-closing industrial access gate with a hinge post, framed infill and raised toe plate. | scale · steel · safety paint |
 | `valve-manifold-station` | Valve manifold station | Process valve station with parallel pipe runs, isolation wheels, gauges and a support frame. | scale · steel · safety paint |
@@ -214,6 +255,11 @@ on the roof lip, ring band, access rails and support legs. The [review handoff](
 contains the five-preview ledger, before/after renders, GLB regression, index
 verification and inspected local demo. Geometry and triangle budget are
 unchanged.
+
+The Dec 4 inline flow meter review exposes its cable entry on the transmitter
+housing. The [handoff](../../../artifacts/catalog-demos/industrial-plant-inline-flow-meter-gland-20261204/README.md)
+contains the five-preview ledger, before/after renders, local workflow video,
+and exported-geometry regression. This is illustrative scene geometry.
 
 ## Use a catalog asset
 

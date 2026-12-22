@@ -3,14 +3,13 @@
 // clamping hardware. Prove named GLB bodies and real bore/notch surfaces.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
-import { readFileSync } from 'node:fs';
 import { initOcct } from '../../../src/kernel/backends/occt/occtBackend';
 import { buildCatalogAssetWithGlb } from '../../../src/agent/catalog/buildCatalog';
-import { runAndExport } from '../../../src/agent/script-runtime/export';
+import { evalBuild123dCatalogAsset } from '../../../src/agent/catalog/build123dCatalogAsset';
 import { glbTriangles, type SoftTriangle } from '../../../scripts/lib/glbSoftwareRender';
 
 const root = resolve(import.meta.dirname, '../../..');
-const file = resolve(root, 'catalog/kits/standard-components/split-shaft-collar.kcad.ts');
+const sourcePath = 'catalog/kits/standard-components/split-shaft-collar.py';
 
 type Gltf = {
   nodes: Array<{ name?: string; mesh?: number }>;
@@ -25,7 +24,7 @@ function nodes(glb: Uint8Array | Buffer) {
   for (const n of data.nodes) {
     if (!n.name || n.mesh === undefined) continue;
     const accessor = data.accessors[data.meshes[n.mesh]!.primitives[0]!.attributes.POSITION]!;
-    if (accessor.min && accessor.max) parts.set(n.name, { min: accessor.min, max: accessor.max });
+    if (accessor.min && accessor.max) parts.set(n.name, { min: [accessor.min[0]!*1000, -accessor.max[2]!*1000, accessor.min[1]!*1000], max: [accessor.max[0]!*1000, -accessor.min[2]!*1000, accessor.max[1]!*1000] });
   }
   return parts;
 }
@@ -63,7 +62,7 @@ function assertFunctionalSilhouette(glb: Uint8Array | Buffer, scale: number, tri
 beforeAll(async () => { await initOcct(); });
 describe('CC0 split shaft collar visual fidelity', () => {
   it('has an open bore, split radial notch, two clamp lugs and a separate screw body', async () => {
-    const { asset, glb } = await buildCatalogAssetWithGlb(root, 'catalog/kits/standard-components/split-shaft-collar.kcad.ts');
+    const { asset, glb } = await buildCatalogAssetWithGlb(root, sourcePath);
     expect(asset.category).toBe('attachment');
     expect(asset.description).toMatch(/illustrative.*low-poly/i);
     expect(asset.description).toMatch(/not vendor manufacturing CAD/i);
@@ -74,14 +73,9 @@ describe('CC0 split shaft collar visual fidelity', () => {
     assertFunctionalSilhouette(glb, 1, triangles);
   }, 30000);
   it('retains the bore, split and screw over all size presets', async () => {
-    const source = readFileSync(file, 'utf8');
     for (const [name, scale] of [['compact',0.75], ['large',1.25]] as const) {
-      const code = source.replace("param('size', 'standard'", `param('size', '${name}'`);
-      expect(code).not.toBe(source);
-      const out = await runAndExport({code,fileName:'split-shaft-collar.kcad.ts',scriptDir:resolve(file,'..'),
-        format:'glb',options:{format:'glb',style:'lowpoly',lowpoly:{maxTriangles:400}}});
-      expect(out.diagnostics.filter(d=>d.severity==='error')).toEqual([]);
-      assertFunctionalSilhouette(out.bytes, scale, await glbTriangles(out.bytes));
+      const out = await evalBuild123dCatalogAsset(root, sourcePath, { params: { size: name }, maxTriangles: 400 });
+      assertFunctionalSilhouette(out.glb, scale, await glbTriangles(out.glb));
     }
   }, 30000);
 });

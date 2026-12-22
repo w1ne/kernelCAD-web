@@ -98,6 +98,7 @@ function motionLoadAsFeaLoad(
     pointMm: [point[0], point[1], point[2]],
     momentNmm: [moment[0], moment[1], moment[2]],
     fromMotion: worst,
+    ...validatedCoupling(from.coupling, 'loadsFrom.coupling', bad, point),
   };
 }
 
@@ -137,8 +138,13 @@ function validateRemoteLoad(
   load: NonNullable<FeaStudySpec['loads']>[number],
   i: number,
   bad: FieldError,
-): { pointMm?: [number, number, number]; momentNmm?: [number, number, number] } {
+): {
+  pointMm?: [number, number, number];
+  momentNmm?: [number, number, number];
+  coupling?: 'distributed' | 'rigid';
+} {
   const { pointMm: point, momentNmm: moment, force: f } = load;
+  const coupling = validatedCoupling(load.coupling, `loads[${i}].coupling`, bad, point);
   if (moment !== undefined && point === undefined) {
     bad(`loads[${i}].momentNmm`, 'needs pointMm (the moment is taken about that point)');
   }
@@ -153,8 +159,20 @@ function validateRemoteLoad(
     bad(`loads[${i}].force`, 'and moment are the zero vector; a zero load would report an infinite safety factor');
   }
   return {
+    ...coupling,
     ...(isFiniteVec3(point) ? { pointMm: [point[0], point[1], point[2]] } : {}),
     ...(isFiniteVec3(moment) ? { momentNmm: [moment[0], moment[1], moment[2]] } : {}),
   };
 }
 
+
+function validatedCoupling(
+  coupling: unknown, field: string, bad: FieldError, point: unknown,
+): { coupling?: 'distributed' | 'rigid' } {
+  if (coupling === undefined) return {};
+  if (coupling !== 'distributed' && coupling !== 'rigid') {
+    bad(field, "must be 'distributed' or 'rigid'");
+  }
+  if (coupling === 'rigid' && point === undefined) bad(field, 'rigid coupling requires pointMm');
+  return { coupling };
+}

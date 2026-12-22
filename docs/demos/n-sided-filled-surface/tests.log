@@ -1,0 +1,61 @@
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/data/worktrees/kernelCAD-web/foundation-parity-20261111[39m
+
+ [32m✓[39m tests/unit/mcp/edits/addSurfaceFromBoundary.test.ts[2m > [22maddSurfaceFromBoundary[2m > [22minserts a minimal declaration with a derived binding name[32m 4[2mms[22m[39m
+ [32m✓[39m tests/unit/mcp/edits/addSurfaceFromBoundary.test.ts[2m > [22maddSurfaceFromBoundary[2m > [22mhonors explicit binding_name + continuity + sampling[32m 1[2mms[22m[39m
+ [32m✓[39m tests/unit/mcp/edits/addSurfaceFromBoundary.test.ts[2m > [22maddSurfaceFromBoundary[2m > [22mserializes a continuity array verbatim[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/mcp/edits/addSurfaceFromBoundary.test.ts[2m > [22maddSurfaceFromBoundary[2m > [22mrejects a curve_bindings list with fewer than 3 entries[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/mcp/edits/addSurfaceFromBoundary.test.ts[2m > [22maddSurfaceFromBoundary[2m > [22maccepts a five-curve loop[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/mcp/edits/addSurfaceFromBoundary.test.ts[2m > [22maddSurfaceFromBoundary[2m > [22mrejects non-identifier curve bindings verbatim[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/mcp/edits/addSurfaceFromBoundary.test.ts[2m > [22maddSurfaceFromBoundary[2m > [22mrejects an undeclared curve binding verbatim[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/mcp/edits/addSurfaceFromBoundary.test.ts[2m > [22maddSurfaceFromBoundary[2m > [22mrejects a bad scalar continuity verbatim[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/mcp/edits/addSurfaceFromBoundary.test.ts[2m > [22maddSurfaceFromBoundary[2m > [22mrejects a continuity array whose length does not match the loop[32m 2[2mms[22m[39m
+ [32m✓[39m tests/unit/mcp/edits/addSurfaceFromBoundary.test.ts[2m > [22maddSurfaceFromBoundary[2m > [22mrejects a bad continuity array entry verbatim[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/mcp/edits/addSurfaceFromBoundary.test.ts[2m > [22maddSurfaceFromBoundary[2m > [22mrejects a bad sampling verbatim[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/mcp/edits/addSurfaceFromBoundary.test.ts[2m > [22maddSurfaceFromBoundary[2m > [22mpropagates the addFeature error when no top-level return exists[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/diagnostics/registryProjectionSnapshot.test.ts[2m > [22mdiagnostic registry projections (legacy-prefix order + content lock)[2m > [22mthe retained DIAGNOSTIC_CODES prefix matches the fixture order exactly (no reorder)[32m 3[2mms[22m[39m
+ [32m✓[39m tests/unit/diagnostics/registryProjectionSnapshot.test.ts[2m > [22mdiagnostic registry projections (legacy-prefix order + content lock)[2m > [22mevery fixture code still has the exact fixture hint template and next action[32m 19[2mms[22m[39m
+ [32m✓[39m tests/unit/backends/occt/coonsPatchLowerer.test.ts[2m > [22mlowerCoonsPatch[2m > [22mbuilds a planar Coons patch from 4 line edges (unit square 10×10)[32m 274[2mms[22m[39m
+ [32m✓[39m tests/unit/backends/occt/coonsPatchLowerer.test.ts[2m > [22mlowerCoonsPatch[2m > [22mreuses a parked edge from importedGeometry instead of re-lowering[32m 213[2mms[22m[39m
+ [32m✓[39m tests/unit/capture/surfaceSweepRecords.test.ts[2m > [22msurface and sweep capture records[2m > [22mexports byte-stable variableSweep and coonsPatch records[32m 8[2mms[22m[39m
+ [32m✓[39m tests/unit/capture/surfaceSweepRecords.test.ts[2m > [22msurface and sweep capture records[2m > [22mkeeps surface and sweep record construction outside CaptureSession[32m 65[2mms[22m[39m
+ [32m✓[39m tests/unit/capture/surfaceSweepRecords.test.ts[2m > [22msurface and sweep capture records[2m > [22mfalls back to control-point endpoints when boundary curve evaluation fails[32m 2[2mms[22m[39m
+ [32m✓[39m tests/unit/capture/surfaceSweepRecords.test.ts[2m > [22msurface and sweep capture records[2m > [22mkeeps unresolved boundary metadata inspectable without corner diagnostics[32m 1[2mms[22m[39m
+ [32m✓[39m tests/unit/capture/surfaceFromBoundary.test.ts[2m > [22msurfaceFromBoundary()[2m > [22mcaptures a SurfaceProxy from 4 line-segment boundary curves[32m 8[2mms[22m[39m
+ [32m✓[39m tests/unit/capture/surfaceFromBoundary.test.ts[2m > [22msurfaceFromBoundary()[2m > [22memits feature.surface-from-boundary.corner-mismatch when endpoints do not coincide[32m 1[2mms[22m[39m
+ [32m✓[39m tests/unit/capture/surfaceFromBoundary.test.ts[2m > [22msurfaceFromBoundary()[2m > [22mthrows feature.surface-from-boundary.too-few-curves with fewer than 3 curves[32m 1[2mms[22m[39m
+ [32m✓[39m tests/unit/capture/surfaceFromBoundary.test.ts[2m > [22msurfaceFromBoundary()[2m > [22maccepts a five-curve loop[32m 1[2mms[22m[39m
+ [32m✓[39m tests/unit/capture/surfaceFromBoundary.test.ts[2m > [22msurfaceFromBoundary()[2m > [22maccepts a per-edge continuity array[32m 1[2mms[22m[39m
+ [32m✓[39m tests/unit/capture/surfaceFromBoundary.test.ts[2m > [22msurfaceFromBoundary()[2m > [22mrejects a continuity array with one grade per curve missing[32m 1[2mms[22m[39m
+ [32m✓[39m tests/unit/capture/surfaceFromBoundary.test.ts[2m > [22msurfaceFromBoundary() option keys[2m > [22mrejects an unknown key such as samples instead of filling at the default[32m 1[2mms[22m[39m
+ [32m✓[39m tests/unit/capture/surfaceFromBoundary.test.ts[2m > [22msurfaceFromBoundary() option keys[2m > [22mrejects a positional continuity[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/capture/surfaceFromBoundary.test.ts[2m > [22msurfaceFromBoundary() option keys[2m > [22maccepts every documented key[32m 1[2mms[22m[39m
+ [32m✓[39m tests/integration/filledSurfaceNBoundary.test.ts[2m > [22msurfaceFromBoundary() with an N-sided loop[2m > [22maccepts a three-curve triangular loop[32m 9[2mms[22m[39m
+ [32m✓[39m tests/integration/filledSurfaceNBoundary.test.ts[2m > [22msurfaceFromBoundary() with an N-sided loop[2m > [22maccepts a five-curve loop[32m 1[2mms[22m[39m
+ [32m✓[39m tests/integration/mcp/listApi.driftSentinel.test.ts[2m > [22mlist_api drift sentinels[2m > [22mGLOBALS matches the keys returned by createScriptApi(ctx)[32m 8[2mms[22m[39m
+ [32m✓[39m tests/integration/mcp/listApi.driftSentinel.test.ts[2m > [22mlist_api drift sentinels[2m > [22mSHAPE_METHODS lists every public Shape.prototype method[32m 2[2mms[22m[39m
+ [32m✓[39m tests/integration/mcp/listApi.driftSentinel.test.ts[2m > [22mlist_api drift sentinels[2m > [22mSHAPE_LIST_METHODS lists every public ShapeList selector-algebra member[32m 1[2mms[22m[39m
+ [32m✓[39m tests/integration/mcp/listApi.driftSentinel.test.ts[2m > [22mlist_api drift sentinels[2m > [22mSKETCH_METHODS lists every public Sketch.prototype method[32m 1[2mms[22m[39m
+ [32m✓[39m tests/integration/mcp/listApi.driftSentinel.test.ts[2m > [22mlist_api drift sentinels[2m > [22mPATH_BUILDER_METHODS lists every public PathBuilder.prototype method[32m 1[2mms[22m[39m
+ [32m✓[39m tests/integration/mcp/listApi.driftSentinel.test.ts[2m > [22mlist_api drift sentinels[2m > [22mSCENE_METHODS lists every public Scene.prototype method/getter and known instance properties[32m 1[2mms[22m[39m
+ [32m✓[39m tests/integration/mcp/listApi.driftSentinel.test.ts[2m > [22mlist_api drift sentinels[2m > [22mSCENE_PART_PROPERTIES lists every ScenePart field declared in the type[32m 1[2mms[22m[39m
+ [32m✓[39m tests/integration/mcp/listApi.driftSentinel.test.ts[2m > [22mlist_api drift sentinels[2m > [22mSURFACE_METHODS matches SurfaceProxy.prototype public methods[32m 1[2mms[22m[39m
+ [32m✓[39m tests/integration/mcp/listApi.driftSentinel.test.ts[2m > [22mlist_api drift sentinels[2m > [22mCURVE3D_METHODS lists every public Curve3DProxy.prototype method[32m 0[2mms[22m[39m
+ [32m✓[39m tests/integration/mcp/listApi.driftSentinel.test.ts[2m > [22mlist_api drift sentinels[2m > [22mCURVE3D_ANALYTICS_METHODS matches the Curve3DAnalyticsImpl public surface[32m 0[2mms[22m[39m
+ [32m✓[39m tests/integration/mcp/listApi.driftSentinel.test.ts[2m > [22mlist_api drift sentinels[2m > [22mdocuments surfaceFromBoundary as the shipped filling-surface primitive with exact curve order[32m 12[2mms[22m[39m
+ [32m✓[39m tests/integration/filledSurfaceNBoundary.test.ts[2m > [22msurfaceFromBoundary() with an N-sided loop[2m > [22mbuilds a valid triangular patch with the polygon area and a prism volume[32m 103[2mms[22m[39m
+ [32m✓[39m tests/integration/filledSurfaceNBoundary.test.ts[2m > [22msurfaceFromBoundary() with an N-sided loop[2m > [22mbuilds a valid five-sided patch with the polygon area and a prism volume[33m 477[2mms[22m[39m
+ [32m✓[39m tests/integration/filledSurfaceNBoundary.test.ts[2m > [22msurfaceFromBoundary() with an N-sided loop[2m > [22maccepts a per-edge continuity array of the same length as the loop[32m 2[2mms[22m[39m
+ [32m✓[39m tests/integration/filledSurfaceNBoundary.test.ts[2m > [22msurfaceFromBoundary() with an N-sided loop[2m > [22mrejects a continuity array whose length does not match the loop[32m 1[2mms[22m[39m
+ [32m✓[39m tests/integration/filledSurfaceNBoundary.test.ts[2m > [22msurfaceFromBoundary() with an N-sided loop[2m > [22mreports a corner mismatch on an N-sided loop[32m 1[2mms[22m[39m
+ [32m✓[39m tests/integration/mcp/addSurfaceFromBoundary.test.ts[2m > [22madd_surface_from_boundary MCP tool[2m > [22minserts a minimal surfaceFromBoundary declaration before the return[32m 75[2mms[22m[39m
+ [32m✓[39m tests/integration/mcp/addSurfaceFromBoundary.test.ts[2m > [22madd_surface_from_boundary MCP tool[2m > [22mhonors explicit binding_name + continuity + sampling opts[32m 14[2mms[22m[39m
+ [32m✓[39m tests/integration/mcp/addSurfaceFromBoundary.test.ts[2m > [22madd_surface_from_boundary MCP tool[2m > [22mrejects an undeclared curve binding[32m 0[2mms[22m[39m
+ [32m✓[39m tests/integration/mcp/addSurfaceFromBoundary.test.ts[2m > [22madd_surface_from_boundary MCP tool[2m > [22minserts and evaluates a five-curve filled surface[32m 25[2mms[22m[39m
+ [32m✓[39m tests/integration/mcp/addSurfaceFromBoundary.test.ts[2m > [22madd_surface_from_boundary MCP tool[2m > [22mrejects a continuity array whose length does not match the loop[32m 0[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m      Tests [22m [1m[32m52 passed[39m[22m[90m (52)[39m
+[2m   Start at [22m 10:34:48
+[2m   Duration [22m 5.98s[2m (transform 16.08s, setup 640ms, import 21.25s, tests 2.48s, environment 1ms)[22m
+

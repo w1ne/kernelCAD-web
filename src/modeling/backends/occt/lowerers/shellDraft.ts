@@ -17,6 +17,7 @@ import type { CanonicalFace, FaceRef } from '../../../../shared/intent/types';
 import type { FaceHash } from '../../../../kernel/naming/evolutionRecord';
 import { built, finished, type LowerContext, type LowerOutcome } from './context';
 import { drainResolvedWarnings } from './helpers';
+import { draftPropagationDiagnostic } from './draftPropagation';
 
 /** `shell` — hollows a solid, opening the selected faces. A record with no
  *  face input keeps every face and leaves a sealed internal cavity. */
@@ -63,7 +64,8 @@ export function lowerShell(ctx: LowerContext, r: FeatureRecord): LowerOutcome {
   if (faces === undefined) return finished(base);
   drainResolvedWarnings(r, ctx.diagnostics);
   try {
-    const shellResult = shellWithHistory(base, faces, thickness);
+    const outward = r.metadata?.shellDirection === 'outward';
+    const shellResult = shellWithHistory(base, faces, thickness, outward);
     const newMap = mergeEdgeFeatureHistory(base.historyMap, shellResult);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const wrapped = replicad.cast(shellResult.shape as any) as replicad.Shape3D;
@@ -73,7 +75,7 @@ export function lowerShell(ctx: LowerContext, r: FeatureRecord): LowerOutcome {
       return finished(base);
     }
     if (shellResult.strategy === 'offset-subtract') {
-      ctx.diagnostics.push(shellFallbackDiagnostic(r.id, thickness));
+      ctx.diagnostics.push(shellFallbackDiagnostic(r.id, thickness, outward));
     }
   } catch (e) {
     const msg = e instanceof Error ? e.message : 'non-Error C++ exception during Build';
@@ -132,7 +134,7 @@ function unchangedOpDiagnostic(featureId: string, op: 'shell' | 'draft', value: 
   };
 }
 
-function shellFallbackDiagnostic(featureId: string, thickness: number): CompilerDiagnostic {
+function shellFallbackDiagnostic(featureId: string, thickness: number, outward: boolean): CompilerDiagnostic {
   return {
     target: 'export-occt',
     code: 'feature.shell.boolean-fallback',
@@ -140,8 +142,10 @@ function shellFallbackDiagnostic(featureId: string, thickness: number): Compiler
     severity: 'info',
     message:
       `shell(${thickness}): every BRepOffsetAPI_MakeThickSolid join mode failed, so the ${thickness} mm wall was ` +
-      'built by offsetting the closed solid inward and subtracting it, then cutting the selected face open.',
-    hint: 'No action needed — the result is a valid hollow with the requested wall; check the rim at the open face reads as intended.',
+      (outward
+        ? 'built by offsetting the closed solid outward and subtracting the body, then cutting the selected face open.'
+        : 'built by offsetting the closed solid inward and subtracting it, then cutting the selected face open.'),
+    hint: `No action needed — the result is a valid ${outward ? 'outward wall' : 'hollow'} with the requested thickness; check the rim at the open face reads as intended.`,
     details: { strategy: 'offset-subtract', thickness },
   };
 }
@@ -218,17 +222,48 @@ export function lowerDraft(ctx: LowerContext, r: FeatureRecord): LowerOutcome {
     });
     throw new Error('draft: no angle');
   }
-  const faceResult = pickFace(r, base, ctx.allRecords);
-  if ('error' in faceResult) {
-    ctx.diagnostics.push(faceResult.error);
-    return finished(base);
-  }
+  const faceResults = draftFaceResults(ctx, r, base);
+  if (faceResults === undefined) return finished(base);
   drainResolvedWarnings(r, ctx.diagnostics);
   const namedPlane = resolveNamedNeutralPlane(ctx, r, base);
   if (namedPlane === null) return finished(base);
-  const shape = applyDraft(ctx, r, base, faceResult, angleDeg, namedPlane);
+  const shape = applyDraft(ctx, r, base, faceResults, angleDeg, namedPlane);
   if (shape === undefined) return finished(base);
   return built(shape);
+}
+
+/**
+ * Resolve every face draft() tapers: `face`, then `face_2`, `face_3`, … The
+ * single-face form keeps one input, as it always had. Returns undefined after
+ * pushing the selection diagnostic.
+ */
+function draftFaceResults(
+  ctx: LowerContext,
+  r: FeatureRecord,
+  base: OcctBackend,
+): unknown[] | undefined {
+  const keys = Object.keys(r.inputs)
+    .filter((key) => key === 'face' || /^face_\d+$/.test(key))
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  const results: unknown[] = [];
+  for (const key of keys) {
+    const one: FeatureRecord = key === 'face' ? r : { ...r, inputs: { ...r.inputs, face: r.inputs[key] } };
+    const faceResult = pickFace(one, base, ctx.allRecords);
+    if ('error' in faceResult) {
+      ctx.diagnostics.push(faceResult.error);
+      return undefined;
+    }
+    results.push(faceResult);
+  }
+  if (results.length === 0) {
+    // pickFace on a record with no face input already explains the miss, but
+    // make the contract explicit for a hand-built record.
+    const missing: FeatureRecord = { ...r, inputs: { ...r.inputs, face: undefined as never } };
+    const faceResult = pickFace(missing, base, ctx.allRecords);
+    if ('error' in faceResult) ctx.diagnostics.push(faceResult.error);
+    return undefined;
+  }
+  return results;
 }
 
 /** A parting plane the caller named by a canonical face name or a face label. */
@@ -400,19 +435,19 @@ function applyDraft(
   ctx: LowerContext,
   r: FeatureRecord,
   base: OcctBackend,
-  faceResult: unknown,
+  faceResults: readonly unknown[],
   angleDeg: number,
   namedPlane?: NamedNeutralPlane,
 ): ShapeBackend | undefined {
   try {
-    // The resolved replicad Face gives us both the target face hash and the
-    // geometry needed to DERIVE the neutral plane + pull direction when the
-    // capture metadata left them unspecified (Slice E cross-task contract:
-    // metadata.neutralPlane may be the empty string '' for FaceQuery
-    // selectors, and metadata.pullDir is absent when not supplied).
+    // The first resolved replicad Face carries both the target face hash and
+    // the geometry needed to DERIVE the neutral plane + pull direction when
+    // the capture metadata left them unspecified (Slice E cross-task
+    // contract: metadata.neutralPlane may be the empty string '' for FaceQuery
+    // selectors, and metadata.pullDir is absent when not supplied). Every
+    // face in one draft() call shares that pull direction and plane.
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const face = faceResult as any;
-    const faceHash = (face.wrapped ?? face._wrapped ?? face).HashCode(2147483647).toString(16);
+    const face = faceResults[0] as any;
     const center = face.center as { x: number; y: number; z: number };
     const nRaw = typeof face.normalAt === 'function'
       ? (face.normalAt() as { x: number; y: number; z: number })
@@ -424,9 +459,19 @@ function applyDraft(
     const plane = draftPlaneFor(namedPlane, pullDir, center, base.boundingBox());
 
     const angleRad = (angleDeg * Math.PI) / 180;
+    const seen = new Set<string>();
+    const faces: { hash: string }[] = [];
+    for (const faceResult of faceResults) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const f = faceResult as any;
+      const hash = ((f.wrapped ?? f._wrapped ?? f).HashCode(2147483647)).toString(16);
+      if (seen.has(hash)) continue;
+      seen.add(hash);
+      faces.push({ hash });
+    }
     const res = draftWithHistory(
       base,
-      [{ hash: faceHash }],
+      faces,
       angleRad,
       pullDir,
       plane,
@@ -439,6 +484,8 @@ function applyDraft(
       ctx.diagnostics.push(unchangedOpDiagnostic(r.id, 'draft', angleDeg));
       return undefined;
     }
+    const propagated = draftPropagationDiagnostic(r.id, angleDeg, faces.length, res);
+    if (propagated) ctx.diagnostics.push(propagated);
     return drafted;
   } catch (e) {
     const msg = e instanceof Error ? e.message : 'OCCT draft failed';

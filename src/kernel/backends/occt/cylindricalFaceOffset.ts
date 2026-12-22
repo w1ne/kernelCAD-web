@@ -2,11 +2,13 @@
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
 //
 // Read the analytic frame of a cylindrical face for offsetFaces. A full
-// 360 degree face is offset by changing its radius; the sleeve and boolean
-// stay in faceEdit.ts. Kept separate so faceEdit.ts stays below the quality
-// ratchet's file-size limit.
+// 360 degree face is offset by changing its radius; the sleeve is built here
+// and the boolean stays in faceEdit.ts. Kept separate so faceEdit.ts stays
+// below the quality ratchet's file-size limit.
+import * as replicad from 'replicad';
 import { getOC } from 'replicad';
 import type { Face } from 'replicad';
+import { FaceEditError } from './faceEditError';
 
 type Vec3 = [number, number, number];
 
@@ -100,6 +102,61 @@ export function readCylinderFace(face: Face): CylinderFace | undefined {
     arc: bounds.uMax - bounds.uMin,
     point,
     normal,
+  };
+}
+
+/** A solid to fuse (distance > 0) or cut (distance < 0) that moves the selected walls. */
+export interface Sleeve {
+  tool: unknown;
+  /** Signed volume change the boolean must produce, mm³. */
+  expectedDelta: number;
+  /** Each selected cylinder: its axis and the radius it must land on. */
+  cylinders: CylinderAxis[];
+}
+
+/** The radius a cylindrical wall lands on when offset `distance` mm along its
+ *  outward normal, which points away from the axis on a boss and toward it on a bore. */
+export function offsetRadius(wall: CylinderFace, distance: number): number {
+  const radial = sub(wall.point, wall.origin);
+  return wall.radius + distance * (dot(wall.normal, radial) >= 0 ? 1 : -1);
+}
+
+/** The annular sleeve that offsets a full 360 degree bore or boss wall. */
+export function fullCylinderSleeve(face: Face, distance: number): Sleeve {
+  const info = readCylinderFace(face);
+  if (!info) {
+    throw new FaceEditError('FACE_EDIT_NOT_PLANAR', 'offsetFaces: the selected face is not a cylinder.');
+  }
+  // A sleeve over a partial cylinder would change geometry outside the face.
+  if (info.arc < 2 * Math.PI - 1e-6) {
+    throw new FaceEditError(
+      'FACE_EDIT_INCONSISTENT',
+      `offsetFaces: this cylindrical face covers only ${(info.arc * 180 / Math.PI).toFixed(1)}°; ` +
+        `a partial cylinder is refused because a radial sleeve would also change the geometry outside it. ` +
+        `Select a full 360° bore or boss, or every wall of a closed loop such as a rounded slot.`,
+    );
+  }
+  if (!(info.height > 1e-9)) {
+    throw new FaceEditError('FACE_EDIT_FAILED', 'offsetFaces: the selected cylinder has no axial length.');
+  }
+  const rNew = offsetRadius(info, distance);
+  if (!(rNew > 1e-6)) {
+    throw new FaceEditError(
+      'FACE_EDIT_INCONSISTENT',
+      `offsetFaces: distance ${distance} mm would collapse the ${info.radius} mm cylindrical face ` +
+        `to radius ${rNew} mm. Use a smaller distance so the wall keeps a positive radius.`,
+    );
+  }
+  // Positive distance grows the solid, so the sleeve sits in the air side of
+  // the face; negative distance cuts the sleeve out of the material side.
+  const inner = Math.min(info.radius, rNew);
+  const outer = Math.max(info.radius, rNew);
+  const ring = replicad.makeCylinder(outer, info.height, info.base, info.dir)
+    .cut(replicad.makeCylinder(inner, info.height, info.base, info.dir));
+  return {
+    tool: (ring as unknown as { wrapped: unknown }).wrapped,
+    expectedDelta: Math.sign(distance) * Math.PI * Math.abs(rNew * rNew - info.radius * info.radius) * info.height,
+    cylinders: [{ origin: info.origin, dir: info.dir, radius: rNew }],
   };
 }
 

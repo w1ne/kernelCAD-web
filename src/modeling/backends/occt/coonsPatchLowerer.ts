@@ -33,7 +33,7 @@ function geomAbsFor(oc: any, c: 'C0' | 'C1' | 'C2'): unknown {
 }
 
 /**
- * Build a Coons-patch face from a captured `CoonsPatchData` surface record.
+ * Build a filled face from a captured `CoonsPatchData` surface record.
  *
  * Direct OCCT call sequence (see audit doc — `Add_1` is the boundary-edge
  * variant; `Add_2..Add_5` exist but are reserved for tangency-to-neighbour
@@ -43,11 +43,10 @@ function geomAbsFor(oc: any, c: 'C0' | 'C1' | 'C2'): unknown {
  *     Anisotropie=false, Tol2d=1e-5, Tol3d=1e-4, TolAng=1e-2, TolCurv=1e-3,
  *     MaxDeg=8, MaxSegments=9000)` — defaults track the plan's parameters.
  *     `sampling` overrides `NbPtsOnCur` when provided.
- *  2. For each of the 4 boundary curves: look up the upstream `curve3d`
- *     FeatureRecord in `session`. Prefer the parked edge on
- *     `session.importedGeometry` (the engine-driven path through the main
- *     lowerer parks it there) and fall back to lowering the curve metadata
- *     here. Add the resulting `TopoDS_Edge` to the filling via
+ *  2. For each boundary curve in the loop: look up the upstream `curve3d`
+ *     FeatureRecord in `session`. Rebuild the edge from the record (a parked
+ *     edge can be from a previous parameter value). Add the resulting
+ *     `TopoDS_Edge` to the filling via
  *     `Add_1(edge, geomAbs(continuity[i]), true)` (IsBound=true).
  *  3. `Build(new Message_ProgressRange_1())`. If `IsDone()` is false, throw
  *     so the caller can attach `feature.surface-from-boundary.degenerate-patch`.
@@ -79,7 +78,7 @@ export function lowerCoonsPatch(
     9000,      // MaxSegments
   );
 
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < data.curveIds.length; i++) {
     const curveId = data.curveIds[i];
 
     // curve3d records are virtual, so the engine does not lower them.
@@ -101,7 +100,7 @@ export function lowerCoonsPatch(
     const edge: any = lowerCurve3D(cmeta as Curve3DMetadata).edge;
     importedGeometry.set(curveId, edge as ShapeBackend);
 
-    filling.Add_1(edge, geomAbsFor(oc, data.continuity[i]), true);
+    filling.Add_1(edge, geomAbsFor(oc, data.continuity[i] ?? 'C0'), true);
   }
 
   filling.Build(new oc.Message_ProgressRange_1());

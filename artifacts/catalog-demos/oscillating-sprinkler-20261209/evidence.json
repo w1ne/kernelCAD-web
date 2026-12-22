@@ -1,0 +1,28 @@
+{
+  "base": "a4341678d62b034d3fb211f6497968c275afb440",
+  "source_sha256": "774041e31ab3b4b59548989cc8a4841f9371ee7a1692bc1247365de27aeeab8b",
+  "original_sha256": "28809a595617689b7c4517cc28139b2aae08e599aba2c9f95a652633acdb94fb",
+  "scope": "CC0 static scene prop only",
+  "expected": "Attach two pivot cylinders and inlet to base while preserving bar, nine nozzles, envelope and palette.",
+  "original_gap_mm": {
+    "pivot_base": 45,
+    "inlet_base": 25
+  },
+  "candidate": "Pivot bottom Z60, top Z200; inlet starts Y-100, ends Y-265.",
+  "native_tests": "4/4 pass at lengths 650,900,1150 and both palettes; 14 shared interior joint witnesses per run",
+  "original_negative": "4/4 failed at original pivot/inlet connection witnesses",
+  "catalog_row": {
+    "triangles": 264,
+    "sizeM": [
+      1.02,
+      0.2425,
+      0.375
+    ],
+    "minUpM": 0,
+    "materials": 1
+  },
+  "preview_parity": "zero changed pixels",
+  "lint": "pass",
+  "visual_review": "Three frames from each actual native turntable: original supports hover over green base; candidate cylinders extend into base and inlet starts within base; framing corrected to show entire object.",
+  "limitations": "No fluid path, motion, pressure, load or manufacturing verification."
+}

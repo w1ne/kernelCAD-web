@@ -11,6 +11,7 @@ import { buildCatalogAssetWithGlb } from '../src/agent/catalog/buildCatalog';
 import { CatalogIndexSchema } from '../src/shared/assets/catalogSchema';
 import { glbTriangles, renderTrianglesPng } from './lib/glbSoftwareRender';
 import { renderManufacturingCatalogPreview } from './lib/manufacturingCatalogPreview';
+import { usesManufacturingCard } from './lib/catalogPreviewGate';
 
 const repoRoot = resolve(import.meta.dirname, '..');
 const index = CatalogIndexSchema.parse(JSON.parse(readFileSync(join(repoRoot, 'catalog', 'index.json'), 'utf8')));
@@ -19,7 +20,7 @@ const only = new Set(process.argv.slice(2));
 await initOcct();
 for (const row of index.assets) {
   if (only.size > 0 && !only.has(row.id)) continue;
-  const isManufacturingCard = row.kit === 'standard-components';
+  const isManufacturingCard = usesManufacturingCard(row);
   const built = isManufacturingCard ? undefined : await buildCatalogAssetWithGlb(repoRoot, row.source);
   const dir = join(repoRoot, 'catalog', 'kits', row.kit, 'previews');
   mkdirSync(dir, { recursive: true });

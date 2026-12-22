@@ -224,7 +224,21 @@ function periodicSquareSpline(weights?: readonly number[]): Array<[number, strin
   ];
 }
 
+const TRIANGULAR_SOLID: Array<[number, number]> = [
+  [10, 4], [20, 1], [11, 8], [21, 1], [12, 8], [22, 4], [13, 8], [23, 4],
+];
+
 describe('importDxfText — entities', () => {
+  it.each<{ fields: Array<[number, number]>; diagnostic: RegExp; label: string }>([
+    { fields: [[33, 5]], diagnostic: /SOLID at line \d+: corner 4 Z 5/, label: 'a raised corner' },
+    { fields: [[39, -2]], diagnostic: /SOLID at line \d+: thickness -2/, label: 'nonzero thickness' },
+    { fields: [[210, 1], [230, 0]], diagnostic: /SOLID at line \d+: extrusion direction/, label: 'a tilted plane' },
+  ])('refuses a SOLID with $label', ({ fields, diagnostic }) => {
+    const e = failure(() => importDxfText(entities([0, 'SOLID'], ...fields, ...TRIANGULAR_SOLID)));
+    expect(e.reason).toBe('unsupported-entity');
+    expect(e.message).toMatch(diagnostic);
+  });
+
   it('skips paper-space entities before interpreting their geometry', () => {
     const result = importDxfText(entities(
       [0, 'INSERT'], [67, 1], [66, 1], [2, 'LAYOUT_TITLE'],
@@ -858,6 +872,37 @@ describe('importDxfText — entities', () => {
     expect(r.regions).toHaveLength(1);
     expect(r.regions[0].areaMm2).toBeCloseTo(12, 9);
   });
+
+  it('joins a flat open 3D POLYLINE to a LINE in world coordinates', () => {
+    const r = importDxfText(entities(
+      [0, 'POLYLINE'], [70, 8], [230, -1],
+      [0, 'VERTEX'], [70, 32], [10, 4], [20, 1], [30, 0],
+      [0, 'VERTEX'], [70, 32], [10, 8], [20, 1], [30, 0],
+      [0, 'VERTEX'], [70, 32], [10, 8], [20, 4], [30, 0],
+      [0, 'SEQEND'],
+      [0, 'LINE'], [10, 8], [20, 4], [11, 4], [21, 1],
+    ));
+    expect(r.regions).toHaveLength(1);
+    expect(r.regions[0].areaMm2).toBeCloseTo(6, 9);
+  });
+
+  it('rejects a 3D POLYLINE with a raised vertex even when its XY contour closes', () => {
+    const e = failure(() => importDxfText(entities(
+      [0, 'POLYLINE'], [70, 9],
+      [0, 'VERTEX'], [70, 32], [10, 0], [20, 0], [30, 0],
+      [0, 'VERTEX'], [70, 32], [10, 4], [20, 0], [102, '{APP'], [30, 0], [102, '}'], [30, 6],
+      [0, 'VERTEX'], [70, 32], [10, 4], [20, 3], [30, 0],
+      [0, 'SEQEND'],
+    )));
+    expect(e.reason).toBe('unsupported-entity');
+    expect(e.message).toMatch(/3D POLYLINE VERTEX at line \d+: world Z 6 leaves the XY plane/);
+  });
+
+  it.each([17, 64])('keeps mesh POLYLINE flags %i out of sketch import', flags => {
+    const e = failure(() => importDxfText(entities([0, 'POLYLINE'], [70, flags], [0, 'SEQEND'])));
+    expect(e.reason).toBe('unsupported-entity');
+    expect(e.message).toContain(`flags=${flags} marks it as a mesh`);
+  });
 });
 
 describe('importDxfText — INSERT block references', () => {
@@ -891,6 +936,16 @@ describe('importDxfText — INSERT block references', () => {
   const radius = 5 / Math.sin(theta / 2);
   const BULGE_SEGMENT_AREA = (radius * radius / 2) * (theta - Math.sin(theta));
 
+  it('places a triangular SOLID in a block with three distinct boundary edges', () => {
+    const r = importDxfText(drawing(
+      block('GUSSET', [4, 1], [0, 'SOLID'], ...TRIANGULAR_SOLID),
+      [[0, 'INSERT'], [2, 'GUSSET'], [10, 20], [20, 30], [41, 2]],
+    ));
+    expect(r.regions).toHaveLength(1);
+    expect(r.regions[0]).toMatchObject({ areaMm2: 12, segmentCount: 3 });
+    expect(bounds(r)).toEqual({ xs: [20, 28], ys: [30, 33] });
+  });
+
   it('places block geometry at the insertion point with rotation and uniform scale', () => {
     // (x, y) -> 2 * rot90(x, y) + (100, 50): the 10 x 5 square becomes 10 x 20.
     const r = importDxfText(drawing(
@@ -904,6 +959,38 @@ describe('importDxfText — INSERT block references', () => {
     expect(b.xs[1]).toBeCloseTo(100, 9);
     expect(b.ys[0]).toBeCloseTo(50, 9);
     expect(b.ys[1]).toBeCloseTo(70, 9);
+  });
+
+  function placed3dPolyline(flags: number, vertexZ = 0): string {
+    return drawing(
+      block('TRIANGLE', [4, 1],
+        [0, 'POLYLINE'], [70, flags], [230, -1],
+        [0, 'VERTEX'], [70, 32], [10, 4], [20, 1], [30, 0],
+        [0, 'VERTEX'], [70, 32], [10, 8], [20, 1], [30, vertexZ],
+        [0, 'VERTEX'], [70, 32], [10, 8], [20, 4], [30, 0],
+        [0, 'SEQEND'],
+        [0, 'LINE'], [10, 8], [20, 4], [11, 4], [21, 1]),
+      [[0, 'INSERT'], [2, 'TRIANGLE'], [10, 20], [20, 30], [41, 2]],
+    );
+  }
+
+  it('joins a flat open 3D POLYLINE to a LINE in the same block', () => {
+    const r = importDxfText(placed3dPolyline(8));
+    expect(r.regions).toHaveLength(1);
+    expect(r.regions[0].areaMm2).toBeCloseTo(12, 9);
+    expect(bounds(r)).toEqual({ xs: [20, 28], ys: [30, 33] });
+  });
+
+  it('rejects a raised 3D POLYLINE vertex inside a flat block', () => {
+    const e = failure(() => importDxfText(placed3dPolyline(8, 6)));
+    expect(e.reason).toBe('unsupported-entity');
+    expect(e.message).toMatch(/3D POLYLINE VERTEX at line \d+: world Z 6 leaves the XY plane/);
+  });
+
+  it.each([10, 12])('rejects a fitted 3D POLYLINE with flags %i inside a flat block', flags => {
+    const e = failure(() => importDxfText(placed3dPolyline(flags)));
+    expect(e.reason).toBe('unsupported-entity');
+    expect(e.message).toMatch(/POLYLINE at line \d+: 3D polyline profiles must use straight segments/);
   });
 
   it('keeps a HATCH hole inside its profile when the block is inserted with a non-uniform scale', () => {
@@ -932,6 +1019,87 @@ describe('importDxfText — INSERT block references', () => {
     const b = bounds(r);
     expect(b.xs[0]).toBeCloseTo(-5, 9);
     expect(b.xs[1]).toBeCloseTo(5, 9);
+  });
+
+  it('refuses an INSERT whose insertion point leaves the XY plane', () => {
+    const e = failure(() => importDxfText(drawing(
+      block('SQ', [0, 0], ...SQUARE_10x5),
+      [[0, 'INSERT'], [2, 'SQ'], [10, 0], [20, 0], [30, 5]],
+    )));
+    expect(e.reason).toBe('unsupported-entity');
+    expect(e.message).toMatch(/INSERT at line \d+: insertion point Z 5 leaves the XY plane/);
+  });
+
+  it('refuses a raised INSERT even when application data gives a zero Z', () => {
+    const e = failure(() => importDxfText(drawing(
+      block('SQ', [0, 0], ...SQUARE_10x5),
+      [[0, 'INSERT'], [102, '{PLACEMENT_NOTE'], [10, 0], [20, 0], [30, 0], [102, '}'],
+        [2, 'SQ'], [10, 100], [20, 50], [30, 5]],
+    )));
+    expect(e.reason).toBe('unsupported-entity');
+    expect(e.message).toMatch(/INSERT at line \d+: insertion point Z 5 leaves the XY plane/);
+  });
+
+  it('places a flat INSERT from its own tags with a named application-data closer', () => {
+    const r = importDxfText(drawing(
+      block('SQ', [0, 0], ...SQUARE_10x5),
+      [[0, 'INSERT'], [102, '{PLACEMENT_NOTE'], [10, 0], [20, 0], [30, 0], [102, 'PLACEMENT_NOTE}'],
+        [2, 'SQ'], [10, 100], [20, 50], [30, 0]],
+    ));
+    expect(r.regions).toHaveLength(1);
+    expect(r.regions[0].areaMm2).toBeCloseTo(50, 9);
+    expect(bounds(r)).toEqual({ xs: [100, 110], ys: [50, 55] });
+  });
+
+  it('refuses a block whose base point leaves the XY plane', () => {
+    const e = failure(() => importDxfText(drawing(
+      [
+        [0, 'BLOCK'], [8, '0'], [2, 'SQ'], [70, 0], [10, 0], [20, 0], [30, 5], [3, 'SQ'],
+        ...SQUARE_10x5,
+        [0, 'ENDBLK'], [8, '0'],
+      ],
+      [[0, 'INSERT'], [2, 'SQ'], [10, 0], [20, 0]],
+    )));
+    expect(e.reason).toBe('unsupported-entity');
+    expect(e.message).toMatch(/block "SQ" base point Z 5 leaves the XY plane/);
+  });
+
+  it('refuses a block-local polyline elevation that would be flattened', () => {
+    const e = failure(() => importDxfText(drawing(
+      block('SQ', [0, 0],
+        [0, 'LWPOLYLINE'], [90, 4], [70, 1], [38, 6],
+        [10, 0], [20, 0],
+        [10, 10], [20, 0],
+        [10, 10], [20, 10],
+        [10, 0], [20, 10]),
+      [[0, 'INSERT'], [2, 'SQ'], [10, 0], [20, 0]],
+    )));
+    expect(e.reason).toBe('unsupported-entity');
+    expect(e.message).toMatch(/LWPOLYLINE at line \d+: elevation 6 in object coordinates/);
+  });
+
+  it('refuses a block-local circle centre that leaves the XY plane', () => {
+    const e = failure(() => importDxfText(drawing(
+      block('C', [0, 0], [0, 'CIRCLE'], [10, 0], [20, 0], [30, 6], [40, 2]),
+      [[0, 'INSERT'], [2, 'C'], [10, 0], [20, 0]],
+    )));
+    expect(e.reason).toBe('unsupported-entity');
+    expect(e.message).toMatch(/CIRCLE at line \d+: center Z 6 in object coordinates/);
+  });
+
+  it('refuses a block-local legacy polyline elevation that would be flattened', () => {
+    const e = failure(() => importDxfText(drawing(
+      block('P', [0, 0],
+        [0, 'POLYLINE'], [70, 1], [30, 4],
+        [0, 'VERTEX'], [10, 0], [20, 0],
+        [0, 'VERTEX'], [10, 10], [20, 0],
+        [0, 'VERTEX'], [10, 10], [20, 10],
+        [0, 'VERTEX'], [10, 0], [20, 10],
+        [0, 'SEQEND']),
+      [[0, 'INSERT'], [2, 'P'], [10, 0], [20, 0]],
+    )));
+    expect(e.reason).toBe('unsupported-entity');
+    expect(e.message).toMatch(/POLYLINE at line \d+: elevation 4 in object coordinates/);
   });
 
   it('flips the bulge direction when a negative X scale mirrors the block', () => {

@@ -22,6 +22,7 @@ import { meshShapeForExport, type ExportMeshDeflection } from './backendMesh';
 import { analysisMesh } from './analysisMesh';
 import { sharedAnalysisMesh } from './analysisMeshScope';
 import { completeLoftFromLifted } from './polyhedralRuledLoft';
+import { loftHoledSketches } from './loftWithHoles';
 import { planeSplitCutters } from '../../geometry/planeSplitCutters';
 import { cachedCollisionVertices } from './collisionVerticesCache';
 import { locateShape } from './occtPlacement';
@@ -642,6 +643,16 @@ export class OcctBackend implements ShapeBackend {
         `OcctBackend.loftFromSketches: opts.twistCenter must be a pair of finite numbers (got [${cx}, ${cy}]).`,
       );
     }
+    const holed = loftHoledSketches({
+      sketches,
+      planes,
+      cx,
+      cy,
+      opts,
+      fromTriangleMesh: (vertices, indices) => OcctBackend.fromTriangleMesh(vertices, indices),
+      wrap: (shape) => new OcctBackend(shape as ReplicadShape3D),
+    });
+    if (holed) return holed;
     const lifted = sketches.map((s, i) => OcctBackend.liftLoftSection(s, planes[i], cx, cy, i));
     return completeLoftFromLifted(
       lifted,

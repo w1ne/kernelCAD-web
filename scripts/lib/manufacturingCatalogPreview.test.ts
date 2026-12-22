@@ -1,12 +1,19 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 import { CatalogIndexSchema } from '../../src/shared/assets/catalogSchema';
 import { join, resolve } from 'node:path';
 import { renderManufacturingCatalogPreview, MANUFACTURING_PREVIEW } from './manufacturingCatalogPreview';
+import { evalBuild123dCatalogAsset } from '../../src/agent/catalog/build123dCatalogAsset';
+import { renderMeshScenes } from '../../src/agent/render/meshScenesRender';
+import { glbTriangles } from './glbSoftwareRender';
+
+vi.mock('../../src/agent/catalog/build123dCatalogAsset');
+vi.mock('../../src/agent/render/meshScenesRender');
+vi.mock('./glbSoftwareRender');
 
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/8J0AAAAASUVORK5CYII=', 'base64');
 
@@ -27,6 +34,19 @@ describe('manufacturing catalog preview source/provenance', () => {
       preset: 'publish', background: '#F4ECD7', width: 720, height: 540, no_mechanism_check: true,
     });
     expect(JSON.stringify(calls[0])).not.toMatch(/label|caption|watermark/);
+  });
+  it('renders evaluated Python GLB triangles in the publish stage with source axes and colours', async () => {
+    const glb = new Uint8Array([1, 2, 3]);
+    vi.mocked(evalBuild123dCatalogAsset).mockResolvedValue({ glb } as never);
+    vi.mocked(glbTriangles).mockResolvedValue([{ v: [[0.001, 0.002, 0.003], [0, 0, 0], [0, 0, 0]], color: [1, 0.5, 0] }]);
+    vi.mocked(renderMeshScenes).mockResolvedValue({ hero: png });
+    const result = await renderManufacturingCatalogPreview('catalog/kits/standard-components/test.py');
+    expect(result).toEqual(png);
+    expect(evalBuild123dCatalogAsset).toHaveBeenCalledWith(expect.any(String), 'catalog/kits/standard-components/test.py');
+    expect(glbTriangles).toHaveBeenCalledWith(glb);
+    expect(renderMeshScenes).toHaveBeenCalledWith([{ key: 'hero', bodies: [{
+      name: 'palette-0', color: '#ff8000', positions: new Float32Array([1, -3, 2, 0, -0, 0, 0, -0, 0]),
+    }] }], { publish: { background: '#F4ECD7', shadow: true }, width: 720, height: 540 });
   });
   it('refuses missing hero or failed CAD verification rather than publishing a false preview', async () => {
     await expect(renderManufacturingCatalogPreview('missing.kcad.ts', async () => ({ ok: false, mechanism: 'broken', images: [], error: 'geometry failure' }) as never))

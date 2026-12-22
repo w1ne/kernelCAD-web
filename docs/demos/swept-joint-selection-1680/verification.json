@@ -1,0 +1,144 @@
+{
+  "scope": "local kernelCAD MCP stdio replay",
+  "server": {
+    "name": "kernelcad",
+    "version": "0.17.4"
+  },
+  "command": "node dist/cli/index.js mcp",
+  "sourceSha256": {
+    "docs/demos/swept-joint-selection-1680/ball-pivot.kcad.ts": "0c648582f928e1445114fd8c151657a85bfbe2a7b2ef0929bb63279b1c3a4733",
+    "docs/demos/swept-refinement-only-contacts-1680/hinge-stop.kcad.ts": "0b169d5301a3b22f6c045396e4556bf6611b3da1a7d0e5072c8f604300c5dc1e",
+    "src/kinematic/sweptPoseEnumeration.ts": "48ea7a8214de93b462ebdbabfa10105056477eb70bdbd723345b7259260c1beb"
+  },
+  "ball": {
+    "request": {
+      "check": "swept-collision",
+      "file": "docs/demos/swept-joint-selection-1680/ball-pivot.kcad.ts",
+      "joint": "pivot",
+      "range": [
+        0,
+        25,
+        15
+      ]
+    },
+    "result": {
+      "ok": false,
+      "source": "local",
+      "error": "kinematic.checkSweptCollision(arm, opts): opts.joint — got \"pivot\"; requires the name of a revolute or prismatic joint, or a revolute, prismatic, cylindrical, or pin-slot mate on this assembly. Example: await kinematic.checkSweptCollision(arm)",
+      "errorCode": "feature.invalid-args"
+    }
+  },
+  "hinge": {
+    "request": {
+      "check": "swept-collision",
+      "file": "docs/demos/swept-refinement-only-contacts-1680/hinge-stop.kcad.ts",
+      "joint": "swing",
+      "range": [
+        0,
+        25,
+        15
+      ]
+    },
+    "result": {
+      "ok": false,
+      "collidingPoses": [
+        {
+          "pose": {
+            "swing": 25
+          },
+          "contacts": [
+            {
+              "partA": "bar",
+              "partB": "pin",
+              "volumeMm3": 5.999999999999998
+            }
+          ]
+        }
+      ],
+      "posesSampled": 3,
+      "walks": [
+        {
+          "joint": "swing",
+          "from": 0,
+          "to": 25,
+          "step": 15,
+          "collisionToleranceMm3": 0.01,
+          "samples": 3,
+          "refineRounds": 6,
+          "refinementSamples": 6,
+          "movingPairs": 2,
+          "fixedPairs": 1,
+          "overlaps": [
+            {
+              "partA": "bar",
+              "partB": "pin",
+              "stretches": [
+                {
+                  "start": 16.71875,
+                  "end": 25,
+                  "startResolution": 0.15625,
+                  "endResolution": 0,
+                  "startsAtFirstSample": false,
+                  "endsAtLastSample": true
+                }
+              ],
+              "worstVolumeMm3": 5.999999999999999,
+              "worstPose": {
+                "swing": 20
+              },
+              "overlapBounds": {
+                "min": [
+                  41.84,
+                  22.89,
+                  8
+                ],
+                "max": [
+                  42.84,
+                  23.89,
+                  14
+                ]
+              },
+              "witness": [
+                41.84,
+                22.89,
+                8
+              ]
+            }
+          ],
+          "unknown": [],
+          "clearNote": "Overlap state uses volume > 0.01 mm³; reported resolution is the final bisection bracket at that threshold, not a bound on sub-threshold geometric slivers. Pairs not listed in overlaps did not exceed the cutoff at any position checked (step 15). An overlap shorter than one step with no state change at a sample can be missed; positions in unknown were not measured. 1 pair(s) keep their relative pose at all sampled and refined positions and are left to the static interference check."
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "kinematic.collision.swept.sample-density-warning",
+          "severity": "warn",
+          "message": "Sample density on joint 'swing' is below the safe floor for the joint type (range=[0, 25, 15]). The swept-collision result may miss mid-range collisions.",
+          "hint": "Sample density below the safe floor (revolute < 36 samples or prismatic < 25 samples across the requested range). The result may miss mid-range collisions. Tighten opts.range step, or extend the range to span more of the joint limits.",
+          "nextAction": {
+            "kind": "fix-arg",
+            "field": "opts.range"
+          },
+          "element": "swing",
+          "source": "local"
+        },
+        {
+          "code": "kinematic.collision.swept",
+          "severity": "error",
+          "message": "Swept-collision sweep found 1 pose(s) at which two parts interpenetrate (first: bar ↔ pin at swing=25). Inspect result.collidingPoses for the full list.",
+          "hint": "Swept-collision found one or more poses at which two parts interpenetrate. Inspect result.collidingPoses[] for (pose, contacts[]) pairs; narrow joint limits, reshape the colliding parts, or insert clearance and re-run checkSweptCollision.",
+          "nextAction": {
+            "kind": "rewrite-feature",
+            "guidance": "narrow joint limits or reshape parts to eliminate the listed colliding poses"
+          },
+          "source": "local",
+          "poseContext": {
+            "swing": 25
+          },
+          "element": "swing"
+        }
+      ],
+      "source": "local"
+    }
+  }
+}

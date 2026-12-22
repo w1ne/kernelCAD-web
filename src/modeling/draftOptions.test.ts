@@ -51,4 +51,30 @@ describe('Shape.draft option keys', () => {
     expect(rec?.metadata?.neutralPlane).toBe('bottom');
     expect(rec?.metadata?.pullDir).toEqual([0, 0, 1]);
   });
+
+  it('captures several faces as face, face_2, … and derives the plane', () => {
+    const { session, shape } = box();
+    const drafted = shape.draft(3, { face: ['front', 'back'], pullDir: [0, 0, 1] });
+    const rec = session.getRecords().find((r) => r.id === drafted.id);
+    expect(rec?.kind).toBe('draft');
+    expect(Object.keys(rec!.inputs).sort()).toEqual(['base', 'face', 'face_2']);
+    expect(rec?.metadata?.neutralPlane).toBe('');
+    expect(rec?.metadata?.pullDir).toEqual([0, 0, 1]);
+  });
+
+  it.each([
+    [[], 'an empty array'],
+    [[null], 'a null entry'],
+    [[''], 'an empty string entry'],
+    [[['front']], 'a nested array'],
+  ])('rejects a bad face list %j (%s)', (face) => {
+    const { session, shape } = box();
+    const before = session.getRecords().length;
+    const err = caught(() =>
+      shape.draft(3, { face } as unknown as { face: string }),
+    );
+    expect(err.code).toBe('feature.invalid-args');
+    expect(err.message).toContain('opts.face');
+    expect(session.getRecords().length).toBe(before);
+  });
 });

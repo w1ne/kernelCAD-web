@@ -219,6 +219,25 @@ describe('export_model MCP tool', () => {
     });
   }, 60000);
 
+  it('#1986: exports a revolute mate with authored limitsDeg as a rigged GLB', async () => {
+    const out = join(tmpDir, 'pivot1986.glb');
+    const r = await exportModelTool({
+      code: `const a = assembly("t");
+a.part("base", box(40, 40, 4, true)).connector("hub", { type: "axis", origin: { kind: "vec3", value: [0, 0, 2] }, axis: [0, 0, 1] });
+a.part("arm", box(30, 8, 4, true)).connector("hub", { type: "axis", origin: { kind: "vec3", value: [0, 0, -2] }, axis: [0, 0, 1] });
+a.mate("pivot", "base.hub", "arm.hub", "revolute", { limitsDeg: [-90, 90], pose: 0 });
+return a.solvedModel({ pivot: 0 });`,
+      output_path: out,
+      format: 'glb',
+    });
+    expect(r.error).toBeUndefined();
+    expect(r.ok).toBe(true);
+
+    const doc = await new NodeIO().readBinary(new Uint8Array(readFileSync(out)));
+    const extras = doc.getRoot().getAsset().extras!.kernelcad as { rig?: Record<string, { range: number[] }> };
+    expect(extras.rig?.pivot?.range).toEqual([-90, 90]);
+  }, 60000);
+
   it('rejects URDF / SRDF / SDF-Gazebo / USD with export.no-shape when the script returns a single Shape', async () => {
     // Slice B-rest fills the URDF / SRDF / SDF format slots; a script that
     // returns a raw `box(...)` (no assembly captured) now trips export.no-shape

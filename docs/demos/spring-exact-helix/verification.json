@@ -1,0 +1,58 @@
+{
+  "recordedDate": "2026-12-04",
+  "scope": "Local OCCT recompute of the fixture; not deployed behavior or a fabricated part.",
+  "fixture": "spring.kcad.ts",
+  "fixtureSha256": "e60b26a55538c880642a2e3435bc1877414aa9bd6c79d2d64b140b03f27ecab8",
+  "fixtureResult": {
+    "spec": {
+      "length": 20,
+      "coilRadius": 5,
+      "wireRadius": 0.5,
+      "turns": 10
+    },
+    "errors": [],
+    "volumeMm3": 247.239,
+    "analyticVolumeMm3": 247.24,
+    "relativeError": -0.00000191,
+    "outerDiameterMm": 11,
+    "solids": 1,
+    "valid": true
+  },
+  "otherSprings": [
+    {
+      "spec": {
+        "length": 30,
+        "coilRadius": 5,
+        "wireRadius": 0.5,
+        "turns": 12
+      },
+      "errors": [],
+      "volumeMm3": 297.024,
+      "analyticVolumeMm3": 297.024,
+      "relativeError": -0.00000191,
+      "outerDiameterMm": 11,
+      "solids": 1,
+      "valid": true
+    },
+    {
+      "spec": {
+        "length": 16,
+        "coilRadius": 8,
+        "wireRadius": 1,
+        "turns": 4
+      },
+      "errors": [],
+      "volumeMm3": 633.653,
+      "analyticVolumeMm3": 633.652,
+      "relativeError": 0.00000176,
+      "outerDiameterMm": 18,
+      "solids": 1,
+      "valid": true
+    }
+  ],
+  "onDevelopBeforeChange": {
+    "fixture": "feature.kernel-failed: OCCT sweep failed: 9790768 (a bare OCCT exception pointer)",
+    "turns12Length30": "feature.kernel-failed: OCCT sweep failed: 11428056",
+    "coil8Wire1Turns4": "built, 2.55 % under the round-wire volume (16-gon wire)"
+  }
+}

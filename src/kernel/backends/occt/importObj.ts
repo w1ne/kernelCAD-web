@@ -19,6 +19,7 @@
 import { OcctBackend } from './occtBackend';
 import {
   importPolygonMesh,
+  importPolygonMeshAllowOpen,
   PolygonMeshImportError,
   PolygonTriangulationError,
   triangulatePolygon as triangulateMeshPolygon,
@@ -43,11 +44,14 @@ export interface ImportObjOptions {
   tolerance?: number;
   /** Maximum triangles after polygon triangulation (default 200000). */
   maxTriangles?: number;
+  /** Sew a mesh with boundary edges into an open shell instead of refusing it. */
+  allowOpen?: boolean;
 }
 
 export interface ImportObjResult {
   backend: OcctBackend;
-  isSolid: true;
+  /** False only for an `allowOpen` import of a mesh with boundary edges. */
+  isSolid: boolean;
   /** Triangles after each polygon is split; a quad counts as two. */
   triangleCount: number;
   /** Polygon faces read from the file. */
@@ -177,7 +181,7 @@ export function importObjBytes(bytes: Uint8Array, options: ImportObjOptions = {}
   const tolerance = options.tolerance ?? 1e-6;
   const mesh = parseObjMesh(new TextDecoder().decode(bytes), options.maxTriangles ?? STL_DEFAULT_MAX_TRIANGLES, tolerance);
   try {
-    return importPolygonMesh(mesh, tolerance, 'OBJ');
+    return options.allowOpen ? importPolygonMeshAllowOpen(mesh, tolerance, 'OBJ') : importPolygonMesh(mesh, tolerance, 'OBJ');
   } catch (error) {
     if (error instanceof PolygonMeshImportError) throw new ObjImportError('not-solid', error.message);
     throw error;

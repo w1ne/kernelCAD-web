@@ -25,8 +25,11 @@ const addPart = (name: string, shape: ReturnType<typeof box>) => {
 };
 
 addPart('stake', cylinder(1050, 22).translate(0, 0, 0).color(pole));
-for (let i = 0; i < 4; i++) addPart(`blade-${i}`, box(210, 190, 24, true).rotateZ(i * 90 + 45).translate(100, 0, 1010).color(blade));
-addPart('center-hub', sphere(62).translate(0, 0, 1010).color(hub));
-addPart('rear-spindle', cylinder(150, 18).translate(0, 0, 850).color(pole));
+// Place the four paddles in the vertical rotor plane. Rotate their radial offsets,
+// not just their local orientations. Each inner end overlaps the hub.
+for (let i = 0; i < 4; i++) addPart(`blade-${i}`, box(145, 20, 110, true)
+  .translate(100, 0, 30).rotateY(i * 90).translate(0, -38, 1010).color(blade));
+addPart('center-hub', sphere(62).translate(0, -38, 1010).color(hub));
+addPart('rear-spindle', cylinder(60, 18).rotateX(90).translate(0, 10, 1010).color(pole));
 
 return a.model();

@@ -1,0 +1,66 @@
+{
+  "recordedDate": "2026-12-03",
+  "kernel": "Local OCCT model geometry",
+  "fixture": "n-sided-filled-surface.kcad.ts",
+  "input": {
+    "boundaryCurves": 5,
+    "vertices": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        60,
+        0,
+        0
+      ],
+      [
+        75,
+        30,
+        0
+      ],
+      [
+        30,
+        60,
+        0
+      ],
+      [
+        -20,
+        30,
+        0
+      ]
+    ],
+    "thicknessMm": 3
+  },
+  "patch": {
+    "surfaceAreaMm2": 3750,
+    "analyticShoelaceAreaMm2": 3750
+  },
+  "solid": {
+    "volumeMm3": 11250,
+    "analyticVolumeMm3": 11250,
+    "bboxMm": {
+      "min": [
+        -25.233944691309002,
+        -3.237145799356398,
+        0
+      ],
+      "max": [
+        79.9310896024474,
+        64.1569551640259,
+        3.0000001
+      ]
+    },
+    "solidComponents": 1,
+    "valid": true,
+    "bboxNote": "X/Y extents are the conservative OCCT box of the filled BSpline face (underlying control-net extent); the trimmed boundary is the input polygon. Area and volume are the analytic checks."
+  },
+  "checks": {
+    "patchAreaMatchesShoelace": true,
+    "solidVolumeMatchesAreaTimesThickness": true,
+    "oneValidSolid": true,
+    "bottomAtZeroAndThicknessApplied": true
+  },
+  "scope": "Local model validation only; not a deployed-behavior or hardware-acceptance claim."
+}

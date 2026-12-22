@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
 import type { FeatureId, FeatureKind, FeatureRef, Param } from '../../shared/intent/types';
 import type { Curve3DMetadata } from '../../shared/intent/curve3dRecord';
-import type { CoonsPatchData, SurfaceId, SurfaceRecord } from '../../shared/intent/surfaceRecord';
+import type { CoonsPatchData, BoundaryContinuity, SurfaceId, SurfaceRecord } from '../../shared/intent/surfaceRecord';
 import type { VariableSweepMetadata, VariableSweepSection } from '../../shared/intent/variableSweepRecord';
 import type { CompilerDiagnostic } from '../../shared/diagnostics/diagnostic';
 import { HINT_TEMPLATES } from '../../shared/diagnostics/registry';
@@ -22,8 +22,10 @@ export interface VariableSweepCaptureArgs {
 }
 
 export interface SurfaceFromBoundaryCaptureArgs {
-  curveIds: [FeatureId, FeatureId, FeatureId, FeatureId];
-  continuity: ['C0' | 'C1' | 'C2', 'C0' | 'C1' | 'C2', 'C0' | 'C1' | 'C2', 'C0' | 'C1' | 'C2'];
+  /** At least 3 boundary curves, in loop (walk) order. */
+  curveIds: FeatureId[];
+  /** One continuity grade per curve, in the same order as `curveIds`. */
+  continuity: BoundaryContinuity[];
   sampling?: number;
 }
 
@@ -139,8 +141,8 @@ export function buildCoonsPatchSurfaceRecord(
     const eps = 1e-6;
     const close = (a: [number, number, number], b: [number, number, number]): boolean =>
       Math.abs(a[0] - b[0]) <= eps && Math.abs(a[1] - b[1]) <= eps && Math.abs(a[2] - b[2]) <= eps;
-    for (let i = 0; i < 4; i++) {
-      const next = (i + 1) % 4;
+    for (let i = 0; i < args.curveIds.length; i++) {
+      const next = (i + 1) % args.curveIds.length;
       if (!close(corners[i].end, corners[next].start)) {
         diagnostics.push({
           target: 'export-occt',

@@ -184,6 +184,26 @@ describe('refineWalk (#1680)', () => {
     expect(s.endUnbounded).toBeUndefined();
   });
 
+  // An unknown pose between two overlaps is not a measured clear transition.
+  it.each([
+    ['ascending', [0, 10, 20, 30, 40]],
+    ['descending', [40, 30, 20, 10, 0]],
+  ])('leaves both ends unbounded across an unknown gap between overlaps (%s)', async (_, values) => {
+    const state = (v: number) => stateAt(v, -10, 50, (x) => x === 20);
+    const { measure, calls } = measureFor(state);
+    const report = await refineWalk('slide', 10, walk(values, state), measure, 4);
+    expect(calls).toEqual([]);
+    expect(report.unknown.map((u) => u.pose.slide)).toEqual([20]);
+    const [first, second] = report.overlaps[0].stretches;
+    expect([first.start, first.end, second.start, second.end]).toEqual([values[0], values[1], values[3], values[4]]);
+    expect(first.endUnbounded).toBe(true);
+    expect(second.startUnbounded).toBe(true);
+    expect(first.endResolution).toBe(20);
+    expect(second.startResolution).toBe(20);
+    expect(first.startUnbounded).toBeUndefined();
+    expect(second.endUnbounded).toBeUndefined();
+  });
+
   it('records an unmeasured bisection step and stops refining that bracket', async () => {
     const unknownAt = (v: number) => v === 15;
     const state = (v: number) => stateAt(v, 12, 60, unknownAt);
@@ -334,7 +354,36 @@ describe('refineWalk (#1680)', () => {
     const { measure } = measureFor(state);
     const report = await refineWalk('slide', 2.5, walk([0, 2.5, 5], state), measure);
     expect(report.overlaps).toEqual([]);
-    expect(report.clearNote).toContain('did not exceed the cutoff at any position checked (step 2.5)');
+    expect(report.clearNote).toContain('did not exceed the cutoff at any position successfully measured for that pair (step 2.5)');
+  });
+
+  it('does not describe unknown positions or pairs as confirmed clear', async () => {
+    const state = (v: number): PairState => v === 0
+      ? { hits: new Map(), unknownPairs: new Map(), unknownReason: 'pose could not be lowered' }
+      : { hits: new Map(), unknownPairs: new Map([[KEY, { a: 'pin', b: 'block' }]]) };
+    const { measure } = measureFor(state);
+    const report = await refineWalk('slide', 2.5, walk([0, 2.5], state), measure);
+
+    expect(report.unknown).toHaveLength(2);
+    expect(report.unknown[1].pairs).toEqual([{ partA: 'pin', partB: 'block' }]);
+    expect(report.clearNote).toContain('at any position successfully measured for that pair');
+    expect(report.clearNote).toContain('unknown positions or pairs have no confirmed clearance');
+  });
+
+  it('limits the cutoff claim to measurements of each pair when another pair fails', async () => {
+    const FAILED = pairKey('bearing', 'frame');
+    const state = (v: number): PairState => ({
+      hits: new Map(),
+      unknownPairs: v === 0 ? new Map([[FAILED, { a: 'bearing', b: 'frame' }]]) : new Map(),
+      poseKeys: new Map([[KEY, `pin@${v}`], [FAILED, `bearing@${v}`]]),
+    });
+    const { measure } = measureFor(state);
+    const report = await refineWalk('slide', 2.5, walk([0, 2.5], state), measure);
+
+    expect(report.overlaps).toEqual([]);
+    expect(report.unknown).toEqual([{ pose: { slide: 0 }, reason: 'exact interference check failed', pairs: [{ partA: 'bearing', partB: 'frame' }] }]);
+    expect(report.clearNote).toContain('at any position successfully measured for that pair');
+    expect(report.clearNote).toContain('unknown positions or pairs have no confirmed clearance');
   });
 
   it('reports a caller-provided overlap-volume cutoff', async () => {
@@ -359,20 +408,44 @@ describe('refineWalk (#1680)', () => {
       };
     };
     const { measure } = measureFor(state);
-    const report = await refineWalk('slide', 10, walk([0, 10, 20, 30, 40, 50], state), measure, 6);
+    const report = await refineWalk('slide', 10, walk([0, 10, 20, 30, 40, 50], state), measure, 6, 0.01, new Set([FIXED]));
 
     expect(report.movingPairs).toBe(1);
     expect(report.fixedPairs).toBe(1);
     expect(report.overlaps.map((p) => p.partA)).toEqual(['pin']);
     expect(report.overlaps[0].worstVolumeMm3).toBeLessThan(50);
+    expect(report.clearNote).toContain('Pairs neither listed in overlaps nor assigned to the static interference check');
+    expect(report.clearNote).toContain('structurally fixed pair(s)');
+  });
+
+  it('does not warn about discarded fixed-pair collisions when the measured pair moves', async () => {
+    const state = (v: number): PairState => ({
+      ...stateAt(v, 0, 10),
+      poseKeys: new Map([[KEY, `pin@${v}`]]),
+    });
+    const { measure } = measureFor(state);
+    const report = await refineWalk('slide', 10, walk([0, 10], state), measure);
+
+    expect(report.fixedPairs).toBe(0);
+    expect(report.overlaps).toHaveLength(1);
+    expect(report.clearNote).not.toContain('a successful sweep can omit measured moving collisions');
+    expect(report.clearNote).toContain('An overlap shorter than one step');
   });
 
   it('does not call a pair fixed from one measured sample', async () => {
     const state = (v: number): PairState => ({ ...stateAt(v, 0, 5), poseKeys: new Map([[KEY, 'same']]) });
     const { measure } = measureFor(state);
-    const report = await refineWalk('slide', 10, walk([0], state), measure, 6);
+    const report = await refineWalk('slide', 10, walk([0], state), measure, 6, 0.01, new Set([KEY]));
     expect(report.fixedPairs).toBe(0);
     expect(report.movingPairs).toBe(1);
+    expect(report.overlaps).toHaveLength(1);
+  });
+
+  it('retains a measured hit when identical pose keys have no structural proof', async () => {
+    const state = (v: number): PairState => ({ ...stateAt(v, 0, 10), poseKeys: new Map([[KEY, 'same']]) });
+    const { measure } = measureFor(state);
+    const report = await refineWalk('slide', 10, walk([0, 10], state), measure);
+    expect(report.fixedPairs).toBe(0);
     expect(report.overlaps).toHaveLength(1);
   });
 
@@ -392,7 +465,32 @@ describe('refineWalk (#1680)', () => {
       unknownPairs: new Map([[FIXED, { a: 'frame', b: 'block' }]]),
     };
 
-    expect(findFixedPairs([measured, poseUnknown]).keys).toEqual(new Set());
-    expect(findFixedPairs([measured, pairUnknown]).keys).toEqual(new Set());
+    const rigid = new Set([FIXED]);
+    expect(findFixedPairs([measured, measured], rigid).keys).toEqual(rigid);
+    expect(findFixedPairs([measured, poseUnknown], rigid).keys).toEqual(new Set());
+    expect(findFixedPairs([measured, pairUnknown], rigid).keys).toEqual(new Set());
   });
+
+  it.each(['changed relative pose', 'failed exact check'] as const)(
+    'retains a rigid candidate when a refinement probe has a %s',
+    async (failure) => {
+      const fixed = pairKey('frame', 'block');
+      const state = (v: number): PairState => ({
+        hits: new Map([
+          ...(v === 5 && failure === 'failed exact check' ? [] : [[fixed, { a: 'frame', b: 'block', volumeMm3: 50 }] as const]),
+          ...(v === 10 ? [[KEY, { a: 'pin', b: 'block', volumeMm3: 1 }] as const] : []),
+        ]),
+        unknownPairs: v === 5 && failure === 'failed exact check'
+          ? new Map([[fixed, { a: 'frame', b: 'block' }]]) : new Map(),
+        poseKeys: new Map([[fixed, v === 5 && failure === 'changed relative pose' ? 'different' : 'same'], [KEY, `pin@${v}`]]),
+      });
+      const { measure } = measureFor(state);
+      const report = await refineWalk('slide', 10, walk([0, 10], state), measure, 1, 0.01, new Set([fixed]));
+
+      expect(report.refinementSamples).toBe(1);
+      expect(report.fixedPairs).toBe(0);
+      expect(report.overlaps.some(({ partA, partB }) => partA === 'frame' && partB === 'block')).toBe(true);
+      expect(report.unknown).toHaveLength(failure === 'failed exact check' ? 1 : 0);
+    },
+  );
 });

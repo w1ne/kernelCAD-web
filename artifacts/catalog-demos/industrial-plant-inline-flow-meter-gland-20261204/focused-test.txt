@@ -1,0 +1,12 @@
+
+ RUN  v4.0.18 /data/worktrees/legacy-migrated/kernelcad-catalog-2000
+
+ ✓ tests/integration/catalog/inlineFlowMeterCableGland.test.ts (3 tests) 2245ms
+   ✓ exposes a connected cable gland at scale 0.65  460ms
+   ✓ exposes a connected cable gland at scale 1  336ms
+   ✓ exposes a connected cable gland at scale 1.35  352ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  09:19:03
+   Duration  43.67s (transform 33.66s, setup 434ms, import 40.80s, tests 2.24s, environment 0ms)

@@ -7,24 +7,13 @@ import { OcctBackend } from './occtBackend';
 import { booleanShapesWithHistory, mergeBooleanHistory, type BooleanHistoryResult } from './historyAwareBooleans';
 import { isValidShape, volumeOf } from './booleanRecovery';
 import { computeDihedralPublic } from './edgeQueries';
-import { axesCoincident, readCylinderFace } from './cylindricalFaceOffset';
+import { axesCoincident, fullCylinderSleeve, readCylinderFace, type Sleeve } from './cylindricalFaceOffset';
+import { FaceEditError } from './faceEditError';
+import { wallLoopSleeve } from './wallLoopOffset';
 import { stampSolid } from '../../naming/operationLineage';
 import type { EdgeHistoryMap, HistoryMap } from '../../naming/evolutionRecord';
 
-/** OCCT refused a direct face edit instead of returning a body that is not the one asked for. */
-export class FaceEditError extends Error {
-  readonly code:
-    | 'MOVE_FACES_NOT_ALONG_NORMAL'
-    | 'FACE_EDIT_NOT_PLANAR'
-    | 'FACE_EDIT_FAILED'
-    | 'FACE_EDIT_INCONSISTENT'
-    | 'FACE_EDIT_EMPTY';
-  constructor(code: FaceEditError['code'], message: string) {
-    super(message);
-    this.name = 'FaceEditError';
-    this.code = code;
-  }
-}
+export { FaceEditError };
 
 type Vec3 = [number, number, number];
 type OC = ReturnType<typeof getOC>;
@@ -697,93 +686,78 @@ function offsetCylinderOne(
   distance: number,
   featureId: string,
 ): { backend: OcctBackend; history: Map<string, string[]> } {
+  const sleeve = fullCylinderSleeve(face, distance);
+  return applySleeve(body, [face], featureId, `the ${readCylinderFace(face)?.radius} mm cylindrical face`, distance, sleeve);
+}
+
+/** Fuse or cut a sleeve that moves `faces` by `distance`, then check that the
+ *  volume changed as expected and every selected cylinder landed on its new radius. */
+function applySleeve(
+  body: OcctBackend,
+  faces: readonly Face[],
+  featureId: string,
+  what: string,
+  distance: number,
+  sleeve: Sleeve,
+): { backend: OcctBackend; history: Map<string, string[]> } {
   const oc = getOC();
-  const info = readCylinderFace(face);
-  if (!info) {
-    throw new FaceEditError('FACE_EDIT_NOT_PLANAR', 'offsetFaces: the selected face is not a cylinder.');
-  }
-  // A sleeve over a partial cylinder would change geometry outside the face.
-  // Full bores and bosses are the common edit, so this slice supports those.
-  if (info.arc < 2 * Math.PI - 1e-6) {
-    throw new FaceEditError(
-      'FACE_EDIT_INCONSISTENT',
-      `offsetFaces: this cylindrical face covers only ${(info.arc * 180 / Math.PI).toFixed(1)}°; ` +
-        `a partial cylinder is refused because a radial sleeve would also change the geometry outside it. ` +
-        `Select a full 360° bore or boss, or rebuild the partial wall with a boolean.`,
-    );
-  }
-  if (!(info.height > 1e-9)) {
-    throw new FaceEditError('FACE_EDIT_FAILED', 'offsetFaces: the selected cylinder has no axial length.');
-  }
-  const rel = sub(info.point, info.origin);
-  const along = dot(rel, info.dir);
-  const radial: Vec3 = [
-    info.point[0] - (info.origin[0] + info.dir[0] * along),
-    info.point[1] - (info.origin[1] + info.dir[1] * along),
-    info.point[2] - (info.origin[2] + info.dir[2] * along),
-  ];
-  // The face normal is oriented outward from the solid. On a bore it points
-  // toward the axis and on a boss away from it; that sign sets whether a
-  // positive distance raises or lowers the radius.
-  const side = dot(info.normal, radial) >= 0 ? 1 : -1;
-  const rNew = info.radius + distance * side;
-  if (!(rNew > 1e-6)) {
-    throw new FaceEditError(
-      'FACE_EDIT_INCONSISTENT',
-      `offsetFaces: distance ${distance} mm would collapse the ${info.radius} mm cylindrical face ` +
-        `to radius ${rNew} mm. Use a smaller distance so the wall keeps a positive radius.`,
-    );
-  }
-  const inner = Math.min(info.radius, rNew);
-  const outer = Math.max(info.radius, rNew);
-  // A full cylinder sleeve between the old and new radii. Positive distance
-  // grows the solid, so the sleeve sits in the air side of the face; negative
-  // distance cuts the sleeve out of the material side.
-  const outerSolid = replicad.makeCylinder(outer, info.height, info.base, info.dir);
-  const innerSolid = replicad.makeCylinder(inner, info.height, info.base, info.dir);
-  const ring = outerSolid.cut(innerSolid);
-  const tool = (ring as unknown as { wrapped: unknown }).wrapped;
+  const expected = sleeve.expectedDelta;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const bodyShape = (body.getReplicadShape() as any).wrapped;
-  const { result } = booleanOffset(oc, bodyShape, tool, distance);
+  const { result } = booleanOffset(oc, bodyShape, sleeve.tool, distance);
   const before = volumeOf(oc, bodyShape);
   const after = volumeOf(oc, result.shape);
   const faceHashes = hashesOf(oc, result.shape, 'face');
   if (faceHashes.length === 0 || !(after > 0)) {
     throw new FaceEditError(
       'FACE_EDIT_FAILED',
-      `offsetFaces: moving the ${info.radius} mm cylindrical face by ${distance} mm removed the solid. ` +
+      `offsetFaces: moving ${what} by ${distance} mm removed the solid. ` +
         `Use a smaller distance so some material remains.`,
     );
   }
-  const expected = Math.sign(distance) * Math.PI * Math.abs(rNew * rNew - info.radius * info.radius) * info.height;
   const tolerance = Math.max(1e-4, Math.abs(expected) * 1e-3);
   if (Math.abs((after - before) - expected) > tolerance) {
     throw new FaceEditError(
       'FACE_EDIT_INCONSISTENT',
-      `offsetFaces: moving the ${info.radius} mm cylindrical face by ${distance} mm should change the volume ` +
+      `offsetFaces: moving ${what} by ${distance} mm should change the volume ` +
         `by ${expected.toFixed(3)} mm³, but OCCT produced ${(after - before).toFixed(3)} mm³. ` +
-        `The face did not become a coaxial ${rNew} mm cylinder.`,
+        `The walls did not move along their normals.`,
     );
   }
   // Read the result's analytic faces through faceInfos (raw TopoDS_Shape) so
   // no second owning wrapper is created for the shape adopt() stores.
-  const landed = faceInfos(oc, result.shape).find((candidate) => {
-    const axis = candidate.cylinder;
-    return axis !== undefined &&
-      Math.abs(axis.radius - rNew) < 1e-4 &&
-      axesCoincident(info, { origin: axis.loc, dir: axis.dir, radius: axis.radius });
-  });
-  if (!landed) {
-    throw new FaceEditError(
-      'FACE_EDIT_INCONSISTENT',
-      `offsetFaces: the body has no coaxial ${rNew} mm cylindrical face after the edit. ` +
-        `The face did not move along its normal. Use a smaller distance, or change the solid with a boolean.`,
-    );
-  }
-  const consumed = body.historyMap?.get(hashOf((face as unknown as { wrapped: unknown }).wrapped));
+  const results = faceInfos(oc, result.shape);
   const faceMap = mergeBooleanHistory(body.historyMap, undefined, result);
-  if (consumed) faceMap.set(landed.hash, consumed);
+  for (const target of sleeve.cylinders) {
+    const landed = results.find((candidate) => {
+      const axis = candidate.cylinder;
+      return axis !== undefined &&
+        Math.abs(axis.radius - target.radius) < 1e-4 &&
+        axesCoincident(target, { origin: axis.loc, dir: axis.dir, radius: axis.radius });
+    });
+    if (!landed) {
+      throw new FaceEditError(
+        'FACE_EDIT_INCONSISTENT',
+        `offsetFaces: the body has no coaxial ${target.radius} mm cylindrical face after the edit. ` +
+          `The face did not move along its normal. Use a smaller distance, or change the solid with a boolean.`,
+      );
+    }
+    const source = faces.find((face) => {
+      const axis = readCylinderFace(face);
+      return axis !== undefined && axesCoincident(axis, target);
+    });
+    const consumed = source && body.historyMap?.get(hashOf((source as unknown as { wrapped: unknown }).wrapped));
+    if (consumed) faceMap.set(landed.hash, consumed);
+  }
+  // A planar wall of a loop slides along its normal like offsetOne's face.
+  for (const face of faces.filter((candidate) => candidate.geomType === 'PLANE')) {
+    const topo = (face as unknown as { wrapped: unknown }).wrapped;
+    const normal = outwardNormal(oc, topo);
+    const center = surfaceCenter(oc, topo);
+    const landed = imageOnOffsetPlane(facesOnOffsetPlane(oc, result.shape, center, normal, distance), center, normal, distance);
+    const consumed = body.historyMap?.get(hashOf(topo));
+    if (landed && consumed) faceMap.set(landed.hash, consumed);
+  }
   const edgeMap = keepLive(
     mergeEdges(body.edgeHistoryMap, result.edgeHistory, result.deletedEdges),
     hashesOf(oc, result.shape, 'edge'),
@@ -904,6 +878,27 @@ function stampUnchanged(body: OcctBackend, featureId: string): OcctBackend {
   return out;
 }
 
+/** A set holding a cylinder is one closed wall loop (a rounded slot or an
+ *  obround boss) offset as one ring; see wallLoopOffset.ts. */
+function offsetWallLoop(
+  body: OcctBackend,
+  edits: readonly PlanarFaceEdit[],
+  featureId: string,
+  op: 'moveFaces' | 'offsetFaces',
+): OcctBackend {
+  const distance = edits[0].distance;
+  if (op !== 'offsetFaces' || distance === undefined || edits.some((edit) => edit.distance !== distance)) {
+    throw new FaceEditError(
+      'FACE_EDIT_INCONSISTENT',
+      `${op}: a set with a cylindrical face needs offsetFaces with one distance for every face. ` +
+        `Offset a full bore or boss alone, or every wall of a closed loop such as a rounded slot by one distance.`,
+    );
+  }
+  if (Math.abs(distance) <= 1e-9) return stampUnchanged(body, featureId);
+  const faces = edits.map((edit) => edit.face);
+  return applySleeve(body, faces, featureId, `the ${faces.length}-face wall loop`, distance, wallLoopSleeve(body.getReplicadShape(), faces, distance)).backend;
+}
+
 export function editPlanarFaces(
   body: OcctBackend,
   edits: readonly PlanarFaceEdit[],
@@ -915,11 +910,7 @@ export function editPlanarFaces(
     throw new FaceEditError('FACE_EDIT_EMPTY', `${op}: select at least one face.`);
   }
   if (edits.length > 1 && edits.some((edit) => (edit.face as { geomType?: string }).geomType === 'CYLINDRE')) {
-    throw new FaceEditError(
-      'FACE_EDIT_INCONSISTENT',
-      `${op}: select one cylindrical face at a time. A radial sleeve for each face in a set can overlap, ` +
-        `so offset the bore or boss alone; planar faces in the same call are not affected.`,
-    );
+    return offsetWallLoop(body, edits, featureId, op);
   }
   const oc = getOC();
   const pending = edits.map((edit) => {

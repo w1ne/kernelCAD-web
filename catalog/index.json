@@ -12853,7 +12853,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/alpine-expedition/snow-wall-shovel.kcad.ts",
       "preview": "/assets/alpine-expedition-snow-wall-shovel.png",
-      "sourceSha256": "dfe0e427f34cae8ce371dca8cc25506153b03be124f39687029886ad54a9817f",
+      "sourceSha256": "979acbc647efd29614985b5a3447ca34615a5b005ee5520b9141985f08a4af51",
       "triangleBudget": 2400,
       "params": [
         {
@@ -78245,10 +78245,10 @@
         "study"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/electronics/bookshelf-speaker.kcad.ts",
+      "source": "catalog/kits/electronics/bookshelf-speaker.py",
       "preview": "/assets/electronics-bookshelf-speaker.png",
-      "sourceSha256": "5b5f6092901defd9bf6810e1cc47d98d311c55153ada1ddb41b5c46cfba5c74c",
-      "triangleBudget": 280,
+      "sourceSha256": "3a80bf0226df08b8c403083aa3d3c2ff9938f9622bd70965b682daf212563f17",
+      "triangleBudget": 400,
       "params": [
         {
           "name": "size",
@@ -78316,7 +78316,7 @@
         }
       },
       "stats": {
-        "triangles": 256,
+        "triangles": 324,
         "sizeM": [
           0.18,
           0.31,
@@ -78339,8 +78339,8 @@
           "color": "#202124",
           "parts": [
             "foot--1--1",
-            "foot-1--1",
             "foot--1-1",
+            "foot-1--1",
             "foot-1-1",
             "baffle"
           ],
@@ -78394,9 +78394,9 @@
         "living-room"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/electronics/boombox.kcad.ts",
+      "source": "catalog/kits/electronics/boombox.py",
       "preview": "/assets/electronics-boombox.png",
-      "sourceSha256": "f61fb6f4e333bcae12096362688573f158c4df3a645e900a16baa30e82a17513",
+      "sourceSha256": "0cea5c55141e14b8e41116403d885f5079b8bb20c67a461f5a0b2e67d5d7eab2",
       "triangleBudget": 480,
       "params": [
         {
@@ -78539,9 +78539,9 @@
         "study"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/electronics/computer-monitor.kcad.ts",
+      "source": "catalog/kits/electronics/computer-monitor.py",
       "preview": "/assets/electronics-computer-monitor.png",
-      "sourceSha256": "10571a6b65ddf91470d01a7458dc94c74cea9b510686f815023aa41384c8dc2b",
+      "sourceSha256": "88a635ce0437222831e11905aa1fad8d2e9e7979760e5c5695e0df61d5137ff1",
       "triangleBudget": 90,
       "params": [
         {
@@ -78678,10 +78678,10 @@
         "retro"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/electronics/crt-television.kcad.ts",
+      "source": "catalog/kits/electronics/crt-television.py",
       "preview": "/assets/electronics-crt-television.png",
-      "sourceSha256": "317281001530bedd335f82cd818cc8e9972369843fb68ac826bc38265f83bfd8",
-      "triangleBudget": 260,
+      "sourceSha256": "d24a82a3f6203c1ff847aa613b0a095428043d08bb2706d89f0afb0b40bc7ba0",
+      "triangleBudget": 460,
       "params": [
         {
           "name": "sizeIn",
@@ -78751,7 +78751,7 @@
         }
       },
       "stats": {
-        "triangles": 240,
+        "triangles": 384,
         "sizeM": [
           0.620728,
           0.8395,
@@ -78840,10 +78840,10 @@
         "reception"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/electronics/desk-phone.kcad.ts",
+      "source": "catalog/kits/electronics/desk-phone.py",
       "preview": "/assets/electronics-desk-phone.png",
-      "sourceSha256": "9d34024a4b1439f768959a8a8177cfa6abbf66ae46578ef063f314e3090d76dc",
-      "triangleBudget": 300,
+      "sourceSha256": "ef1dd8ef8dc77c555c71609cdc3338ab12cba8806d0e3276987e9b8c006c7cd7",
+      "triangleBudget": 900,
       "params": [
         {
           "name": "style",
@@ -78895,7 +78895,7 @@
         }
       },
       "stats": {
-        "triangles": 266,
+        "triangles": 264,
         "sizeM": [
           0.24,
           0.084,
@@ -78978,10 +78978,10 @@
         "study"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/electronics/desktop-tower.kcad.ts",
+      "source": "catalog/kits/electronics/desktop-tower.py",
       "preview": "/assets/electronics-desktop-tower.png",
-      "sourceSha256": "b0ed0ba6a5e67b2e083cf5160e8b7e01b2f5736b4ad62d21ae8dd61679f58bcc",
-      "triangleBudget": 220,
+      "sourceSha256": "daec0d5663058cdf3caa9b2ba7debe60873acfba95d2caf20c6ec71bfccebaef",
+      "triangleBudget": 340,
       "params": [
         {
           "name": "style",
@@ -79050,7 +79050,7 @@
         }
       },
       "stats": {
-        "triangles": 208,
+        "triangles": 288,
         "sizeM": [
           0.214,
           0.466,
@@ -79075,8 +79075,8 @@
           "color": "#17191c",
           "parts": [
             "foot--1--1",
-            "foot-1--1",
             "foot--1-1",
+            "foot-1--1",
             "foot-1-1",
             "slot",
             "vent-0",
@@ -79130,9 +79130,9 @@
         "retro"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/electronics/game-console.kcad.ts",
+      "source": "catalog/kits/electronics/game-console.py",
       "preview": "/assets/electronics-game-console.png",
-      "sourceSha256": "138b49457e1c2fac8850734a86a33773d439f9675fa4394fe98da9c3bd993786",
+      "sourceSha256": "5f65d2673c32046406a523c71de9c115225c5e8fffd9057af3f5b5c47ffdbb78",
       "triangleBudget": 520,
       "params": [
         {
@@ -79272,9 +79272,9 @@
         "study"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/electronics/keyboard.kcad.ts",
+      "source": "catalog/kits/electronics/keyboard.py",
       "preview": "/assets/electronics-keyboard.png",
-      "sourceSha256": "7566d8845890ddb95baccc8f5302b56d106c05c76484dc6b0bf492bdb42cafa1",
+      "sourceSha256": "0cfe8cf81d082814c952d4130331053335c28ec0db78eaa87d6ab347d264fe8b",
       "triangleBudget": 2000,
       "params": [
         {
@@ -79513,9 +79513,9 @@
         "cafe"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/electronics/laptop.kcad.ts",
+      "source": "catalog/kits/electronics/laptop.py",
       "preview": "/assets/electronics-laptop.png",
-      "sourceSha256": "08613e4d2ef0080970494b83fc81d35376bef4296870657e01220c0446bd2483",
+      "sourceSha256": "eed0ee4e83d434d168f564d2a8fb724d7804a5ef999700871600a4f035b31ffd",
       "triangleBudget": 160,
       "params": [
         {
@@ -79658,9 +79658,9 @@
         "bedroom"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/electronics/retro-radio.kcad.ts",
+      "source": "catalog/kits/electronics/retro-radio.py",
       "preview": "/assets/electronics-retro-radio.png",
-      "sourceSha256": "47ba9e15a82b2d38ec7800c7cdaad51e55a4bc5e2fa5893e72fbdf57ee68acc6",
+      "sourceSha256": "c9fb3c9c99a97920aae0c4d52d13ac413c1b7d62e234cb0323416d2010a8be77",
       "triangleBudget": 280,
       "params": [
         {
@@ -79712,7 +79712,7 @@
         }
       },
       "stats": {
-        "triangles": 240,
+        "triangles": 248,
         "sizeM": [
           0.354,
           0.42,
@@ -79787,9 +79787,9 @@
         "cafe"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/electronics/smartphone.kcad.ts",
+      "source": "catalog/kits/electronics/smartphone.py",
       "preview": "/assets/electronics-smartphone.png",
-      "sourceSha256": "03ff26045966f06d4c1ae357838c6bcecfc728073f63df23f88e4ded143d0aab",
+      "sourceSha256": "002828b820aa90915ab7341c6c2bda81f1f3214f96c6846362bd834d2b6fbee0",
       "triangleBudget": 140,
       "params": [
         {
@@ -79927,10 +79927,10 @@
         "bedroom"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/electronics/wifi-router.kcad.ts",
+      "source": "catalog/kits/electronics/wifi-router.py",
       "preview": "/assets/electronics-wifi-router.png",
-      "sourceSha256": "06e6b95a3cc5a32b8a7634e42701f4df3a570ebcc9cd8b303b1d926d80a57d3a",
-      "triangleBudget": 290,
+      "sourceSha256": "6a08a87e19aad4ea3568f34fffa4b0c6f5e714d914fb21158a0ca3e0edd0be64",
+      "triangleBudget": 500,
       "params": [
         {
           "name": "antennas",
@@ -79983,7 +79983,7 @@
         }
       },
       "stats": {
-        "triangles": 244,
+        "triangles": 392,
         "sizeM": [
           0.291683,
           0.199435,
@@ -80005,9 +80005,12 @@
           "name": "vent",
           "color": "#3c3f45",
           "parts": [
+            "network-port-0",
+            "network-port-1",
+            "network-port-2",
             "foot--1--1",
-            "foot-1--1",
             "foot--1-1",
+            "foot-1--1",
             "foot-1-1",
             "vent-0",
             "vent-1",
@@ -113725,7 +113728,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/garden/garden-pinwheel.kcad.ts",
       "preview": "/assets/garden-garden-pinwheel.png",
-      "sourceSha256": "1e36c658f966deb535591c6d317722f236a7e6e5938fdd2d306c0655c0052435",
+      "sourceSha256": "d6dc1a7261634ed5e93a94b9add4ad9efe65df7d99ba9e4e0dade5d551ee73aa",
       "triangleBudget": 220,
       "params": [
         {
@@ -113769,9 +113772,9 @@
       "stats": {
         "triangles": 214,
         "sizeM": [
-          0.300387,
-          1.072,
-          0.282843
+          0.345,
+          1.1825,
+          0.11807
         ],
         "minUpM": 0,
         "materials": 1
@@ -114590,7 +114593,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/garden/oscillating-sprinkler.kcad.ts",
       "preview": "/assets/garden-oscillating-sprinkler.png",
-      "sourceSha256": "28809a595617689b7c4517cc28139b2aae08e599aba2c9f95a652633acdb94fb",
+      "sourceSha256": "774041e31ab3b4b59548989cc8a4841f9371ee7a1692bc1247365de27aeeab8b",
       "triangleBudget": 300,
       "params": [
         {
@@ -140879,7 +140882,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/air-compressor.kcad.ts",
       "preview": "/assets/industrial-plant-air-compressor.png",
-      "sourceSha256": "552252cf26ea0ffcf5ca21654da2544a24481fdaf229ea733c61477b0d8bd098",
+      "sourceSha256": "bbd49e69499f424cd86277a19deb8adcc87be933f2bf3e91c67ad925c39f1df5",
       "triangleBudget": 5200,
       "params": [
         {
@@ -140986,6 +140989,15 @@
             "drive-deck",
             "motor-body",
             "motor-terminal-box",
+            "motor-cooling-fin-0",
+            "motor-cooling-fin-1",
+            "motor-cooling-fin-2",
+            "motor-cooling-fin-3",
+            "motor-cooling-fin-4",
+            "motor-cooling-fin-5",
+            "motor-cooling-fin-6",
+            "motor-cooling-fin-7",
+            "motor-cooling-fin-8",
             "belt-guard-open-frame",
             "pressure-switch",
             "relief-cap"
@@ -141018,15 +141030,6 @@
             "receiver-drain",
             "motor-mount-left",
             "motor-mount-right",
-            "motor-cooling-fin-0",
-            "motor-cooling-fin-1",
-            "motor-cooling-fin-2",
-            "motor-cooling-fin-3",
-            "motor-cooling-fin-4",
-            "motor-cooling-fin-5",
-            "motor-cooling-fin-6",
-            "motor-cooling-fin-7",
-            "motor-cooling-fin-8",
             "head-bolt-0--28",
             "head-bolt-0-28",
             "head-bolt-1--28",
@@ -142236,7 +142239,7 @@
       "id": "cartridge-filter-housing",
       "kit": "industrial-plant",
       "title": "Cartridge filter housing",
-      "description": "Vertical cartridge-filter vessel with a quick-access lid, inlet and outlet pipes and a drain. Controls: overall scale, steel, safety paint.",
+      "description": "Vertical cartridge-filter vessel with a quick-access lid, inlet and outlet pipes, a bottom drain and a lid davit. Controls: overall scale, steel, safety paint.",
       "category": "prop",
       "origin": "base",
       "tags": [
@@ -142255,7 +142258,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/cartridge-filter-housing.kcad.ts",
       "preview": "/assets/industrial-plant-cartridge-filter-housing.png",
-      "sourceSha256": "1c0544de2963eb26593cafdc1f6cf545c811369bdad3da3878aed92dc55c6bde",
+      "sourceSha256": "28a670d4477f0c9639864d707b2d1ddba55a3265a5ada15044a56aeeb7906447",
       "triangleBudget": 1400,
       "params": [
         {
@@ -142290,11 +142293,11 @@
         }
       },
       "stats": {
-        "triangles": 476,
+        "triangles": 616,
         "sizeM": [
           0.4584,
-          0.71,
-          0.4028
+          0.77,
+          0.4474
         ],
         "minUpM": 0,
         "materials": 1
@@ -142311,13 +142314,13 @@
             "foot-1",
             "foot-2",
             "side-nozzle",
+            "drain-pipe",
+            "drain-run",
             "side-flange",
-            "ladder-rung-0",
-            "ladder-rung-1",
-            "ladder-rung-2",
-            "ladder-rung-3",
-            "ladder-rung-4",
-            "ladder-rung-5"
+            "davit-bracket-0",
+            "davit-bracket-1",
+            "davit-hook",
+            "lid-lug"
           ],
           "param": "steel"
         },
@@ -142330,8 +142333,9 @@
             "support-leg-0",
             "support-leg-1",
             "support-leg-2",
-            "ladder-left-rail",
-            "ladder-right-rail"
+            "drain-valve",
+            "davit-post",
+            "davit-arm"
           ],
           "param": "safetyPaint"
         }
@@ -142341,7 +142345,7 @@
       "id": "centrifugal-chiller",
       "kit": "industrial-plant",
       "title": "Centrifugal chiller",
-      "description": "Water-cooled chiller package with two dished shell-and-tube vessels, a centrifugal compressor and drive motor, connecting pipework, a controls cabinet and a supported skid. The compact/large shell choice changes vessel and frame geometry. Material controls separate shell steel, frame steel, compressor paint and pipework; plant, weathered, highVisibility and stainless presets.",
+      "description": "Water-cooled chiller package with two dished shell-and-tube vessels, a centrifugal compressor and drive motor, connecting pipework, a controls cabinet and a supported skid. The compact/large shell choice changes vessel and frame geometry. Material controls separate shell steel, frame steel, compressor paint and pipework, with dark rubber isolation pads; plant, weathered, highVisibility and stainless presets.",
       "category": "prop",
       "origin": "base",
       "tags": [
@@ -142362,7 +142366,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/centrifugal-chiller.kcad.ts",
       "preview": "/assets/industrial-plant-centrifugal-chiller.png",
-      "sourceSha256": "1e82843bd7b3654da2aa09cd0e919c0a4715778d9331a1c138e584dde8f5dd50",
+      "sourceSha256": "e3a1a25556794817d8854c34571066a91b38f48cd7574804a3b1c20d60849fe6",
       "triangleBudget": 4500,
       "params": [
         {
@@ -142483,19 +142487,14 @@
           "param": "frameSteel"
         },
         {
-          "name": "compressorPaint",
-          "color": "#3f6b53",
+          "name": "isolation-pad-m383p8-m205",
+          "color": "#2b3030",
           "parts": [
             "isolation-pad-m383p8-m205",
             "isolation-pad-m383p8-205",
             "isolation-pad-383p8-m205",
-            "isolation-pad-383p8-205",
-            "compressor-volute",
-            "drive-motor-frame",
-            "motor-terminal-box",
-            "controls-cabinet"
-          ],
-          "param": "compressorPaint"
+            "isolation-pad-383p8-205"
+          ]
         },
         {
           "name": "shellSteel",
@@ -142540,6 +142539,17 @@
             "cabinet-handle"
           ],
           "param": "pipework"
+        },
+        {
+          "name": "compressorPaint",
+          "color": "#3f6b53",
+          "parts": [
+            "compressor-volute",
+            "drive-motor-frame",
+            "motor-terminal-box",
+            "controls-cabinet"
+          ],
+          "param": "compressorPaint"
         },
         {
           "name": "display-screen",
@@ -142814,7 +142824,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/chemical-metering-skid.kcad.ts",
       "preview": "/assets/industrial-plant-chemical-metering-skid.png",
-      "sourceSha256": "72971f4eaef796fb75d6d2e0948dfbb61efbbe778153ba63f5a45aaaa4b56941",
+      "sourceSha256": "783704ed6d1ce719f08e39c7a3a25f66b1a8ab5c6cde93f103f29e634023ab67",
       "triangleBudget": 1400,
       "params": [
         {
@@ -143023,7 +143033,7 @@
       "id": "cyclone-separator",
       "kit": "industrial-plant",
       "title": "Cyclone separator",
-      "description": "Cyclone separator with a tangential inlet, tall outlet stack and a segmented dust hopper. Controls: overall scale, steel, safety paint.",
+      "description": "Cyclone separator with an open rectangular tangential inlet, a central outlet tube that extends into the chamber, and an open tapered dust discharge. Controls: overall scale, steel, safety paint.",
       "category": "prop",
       "origin": "base",
       "tags": [
@@ -143042,7 +143052,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/cyclone-separator.kcad.ts",
       "preview": "/assets/industrial-plant-cyclone-separator.png",
-      "sourceSha256": "2d56c44b7a373ff786e38fa7559a331f5c444b20eced425b7a6f91aafb6c3e34",
+      "sourceSha256": "bc377ce996a40bbc58a740a397327ce093fd7f5468d8796c13c712e2ae0f6ed8",
       "triangleBudget": 1400,
       "params": [
         {
@@ -143077,9 +143087,9 @@
         }
       },
       "stats": {
-        "triangles": 388,
+        "triangles": 608,
         "sizeM": [
-          0.6437,
+          0.671,
           1.066,
           0.54
         ],
@@ -143091,16 +143101,12 @@
           "name": "steel",
           "color": "#707e83",
           "parts": [
-            "barrel",
-            "cone-step-0",
-            "cone-step-1",
-            "cone-step-2",
-            "cone-step-3",
+            "vessel-and-inlet",
+            "roof",
             "outlet-stack",
-            "tangential-inlet",
             "leg-0",
-            "leg-1",
-            "leg-2"
+            "leg-120",
+            "leg-240"
           ],
           "param": "steel"
         },
@@ -143108,7 +143114,7 @@
           "name": "safetyPaint",
           "color": "#e0a648",
           "parts": [
-            "upper-rim"
+            "roof-flange"
           ],
           "param": "safetyPaint"
         }
@@ -143809,7 +143815,7 @@
       "id": "electrical-control-cabinet",
       "kit": "industrial-plant",
       "title": "Electrical control cabinet",
-      "description": "Floor-standing control cabinet with twin doors, vent slots, indicator lamps and a plinth. Controls: overall scale, steel, safety paint, gauge glass.",
+      "description": "Floor-standing control cabinet with twin doors, vent details, front-facing indicator lenses and a plinth. Controls: overall scale, steel, safety paint, display and indicator glass.",
       "category": "prop",
       "origin": "base",
       "tags": [
@@ -143828,7 +143834,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/electrical-control-cabinet.kcad.ts",
       "preview": "/assets/industrial-plant-electrical-control-cabinet.png",
-      "sourceSha256": "801c352d1d34fb4fe314f3d92409341ec53d78b5ac915be6972ab51ed4f81e5c",
+      "sourceSha256": "03be8a404306faa85ed201276fabfac72285b978f7af7b04497869404d0976a6",
       "triangleBudget": 1400,
       "params": [
         {
@@ -143856,7 +143862,7 @@
           "name": "gaugeGlass",
           "type": "color",
           "default": "#91c6c8",
-          "label": "Gauge glass"
+          "label": "Display and indicator glass"
         }
       ],
       "presets": {
@@ -143870,11 +143876,11 @@
         }
       },
       "stats": {
-        "triangles": 264,
+        "triangles": 396,
         "sizeM": [
           0.473,
           0.768,
-          0.2673
+          0.2653
         ],
         "minUpM": 0,
         "materials": 1
@@ -143901,9 +143907,9 @@
             "handle-0",
             "door-1",
             "handle-1",
-            "indicator-0",
-            "indicator-1",
-            "indicator-2"
+            "indicator-bezel-0",
+            "indicator-bezel-1",
+            "indicator-bezel-2"
           ],
           "param": "steel"
         },
@@ -143911,7 +143917,10 @@
           "name": "gaugeGlass",
           "color": "#91c6c8",
           "parts": [
-            "display"
+            "display",
+            "indicator-lens-0",
+            "indicator-lens-1",
+            "indicator-lens-2"
           ],
           "param": "gaugeGlass"
         }
@@ -144040,7 +144049,7 @@
       "id": "flare-stack",
       "kit": "industrial-plant",
       "title": "Flare stack",
-      "description": "Braced flare stack with a service platform, ignition head and raised support frame. Controls: overall scale, steel, safety paint.",
+      "description": "Braced elevated flare stack with a flare tip, three pilot burners, side flare header inlet and a guarded service platform reached by a stack-mounted ladder. Controls: overall scale, steel, safety paint, concrete, flare tip.",
       "category": "structure",
       "origin": "base",
       "tags": [
@@ -144059,8 +144068,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/flare-stack.kcad.ts",
       "preview": "/assets/industrial-plant-flare-stack.png",
-      "sourceSha256": "7c2cdf65d74072ecbd8bf3501a6e08e8c96e1996ec8f569b2aaed8fe43db08ad",
-      "triangleBudget": 1400,
+      "sourceSha256": "30a95f369cb75358cfebe83e590a233c4be55ba56072284f89fe23a411a3e156",
+      "triangleBudget": 2400,
       "params": [
         {
           "name": "scale",
@@ -144082,62 +144091,98 @@
           "type": "color",
           "default": "#e7ac45",
           "label": "Safety paint"
+        },
+        {
+          "name": "concrete",
+          "type": "color",
+          "default": "#a8a59c",
+          "label": "Concrete plinth"
+        },
+        {
+          "name": "flareTip",
+          "type": "color",
+          "default": "#463a33",
+          "label": "Heat-darkened flare tip"
         }
       ],
       "presets": {
         "weathered": {
           "steel": "#575851",
-          "safetyPaint": "#9e722f"
+          "safetyPaint": "#9e722f",
+          "concrete": "#8a857a",
+          "flareTip": "#2c2420"
         },
         "highVisibility": {
           "safetyPaint": "#f5c640"
         }
       },
       "stats": {
-        "triangles": 380,
+        "triangles": 1964,
         "sizeM": [
-          0.56,
-          1.346,
-          0.56
+          0.47,
+          1.364,
+          0.42
         ],
         "minUpM": 0,
         "materials": 1
       },
       "palette": [
         {
-          "name": "safetyPaint",
-          "color": "#e7ac45",
+          "name": "concrete",
+          "color": "#a8a59c",
           "parts": [
-            "foundation",
-            "top-burner",
-            "platform-deck",
-            "brace-0",
-            "brace-1",
-            "brace-2",
-            "brace-3",
-            "ladder-rung-0",
-            "ladder-rung-1",
-            "ladder-rung-2",
-            "ladder-rung-3",
-            "ladder-rung-4",
-            "ladder-rung-5",
-            "ladder-rung-6",
-            "ladder-rung-7",
-            "ladder-rung-8"
+            "foundation"
           ],
-          "param": "safetyPaint"
+          "param": "concrete"
         },
         {
           "name": "steel",
           "color": "#697982",
           "parts": [
+            "base-plate",
             "stack",
-            "tip",
-            "platform-rail-back",
-            "ladder-rail-left",
-            "ladder-rail-right"
+            "inlet-header",
+            "inlet-flange",
+            "inlet-stand",
+            "pilot-line-0",
+            "pilot-nozzle-0",
+            "pilot-line-1",
+            "pilot-nozzle-1",
+            "pilot-line-2",
+            "pilot-nozzle-2",
+            "platform-deck",
+            "deck-knee-0",
+            "deck-knee-1",
+            "deck-knee-2",
+            "deck-knee-3",
+            "ladder-bracket-0",
+            "ladder-bracket-1",
+            "ladder-bracket-2"
           ],
           "param": "steel"
+        },
+        {
+          "name": "safetyPaint",
+          "color": "#e7ac45",
+          "parts": [
+            "brace-0",
+            "brace-1",
+            "brace-2",
+            "brace-3",
+            "guardrail",
+            "ladder"
+          ],
+          "param": "safetyPaint"
+        },
+        {
+          "name": "flareTip",
+          "color": "#463a33",
+          "parts": [
+            "tip-reducer",
+            "tip",
+            "tip-windshield"
+          ],
+          "param": "flareTip"
         }
       ]
     },
@@ -145020,7 +145065,7 @@
       "id": "industrial-stair-tower",
       "kit": "industrial-plant",
       "title": "Industrial stair tower",
-      "description": "Compact industrial stair tower with two landings, open treads, guard rails and cross braces. Controls: overall scale, steel, safety paint.",
+      "description": "Switchback stair tower on four braced corner posts: two flights of open grating treads on plate stringers climb from grade to a mid landing and back to a top landing, with handrails on both sides of each flight and guardrails round both landings. Controls: overall scale, steel, grating, safety paint.",
       "category": "structure",
       "origin": "base",
       "tags": [
@@ -145039,8 +145084,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/industrial-stair-tower.kcad.ts",
       "preview": "/assets/industrial-plant-industrial-stair-tower.png",
-      "sourceSha256": "4296b36437fa31c95ec7895d1e200f4e71424c15c5805f8454a53b7f50d8c85a",
-      "triangleBudget": 1400,
+      "sourceSha256": "e12dea87830fe1817c06944fc7b1510206b4816bb5bed1769a27944e7fd5ca60",
+      "triangleBudget": 1800,
       "params": [
         {
           "name": "scale",
@@ -145058,6 +145103,12 @@
           "label": "Structural steel"
         },
         {
+          "name": "grating",
+          "type": "color",
+          "default": "#a9b0b2",
+          "label": "Galvanized grating"
+        },
+        {
           "name": "safetyPaint",
           "type": "color",
           "default": "#dfa747",
@@ -145067,6 +145118,7 @@
       "presets": {
         "weathered": {
           "steel": "#575851",
+          "grating": "#7d7f78",
           "safetyPaint": "#9e722f"
         },
         "highVisibility": {
@@ -145074,11 +145126,11 @@
         }
       },
       "stats": {
-        "triangles": 192,
+        "triangles": 1352,
         "sizeM": [
-          0.42,
-          0.92,
-          0.5828
+          0.49,
+          1.1,
+          0.78
         ],
         "minUpM": 0,
         "materials": 1
@@ -145088,29 +145140,71 @@
           "name": "steel",
           "color": "#738087",
           "parts": [
-            "tower-post--1",
-            "tower-post-1",
-            "stair-stringer-left",
-            "stair-stringer-right",
-            "upper-guard--1",
-            "upper-guard-1"
+            "post-0",
+            "base-plate-0",
+            "post-1",
+            "base-plate-1",
+            "post-2",
+            "base-plate-2",
+            "post-3",
+            "base-plate-3",
+            "girt-0-0",
+            "girt-0-1",
+            "side-brace-0-0",
+            "side-brace-0-1",
+            "girt-1-0",
+            "girt-1-1",
+            "side-brace-1-0",
+            "side-brace-1-1",
+            "end-brace",
+            "mid-front-beam",
+            "mid-rear-beam",
+            "top-front-beam",
+            "top-rear-beam",
+            "stringer-a-0",
+            "stringer-a-1",
+            "stringer-b-0",
+            "stringer-b-1"
           ],
           "param": "steel"
+        },
+        {
+          "name": "grating",
+          "color": "#a9b0b2",
+          "parts": [
+            "mid-landing",
+            "top-landing",
+            "tread-a-1",
+            "tread-a-2",
+            "tread-a-3",
+            "tread-a-4",
+            "tread-a-5",
+            "tread-a-6",
+            "tread-a-7",
+            "tread-b-1",
+            "tread-b-2",
+            "tread-b-3",
+            "tread-b-4",
+            "tread-b-5",
+            "tread-b-6",
+            "tread-b-7"
+          ],
+          "param": "grating"
         },
         {
           "name": "safetyPaint",
           "color": "#dfa747",
           "parts": [
-            "lower-landing",
-            "upper-landing",
-            "tread-0",
-            "tread-1",
-            "tread-2",
-            "tread-3",
-            "tread-4",
-            "tread-5",
-            "tread-6",
-            "cross-brace"
+            "handrail-a-0",
+            "handrail-a-1",
+            "handrail-b-0",
+            "handrail-b-1",
+            "mid-guard-rear",
+            "mid-guard-0",
+            "mid-guard-1",
+            "top-guard-rear",
+            "top-guard-0",
+            "top-guard-1"
           ],
           "param": "safetyPaint"
         }
@@ -145351,7 +145445,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/inline-flow-meter.kcad.ts",
       "preview": "/assets/industrial-plant-inline-flow-meter.png",
-      "sourceSha256": "df4482742120e34e45f69c56077655515eb91b0b4f7dcb56ed059ffd3cd6d8fc",
+      "sourceSha256": "c2d8579fdf4e44501759a4fa79afe5c6d3452434901cd067a28193c41726edaa",
       "triangleBudget": 1400,
       "params": [
         {
@@ -145393,7 +145487,7 @@
         }
       },
       "stats": {
-        "triangles": 212,
+        "triangles": 244,
         "sizeM": [
           0.52,
           0.325,
@@ -146969,7 +147063,7 @@
       "id": "process-blower",
       "kit": "industrial-plant",
       "title": "Process blower",
-      "description": "Industrial process blower with a broad intake housing, drive motor and raised discharge duct. Controls: overall scale, steel, safety paint, motor enamel.",
+      "description": "Illustrative process blower with an open intake, hollow housing, drive motor and raised discharge duct. Controls: overall scale, steel, safety paint, motor enamel.",
       "category": "prop",
       "origin": "base",
       "tags": [
@@ -146988,7 +147082,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/process-blower.kcad.ts",
       "preview": "/assets/industrial-plant-process-blower.png",
-      "sourceSha256": "c79414a575c05a8465e1fb83641daf5af90c6497c77c8160965ce5c60a2ec0d2",
+      "sourceSha256": "d6a1823c93286469fc747526ce23e829f9a61acb851d741ee9d659125c0790d6",
       "triangleBudget": 1400,
       "params": [
         {
@@ -147031,7 +147125,7 @@
         }
       },
       "stats": {
-        "triangles": 292,
+        "triangles": 564,
         "sizeM": [
           0.7003,
           0.5244,
@@ -147439,7 +147533,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/rooftop-air-handler.kcad.ts",
       "preview": "/assets/industrial-plant-rooftop-air-handler.png",
-      "sourceSha256": "a73db4bb9f898f22d95aadc176db905fb48ab420f0a2c2324d3c786abc7f6361",
+      "sourceSha256": "5a0e2e9157529aae8a218b27a68b6fcfd501d1de267565a55ee9f91c5f85eb33",
       "triangleBudget": 1400,
       "params": [
         {
@@ -147481,10 +147575,10 @@
         }
       },
       "stats": {
-        "triangles": 320,
+        "triangles": 644,
         "sizeM": [
           0.84,
-          0.4097,
+          0.3378,
           0.48
         ],
         "minUpM": 0,
@@ -147511,6 +147605,21 @@
             "inspection-door-1",
             "service-section-2",
             "inspection-door-2",
+            "fan-0-hub",
+            "fan-0-blade-0",
+            "fan-0-blade-1",
+            "fan-0-blade-2",
+            "fan-0-blade-3",
+            "fan-1-hub",
+            "fan-1-blade-0",
+            "fan-1-blade-1",
+            "fan-1-blade-2",
+            "fan-1-blade-3",
+            "fan-2-hub",
+            "fan-2-blade-0",
+            "fan-2-blade-1",
+            "fan-2-blade-2",
+            "fan-2-blade-3",
             "support-foot-0",
             "support-foot-1",
             "support-foot-2",
@@ -147662,7 +147771,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/screw-conveyor.kcad.ts",
       "preview": "/assets/industrial-plant-screw-conveyor.png",
-      "sourceSha256": "cec436312de52076654e3d715ecb32eb88f64b008cdc358ee3236404fec25c15",
+      "sourceSha256": "aea430db6603fe0d0eae27b30e79005b8109294db0294304370d5dec70d15a00",
       "triangleBudget": 1400,
       "params": [
         {
@@ -147832,7 +147941,7 @@
       "id": "steam-header-manifold",
       "kit": "industrial-plant",
       "title": "Steam header manifold",
-      "description": "Steam distribution header with five branch risers, isolation wheels and a raised pressure gauge. Controls: overall scale, steel, safety paint, gauge glass.",
+      "description": "Steam distribution header seated on two steel saddles above a painted skid, with five branch risers, isolation wheels and a raised pressure gauge. Controls: overall scale, steel, safety paint, gauge glass.",
       "category": "prop",
       "origin": "base",
       "tags": [
@@ -147851,7 +147960,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/steam-header-manifold.kcad.ts",
       "preview": "/assets/industrial-plant-steam-header-manifold.png",
-      "sourceSha256": "bd40a6cbfb0a7c7e9de39c78708f74f2a19b66cd1d3659eb64e7de7a9a49ef95",
+      "sourceSha256": "9434116e24b1fe768c1bf4db530810e3f03ce6521a7a83a9d355c41fd241e380",
       "triangleBudget": 1400,
       "params": [
         {
@@ -147893,7 +148002,7 @@
         }
       },
       "stats": {
-        "triangles": 980,
+        "triangles": 1124,
         "sizeM": [
           0.92,
           0.3738,
@@ -147921,6 +148030,8 @@
           "color": "#6e7d84",
           "parts": [
             "main-header",
+            "header-saddle-left",
+            "header-saddle-right",
             "branch-0",
             "branch-flange-0",
             "valve-body-0",
@@ -148067,7 +148178,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/vacuum-pump-unit.kcad.ts",
       "preview": "/assets/industrial-plant-vacuum-pump-unit.png",
-      "sourceSha256": "16e8e66be9c14280a767536e69e2a0dc38f549c09f91e8fafc972b9bdd19f261",
+      "sourceSha256": "9ba35b97eca95150b1d5d4801cf562057551a3eeb427a32f6618148b5a3f0f75",
       "triangleBudget": 1400,
       "params": [
         {
@@ -148109,7 +148220,7 @@
         }
       },
       "stats": {
-        "triangles": 336,
+        "triangles": 380,
         "sizeM": [
           0.64,
           0.3809,
@@ -148140,6 +148251,7 @@
           "parts": [
             "receiver",
             "vacuum-pump-head",
+            "pressure-gauge",
             "air-line"
           ],
           "param": "steel"
@@ -148148,7 +148260,7 @@
           "name": "gaugeGlass",
           "color": "#91c6c8",
           "parts": [
-            "pressure-gauge"
+            "pressure-gauge-lens"
           ],
           "param": "gaugeGlass"
         }
@@ -148484,7 +148596,7 @@
       "id": "vertical-storage-tank",
       "kit": "industrial-plant",
       "title": "Vertical storage tank",
-      "description": "Vertical liquid storage tank with a domed-looking roof, service ladder and foundation legs. Controls: overall scale, steel, safety paint.",
+      "description": "Vertical liquid storage tank on four legs with a cone roof and breather vent, side nozzle, shell manway, and a caged access ladder bracketed to the shell up to a guarded roof landing. Controls: overall scale, steel, safety paint.",
       "category": "prop",
       "origin": "base",
       "tags": [
@@ -148503,8 +148615,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/vertical-storage-tank.kcad.ts",
       "preview": "/assets/industrial-plant-vertical-storage-tank.png",
-      "sourceSha256": "bb1de2d3c4f8e634de15b26799631064605557ccacc50b3c5928b87a52754011",
-      "triangleBudget": 1400,
+      "sourceSha256": "b3ac30bbf664d4b09696beb889ade27306675d5011073cca5fd8aeabc4e27bd7",
+      "triangleBudget": 1800,
       "params": [
         {
           "name": "scale",
@@ -148538,11 +148650,11 @@
         }
       },
       "stats": {
-        "triangles": 544,
+        "triangles": 1782,
         "sizeM": [
-          0.718,
-          1.04,
-          0.636
+          0.712,
+          1.046,
+          0.797
         ],
         "minUpM": 0,
         "materials": 1
@@ -148553,18 +148665,19 @@
           "color": "#74828a",
           "parts": [
             "shell",
-            "roof-cap",
+            "roof",
+            "roof-vent",
             "foot-0",
             "foot-1",
             "foot-2",
             "foot-3",
             "side-flange",
-            "ladder-rung-0",
-            "ladder-rung-1",
-            "ladder-rung-2",
-            "ladder-rung-3",
-            "ladder-rung-4",
-            "ladder-rung-5"
+            "manway-neck",
+            "manway-cover",
+            "ladder-bracket-0",
+            "ladder-bracket-1",
+            "ladder-bracket-2",
+            "top-landing"
           ],
           "param": "steel"
         },
@@ -148573,7 +148686,7 @@
           "color": "#e6ad4e",
           "parts": [
             "roof-lip",
-            "top-nozzle",
+            "vent-hood",
             "stiffener-0",
             "stiffener-1",
             "support-leg-0",
@@ -148581,8 +148694,10 @@
             "support-leg-2",
             "support-leg-3",
             "side-nozzle",
-            "ladder-left-rail",
-            "ladder-right-rail"
+            "ladder",
+            "ladder-cage",
+            "landing-guard-0",
+            "landing-guard-1"
           ],
           "param": "safetyPaint"
         }
@@ -148685,7 +148800,7 @@
       "id": "weigh-hopper",
       "kit": "industrial-plant",
       "title": "Weigh hopper",
-      "description": "Batch weigh hopper with a broad upper bin, load-cell supports, tapered rectangular discharge chute and outlet gate. Controls: overall scale, steel, safety paint, wear liner.",
+      "description": "Open-top batch weigh hopper with a tapered wear-lined cavity, four load-cell mounts and a closed discharge slide gate. Controls: overall scale, steel, safety paint, wear liner.",
       "category": "prop",
       "origin": "base",
       "tags": [
@@ -148704,7 +148819,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/industrial-plant/weigh-hopper.kcad.ts",
       "preview": "/assets/industrial-plant-weigh-hopper.png",
-      "sourceSha256": "1152aa7679f9a191514232a46ac0ca622de12f3dd76c1320187de18c655065de",
+      "sourceSha256": "581b860773f943feb03ad8de1cd29a000a312ce8a038eb43e3542b5abb52903c",
       "triangleBudget": 1400,
       "params": [
         {
@@ -148746,7 +148861,7 @@
         }
       },
       "stats": {
-        "triangles": 236,
+        "triangles": 612,
         "sizeM": [
           0.5616,
           0.5813,
@@ -148761,10 +148876,15 @@
           "color": "#748089",
           "parts": [
             "upper-bin",
+            "slide-gate",
             "support-leg-0",
+            "load-cell-0",
             "support-leg-1",
+            "load-cell-1",
             "support-leg-2",
-            "support-leg-3"
+            "load-cell-2",
+            "support-leg-3",
+            "load-cell-3"
           ],
           "param": "steel"
         },
@@ -148773,12 +148893,19 @@
           "color": "#e0a747",
           "parts": [
             "top-rim",
+            "gate-upper-flange",
+            "gate-lower-flange",
+            "gate-rail--1",
+            "gate-rail-1",
             "outlet",
             "foot-0",
+            "hopper-mount-0",
             "foot-1",
+            "hopper-mount-1",
             "foot-2",
+            "hopper-mount-2",
             "foot-3",
-            "slide-gate"
+            "hopper-mount-3"
           ],
           "param": "safetyPaint"
         },
@@ -165908,7 +166035,7 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/lab-infrastructure/wet-lab-sink-bench.kcad.ts",
       "preview": "/assets/lab-infrastructure-wet-lab-sink-bench.png",
-      "sourceSha256": "3e5e770e2de26e7b65cf72ccfa937b405ecf5daa23eb621a5dcbb22f5bf3eea7",
+      "sourceSha256": "ba93c9aafc7c9826ba19d20974a2a6c14ea8574a45ad51010d17dfe2ba6e310a",
       "triangleBudget": 1800,
       "params": [
         {
@@ -165960,7 +166087,7 @@
         }
       },
       "stats": {
-        "triangles": 188,
+        "triangles": 228,
         "sizeM": [
           1.5,
           1.275,
@@ -165976,7 +166103,6 @@
           "parts": [
             "worktop",
             "sink-basin",
-            "sink-well",
             "faucet-riser",
             "faucet-spout"
           ],
@@ -310906,9 +311032,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/angle-bracket.kcad.ts",
+      "source": "catalog/kits/standard-components/angle-bracket.py",
       "preview": "/assets/standard-components-angle-bracket.png",
-      "sourceSha256": "bfa233e87b62be5c5e279f4790bbdf011b6ebafaf391019f9eab731af7a45b28",
+      "sourceSha256": "af02f0e54f88fb8553e9db667f97e88d9fb078a93656036593fbc33ae0ad24a1",
       "triangleBudget": 360,
       "params": [
         {
@@ -310999,9 +311125,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/base-mounting-plate.kcad.ts",
+      "source": "catalog/kits/standard-components/base-mounting-plate.py",
       "preview": "/assets/standard-components-base-mounting-plate.png",
-      "sourceSha256": "9b0ffee21e8a9c61e3e378d8229c326ee5a7cc09ae96e0c540de79537021303c",
+      "sourceSha256": "3dbf6e4a235d7283df2c13453bb7cdcb55856ccf2478383d50c5451512d36b7a",
       "triangleBudget": 1300,
       "params": [
         {
@@ -311127,9 +311253,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/beam-coupling.kcad.ts",
+      "source": "catalog/kits/standard-components/beam-coupling.py",
       "preview": "/assets/standard-components-beam-coupling.png",
-      "sourceSha256": "05bd36abfe771f271e54147b74ec439aca6c6b5ad078f3b26f39f5cbdbf17795",
+      "sourceSha256": "308b00ce31a1f76925a2c8be6cfa0390abdfc41a91cd265d81f03a81d1bae79a",
       "triangleBudget": 1000,
       "params": [
         {
@@ -311162,7 +311288,7 @@
         }
       },
       "stats": {
-        "triangles": 628,
+        "triangles": 640,
         "sizeM": [
           0.018,
           0.03,
@@ -311176,7 +311302,7 @@
           "name": "metal",
           "color": "#aebac0",
           "parts": [
-            "part"
+            "coupling"
           ],
           "param": "metal"
         }
@@ -311202,9 +311328,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/blind-flange.kcad.ts",
+      "source": "catalog/kits/standard-components/blind-flange.py",
       "preview": "/assets/standard-components-blind-flange.png",
-      "sourceSha256": "f3d6d70823b6d4c33352185acfe7b485b93574d31948145c8c4adc2b9ebbf05f",
+      "sourceSha256": "16d51147ec69af3b9c6a5bea041d992b18b6f4eb37242141546b5e0704c5bc62",
       "triangleBudget": 1500,
       "params": [
         {
@@ -311328,9 +311454,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/bulkhead-adapter.kcad.ts",
+      "source": "catalog/kits/standard-components/bulkhead-adapter.py",
       "preview": "/assets/standard-components-bulkhead-adapter.png",
-      "sourceSha256": "d9d04322a7035a74b6c55fcc8c9b92c37569cc49fdaf255fe93b4d0a8efba0b5",
+      "sourceSha256": "71b3c1cabc0b093a741923f651ea5b223bfac5fc6b4874f320491e56a5b98dda",
       "triangleBudget": 620,
       "params": [
         {
@@ -311439,9 +311565,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/cable-clamp.kcad.ts",
+      "source": "catalog/kits/standard-components/cable-clamp.py",
       "preview": "/assets/standard-components-cable-clamp.png",
-      "sourceSha256": "c085b524edf90fc1face82d7c5d759a75783a424ceb4e09a08b21196df6c86ac",
+      "sourceSha256": "37f8bed1589931cbd41b90ad52e0001e785119cd7af134779626c75083920450",
       "triangleBudget": 420,
       "params": [
         {
@@ -311531,9 +311657,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/cable-gland.kcad.ts",
+      "source": "catalog/kits/standard-components/cable-gland.py",
       "preview": "/assets/standard-components-cable-gland.png",
-      "sourceSha256": "c441ec560cf3eed47a9dff208b72f6d1d6765b72ba3b37be8368b19b143c4370",
+      "sourceSha256": "a4774da6616ce2f22c51159b90441eea82c4ebbe2b01a6b76e6b486abdace99f",
       "triangleBudget": 900,
       "params": [
         {
@@ -311604,7 +311730,7 @@
         }
       },
       "stats": {
-        "triangles": 812,
+        "triangles": 788,
         "sizeM": [
           0.04,
           0.047,
@@ -311669,9 +311795,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/caster-wheel.kcad.ts",
+      "source": "catalog/kits/standard-components/caster-wheel.py",
       "preview": "/assets/standard-components-caster-wheel.png",
-      "sourceSha256": "1a150f94d257d8989ee425fde84074eead4e376e31a016ef1045858d199f2a22",
+      "sourceSha256": "f365a911680a53ed090bc45ffbff74e69307ad3c3afb061cf7c19bd0f9c47fe3",
       "triangleBudget": 800,
       "params": [
         {
@@ -311780,9 +311906,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/clevis-pin.kcad.ts",
+      "source": "catalog/kits/standard-components/clevis-pin.py",
       "preview": "/assets/standard-components-clevis-pin.png",
-      "sourceSha256": "70b2e15e74a916cf23ae0aea672fe7232ffee5539d07e54baac02599960647d9",
+      "sourceSha256": "2327c88173b2d0f8e4ea803ddfdd71cf9e5d28161ee8e88724d54bf9ebfc3764",
       "triangleBudget": 280,
       "params": [
         {
@@ -311875,9 +312001,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/din-rail-end-stop.kcad.ts",
+      "source": "catalog/kits/standard-components/din-rail-end-stop.py",
       "preview": "/assets/standard-components-din-rail-end-stop.png",
-      "sourceSha256": "05b42efe4272f5f0f50b26bf93d300901b00eadeb1a6030b1496b43d12b6ef5e",
+      "sourceSha256": "b1bf3c8df3919b6730a0b4debd60e2c77a4c54fd277dece432a7f2f108dc7c12",
       "triangleBudget": 500,
       "params": [
         {
@@ -311967,9 +312093,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/din-rail-terminal-block.kcad.ts",
+      "source": "catalog/kits/standard-components/din-rail-terminal-block.py",
       "preview": "/assets/standard-components-din-rail-terminal-block.png",
-      "sourceSha256": "3e57448c2ed3c278aa0a402d8f2fc3445b2c215e428fbde8782017ff681f9dc1",
+      "sourceSha256": "1a24989df77a2041f58e4b9eedfc52b2880a58cc0147b1c68281a151364cc3ce",
       "triangleBudget": 500,
       "params": [
         {
@@ -312086,9 +312212,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/din-rail.kcad.ts",
+      "source": "catalog/kits/standard-components/din-rail.py",
       "preview": "/assets/standard-components-din-rail.png",
-      "sourceSha256": "9bb5043f4f1e8925e2fbacded94dd9e6b348a472398b3eecc93484f64e246d3f",
+      "sourceSha256": "acdd9809e9ccf1d9acca64b7e6e51ee5d91cc20e6eb6bcb5b52c6f3e40d5b275",
       "triangleBudget": 450,
       "params": [
         {
@@ -312161,9 +312287,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/door-hinge.kcad.ts",
+      "source": "catalog/kits/standard-components/door-hinge.py",
       "preview": "/assets/standard-components-door-hinge.png",
-      "sourceSha256": "e87c1401e9629a5a8953090ff25ad43c97191626eebbc4d1ada6579774522f15",
+      "sourceSha256": "7c85a4e175c67009a2a0c7ec874d3fa05fef1bbe174767b29c1d0b3b1b211658",
       "triangleBudget": 1800,
       "params": [
         {
@@ -312214,7 +312340,7 @@
         }
       },
       "stats": {
-        "triangles": 1756,
+        "triangles": 1744,
         "sizeM": [
           0.064,
           0.04,
@@ -312282,9 +312408,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/drawer-slide-channel.kcad.ts",
+      "source": "catalog/kits/standard-components/drawer-slide-channel.py",
       "preview": "/assets/standard-components-drawer-slide-channel.png",
-      "sourceSha256": "15596208b5f12660793a5113698ec5723efe278b7fa4c5cac8062b7f0da30f99",
+      "sourceSha256": "d5c669baf6da286ddd0e9d889188ab76827cc984243b27c763cf43503f4c484a",
       "triangleBudget": 340,
       "params": [
         {
@@ -312377,9 +312503,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/flange-bearing-housing.kcad.ts",
+      "source": "catalog/kits/standard-components/flange-bearing-housing.py",
       "preview": "/assets/standard-components-flange-bearing-housing.png",
-      "sourceSha256": "42ca6d19608acd444f0cd484a32c928848139c5a0f82b23b5e8f45a978f995a4",
+      "sourceSha256": "e4a993e3e5c71701263707a49aa65b1f1e661d6ec266699ac50ec52753332941",
       "triangleBudget": 360,
       "params": [
         {
@@ -312469,9 +312595,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/flat-joining-plate.kcad.ts",
+      "source": "catalog/kits/standard-components/flat-joining-plate.py",
       "preview": "/assets/standard-components-flat-joining-plate.png",
-      "sourceSha256": "7bec1718c72ee375df5a6c84b872bf52f563edce63143ce49fb48f4879259280",
+      "sourceSha256": "06638bfadb8cac8e8111806ad6cd628580deafc8fb63f663fd44e00b4e96bbf7",
       "triangleBudget": 800,
       "params": [
         {
@@ -312524,7 +312650,7 @@
         }
       },
       "stats": {
-        "triangles": 572,
+        "triangles": 476,
         "sizeM": [
           0.084,
           0.0075,
@@ -312579,9 +312705,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/gusset-bracket.kcad.ts",
+      "source": "catalog/kits/standard-components/gusset-bracket.py",
       "preview": "/assets/standard-components-gusset-bracket.png",
-      "sourceSha256": "1468f622e5a27f819c9b1755948d6509d581bb03eb730d2bb94c49ede23f3b50",
+      "sourceSha256": "1ac6f0d5de1bd6e2aaa4c69b480390fbdf3c0c9c2427821da4de68de0e104fe2",
       "triangleBudget": 380,
       "params": [
         {
@@ -312672,9 +312798,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/handle-pull.kcad.ts",
+      "source": "catalog/kits/standard-components/handle-pull.py",
       "preview": "/assets/standard-components-handle-pull.png",
-      "sourceSha256": "fb55eaeb7b8b8a89e583e6f7c23b472b3ee798a9639ad6a1b8b35a018648c96b",
+      "sourceSha256": "790b11ff5967f70ca8d8e2281f0657d3fb9de933f267d3cb83afb6427ccfbf8a",
       "triangleBudget": 320,
       "params": [
         {
@@ -312731,8 +312857,8 @@
           "color": "#85929a",
           "parts": [
             "foot-left",
-            "foot-right",
             "post-left",
+            "foot-right",
             "post-right"
           ],
           "param": "steel"
@@ -312767,9 +312893,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/handwheel.kcad.ts",
+      "source": "catalog/kits/standard-components/handwheel.py",
       "preview": "/assets/standard-components-handwheel.png",
-      "sourceSha256": "002a53e844a7dd7362acf4ff0ba8d92f793a0bf1f768e7357e06af3bc9b1f8f3",
+      "sourceSha256": "d455507be701897db39fcd12163a2f103a887f215bee634d62dd2481cf8fa105",
       "triangleBudget": 340,
       "params": [
         {
@@ -312880,9 +313006,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/hose-barb-adapter.kcad.ts",
+      "source": "catalog/kits/standard-components/hose-barb-adapter.py",
       "preview": "/assets/standard-components-hose-barb-adapter.png",
-      "sourceSha256": "5163e5b05f69dd92c41cbd4b6f595082f4e340a16a06ce7d64057fc42b015393",
+      "sourceSha256": "65aa52dbd1802cb7c9472a896895bdb036e2bd4b17955614b6f5dd9e6b437e82",
       "triangleBudget": 500,
       "params": [
         {
@@ -312955,9 +313081,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/jaw-coupling.kcad.ts",
+      "source": "catalog/kits/standard-components/jaw-coupling.py",
       "preview": "/assets/standard-components-jaw-coupling.png",
-      "sourceSha256": "b3d3cf362ac4658a9df93d52d3140da746923adf9fac1efdd4811dfb55d18247",
+      "sourceSha256": "b7e31a296366bf73c1ba2f8ad15ca634304123d8ae2fa3430b1639d043b1a249",
       "triangleBudget": 520,
       "params": [
         {
@@ -313060,9 +313186,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/knurled-knob.kcad.ts",
+      "source": "catalog/kits/standard-components/knurled-knob.py",
       "preview": "/assets/standard-components-knurled-knob.png",
-      "sourceSha256": "b965a2e1ff6cd0d28f1e4828d2ad9435f6a7b8a7229592d6c56d9dc2426113cb",
+      "sourceSha256": "56d0ec5a868c2e5fd0660ecce9140605b72c3a5441cc534ffbe4ad8e29178f6c",
       "triangleBudget": 480,
       "params": [
         {
@@ -313185,9 +313311,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/leveling-foot.kcad.ts",
+      "source": "catalog/kits/standard-components/leveling-foot.py",
       "preview": "/assets/standard-components-leveling-foot.png",
-      "sourceSha256": "34d05ad6742e62fb515c865b2763cf7a503d171b4c0c8305d8d301f6c0d761de",
+      "sourceSha256": "884f0e59555776a7ff00b6e8c34a6145724465ad54246f447b5501ba49e2e00c",
       "triangleBudget": 280,
       "params": [
         {
@@ -313294,9 +313420,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/linear-guide-carriage.kcad.ts",
+      "source": "catalog/kits/standard-components/linear-guide-carriage.py",
       "preview": "/assets/standard-components-linear-guide-carriage.png",
-      "sourceSha256": "7a6d58b0677bb8cd86e7068279bbc462b32ff0a5d823be0923c99ba2364cac2a",
+      "sourceSha256": "70f8de98d3e37e7e27d7f5dbfe7ca8b5748c976582adb9336400a1ea17b6935a",
       "triangleBudget": 460,
       "params": [
         {
@@ -313410,9 +313536,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/linear-guide-rail.kcad.ts",
+      "source": "catalog/kits/standard-components/linear-guide-rail.py",
       "preview": "/assets/standard-components-linear-guide-rail.png",
-      "sourceSha256": "6e59a2f3ce7967a261f95487ccfabe6d25f4e905b73616310b74dfd3fd219528",
+      "sourceSha256": "fa1a44b9cb1f5d0947d4b2297b8e35efb02aae79c2716975e7cc317e16d0fbac",
       "triangleBudget": 460,
       "params": [
         {
@@ -313502,9 +313628,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/panel-clamp.kcad.ts",
+      "source": "catalog/kits/standard-components/panel-clamp.py",
       "preview": "/assets/standard-components-panel-clamp.png",
-      "sourceSha256": "35a8beb45006c5ed13a9ebcce3fbe182868fb1e1cb1fd9034e327f5dba978ffe",
+      "sourceSha256": "50efed217fe5d6f50a961d9f92fb50ef1f24d301712ad9808b9669e9553c099b",
       "triangleBudget": 320,
       "params": [
         {
@@ -313611,9 +313737,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/piano-hinge.kcad.ts",
+      "source": "catalog/kits/standard-components/piano-hinge.py",
       "preview": "/assets/standard-components-piano-hinge.png",
-      "sourceSha256": "ec834ce0dc1c580cf1b533d57ec7cbee2d986ffb2645ab5ce9bb9da31dfea9e2",
+      "sourceSha256": "e32985daa5eb8893857392a7c23f7f605fcf97af90e01ac52fed0e339170a36f",
       "triangleBudget": 1900,
       "params": [
         {
@@ -313655,10 +313781,10 @@
         }
       },
       "stats": {
-        "triangles": 1582,
+        "triangles": 1492,
         "sizeM": [
           0.09,
-          0.007947,
+          0.007941,
           0.062
         ],
         "minUpM": 0,
@@ -313704,9 +313830,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/pillow-block-housing.kcad.ts",
+      "source": "catalog/kits/standard-components/pillow-block-housing.py",
       "preview": "/assets/standard-components-pillow-block-housing.png",
-      "sourceSha256": "9a35b9c4bdffd1512c60e413547eee13f77bca23fabaf1a3a2dc71ad4949af16",
+      "sourceSha256": "3f3636ca299dc72ce7c00cf38f217e641ffbbcd99d53803fe335823e6dd4bfa8",
       "triangleBudget": 480,
       "params": [
         {
@@ -313757,7 +313883,7 @@
         }
       },
       "stats": {
-        "triangles": 404,
+        "triangles": 396,
         "sizeM": [
           0.084,
           0.054,
@@ -313813,9 +313939,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/pipe-coupling.kcad.ts",
+      "source": "catalog/kits/standard-components/pipe-coupling.py",
       "preview": "/assets/standard-components-pipe-coupling.png",
-      "sourceSha256": "20622b727b2c849d6a586a5f7d93b2cd7997a673908ecd31b35c7c6926522150",
+      "sourceSha256": "b44f9b0ddad63d4533951ccd0e8b65a61109d2396af6e9397b3d25c1cfe12d1b",
       "triangleBudget": 640,
       "params": [
         {
@@ -313939,9 +314065,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/pipe-elbow-45.kcad.ts",
+      "source": "catalog/kits/standard-components/pipe-elbow-45.py",
       "preview": "/assets/standard-components-pipe-elbow-45.png",
-      "sourceSha256": "4123ba6cbff11ca8de38454263347b8049cfe0db32203219f7d035b42a70a0f4",
+      "sourceSha256": "77092c28c0609f521d999845b63b2b431ed1767b014c70321a70f67d7528b380",
       "triangleBudget": 560,
       "params": [
         {
@@ -313983,7 +314109,7 @@
         }
       },
       "stats": {
-        "triangles": 458,
+        "triangles": 454,
         "sizeM": [
           0.043406,
           0.050406,
@@ -314032,9 +314158,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/pipe-elbow-90.kcad.ts",
+      "source": "catalog/kits/standard-components/pipe-elbow-90.py",
       "preview": "/assets/standard-components-pipe-elbow-90.png",
-      "sourceSha256": "03243e39827ae2cce6d2c934ea0a146265b8067ec634c0006215ceca705833b9",
+      "sourceSha256": "cef403d57d8f44ae2c96fffd9c6e39f8ac9a12b3a612e14164f4697e78a0ff1d",
       "triangleBudget": 560,
       "params": [
         {
@@ -314076,7 +314202,7 @@
         }
       },
       "stats": {
-        "triangles": 446,
+        "triangles": 448,
         "sizeM": [
           0.041,
           0.042,
@@ -314125,9 +314251,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/pipe-flange.kcad.ts",
+      "source": "catalog/kits/standard-components/pipe-flange.py",
       "preview": "/assets/standard-components-pipe-flange.png",
-      "sourceSha256": "e8b1d432e4a8d8d3c61b860c784b0143cd9e46ea8adc77de4f6899dd0f44e026",
+      "sourceSha256": "45e3e7f24110623c118a618906148946b5fbcbf3e05578cca55aed887df3d3f0",
       "triangleBudget": 1500,
       "params": [
         {
@@ -314251,9 +314377,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/pipe-reducer.kcad.ts",
+      "source": "catalog/kits/standard-components/pipe-reducer.py",
       "preview": "/assets/standard-components-pipe-reducer.png",
-      "sourceSha256": "899dcaec7598db2922954ac85f463b2902447e9d118dda813200e74f7b37dbb3",
+      "sourceSha256": "89c4db4588df63bbcd6cc5c02bfe7e3712cec5f62e624614117cfdb891368d83",
       "triangleBudget": 520,
       "params": [
         {
@@ -314344,9 +314470,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/pipe-saddle-clamp.kcad.ts",
+      "source": "catalog/kits/standard-components/pipe-saddle-clamp.py",
       "preview": "/assets/standard-components-pipe-saddle-clamp.png",
-      "sourceSha256": "387d2bc0875d05518d71961c8d6dcb990defe5dd8bf4f1a791760ac60b8c9778",
+      "sourceSha256": "88cea66c0b9b924a233578b13430b19bbaa0db2d30c948f132832a4ebc3a4766",
       "triangleBudget": 1500,
       "params": [
         {
@@ -314388,7 +314514,7 @@
         }
       },
       "stats": {
-        "triangles": 1012,
+        "triangles": 1008,
         "sizeM": [
           0.064,
           0.033599,
@@ -314440,9 +314566,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/pipe-tee.kcad.ts",
+      "source": "catalog/kits/standard-components/pipe-tee.py",
       "preview": "/assets/standard-components-pipe-tee.png",
-      "sourceSha256": "330a9d391c96723f7a14086e79e40ab52a4235c673c8acfcf8dd745e76e2425b",
+      "sourceSha256": "4410b91231bbeffacf3bea4d524c3581963a77bc142fb4b0a5c66e3c56ac0de6",
       "triangleBudget": 520,
       "params": [
         {
@@ -314484,7 +314610,7 @@
         }
       },
       "stats": {
-        "triangles": 354,
+        "triangles": 348,
         "sizeM": [
           0.026,
           0.044,
@@ -314535,9 +314661,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/pipe-union.kcad.ts",
+      "source": "catalog/kits/standard-components/pipe-union.py",
       "preview": "/assets/standard-components-pipe-union.png",
-      "sourceSha256": "64734ca1f7ca5dd752d830f786d1c878edf4491dabc28aec91353eeb1dbec4fb",
+      "sourceSha256": "fcf73b9436eb541a128dbf6e4837af621da12f67709425465ff731a049d64cbc",
       "triangleBudget": 800,
       "params": [
         {
@@ -314642,9 +314768,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/retaining-ring.kcad.ts",
+      "source": "catalog/kits/standard-components/retaining-ring.py",
       "preview": "/assets/standard-components-retaining-ring.png",
-      "sourceSha256": "4e89a844178dffeae337dd987e98ca6f090ec3f3c3a913939114d76f9faf3c94",
+      "sourceSha256": "3a0c977c73bd866bb68155c76836fe298e1d826bde3e9b579d53a66749f9f066",
       "triangleBudget": 300,
       "params": [
         {
@@ -314677,11 +314803,11 @@
         }
       },
       "stats": {
-        "triangles": 220,
+        "triangles": 216,
         "sizeM": [
-          0.039743,
+          0.039655,
           0.003,
-          0.043758
+          0.043412
         ],
         "minUpM": 0,
         "materials": 1
@@ -314717,9 +314843,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/rubber-bumper.kcad.ts",
+      "source": "catalog/kits/standard-components/rubber-bumper.py",
       "preview": "/assets/standard-components-rubber-bumper.png",
-      "sourceSha256": "ca5fe840fc64788e8586450c2b34b6eba192e2fc884b7da6dc242bd799d89d20",
+      "sourceSha256": "69e8c6676f075a77b4f789d03bad47fab61a09412e576882ca79198af4637f5b",
       "triangleBudget": 420,
       "params": [
         {
@@ -314841,9 +314967,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/shaft-collar.kcad.ts",
+      "source": "catalog/kits/standard-components/shaft-collar.py",
       "preview": "/assets/standard-components-shaft-collar.png",
-      "sourceSha256": "948d7f6435c1561a9f8249ec5d346a2498bfa66e7daa3ba6deab9f5e1c2d539f",
+      "sourceSha256": "1db267db0a656090be908043bf8a4077a04890d138539dffc8efa3ba0d4ec774",
       "triangleBudget": 300,
       "params": [
         {
@@ -314933,9 +315059,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/shaft-coupling.kcad.ts",
+      "source": "catalog/kits/standard-components/shaft-coupling.py",
       "preview": "/assets/standard-components-shaft-coupling.png",
-      "sourceSha256": "6f3986ddbed7a69a91827b852f76554c393af44cc20b1b5c956c3889de390845",
+      "sourceSha256": "6e5d8df79031e04ea15580e86df35b9bf03c6c02a1cb5b0fe02551978e9fa339",
       "triangleBudget": 620,
       "params": [
         {
@@ -315054,9 +315180,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/shim-pack.kcad.ts",
+      "source": "catalog/kits/standard-components/shim-pack.py",
       "preview": "/assets/standard-components-shim-pack.png",
-      "sourceSha256": "fcba8cf93a1f7b655e475458ee14348de501e2443dcac6c0861dcc35464bcbdf",
+      "sourceSha256": "16cc0f16e3cbba512ad3842ffc8ac4a53337c21342a5e870f6de6b0aac458e5e",
       "triangleBudget": 280,
       "params": [
         {
@@ -315168,9 +315294,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/split-shaft-collar.kcad.ts",
+      "source": "catalog/kits/standard-components/split-shaft-collar.py",
       "preview": "/assets/standard-components-split-shaft-collar.png",
-      "sourceSha256": "a767037b46ecfda9b55a479658bedde86153db98bbbe40835f0895bcde1d1314",
+      "sourceSha256": "fc2761d65b7d99560cf93cf7ced504723a086253f0f1e8a9aa9c2e959e6f8b89",
       "triangleBudget": 400,
       "params": [
         {
@@ -315214,9 +315340,9 @@
       "stats": {
         "triangles": 364,
         "sizeM": [
-          0.035962,
+          0.035957,
           0.01,
-          0.039991
+          0.04
         ],
         "minUpM": 0,
         "materials": 1
@@ -315260,9 +315386,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/square-mounting-flange.kcad.ts",
+      "source": "catalog/kits/standard-components/square-mounting-flange.py",
       "preview": "/assets/standard-components-square-mounting-flange.png",
-      "sourceSha256": "20d875d0202ac99bd31352b509d24b5f95a0e171fe2a94e7f257df69f2ea33e6",
+      "sourceSha256": "8388eb8db4ffd660f1da0a336d5dce761f4c286a2bbd67123fd97747881e1e19",
       "triangleBudget": 860,
       "params": [
         {
@@ -315404,9 +315530,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/t-slot-angle-bracket.kcad.ts",
+      "source": "catalog/kits/standard-components/t-slot-angle-bracket.py",
       "preview": "/assets/standard-components-t-slot-angle-bracket.png",
-      "sourceSha256": "5ac7195ba5782361d986a00d8791f96b0ed8093771caab9cba8c4346b4e1a640",
+      "sourceSha256": "17659b6702c2a187cd5c0b1c3f77675beb3551591bb04c8674ee100c09c204ad",
       "triangleBudget": 600,
       "params": [
         {
@@ -315498,9 +315624,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/t-slot-end-cap.kcad.ts",
+      "source": "catalog/kits/standard-components/t-slot-end-cap.py",
       "preview": "/assets/standard-components-t-slot-end-cap.png",
-      "sourceSha256": "cafa5c749eb25ebbbe8c5bc33a50106b2d933ea95fa23268522765cdc407d179",
+      "sourceSha256": "a9ed851543c0e4ddc8ca812f651d89b38a4f5f56e04cfdf9c5393234631da3c6",
       "triangleBudget": 300,
       "params": [
         {
@@ -315594,9 +315720,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/timing-belt-pulley.kcad.ts",
+      "source": "catalog/kits/standard-components/timing-belt-pulley.py",
       "preview": "/assets/standard-components-timing-belt-pulley.png",
-      "sourceSha256": "fe95e0c69268bb962747fab7870f653f044dddc6d7da9510befdc9da6a984815",
+      "sourceSha256": "e6ccb708885f7cc114038ab7fc1c5c437323dc928ca4fc541b97a458480e8476",
       "triangleBudget": 1380,
       "params": [
         {
@@ -315712,9 +315838,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/tube-clamp.kcad.ts",
+      "source": "catalog/kits/standard-components/tube-clamp.py",
       "preview": "/assets/standard-components-tube-clamp.png",
-      "sourceSha256": "0c3bcf45c5f72b1b375e577271d2d321a4c10ac1a0b94f256316bf4430bbe23d",
+      "sourceSha256": "0be5fe6f0ead60db50d46a31bd8273a035692cda17402daaf6db0f3152ccf517",
       "triangleBudget": 340,
       "params": [
         {
@@ -315824,9 +315950,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/tubular-spacer.kcad.ts",
+      "source": "catalog/kits/standard-components/tubular-spacer.py",
       "preview": "/assets/standard-components-tubular-spacer.png",
-      "sourceSha256": "50f6c7ac55cd55e32dba9deeed86139029dad80c84423e7fe27ec0d8433e5491",
+      "sourceSha256": "dd8af5a55b54dce0c0570bfcf94a5c841fc6fe2d3c3d800ca95c9c6b5d8de131",
       "triangleBudget": 520,
       "params": [
         {
@@ -315950,9 +316076,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/u-bracket.kcad.ts",
+      "source": "catalog/kits/standard-components/u-bracket.py",
       "preview": "/assets/standard-components-u-bracket.png",
-      "sourceSha256": "f7d7c42f32c921ab876ac3306ebe56c3b774ba9485dd026f7f3e6bdad1badc82",
+      "sourceSha256": "c3e49ebfdc5aea921e4a9223a208e5c43ecf9b5f09b625bb70dfd32fb24bf926",
       "triangleBudget": 320,
       "params": [
         {
@@ -316044,9 +316170,9 @@
         "assembly"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/standard-components/v-belt-pulley.kcad.ts",
+      "source": "catalog/kits/standard-components/v-belt-pulley.py",
       "preview": "/assets/standard-components-v-belt-pulley.png",
-      "sourceSha256": "f2a15772bc395f3e207f20097957196f79a634d0ef68c2c5e3a338da3e88745e",
+      "sourceSha256": "9c09facc1481ebb5bde7b7e3380515e3563a7ada77a49c0538f4ce4a442abc30",
       "triangleBudget": 420,
       "params": [
         {
@@ -338558,9 +338684,9 @@
         "construction"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/adjustable-wrench.kcad.ts",
+      "source": "catalog/kits/tools-equipment/adjustable-wrench.py",
       "preview": "/assets/tools-equipment-adjustable-wrench.png",
-      "sourceSha256": "9a7b9fafa63e6c76966a92a861e83d435f1a0f65fc298b906f9cf94f86c0c537",
+      "sourceSha256": "4111d3dd245163495ad41915de63587a66a447152f87c23e162986437aff25f6",
       "triangleBudget": 280,
       "params": [
         {
@@ -338614,7 +338740,7 @@
         }
       },
       "stats": {
-        "triangles": 264,
+        "triangles": 200,
         "sizeM": [
           0.261,
           0.014,
@@ -338678,9 +338804,9 @@
         "farm"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/chainsaw.kcad.ts",
+      "source": "catalog/kits/tools-equipment/chainsaw.py",
       "preview": "/assets/tools-equipment-chainsaw.png",
-      "sourceSha256": "c5f62cbe605b56ae2cf87bb89291219bf21b7e3f8f77ef97bc8eb47bfaeb9996",
+      "sourceSha256": "aaf33611d9fa8299c89d951e636490a030060860087a6f5317df3eccaae97fcc",
       "triangleBudget": 380,
       "params": [
         {
@@ -338816,9 +338942,9 @@
         "construction"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/claw-hammer.kcad.ts",
+      "source": "catalog/kits/tools-equipment/claw-hammer.py",
       "preview": "/assets/tools-equipment-claw-hammer.png",
-      "sourceSha256": "55719b925937fb809e86d85dd0fb05d6f0d2c80ea52bf7a5c54b921aa31a6b42",
+      "sourceSha256": "9695a63a27b9695d03be7ffc2bd7fa1b93e2f629510c39472093f82ee045d955",
       "triangleBudget": 220,
       "params": [
         {
@@ -338874,7 +339000,7 @@
         }
       },
       "stats": {
-        "triangles": 168,
+        "triangles": 144,
         "sizeM": [
           0.33,
           0.03,
@@ -338935,9 +339061,9 @@
         "garage"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/garden-spade.kcad.ts",
+      "source": "catalog/kits/tools-equipment/garden-spade.py",
       "preview": "/assets/tools-equipment-garden-spade.png",
-      "sourceSha256": "ac6b0c7c8bdcf4c482cbedd485c78d23bfc65ab432dfbecd760d4ab949e3028e",
+      "sourceSha256": "e7b671b5e254e5f9e2681f3df944dcb18c95ae81ab0eb5a7be075c085d153e06",
       "triangleBudget": 200,
       "params": [
         {
@@ -339052,9 +339178,9 @@
         "construction"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/hand-saw.kcad.ts",
+      "source": "catalog/kits/tools-equipment/hand-saw.py",
       "preview": "/assets/tools-equipment-hand-saw.png",
-      "sourceSha256": "8a97e640eef10bb232d92a71534aa3671b8fce11cfec48df21fb2c452f446971",
+      "sourceSha256": "c7d4bf4d0d95b2cfb18e3b98afc957731a5e86c9b388e2cf946ae8c99a1150e5",
       "triangleBudget": 420,
       "params": [
         {
@@ -339110,7 +339236,7 @@
         }
       },
       "stats": {
-        "triangles": 332,
+        "triangles": 260,
         "sizeM": [
           0.7,
           0.026,
@@ -339176,9 +339302,9 @@
         "fantasy"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/pickaxe.kcad.ts",
+      "source": "catalog/kits/tools-equipment/pickaxe.py",
       "preview": "/assets/tools-equipment-pickaxe.png",
-      "sourceSha256": "0d918fff28da8f8e24c28ba037e96e12e7c492b095e9501cd706018fa04fe8a7",
+      "sourceSha256": "437ce37cb1a0a92fc76165e89f5074fc9e094a8d71ad9a32b6f2e3a7286ba7b6",
       "triangleBudget": 160,
       "params": [
         {
@@ -339294,9 +339420,9 @@
         "construction"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/pliers.kcad.ts",
+      "source": "catalog/kits/tools-equipment/pliers.py",
       "preview": "/assets/tools-equipment-pliers.png",
-      "sourceSha256": "0572e722ec82e573a6b1de466f7537c47f516f6f38a0711a6be1c3e1c13caf86",
+      "sourceSha256": "ea3ed8615327b4235d999a537da1a40fb349cc6e29d43e7276c3e018523ae42c",
       "triangleBudget": 200,
       "params": [
         {
@@ -339338,7 +339464,7 @@
         }
       },
       "stats": {
-        "triangles": 140,
+        "triangles": 124,
         "sizeM": [
           0.25683,
           0.017,
@@ -339400,9 +339526,9 @@
         "construction"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/power-drill.kcad.ts",
+      "source": "catalog/kits/tools-equipment/power-drill.py",
       "preview": "/assets/tools-equipment-power-drill.png",
-      "sourceSha256": "353eb98499b633cadaaf0f3ad91decf654e408b3024205c309fe78ca5dc051c1",
+      "sourceSha256": "bd1a62099154d3a5f46605ccdc288dc3e4ec2547c291126dadb81465e0958a66",
       "triangleBudget": 220,
       "params": [
         {
@@ -339538,9 +339664,9 @@
         "industrial"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/rolling-tool-chest.kcad.ts",
+      "source": "catalog/kits/tools-equipment/rolling-tool-chest.py",
       "preview": "/assets/tools-equipment-rolling-tool-chest.png",
-      "sourceSha256": "391828d5368568545f97d2c7ad7f5c98888fda93da6d120a497b97f908d4a426",
+      "sourceSha256": "c5c46566eff81f708aa5aa874ab9ffae413b7879a4df134fb102e6833a29f479",
       "triangleBudget": 540,
       "params": [
         {
@@ -339703,9 +339829,9 @@
         "construction"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/sawhorse.kcad.ts",
+      "source": "catalog/kits/tools-equipment/sawhorse.py",
       "preview": "/assets/tools-equipment-sawhorse.png",
-      "sourceSha256": "7376f0cdb5b4b2a900335008a348ce9b942f04d52a983ceb913ef97de806de28",
+      "sourceSha256": "05d26f565512e8d1a6a9ff7de2efcb7c47d080a785de34660360e62f25162514",
       "triangleBudget": 340,
       "params": [
         {
@@ -339829,9 +339955,9 @@
         "construction"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/screwdriver.kcad.ts",
+      "source": "catalog/kits/tools-equipment/screwdriver.py",
       "preview": "/assets/tools-equipment-screwdriver.png",
-      "sourceSha256": "a0e54fdfb4422a7696c919682aeb637847389f28d2f6b9d0cf4f9ded99f9cf26",
+      "sourceSha256": "5725838af9eafa166950bb363e7e9d53cb8c9f99ddf6e30c1894f920953e9570",
       "triangleBudget": 400,
       "params": [
         {
@@ -339947,9 +340073,9 @@
         "farm"
       ],
       "license": "CC0-1.0",
-      "source": "catalog/kits/tools-equipment/sledgehammer.kcad.ts",
+      "source": "catalog/kits/tools-equipment/sledgehammer.py",
       "preview": "/assets/tools-equipment-sledgehammer.png",
-      "sourceSha256": "7f2503ef0e01a019a5c631bedce2c5199d5e270206671120f618d416f59862a7",
+      "sourceSha256": "3d3dc0ef914234d0182e2f31e26360a857a855a3f6478c78378c43ec22f81b1a",
       "triangleBudget": 140,
       "params": [
         {

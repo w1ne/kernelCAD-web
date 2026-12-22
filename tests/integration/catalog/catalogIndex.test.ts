@@ -21,7 +21,7 @@ function shardKits(kitIds: string[], spec: string | undefined): string[] | undef
   const shard = Number(match[1]);
   const total = Number(match[2]);
   if (shard < 1 || shard > total) throw new Error(`KCAD_CATALOG_SHARD out of range: "${spec}"`);
-  const size = (id: string): number => readdirSync(join(repoRoot, 'catalog', 'kits', id)).filter((name) => name.endsWith('.kcad.ts')).length;
+  const size = (id: string): number => readdirSync(join(repoRoot, 'catalog', 'kits', id)).filter((name) => name.endsWith('.kcad.ts') || name.endsWith('.py')).length;
   // Greedy longest-first onto the lightest shard (ties: lowest shard index).
   const load = Array.from({ length: total }, () => 0);
   const owner = new Map<string, number>();

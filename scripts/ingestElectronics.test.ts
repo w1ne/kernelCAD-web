@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
+import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -248,6 +249,35 @@ describe('ingestElectronics', () => {
     await expect(ingestElectronics(manifestPath, outDir, 'https://catalog.example'))
       .rejects.toThrow(/invalid authored connector manifest/i);
     expect(mocks.ingestDirectory).not.toHaveBeenCalled();
+  });
+});
+
+describe('pinned url models', () => {
+  it('serves a pinned STEP only when its bytes match the manifest sha256', async () => {
+    const repoRoot = createTemporaryDirectory('kc-electronics-pinned-');
+    const manifestPath = join(repoRoot, 'scripts', 'electronics-parts.json');
+    const step = Buffer.from('ISO-10303-21;\nEND-ISO-10303-21;\n');
+    const writeManifest = (sha256: string) => writeFileSync(manifestPath, JSON.stringify({
+      baseModelUrl: 'https://parts.example',
+      license: 'CC-BY-4.0',
+      attribution: 'fixture',
+      parts: [{ id: 'pico-board', name: 'Pico', family: 'RaspberryPi', mpn: 'SC0915', url: 'https://assets.example/pico.step', sha256 }],
+    }));
+    mkdirSync(join(repoRoot, 'scripts'), { recursive: true });
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(step)));
+    mocks.ingestDirectory.mockImplementation(async (src: string, temporaryOut: string) => {
+      temporaryDirectories.push(src, temporaryOut);
+      return [];
+    });
+
+    writeManifest('0'.repeat(64));
+    await expect(ingestElectronics(manifestPath, createTemporaryDirectory('kc-electronics-out-'), 'https://catalog.example'))
+      .rejects.toThrow(/does not match the pinned/);
+    expect(mocks.ingestDirectory).not.toHaveBeenCalled();
+
+    writeManifest(createHash('sha256').update(step).digest('hex'));
+    await ingestElectronics(manifestPath, createTemporaryDirectory('kc-electronics-out-'), 'https://catalog.example');
+    expect(mocks.ingestDirectory).toHaveBeenCalledOnce();
   });
 });
 
