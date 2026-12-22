@@ -18,7 +18,7 @@ Read `references/evidence-contract.md` before running the workflow.
 ## Workflow
 
 1. **Freeze the subject.** Prefer a saved project and call `get_project_revision`
-   with the exact `slug` and `version`. Otherwise use the exact inline `.kcad.ts`
+   with the exact `slug` and `version`. Otherwise use the exact inline
    source. Record the project slug/version or a SHA-256 of the source. Never mix
    results from two revisions.
 2. **Read the request.** Record the requested process, material, quantity,

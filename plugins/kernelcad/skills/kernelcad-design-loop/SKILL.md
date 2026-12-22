@@ -1,6 +1,6 @@
 ---
 name: kernelcad-design-loop
-description: Build or revise a CAD model with the hosted kernelCAD MCP — write .kcad.ts source, evaluate, review with design_loop until green. Use for any "design / model / make a part" request when the kernelcad MCP server is connected.
+description: Build or revise a CAD model with the hosted kernelCAD MCP — write build123d Python, evaluate, check, show it in 3D, then export or quote making it. Use for any "design / model / make a part" request when the kernelcad MCP server is connected.
 ---
 
 # kernelCAD design loop (hosted MCP)
@@ -11,34 +11,29 @@ list from the server; tool availability depends on whether the user is signed in
 
 ## Loop
 
-1. Check for a canonical pattern first: `lookup_cookbook({ query })`
-   (see the `kernelcad-cookbooks` skill). Start from a hit when one exists.
-2. Write `.kcad.ts` source. Use `lookup_api({})` for the API surface instead of guessing.
-3. Iterate fast with `evaluate_script({ code, dryRun: true })`, then finish with a
-   full `evaluate_script({ code })`. A dry run is not evidence that the solid builds.
-4. For housings, mechanisms, gearboxes, robot arms and other production builds,
-   call `design_loop({ goal, attempts: [{ code }] })`. Apply its
-   `nextActionPrompt` / `revisionAssist` patches and repeat until `ok: true`
-   or `convergence.escalate` says to stop and ask the user.
-5. On failure, `why_did_this_fail({ code })` then `repair_script({ code })`.
-   `lookup_diagnostics({})` explains any diagnostic code.
-6. For assemblies that must be built, run
-   `verify({ check: 'assembly-path', sequence: true })`. Declare helical
-   fastener motion and press/snap fits on the fastened mate
-   (`{ fastener: { part?, axis, pitchMm?, tool? }, fit?: { kind, part? } }`);
-   the planner reports `helical`, `requires-force` and `tool-blocked` steps
-   instead of guessing. Add `stability: true` (with `gravity`/`fixtures` when
-   needed) to flag steps whose part cannot be proven to rest on an
-   already-stable part: read `sequence.needsHold` and `Step.heldBy`. That is an
-   approximate support projection, not physics. Tool reach is a swept
-   envelope, not a hardware check.
-7. Show the result once with `open_in_studio` (see `kernelcad-studio-paint`),
-   then export (see `kernelcad-export`).
+1. Read the short authoring guide: `lookup_authoring_skill({ query: "build123d" })`.
+   For purchased parts and enclosures use `query: "purchased assembly"`.
+2. Write build123d Python (mm, Z-up). Start with `from build123d import *`, use
+   `param(name, default, min=..., max=...)` for dimensions, and call
+   `emit_part(name, shape)` for each body. New `.kcad.ts` scripts are refused;
+   saved `.kcad.ts` projects still open and evaluate.
+3. Run `evaluate_script({ code })`. On failure, fix the Python error at the
+   reported line and evaluate again. `lookup_diagnostics({})` explains any
+   diagnostic code. A dry run is not evidence that the solid builds.
+4. Check what the request needs. For printing or machining, call `dfm_review`
+   with the process. For assemblies, call
+   `verify({ check: "assembly", language: "build123d", code })`; add
+   `check: "physics"` or `"assembly-path"` when parts move or must be installed.
+   Fix failures before showing the model.
+5. Show the result once with `open_in_studio({ code, title })`
+   (see `kernelcad-studio-paint`), then export (see `kernelcad-export`).
+6. When the user wants the part made, get a real price with `price_part`.
+   Call `order_part` only when the user asks to order: it opens a checkout.
 
 ## Rules
 
 - Report the numbers the tools return (volumes, bbox, diagnostics); do not
   describe geometry you have not evaluated.
-- Keep the source as the deliverable: give the user the final `.kcad.ts`.
+- Keep the source as the deliverable: give the user the final Python.
 - If a tool says sign-in is required, tell the user to complete the OAuth
   prompt their client shows for the `kernelcad` server.
