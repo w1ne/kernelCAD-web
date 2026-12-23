@@ -1892,6 +1892,32 @@
       "attribution": "Adafruit_CAD_Parts (github.com/adafruit/Adafruit_CAD_Parts), MIT"
     },
     {
+      "id": "relay-1ch-module",
+      "name": "1-channel 5V relay module (ProtoSupplies RLY-1)",
+      "family": "Actuator",
+      "mpn": "RLY-1",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v1/relay-1ch-module.step",
+      "sha256": "95ee0135e4f66d5076e2eba0b01b2b360e0274c5826120a6bc3705ab57a6abe7",
+      "source_url": "https://protosupplies.com/product/relay-module-5v-x-1/",
+      "tags": [
+        "relay",
+        "1ch",
+        "module",
+        "5v",
+        "kf301"
+      ],
+      "attributes": {
+        "massG": 15,
+        "massProvenance": "listing_verified",
+        "massSource": "https://eckstein-shop.de/QITA1KanalRelais5V2F230VChannelRelayModulRaspberryPiArduinoEN",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/relay_1ch_module.py",
+        "mountingHoles": 0
+      },
+      "license": "MIT",
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/relay_1ch_module.py"
+    },
+    {
       "id": "esp32-s3-devkitc-1-board",
       "name": "Espressif ESP32-S3-DevKitC-1",
       "family": "ESP32",

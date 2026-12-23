@@ -68,6 +68,7 @@ function writeSceneProductTree(
   assemblyName: string,
   groups: readonly (readonly StepScenePart[])[],
   unit: StepLengthUnit,
+  surfaceCurves: boolean,
 ): Uint8Array {
   const owned: OcctBackend[] = [];
   try {
@@ -86,7 +87,7 @@ function writeSceneProductTree(
           transform: part.worldTransform.compose(part.prototype?.placement ?? Transform.identity()).toMat4(),
         })),
       };
-    }), { unit });
+    }), { unit, surfaceCurves });
   } finally {
     releaseWorldFrameParts(owned.map((shape) => ({ shape })));
   }
@@ -122,6 +123,7 @@ function writeSceneProductTree(
 export async function exportSceneToSTEPAsync(
   sceneBackend: SceneBackend,
   unit: StepLengthUnit = 'mm',
+  surfaceCurves = true,
 ): Promise<Uint8Array> {
   const groups = groupStepProducts(sceneBackend.parts.map((part) => ({
     part,
@@ -130,7 +132,7 @@ export async function exportSceneToSTEPAsync(
     sourceId: part.shape instanceof OcctBackend ? part.prototype?.sourceId : undefined,
   }))).flatMap(splitMismatchedInstances);
   if (groups.some((group) => group.length > 1)) {
-    return writeSceneProductTree(sceneBackend.assemblyName, groups, unit);
+    return writeSceneProductTree(sceneBackend.assemblyName, groups, unit, surfaceCurves);
   }
   // `sceneToWorldFrameParts` enforces the non-empty-scene invariant and
   // owns the clone-before-transform contract for every multi-body exporter.
@@ -142,7 +144,7 @@ export async function exportSceneToSTEPAsync(
         name: p.name,
         color: resolveColor(p.color),
       })),
-      { unit },
+      { unit, surfaceCurves },
     );
   } finally {
     releaseWorldFrameParts(worldParts);

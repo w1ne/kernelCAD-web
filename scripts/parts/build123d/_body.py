@@ -33,6 +33,8 @@ DENSITY = {
     "epoxy": 1.9,       # moulded IC / crystal / LED packages
     "ceramic": 3.9,     # MLCC / resistor bodies (alumina)
     "glass": 2.5,       # OLED panel glass
+    "relay": 2.2,       # sealed SRD power relay, coil and contacts included (10 g, Songle SRD datasheet)
+    "terminal": 2.6,    # screw terminal with its brass clamps in the housing volume
 }
 
 PIN = 0.64        # square header pin

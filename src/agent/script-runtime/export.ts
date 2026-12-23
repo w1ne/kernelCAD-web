@@ -97,7 +97,7 @@ export const EXPORT_FORMATS: readonly ExportFormat[] = [
 /** Per-format option payloads. The union member is selected by `format`. */
 export type ExportOptions =
   | ({ format: 'stl'; verify?: boolean } & ExportMeshToleranceOptions)
-  | { format: 'step'; unit?: 'mm' | 'cm' | 'in'; verify?: boolean }
+  | { format: 'step'; unit?: 'mm' | 'cm' | 'in'; verify?: boolean; surfaceCurves?: boolean }
   | { format: 'brep' }
   | {
       format: 'dxf';
