@@ -528,20 +528,32 @@
     },
     {
       "id": "soil-moisture",
-      "name": "Capacitive soil moisture probe (60×23×6mm)",
+      "name": "Capacitive soil moisture sensor (DFRobot SEN0193)",
       "family": "Sensor",
-      "mpn": "SOIL-CAP",
-      "kcad_source": "scripts/parts/authored/soil-moisture.kcad.ts",
+      "mpn": "SEN0193",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v1/soil-moisture.step",
+      "sha256": "e716ff29167c8d6e871939d48274d7f33a3c44966ae449409f3a05c6d8feffe1",
+      "source_url": "https://www.dfrobot.com/product-1385.html",
+      "glb_up": "y",
       "tags": [
         "sensor",
         "soil",
         "moisture",
         "capacitive",
         "humidity",
-        "analog"
+        "analog",
+        "dfrobot"
       ],
+      "attributes": {
+        "massG": 15,
+        "massProvenance": "listing_verified",
+        "massSource": "https://www.dfrobot.com/product-1385.html",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/soil_moisture.py",
+        "mountingHoles": 0
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/soil_moisture.py"
     },
     {
       "id": "precision-microdrives-304-002-erm",
