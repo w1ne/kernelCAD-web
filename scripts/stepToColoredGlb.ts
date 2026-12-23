@@ -86,6 +86,8 @@ export async function stepToColoredGlb(stepPath: string, outPath: string, boardI
   const scene = doc.createScene();
   const node = boardId === undefined ? doc.createNode() : doc.createNode(boardId).setRotation(Z_UP_TO_Y_UP);
   scene.addChild(node);
+  // Viewers take an untagged GLB as Z-up, so a rotated one has to say what it is.
+  if (boardId !== undefined) doc.getRoot().getAsset().extras = { kernelcad: { axisConvention: 'y-up' } };
   const glMesh = doc.createMesh();
   node.setMesh(glMesh);
 

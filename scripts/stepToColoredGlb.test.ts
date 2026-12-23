@@ -28,9 +28,12 @@ describe('stepToColoredGlb', () => {
     expect(node.getName()).toBe('pcb-board');
     expect(node.getRotation()).toEqual([-Math.SQRT1_2, 0, 0, Math.SQRT1_2]);
     expect(node.getScale()).toEqual([1, 1, 1]); // millimetres, like every served board GLB
+    expect(root.getAsset().extras).toEqual({ kernelcad: { axisConvention: 'y-up' } });
 
     const part = join(dir, 'part.glb');
     await stepToColoredGlb(pcbStep, part);
-    expect((await new NodeIO().read(part)).getRoot().listNodes()[0].getRotation()).toEqual([0, 0, 0, 1]);
+    const partRoot = (await new NodeIO().read(part)).getRoot();
+    expect(partRoot.listNodes()[0].getRotation()).toEqual([0, 0, 0, 1]);
+    expect(partRoot.getAsset().extras).toBeUndefined();
   }, 60_000);
 });

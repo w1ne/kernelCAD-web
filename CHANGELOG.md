@@ -1,5 +1,7 @@
 # Unreleased
 
+- Board GLBs made from a STEP file now say in the file that they are Y-up. Before, they were rotated to Y-up but carried no tag, and a viewer that takes an untagged GLB as Z-up showed them on their side.
+
 - The catalog's soil moisture sensor (`soil-moisture`) is now modelled on a real product, the DFRobot SEN0193: a 98 x 23 mm probe with its PH2.0 3-pin connector seated on the board. Before, it was an invented 60 x 23 mm two-prong board whose trimmer knob floated 0.2 mm above the trimmer and whose pin header touched the board along one edge only, so gravity checks reported loose pieces.
 
 - The parts catalog has a mountable body for the 1-channel 5 V relay module (`relay-1ch-module`, ProtoSupplies RLY-1): a 43 x 18 mm board with its SRD relay, KF301 screw terminal, header, LEDs and small parts. The real board has no mounting holes, so the model has none. Mass is 15 g from a shop listing of the same module; part positions were read from a product photo, so the body is verified against listings, not a datasheet. The Nucleo-H563ZI board STEP is served again. Its USB-C component STEP had overlapping solids that failed the watertight check on export; the solids are now fused, with the same volume. Catalog STEP exports also omit redundant 2D curves (`--options '{"surfaceCurves":false}'`, assemblies only), which keeps big boards under the served size limit.
