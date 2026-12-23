@@ -16,7 +16,7 @@ themselves (as here) carries CC-BY-SA-4.0 + attribution to the KiCad Libraries.
 
 | local file | upstream path |
 |---|---|
-| `usb_c.step` | `Connector_USB.3dshapes/USB_C_Receptacle_GCT_USB4085.step` |
+| `usb_c.step` | `Connector_USB.3dshapes/USB_C_Receptacle_GCT_USB4085.step` (modified: overlapping solids fused so the mesh is watertight; same volume) |
 | `usb_micro_b.step` | `Connector_USB.3dshapes/USB_Micro-B_Molex_47346-0001.step` |
 | `usb_mini_b.step` | `Connector_USB.3dshapes/USB_Mini-B_Lumberg_2486_01_Horizontal.step` |
 | `barrel_jack.step` | `Connector_BarrelJack.3dshapes/BarrelJack_CUI_PJ-063AH_Horizontal.step` |

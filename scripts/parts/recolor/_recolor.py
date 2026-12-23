@@ -9,7 +9,7 @@ as an asset of a new `parts-boards-coloured-vN` GitHub release and pinned in
 scripts/electronics-parts.json (`url` + `sha256`, `source_url` = the vendor original). The catalog pipeline never re-runs OCCT here:
 the STEP header carries a timestamp, so a re-run cannot reproduce the pinned bytes.
 
-Needs build123d (OCP) and kernelCAD's build123d step_import module; point
+Needs build123d 0.13 (OCP 8) and kernelCAD's build123d step_import module; point
 KERNELCAD_BUILD123D_DIR at kernelCAD-server's product-web/src/modeling/build123d.
 """
 import os
@@ -22,7 +22,8 @@ import build123d as bd  # noqa: E402
 import step_import  # noqa: E402
 from OCP.BRepBuilderAPI import BRepBuilderAPI_Transform  # noqa: E402
 from OCP.IFSelect import IFSelect_RetDone  # noqa: E402
-from OCP.TDF import TDF_Label, TDF_LabelSequence  # noqa: E402
+from OCP.collections import Sequence_TDF_Label  # noqa: E402
+from OCP.TDF import TDF_Label  # noqa: E402
 from OCP.TopAbs import TopAbs_FACE, TopAbs_SOLID  # noqa: E402
 from OCP.TopExp import TopExp_Explorer  # noqa: E402
 from OCP.Interface import Interface_Static  # noqa: E402
@@ -117,7 +118,7 @@ def recolor_in_place(src, dst, pick):
     reader.Transfer(doc)
     shapes = XCAFDoc_DocumentTool.ShapeTool_s(doc.Main())
     colors = XCAFDoc_DocumentTool.ColorTool_s(doc.Main())
-    labels = TDF_LabelSequence()
+    labels = Sequence_TDF_Label()
     shapes.GetShapes(labels)
     changed = 0
 
@@ -131,7 +132,7 @@ def recolor_in_place(src, dst, pick):
     for i in range(1, labels.Length() + 1):
         label = labels.Value(i)
         if shapes.IsAssembly_s(label):  # instance colours sit on the component labels
-            components = TDF_LabelSequence()
+            components = Sequence_TDF_Label()
             shapes.GetComponents_s(label, components, False)
             for j in range(1, components.Length() + 1):
                 component, ref = components.Value(j), TDF_Label()

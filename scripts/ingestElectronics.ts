@@ -123,6 +123,9 @@ export function authoredExportArgs(
     part.id,
     '--manifest-family',
     part.family,
+    // Without the redundant 2D curves a big board stays under the served STEP size limit.
+    '--options',
+    '{"surfaceCurves":false}',
   ];
 }
 

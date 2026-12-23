@@ -447,7 +447,7 @@ export async function exportSceneBackend(
   featureCount: number,
 ): Promise<ExportResult | undefined> {
   if (format === 'step') {
-    const result = await exportSceneStep(scene, manifestRequest, manifestScene, run, diagnostics, featureCount, stepUnit(input.options));
+    const result = await exportSceneStep(scene, manifestRequest, manifestScene, run, diagnostics, featureCount, stepUnit(input.options), (input.options as { surfaceCurves?: boolean } | undefined)?.surfaceCurves !== false);
     return addSceneStepVerification(input, scene, targetId, result);
   }
   if (format === 'brep') {
@@ -497,6 +497,7 @@ export async function exportSceneStep(
   diagnostics: CompilerDiagnostic[],
   featureCount: number,
   unit: StepLengthUnit = 'mm',
+  surfaceCurves = true,
 ): Promise<ExportResult> {
   const connectorManifest = manifestRequest === undefined
     ? undefined
@@ -506,7 +507,7 @@ export async function exportSceneStep(
         resolveParams(run.records, run.paramTable),
         manifestRequest,
       );
-  const bytes = stampStepOriginatingSystem(await exportSceneToSTEPAsync(scene, unit), attributionGenerator());
+  const bytes = stampStepOriginatingSystem(await exportSceneToSTEPAsync(scene, unit, surfaceCurves), attributionGenerator());
   return {
     bytes,
     featureCount,

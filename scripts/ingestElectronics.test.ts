@@ -57,6 +57,8 @@ describe('ingestElectronics', () => {
       'a4988-stepstick-carrier',
       '--manifest-family',
       'stepper-driver',
+      '--options',
+      '{"surfaceCurves":false}',
     ]);
   });
 
