@@ -41,6 +41,7 @@ import {
   validateHashBoundConnectorManifest,
   type HashBoundConnectorManifest,
 } from '../src/shared/parts/connectorManifestSchema';
+import { countStepPieces } from './parts/stepPieces';
 import { PAGES_WORKER } from './parts/workerTemplate';
 import {
   isOcctOutOfMemory,
@@ -64,6 +65,8 @@ export interface IngestSidecar {
   attribution?: string;
   /** Deprecated ids that the catalog worker resolves to this record. */
   aliases?: string[];
+  /** Separate pieces this STEP is known to have. When set, any other measured count stops the release. */
+  pieces?: number;
   /** Raw authoring-sidecar data; validated only after catalog identity is derived. */
   connectorManifest?: unknown;
 }
@@ -334,6 +337,20 @@ export async function ingestStepFile(
 
   const report = await inspectStepFile(stepPath);
   const measured = measureStepReport(report);
+  if (meta.pieces !== undefined) {
+    const pieces = report.solidCount > 1
+      ? await countStepPieces(bytes).catch((cause: unknown) => {
+          throw new AuthoredManifestError(`ingestStepFile: could not count the separate pieces of '${id}'.`, { cause });
+        })
+      : 1;
+    if (pieces !== meta.pieces) {
+      throw new AuthoredManifestError(
+        `ingestStepFile: '${id}' is ${pieces} separate piece(s), expected ${meta.pieces}. ` +
+          'Solids must share a face or overlap; contact along an edge does not hold a part on. ' +
+          'Fix the model, or declare `pieces` in the manifest for a vendor STEP that is kept as published.',
+      );
+    }
+  }
   const connectors = connectorManifest === undefined
     ? synthesizeConnectorsFromReport(report, id).map((connector) => ({
         name: connector.name,

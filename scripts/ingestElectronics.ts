@@ -86,6 +86,10 @@ interface ManifestPart {
    *  Takes priority over `url` and `model`. */
   kcad_source?: string;
   tags?: string[];
+  /** Separate pieces the STEP is known to have (default 1). Only for vendor models kept
+   *  exactly as published; a model we author must be one piece. `null` skips the count, for
+   *  a vendor model whose solids the kernel cannot join. */
+  pieces?: number | null;
   /** Package-specific factual metadata retained alongside the measured STEP
    *  bounds. These values are sourced from the component manufacturer's
    *  package drawing, while bbox* fields are measured from the generated STEP. */
@@ -100,6 +104,10 @@ interface Manifest {
   license: string;
   attribution: string;
   parts: ManifestPart[];
+}
+
+function expectedPieces(part: ManifestPart): number | undefined {
+  return part.pieces === undefined ? 1 : part.pieces ?? undefined;
 }
 
 /** Build the exact CLI request that exports an authored STEP and its interfaces. */
@@ -169,7 +177,7 @@ export async function ingestElectronics(
       // Committed seed part: copy the bytes, its record and its interfaces.
       const seed = readSeedPart(repoRoot, part);
       writeFileSync(join(src, `${part.id}.step`), seed.step);
-      writeFileSync(join(src, `${part.id}.meta.json`), JSON.stringify(seed.meta, null, 2));
+      writeFileSync(join(src, `${part.id}.meta.json`), JSON.stringify({ ...seed.meta, pieces: expectedPieces(part) }, null, 2));
       ok++;
       continue;
     } else if (part.kcad_source) {
@@ -264,6 +272,7 @@ export async function ingestElectronics(
           attributes: { mpn: part.mpn, ...(part.attributes ?? {}) },
           license: part.license ?? manifest.license,
           attribution: part.attribution ?? manifest.attribution,
+          pieces: expectedPieces(part),
           ...(connectorManifest === undefined ? {} : { connectorManifest }),
         },
         null,

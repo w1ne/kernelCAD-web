@@ -79,6 +79,11 @@ smd(body, "driver_sot23", at(33.4), -2.9, 2.9, 1.3, 1.0, BLACK, "epoxy")
 for x, y in ((-0.95, -4.4), (0.95, -4.4), (0, -1.4)):
     smd(body, f"driver_lead_{x}", at(33.4) + x, y, 0.4, 0.4, 0.15, METAL, "steel")
 diode = bd.Pos(at(32.4), -6.4, T + 0.85) * bd.Rot(0, 90, 0) * bd.Cylinder(0.85, 3.5)
+for s in (-1, 1):   # leads bent down through the board; the round body touches it along a line only
+    x = at(32.4) + s * 2.6
+    lead = box(min(x, x - s * 1.2) - 0.25, -6.65, T + 0.6, max(x, x - s * 1.2) + 0.25, -6.15, T + 1.1)
+    diode = diode.fuse(lead, cyl(x, -6.4, -1.2, 0.25, T + 1.9))
+    drills.append((x, -6.4, 0.5))   # soldered: the hole wall holds the lead
 body.add("flyback_diode", diode, "#b4552d", "glass")
 
 plate = pcb(L, W, T, pins=pin_xy)

@@ -12,6 +12,7 @@ import {
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
+import * as replicad from 'replicad';
 import { OcctBackend, initOcct } from '../src/kernel/backends/occt/occtBackend';
 import { ingestDirectory, measureStepReport } from './ingestParts';
 import type { StepInspectReport } from '../src/kernel/import/inspectStep';
@@ -249,6 +250,22 @@ describe('ingestParts', () => {
       });
     },
   );
+
+  it('stops the release when a part touches the rest of the model along an edge only', async () => {
+    const plate = OcctBackend.box(10, 10, 2);
+    const stepWithHeaderAt = async (y: number) => Buffer.from(await replicad.exportSTEP([
+      { shape: plate.getReplicadShape(), name: 'pcb' },
+      { shape: OcctBackend.box(8, 2, 2).translate(1, y, 2).getReplicadShape(), name: 'header' },
+    ]).arrayBuffer());
+
+    const seated = createTemporaryCatalogDirectories();
+    writeStepFixture(seated.src, ['module'], 'module', await stepWithHeaderAt(0), { pieces: 1 });
+    expect(await ingestDirectory(seated.src, seated.out, INGEST_OPTS)).toHaveLength(1);
+
+    const edgeOnly = createTemporaryCatalogDirectories();
+    writeStepFixture(edgeOnly.src, ['module'], 'module', await stepWithHeaderAt(-2), { pieces: 1 });
+    await expect(ingestDirectory(edgeOnly.src, edgeOnly.out, INGEST_OPTS)).rejects.toThrow(/2 separate piece/);
+  });
 
   it('rejects malformed sidecar JSON instead of skipping the part', async () => {
     await expectAuthoredSidecarFailure('{ this is not JSON }');

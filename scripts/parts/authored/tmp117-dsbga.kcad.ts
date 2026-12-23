@@ -9,11 +9,12 @@
 const PACKAGE_LENGTH = 1.488;
 const PACKAGE_WIDTH = 0.95;
 const PACKAGE_HEIGHT = 0.531;
-// The YBG drawing specifies 0.23–0.27 mm balls; model the 0.25 mm nominal
-// diameter as real spheres, including the nominal 0.25 mm stand-off.
+// The YBG drawing specifies 0.23–0.27 mm balls and a nominal 0.25 mm stand-off.
 const BALL_STANDOFF = 0.25;
 const DIE_HEIGHT = PACKAGE_HEIGHT - BALL_STANDOFF;
-const BALL_RADIUS = 0.125;
+// Within the 0.23–0.27 mm ball limits, with the top cut flat at the stand-off: a reflowed
+// ball wets a pad on the die, while a full sphere would touch it at one point.
+const BALL_RADIUS = 0.135;
 const BALL_PITCH = 0.4;
 const FIRST_BALL_X = 0.344;
 const ROW_Y = [0.275, 0.675];
@@ -39,6 +40,7 @@ for (let row = 0; row < ROW_Y.length; row++) {
     asm.part(
       `ball-${ballNumber}`,
       sphere(BALL_RADIUS)
+        .subtract(box(1, 1, 1).translate(-0.5, -0.5, BALL_STANDOFF - BALL_RADIUS))
         .translate(FIRST_BALL_X + column * BALL_PITCH, ROW_Y[row], BALL_RADIUS)
         .color(BALL_METAL),
     );

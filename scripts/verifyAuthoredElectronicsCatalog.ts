@@ -438,43 +438,29 @@ function verifyContactRun(
   }
 }
 
+/** Centre of the box or sphere an assembly part is made from. A cut solid is measured by the solid it was cut from. */
 function assemblyPartPrimitiveCentre(
   assemblyPart: FeatureRecord,
   records: readonly FeatureRecord[],
 ): readonly [number, number, number] | undefined {
-  const input = assemblyPart.inputs.shape;
-  if (input?.kind !== 'feature') return undefined;
-  const source = records.find((record) => record.id === input.id);
+  const sourceOf = (input: FeatureRecord['inputs'][string] | undefined) =>
+    input?.kind === 'feature' ? records.find((record) => record.id === input.id) : undefined;
+  let source = sourceOf(assemblyPart.inputs.shape);
+  const transforms = [...(source?.transforms ?? [])];
+  while (source?.kind === 'boolean' && source.params.op?.expression === "'difference'") {
+    source = sourceOf(source.inputs.base);
+    transforms.push(...(source?.transforms ?? []));
+  }
   if (!source) return undefined;
 
-  if (source.kind === 'sphere') {
-    const centre: [number, number, number] = [0, 0, 0];
-    for (const transform of source.transforms) {
-      if (transform.op !== 'translate') return undefined;
-      const x = evaluated(transform.vec.x);
-      const y = evaluated(transform.vec.y);
-      const z = evaluated(transform.vec.z);
-      if (x === undefined || y === undefined || z === undefined) return undefined;
-      centre[0] += x;
-      centre[1] += y;
-      centre[2] += z;
-    }
-    return centre;
-  }
-  if (source.kind !== 'box') return undefined;
+  const centre: [number, number, number] = [0, 0, 0];
+  if (source.kind === 'box') {
+    const size = [evaluated(source.params.x), evaluated(source.params.y), evaluated(source.params.z)];
+    if (size.some((value) => value === undefined)) return undefined;
+    if (evaluated(source.params.centered) !== 1) size.forEach((value, axis) => { centre[axis] = value! / 2; });
+  } else if (source.kind !== 'sphere') return undefined;
 
-  const size = [
-    evaluated(source.params.x),
-    evaluated(source.params.y),
-    evaluated(source.params.z),
-  ] as const;
-  if (size.some((value) => value === undefined)) return undefined;
-  const centred = evaluated(source.params.centered) === 1;
-  const centre: [number, number, number] = centred
-    ? [0, 0, 0]
-    : [size[0]! / 2, size[1]! / 2, size[2]! / 2];
-
-  for (const transform of source.transforms) {
+  for (const transform of transforms) {
     if (transform.op !== 'translate') return undefined;
     const x = evaluated(transform.vec.x);
     const y = evaluated(transform.vec.y);

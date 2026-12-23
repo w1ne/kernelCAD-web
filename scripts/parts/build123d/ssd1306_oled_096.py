@@ -31,6 +31,8 @@ body.parts.insert(0, ("pcb", pcb(L, W, T, holes=holes, pins=pins), BLUE, "fr4"))
 g0 = X0 + 4.27
 body.add("glass", box(g0, -26.7 / 2 + 0.3, T + 0.15, g0 + 19.26, 26.7 / 2 + 0.3, T + 1.6), "#101216", "glass")
 a0 = X0 + 6.37
+# Foam tape holds the panel 0.15 mm off the board.
+body.add("tape", box(g0 + 1, -26.7 / 2 + 1.3, T, g0 + 18.26, 26.7 / 2 - 0.7, T + 0.15), BLACK, "pbt")
 body.add("active_area", box(a0, -21.744 / 2 + 0.3, T + 1.6, a0 + 10.864, 21.744 / 2 + 0.3, T + 1.62), "#0b1d3a", "glass")
 fx = g0 + 19.26
 body.add("fpc_fold", box(fx, -6.0, T + 0.15, fx + 0.6, 6.0, T + 0.9), "#c9822b", "pbt")

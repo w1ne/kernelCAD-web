@@ -9,11 +9,12 @@
 
 const PACKAGE_SIDE = 1.44;
 const PACKAGE_HEIGHT = 0.625;
-// YZF specifies 0.25–0.35 mm balls; use the 0.30 mm nominal diameter and
-// stand-off as actual spherical solder balls.
+// YZF specifies 0.25–0.35 mm balls; 0.30 mm nominal stand-off.
 const BALL_STANDOFF = 0.3;
 const DIE_HEIGHT = PACKAGE_HEIGHT - BALL_STANDOFF;
-const BALL_RADIUS = 0.15;
+// Within the 0.25–0.35 mm ball limits, with the top cut flat at the stand-off: a reflowed
+// ball wets a pad on the die, while a full sphere would touch it at one point.
+const BALL_RADIUS = 0.16;
 const BALL_PITCH = 0.5;
 const FIRST_BALL = 0.22;
 
@@ -38,6 +39,7 @@ for (let row = 0; row < 3; row++) {
     asm.part(
       `ball-${ballNumber}`,
       sphere(BALL_RADIUS)
+        .subtract(box(1, 1, 1).translate(-0.5, -0.5, BALL_STANDOFF - BALL_RADIUS))
         .translate(FIRST_BALL + column * BALL_PITCH, FIRST_BALL + row * BALL_PITCH, BALL_RADIUS)
         .color(BALL_METAL),
     );

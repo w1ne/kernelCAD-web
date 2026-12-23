@@ -1,5 +1,12 @@
 # Unreleased
 
+- 42 breakout modules in the parts catalog are redrawn from real products, with their pin headers soldered through the board. Before, each header only touched the board edge along a line, so it was a loose piece that could fall off in the gravity check, and most boards had an invented outline. Sizes now come from the makers' board files, drawings and photographs; each entry names its source and marks what is assumed. No small MAX14827 breakout is sold, so that board stays a generic carrier and says so. The relay module, the 0.96 inch OLED, the 12 mm button, the MAX30102 and the two ball-grid chips also lost their loose pieces.
+
+- A parts catalog release now stops when a model we author falls into separate pieces. Vendor models with loose pieces are kept as published, and the manifest states how many pieces each one has.
+
+- A parts catalog rebuild keeps web models of authored parts in millimetres. Before, it would have published them in metres, 1000 times smaller than the rest of the catalog.
+
+- The parts catalog no longer lists the BlackPill board: its model file was too large to host, so its download link returned 404.
 - Board GLBs made from a STEP file now say in the file that they are Y-up. Before, they were rotated to Y-up but carried no tag, and a viewer that takes an untagged GLB as Z-up showed them on their side.
 
 - The catalog's soil moisture sensor (`soil-moisture`) is now modelled on a real product, the DFRobot SEN0193: a 98 x 23 mm probe with its PH2.0 3-pin connector seated on the board. Before, it was an invented 60 x 23 mm two-prong board whose trimmer knob floated 0.2 mm above the trimmer and whose pin header touched the board along one edge only, so gravity checks reported loose pieces.
