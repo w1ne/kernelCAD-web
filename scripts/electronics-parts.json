@@ -141,6 +141,7 @@
       "family": "Display",
       "mpn": "Adafruit 4086",
       "url": "https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/main/4086%20TriColor%20ePaper%20Display/4086-tricolor-epaper-display.step",
+      "pieces": 2,
       "tags": [
         "display",
         "epaper",
@@ -244,6 +245,7 @@
       "family": "STM32",
       "mpn": "NUCLEO-H563ZI",
       "kcad_source": "scripts/parts/authored/h563zi-board.kcad.ts",
+      "pieces": 9,
       "tags": [
         "nucleo",
         "stm32",
@@ -252,21 +254,6 @@
       ],
       "license": "CC-BY-SA-4.0",
       "attribution": "kernelCAD original PCB; components from KiCad packages3D (CC-BY-SA-4.0 + library exception)"
-    },
-    {
-      "id": "blackpill-board",
-      "name": "WeAct STM32 BlackPill F4x1",
-      "family": "STM32",
-      "mpn": "WeAct-BlackPill-F401",
-      "url": "https://cdn.jsdelivr.net/gh/piit79/Kicad-STM32@master/Packages3d/YAAJ_BlackPill_PinHeaders_V_SWD.zip",
-      "tags": [
-        "blackpill",
-        "stm32",
-        "weact",
-        "dev-board"
-      ],
-      "license": "upstream-unspecified (community KiCad library; no SPDX on piit79/Kicad-STM32 — retain attribution; re-review for commercial redistrib)",
-      "attribution": "KiCad-STM32 BlackPill 3D by piit79 / yet-another-average-joe (github.com/piit79/Kicad-STM32), PinHeaders_V_SWD variant. Authored fallback: scripts/parts/authored/blackpill-board.kcad.ts"
     },
     {
       "id": "bluepill-board",
@@ -301,6 +288,7 @@
       "mpn": "A000066",
       "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-boards-coloured-v1/arduino-uno-board.step",
       "sha256": "54f46a4df51c5c5ee37833571a73da3358845277cad01e4afa554ff648863b65",
+      "pieces": 2,
       "source_url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD-library/master/Electronics%20Parts/Boards/Arduino/freaduino-uno.step",
       "tags": [
         "arduino",
@@ -335,6 +323,7 @@
       "family": "ESP32",
       "mpn": "ESP32-S3-Zero",
       "url": "https://files.waveshare.com/wiki/ESP32-S3-Zero/manual/ESP32-S3-Zero%20V2.step",
+      "pieces": 4,
       "tags": [
         "esp32",
         "s3",
@@ -352,6 +341,7 @@
       "mpn": "nRF52840-MDK",
       "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-boards-coloured-v1/nrf52840-mdk-board.step",
       "sha256": "47b5882519e5974c0d9cac44cdb605ad51a4a13a16a4a59766009fcfcf22c001",
+      "pieces": null,
       "source_url": "https://cdn.jsdelivr.net/gh/makerdiary/nrf52840-mdk@master/docs/hardware/nrf52840-mdk-3d-step-v1_0.step",
       "tags": [
         "nordic",
@@ -398,6 +388,7 @@
       "family": "Sensor",
       "mpn": "Adafruit 4469",
       "url": "https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/main/4469%20MLX90640%20Stemma/4469%20MLX90640%20Stemma.step",
+      "pieces": 2,
       "tags": [
         "sensor",
         "thermal",
@@ -433,8 +424,8 @@
       "name": "SSD1306 0.96\" 128x64 I2C OLED module (27.8x27.3 mm, 4x M2)",
       "family": "Display",
       "mpn": "generic SSD1306 0.96in OLED breakout",
-      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v1/ssd1306-oled-096.step",
-      "sha256": "a7502ea8bab5ba6b922c3f8d294b1efe26531ee83ab08ebf4e9dfffebeceebd0",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/ssd1306-oled-096.step",
+      "sha256": "e3ae6bd0ab6a98800913a4cc3807601e04008908f52b9938394518c47f6e349c",
       "source_url": "https://www.buydisplay.com/download/manual/ER-OLEDM0.96-1_Series_Datasheet.pdf",
       "tags": [
         "display",
@@ -506,14 +497,18 @@
       ],
       "license": "MIT",
       "attribution": "Adafruit_CAD_Parts (github.com/adafruit/Adafruit_CAD_Parts), MIT",
-      "url": "https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/main/2652%20Adafruit%20BME280/Adafruit%20BME280.step"
+      "url": "https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/main/2652%20Adafruit%20BME280/Adafruit%20BME280.step",
+      "pieces": 3
     },
     {
       "id": "mq-6",
-      "name": "MQ-6 LPG/propane gas sensor breakout (32×22×20mm)",
+      "name": "MQ-6 LPG gas sensor module, Flying-Fish / MH MQ Sensor board (4-pin AO/DO/GND/VCC) (32x20 mm board)",
       "family": "Sensor",
       "mpn": "MQ-6",
-      "kcad_source": "scripts/parts/authored/mq-6.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/mq-6.step",
+      "sha256": "1ef6ac963a8801e72aad265f5053f7c0ce7b259ea0e289b6e0d66c2652441ecf",
+      "source_url": "https://www.openimpulse.com/blog/products-page/product-category/mq-6-gas-sensor-module/",
+      "glb_up": "y",
       "tags": [
         "sensor",
         "gas",
@@ -523,8 +518,17 @@
         "analog",
         "mq"
       ],
+      "attributes": {
+        "massG": 7.1,
+        "massProvenance": "assumed",
+        "massSource": "model volume times material density",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 4,
+        "mountingHoleDrillMm": 3.2
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "soil-moisture",
@@ -575,10 +579,13 @@
     },
     {
       "id": "microsd-spi",
-      "name": "microSD SPI adapter breakout module (24×30×4mm)",
+      "name": "Micro SD (TF) card adapter module, Catalex type, 6 pin SPI (24x42 mm board)",
       "family": "Storage",
       "mpn": "generic microSD SPI breakout",
-      "kcad_source": "scripts/parts/authored/microsd-spi.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/microsd-spi.step",
+      "sha256": "21c00c6acf57fc3324ee939288f8bb7fa9ea622be1cfc4cdd6aa758bba7c9d46",
+      "source_url": "https://raw.githubusercontent.com/maltsevda/TZXDuino_HFHW/HEAD/TZXDuino.pretty/Catalex_Micro_SD.kicad_mod",
+      "glb_up": "y",
       "tags": [
         "storage",
         "microsd",
@@ -586,8 +593,17 @@
         "sdcard",
         "module"
       ],
+      "attributes": {
+        "massG": 5,
+        "massProvenance": "listing_verified",
+        "massSource": "https://electropeak.com/micro-sd-tf-card-adapter-module",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 4,
+        "mountingHoleDrillMm": 2.0
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "pushbutton-6mm",
@@ -607,10 +623,13 @@
     },
     {
       "id": "max14827",
-      "name": "MAX14827 IO-Link PHY breakout (12×10×2mm)",
+      "name": "Generic 12 x 10 mm carrier for the MAX14827 IO-Link transceiver",
       "family": "IO-Link",
       "mpn": "MAX14827",
-      "kcad_source": "scripts/parts/authored/max14827.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/max14827.step",
+      "sha256": "4253e7d15cb14674ef145b051cc566c5ab6bfe434d2699b4cbf7b348f4afcad4",
+      "source_url": "https://www.analog.com/en/products/max14827a.html",
+      "glb_up": "y",
       "tags": [
         "iolink",
         "io-link",
@@ -618,8 +637,16 @@
         "max14827",
         "industrial"
       ],
+      "attributes": {
+        "massG": 0.9,
+        "massProvenance": "assumed",
+        "massSource": "model volume times material density",
+        "bodyProvenance": "assumed",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 0
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "buck-24v-3v3",
@@ -941,6 +968,7 @@
       "family": "Sensor",
       "mpn": "ADXL343",
       "url": "https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/main/4097%20ADXL343%20Accelerometer/4097%20ADXL343%20STEMMA%20QT.step",
+      "pieces": 2,
       "tags": [
         "sensor",
         "accel",
@@ -956,6 +984,7 @@
       "family": "Sensor",
       "mpn": "VL53L4CD",
       "url": "https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/main/5396%20VL53L4CD%20Sensor/5396%20Adafruit%20VL53L4CD.step",
+      "pieces": 2,
       "tags": [
         "sensor",
         "tof",
@@ -971,6 +1000,7 @@
       "family": "Sensor",
       "mpn": "VEML7700",
       "url": "https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/main/5378%20VEML7700%20Lux%20Sensor/5378%20VEML7700%20Lux%20Sensor.step",
+      "pieces": 2,
       "tags": [
         "sensor",
         "light",
@@ -986,6 +1016,7 @@
       "family": "Sensor",
       "mpn": "SCD40",
       "url": "https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/main/5187%20SCD-40%20C02%20Sensor/5187%20SCD-40%20C02%20Sensor.step",
+      "pieces": 2,
       "tags": [
         "sensor",
         "co2",
@@ -1002,6 +1033,7 @@
       "family": "Sensor",
       "mpn": "SGP40",
       "url": "https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/main/4829%20SGP40%20Sensor/4829%20SGP40%20Sensor.step",
+      "pieces": 2,
       "tags": [
         "sensor",
         "voc",
@@ -1032,6 +1064,7 @@
       "family": "Input",
       "mpn": "ADA4991",
       "url": "https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/main/4991%20QT%20Rotary%20Encoder/4991%20QT%20Rotary%20Encoder.step",
+      "pieces": 4,
       "tags": [
         "encoder",
         "rotary",
@@ -1046,6 +1079,7 @@
       "family": "Sensor",
       "mpn": "PA1010D",
       "url": "https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/main/4415%20Mini%20GPS%20PA1010D/4415%20Mini%20GPS%20PA1010D.step",
+      "pieces": 4,
       "tags": [
         "gps",
         "sensor",
@@ -1060,6 +1094,7 @@
       "family": "Display",
       "mpn": "ADA4440",
       "url": "https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/main/4440%200.91%20OLED%20I2C%20Display/4440%200.91%20OLED%20I2C%20Display.step",
+      "pieces": 3,
       "tags": [
         "oled",
         "display",
@@ -1071,10 +1106,13 @@
     },
     {
       "id": "ina219",
-      "name": "INA219 current/power monitor breakout (25×20×5mm)",
+      "name": "Adafruit INA219 High Side DC Current Sensor Breakout - 26V ±3.2A Max, STEMMA QT (product 904) (20.32x25.4 mm board)",
       "family": "Sensor",
       "mpn": "INA219 breakout",
-      "kcad_source": "scripts/parts/authored/ina219.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/ina219.step",
+      "sha256": "4fbb44217f2668baf4162561d34800e8f9bcd8c43c53b39826da2d43f2ba0eb4",
+      "source_url": "https://github.com/adafruit/Adafruit-INA219-Current-Sensor-PCB/blob/master/Adafruit%20INA219%20STEMMA%20QT.brd",
+      "glb_up": "y",
       "tags": [
         "sensor",
         "current",
@@ -1083,30 +1121,54 @@
         "i2c",
         "shunt"
       ],
+      "attributes": {
+        "massG": 3.2,
+        "massProvenance": "assumed",
+        "massSource": "model volume times material density",
+        "bodyProvenance": "datasheet_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 4,
+        "mountingHoleDrillMm": 2.5
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "ads1115",
-      "name": "ADS1115 16-bit ADC breakout (25×18×4mm)",
+      "name": "Adafruit ADS1115 16-Bit ADC - 4 Channel with Programmable Gain Amplifier, STEMMA QT (product 1085) (25.4x17.78 mm board)",
       "family": "Sensor",
       "mpn": "ADS1115 breakout",
-      "kcad_source": "scripts/parts/authored/ads1115.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/ads1115.step",
+      "sha256": "5b5e06af8ec43049051a12028e5f7bf32ab9b09839deeb925c6623dcdd0dab5e",
+      "source_url": "https://github.com/adafruit/ADS1X15-Breakout-Board-PCBs/blob/master/Adafruit%20ADS1115%20ADC%20STEMMA%20QT.brd",
+      "glb_up": "y",
       "tags": [
         "sensor",
         "adc",
         "ads1115",
         "i2c"
       ],
+      "attributes": {
+        "massG": 1.8,
+        "massProvenance": "listing_verified",
+        "massSource": "https://www.adafruit.com/product/1085",
+        "bodyProvenance": "datasheet_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 4,
+        "mountingHoleDrillMm": 2.5
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "ds3231",
-      "name": "DS3231 RTC + CR2032 module (38×22×6mm)",
+      "name": "ZS-042 DS3231 RTC module with AT24C32 EEPROM and CR2032 holder (6-pin right-angle header) (38.2x21.6 mm board)",
       "family": "Sensor",
       "mpn": "DS3231 ZS-042",
-      "kcad_source": "scripts/parts/authored/ds3231.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/ds3231.step",
+      "sha256": "7f72bf0d0fb263c51fa4f1eab395589a1eeea37fd0d8678630039f124285ebd7",
+      "source_url": "https://protosupplies.com/product/ds3231-rtc-with-eeprom-module/",
+      "glb_up": "y",
       "tags": [
         "sensor",
         "rtc",
@@ -1114,30 +1176,54 @@
         "i2c",
         "clock"
       ],
+      "attributes": {
+        "massG": 8,
+        "massProvenance": "listing_verified",
+        "massSource": "https://www.zagroselec.ir/STFiles/GetAppDocument/1/True/4027b12d-1a4d-4fe7-b68a-adcaa5390d4b.pdf",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 3,
+        "mountingHoleDrillMm": 2.5
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "hx711",
-      "name": "HX711 load-cell amplifier (33×20×4mm)",
+      "name": "Generic green HX711 load cell amplifier module, 34 x 21 mm",
       "family": "Sensor",
       "mpn": "HX711",
-      "kcad_source": "scripts/parts/authored/hx711.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/hx711.step",
+      "sha256": "88cfc912987d33db25ffe6d77cb90597eeb9883f3cbf1a1eb4e37d0a9cd243e0",
+      "source_url": "https://www.electrokit.com/en/hx711-lastcellsforstarkare-monterad-pa-kort",
+      "glb_up": "y",
       "tags": [
         "sensor",
         "load-cell",
         "hx711",
         "weight"
       ],
+      "attributes": {
+        "massG": 2.8,
+        "massProvenance": "listing_verified",
+        "massSource": "https://store.nerokas.co.ke/SKU-2082",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 2,
+        "mountingHoleDrillMm": 2.8
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "as5600",
-      "name": "AS5600 magnetic rotary encoder (22×18×4mm)",
+      "name": "Generic white AS5600 magnetic encoder module, 23 x 23 mm (VCC/OUT/GND + DIR/SCL/SDA/GPO)",
       "family": "Sensor",
       "mpn": "AS5600",
-      "kcad_source": "scripts/parts/authored/as5600.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/as5600.step",
+      "sha256": "ea48b1a2ce7e7c0095de975634d23cd0f00f203f3b4b41674f97a86269dc8b71",
+      "source_url": "https://manuals.plus/asin/B0FH2G8PLS",
+      "glb_up": "y",
       "tags": [
         "sensor",
         "encoder",
@@ -1145,15 +1231,27 @@
         "magnetic",
         "angle"
       ],
+      "attributes": {
+        "massG": 3,
+        "massProvenance": "listing_verified",
+        "massSource": "https://www.tinytronics.nl/en/sensors/magnetic-field/as5600-magnetic-angle-sensor-encoder-module",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 4,
+        "mountingHoleDrillMm": 3.7
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "bno055",
-      "name": "BNO055 9-DOF IMU breakout (20×27×4mm)",
+      "name": "Adafruit 9-DOF Absolute Orientation IMU Fusion Breakout - BNO055 (product 2472) (26.67x20.32 mm board)",
       "family": "Sensor",
       "mpn": "BNO055",
-      "kcad_source": "scripts/parts/authored/bno055.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/bno055.step",
+      "sha256": "8b9f18d7af62c1cbcbcdc94ed7d1a874a0e183bcbae4254b8a9c0e3d7f5ae872",
+      "source_url": "https://github.com/adafruit/Adafruit-BNO055-Breakout-PCB/blob/master/Adafruit%20BNO055.brd",
+      "glb_up": "y",
       "tags": [
         "sensor",
         "imu",
@@ -1161,15 +1259,27 @@
         "orientation",
         "i2c"
       ],
+      "attributes": {
+        "massG": 3.0,
+        "massProvenance": "listing_verified",
+        "massSource": "https://www.adafruit.com/product/2472",
+        "bodyProvenance": "datasheet_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 4,
+        "mountingHoleDrillMm": 2.5
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "vl53l0x",
-      "name": "VL53L0X ToF laser ranging breakout (12×18×4mm)",
+      "name": "Adafruit VL53L0X Time of Flight Distance Sensor - ~30 to 1000mm, STEMMA QT (product 3317) (25.4x17.78 mm board)",
       "family": "Sensor",
       "mpn": "VL53L0X",
-      "kcad_source": "scripts/parts/authored/vl53l0x.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/vl53l0x.step",
+      "sha256": "ae2857db2b28fe47e796d6e1f40786ba2c3c73843dfc998107c1bb4f219023f5",
+      "source_url": "https://github.com/adafruit/Adafruit-VL53L0X-ToF-Distance-Sensor-PCB/blob/master/Adafruit%20VL530X%20STEMMA%20QT.brd",
+      "glb_up": "y",
       "tags": [
         "sensor",
         "tof",
@@ -1177,8 +1287,17 @@
         "distance",
         "i2c"
       ],
+      "attributes": {
+        "massG": 1.9,
+        "massProvenance": "assumed",
+        "massSource": "model volume times material density",
+        "bodyProvenance": "datasheet_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 4,
+        "mountingHoleDrillMm": 2.5
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "gp2y0a21",
@@ -1200,105 +1319,187 @@
     },
     {
       "id": "hc-05",
-      "name": "HC-05 Bluetooth SPP module (37×16×6mm)",
+      "name": "HC-05 Bluetooth module on ZS-040 carrier (6-pin right-angle header, KEY button) (37.3x15.5 mm board)",
       "family": "Wireless",
       "mpn": "HC-05",
-      "kcad_source": "scripts/parts/authored/hc-05.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/hc-05.step",
+      "sha256": "78e852350511cff92055116dcedc75c78e399bddb23624fb12588728aa4dc24f",
+      "source_url": "https://www.oomipood.ee/en/product/oky3371_2_bluetooth_moodul_hc_05",
+      "glb_up": "y",
       "tags": [
         "bluetooth",
         "hc-05",
         "uart",
         "wireless"
       ],
+      "attributes": {
+        "massG": 3.5,
+        "massProvenance": "listing_verified",
+        "massSource": "https://www.oomipood.ee/en/product/oky3371_2_bluetooth_moodul_hc_05",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 0
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "nrf24l01",
-      "name": "nRF24L01+ 2.4GHz transceiver (15×29×4mm)",
+      "name": "nRF24L01+ 2.4 GHz module, black PCB, PCB antenna, 2x4 pin header (15x29 mm board)",
       "family": "Wireless",
       "mpn": "nRF24L01+",
-      "kcad_source": "scripts/parts/authored/nrf24l01.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/nrf24l01.step",
+      "sha256": "7adfd8836dc37a01ecafabd07b7314b0c60a92d76edcb8438130bc2d250dd686",
+      "source_url": "https://protosupplies.com/product/nrf24l01-2-4ghz-rf-wireless-module/",
+      "glb_up": "y",
       "tags": [
         "nrf24",
         "2.4ghz",
         "spi",
         "wireless"
       ],
+      "attributes": {
+        "massG": 2.6,
+        "massProvenance": "assumed",
+        "massSource": "model volume times material density",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 0
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "mcp2515",
-      "name": "MCP2515 CAN bus module (40×28×12mm)",
+      "name": "MCP2515 + TJA1050 CAN module HW-184, 40 x 28 mm",
       "family": "Interface",
       "mpn": "MCP2515",
-      "kcad_source": "scripts/parts/authored/mcp2515.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/mcp2515.step",
+      "sha256": "c873237f7b9096bfde4aabc3b8a1831a4572a315c146e730f88cef3884f5a636",
+      "source_url": "https://5.imimg.com/data5/SELLER/Doc/2025/5/508783637/OC/US/GX/1833510/mcp2515-can-bus-module.pdf",
+      "glb_up": "y",
       "tags": [
         "can",
         "mcp2515",
         "spi",
         "tja1050"
       ],
+      "attributes": {
+        "massG": 7,
+        "massProvenance": "listing_verified",
+        "massSource": "https://store.siqma.com/mcp2515-can-bus.html",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 4,
+        "mountingHoleDrillMm": 3.0
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "l298n",
-      "name": "L298N dual H-bridge motor driver (43×43×18mm)",
+      "name": "L298N dual H-bridge motor driver module, red 43 x 43 mm (HW-095 type)",
       "family": "Motor driver",
       "mpn": "L298N",
-      "kcad_source": "scripts/parts/authored/l298n.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/l298n.step",
+      "sha256": "078ffd7a6bc9b53ded413a3fc43125c53c4560b402b0676a42c0c4e92355b082",
+      "source_url": "https://www.handsontec.com/dataspecs/module/L298N%20Motor%20Driver.pdf",
+      "glb_up": "y",
       "tags": [
         "motor",
         "h-bridge",
         "l298n"
       ],
+      "attributes": {
+        "massG": 26,
+        "massProvenance": "listing_verified",
+        "massSource": "https://envistiamall.com/blogs/learn/l298n-dual-h-bridge-dc-stepper-motor-driver-module-user-guide",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 4,
+        "mountingHoleDrillMm": 3.0
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "relay-4ch",
-      "name": "4-channel 5V relay module (75×55×18mm)",
+      "name": "4-channel 5V relay module with optocouplers, 76 x 56 mm (blue)",
       "family": "Actuator",
       "mpn": "4CH-RELAY",
-      "kcad_source": "scripts/parts/authored/relay-4ch.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/relay-4ch.step",
+      "sha256": "08a3de264fb140a39f3fb5ddce122d34f785d7c6f35039938f87dc1ea096b1d7",
+      "source_url": "https://www.handsontec.com/dataspecs/module/4Ch-relay.pdf",
+      "glb_up": "y",
       "tags": [
         "relay",
         "4ch",
         "opto"
       ],
+      "attributes": {
+        "massG": 58,
+        "massProvenance": "listing_verified",
+        "massSource": "https://kamami.pl/en/modules-with-power-outputs/1200540-relay-module-4-channels-with-optoisolation-10-a-250-v-ac-5-v-coil-5902186331518.html",
+        "bodyProvenance": "datasheet_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 4,
+        "mountingHoleDrillMm": 3.0
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "irf520",
-      "name": "IRF520 MOSFET driver module (33×24×14mm)",
+      "name": "Keyes IRF520 MOSFET driver module (orange), 33.5 x 25.5 mm",
       "family": "Power",
       "mpn": "IRF520 module",
-      "kcad_source": "scripts/parts/authored/irf520.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/irf520.step",
+      "sha256": "70221ca2619a7f7a2fb8e1d8b47851b7a1cc0316b1d6fa277b9fee3d4db957d6",
+      "source_url": "https://manuals.plus/shillehtek/irf520-mosfet-driver-module-manual",
+      "glb_up": "y",
       "tags": [
         "mosfet",
         "irf520",
         "driver"
       ],
+      "attributes": {
+        "massG": 10,
+        "massProvenance": "listing_verified",
+        "massSource": "https://envistiamall.com/blogs/learn/irf520-24v-mosfet-driver-module-user-guide",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 2,
+        "mountingHoleDrillMm": 3.2
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "acs712",
-      "name": "ACS712 Hall current sensor module (31×13×11mm)",
+      "name": "ACS712 current sensor module (blue, 2-pole screw terminal), 27.4 x 11.6 mm version",
       "family": "Sensor",
       "mpn": "ACS712",
-      "kcad_source": "scripts/parts/authored/acs712.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/acs712.step",
+      "sha256": "c700bba863286c5999f7bd9cef5fea948c40c9868bfc7a22780edb8760a49dc4",
+      "source_url": "https://www.berrybase.de/en/acs712-stromsensor-modul-5a",
+      "glb_up": "y",
       "tags": [
         "sensor",
         "current",
         "acs712",
         "hall"
       ],
+      "attributes": {
+        "massG": 2.72,
+        "massProvenance": "listing_verified",
+        "massSource": "https://robocraftstore.com/product/acs712-current-sensor-module-30a/",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 2,
+        "mountingHoleDrillMm": 2.4
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "tp4056",
@@ -1317,24 +1518,38 @@
     },
     {
       "id": "max485",
-      "name": "MAX485 RS-485 transceiver breakout (44×14×12mm)",
+      "name": "MAX485 TTL to RS-485 module C25B, 44 x 14 mm",
       "family": "Interface",
       "mpn": "MAX485",
-      "kcad_source": "scripts/parts/authored/max485.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/max485.step",
+      "sha256": "13fb1a4e6c024f1d90da1cad2e283361f12fd4ac1cfe46ebc5ac575061d7dd82",
+      "source_url": "https://www.otronic.nl/en/max485-ttl-to-rs485-converter-module",
+      "glb_up": "y",
       "tags": [
         "rs485",
         "max485",
         "uart"
       ],
+      "attributes": {
+        "massG": 4,
+        "massProvenance": "listing_verified",
+        "massSource": "https://www.bastelgarage.ch/rs485-module-max485-ttl-5v",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 0
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "mq-2",
-      "name": "MQ-2 smoke/gas sensor breakout (32×20×20mm)",
+      "name": "MQ-2 gas sensor module FC-22 (4-pin VCC/GND/DO/AO) (32x20 mm board)",
       "family": "Sensor",
       "mpn": "MQ-2",
-      "kcad_source": "scripts/parts/authored/mq-2.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/mq-2.step",
+      "sha256": "05e38e28be620943e06f217eb26cef18cb60fde036161827bb3f5a0e98b09949",
+      "source_url": "https://www.handsontec.com/dataspecs/sensor/MQ2-Gas%20Sensor.pdf",
+      "glb_up": "y",
       "tags": [
         "sensor",
         "gas",
@@ -1342,8 +1557,17 @@
         "mq-2",
         "analog"
       ],
+      "attributes": {
+        "massG": 8.5,
+        "massProvenance": "listing_verified",
+        "massSource": "https://handsontec.com/index.php/product/mq-2-gas-sensor-module/",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 4,
+        "mountingHoleDrillMm": 3.2
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "lm2596",
@@ -1362,10 +1586,13 @@
     },
     {
       "id": "aht20",
-      "name": "AHT20 temp/humidity breakout",
+      "name": "AHT20 Temperature and Humidity Sensor Module, generic 4-pin green board (easyelecmodule.com) (15x10.4 mm board)",
       "family": "Sensor",
       "mpn": "AHT20",
-      "kcad_source": "scripts/parts/authored/aht20.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/aht20.step",
+      "sha256": "45655d0d7bbd71098904ec91c7841d35f19cc6078877b7f5e0f3628aa6376823",
+      "source_url": "https://easyelecmodule.com/product/aht20-temperature-and-humidity-sensor-module/",
+      "glb_up": "y",
       "tags": [
         "sensor",
         "aht20",
@@ -1373,15 +1600,27 @@
         "humidity",
         "temperature"
       ],
+      "attributes": {
+        "massG": 0.7,
+        "massProvenance": "assumed",
+        "massSource": "model volume times material density",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 1,
+        "mountingHoleDrillMm": 3.4
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "bh1750",
-      "name": "BH1750 ambient light sensor",
+      "name": "GY-302 BH1750FVI light sensor module (blue, 5-pin) (18.5x13.5 mm board)",
       "family": "Sensor",
       "mpn": "BH1750",
-      "kcad_source": "scripts/parts/authored/bh1750.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/bh1750.step",
+      "sha256": "cca09412e05a3a2dbe274788988dd473381b9bb7f19e75c033a3ee283bbcb185",
+      "source_url": "https://www.handsontec.com/dataspecs/sensor/BH1750%20Light%20Sensor.pdf",
+      "glb_up": "y",
       "tags": [
         "sensor",
         "bh1750",
@@ -1389,65 +1628,121 @@
         "lux",
         "light"
       ],
+      "attributes": {
+        "massG": 1.5,
+        "massProvenance": "listing_verified",
+        "massSource": "https://www.bastelgarage.ch/bh1750-gy-302-digital-light-sensor-light-intensity-sensor-with-i2c",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 2,
+        "mountingHoleDrillMm": 3.0
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "pcf8574",
-      "name": "PCF8574 I2C I/O expander",
+      "name": "Waveshare PCF8574 IO Expansion Board (47.63x15.24 mm board)",
       "family": "Interface",
       "mpn": "PCF8574",
-      "kcad_source": "scripts/parts/authored/pcf8574.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/pcf8574.step",
+      "sha256": "d90bae8f122437cfc351cf28ef0fd50e9f49cd9257c7850eeeaed1637656c880",
+      "source_url": "https://www.waveshare.com/img/devkit/accBoard/PCF8574-IO-Expansion-Board/PCF8574-IO-Expansion-Board-size.jpg",
+      "glb_up": "y",
       "tags": [
         "i2c",
         "expander",
         "pcf8574"
       ],
+      "attributes": {
+        "massG": 5,
+        "massProvenance": "listing_verified",
+        "massSource": "https://www.waveshare.com/pcf8574-io-expansion-board.htm",
+        "bodyProvenance": "datasheet_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 0
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "ds18b20",
-      "name": "DS18B20 temperature sensor",
+      "name": "KY-001 DS18B20 temperature sensor module (Keyes/generic, 3 pin) (18.5x15 mm board)",
       "family": "Sensor",
       "mpn": "DS18B20",
-      "kcad_source": "scripts/parts/authored/ds18b20.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/ds18b20.step",
+      "sha256": "a2733490a0b04940a266ccc0aaac05f57b3bc783f6e008ccf78ecd72a0ca1d9d",
+      "source_url": "https://arduinomodules.info/ky-001-temperature-sensor-module/",
+      "glb_up": "y",
       "tags": [
         "sensor",
         "ds18b20",
         "1wire",
         "temperature"
       ],
+      "attributes": {
+        "massG": 1.2,
+        "massProvenance": "assumed",
+        "massSource": "model volume times material density",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 2,
+        "mountingHoleDrillMm": 2.6
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "joystick",
-      "name": "Analog joystick module",
+      "name": "KY-023 dual-axis joystick module (Keyes / HW-504, 5 pin) (26x34 mm board)",
       "family": "Input",
       "mpn": "KY-023",
-      "kcad_source": "scripts/parts/authored/joystick.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/joystick.step",
+      "sha256": "6645152c6a6e10e8739d70ba3773b80423da2b272640cf31e3fd5545fb38f4d3",
+      "source_url": "https://raw.githubusercontent.com/ibitlab/pub-3d-print-pulnuk-openscad/main/ky023_boot.scad",
+      "glb_up": "y",
       "tags": [
         "input",
         "joystick",
         "analog"
       ],
+      "attributes": {
+        "massG": 11.0,
+        "massProvenance": "listing_verified",
+        "massSource": "https://manuals.plus/asin/B0DH2G1PVP",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 4,
+        "mountingHoleDrillMm": 3.5
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "uln2003",
-      "name": "ULN2003 stepper driver board",
+      "name": "ULN2003 stepper driver board ZC-A0591 (green, DIP-16, for 28BYJ-48), 35 x 32 mm",
       "family": "Motor driver",
       "mpn": "ULN2003",
-      "kcad_source": "scripts/parts/authored/uln2003.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/uln2003.step",
+      "sha256": "c08aec04340e69bdf20d057b7ec2e000705e09ebcc43f2367a73b7ca7c351748",
+      "source_url": "https://github.com/nophead/NopSCADlib/blob/master/vitamins/pcbs.scad",
+      "glb_up": "y",
       "tags": [
         "stepper",
         "uln2003",
         "motor"
       ],
+      "attributes": {
+        "massG": 7,
+        "massProvenance": "listing_verified",
+        "massSource": "https://www.amazon.com/ULN2003-Stepper-Module-4-Phase-28BYJ-48/dp/B0CZNGF43R",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 4,
+        "mountingHoleDrillMm": 3.0
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "mt3608",
@@ -1479,140 +1774,257 @@
     },
     {
       "id": "flame-sensor",
-      "name": "IR flame sensor module",
+      "name": "KY-026 IR flame sensor module (5 mm IR receiver + LM393, 4-pin AO/G/+/DO)",
       "family": "Sensor",
       "mpn": "FLAME",
-      "kcad_source": "scripts/parts/authored/flame-sensor.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/flame-sensor.step",
+      "sha256": "b7d65f77ccbfe158b1258ac3cfa1f593210b9441ba385a9076f8f543b818dcd9",
+      "source_url": "https://protosupplies.com/product/flame-sensor-module/",
+      "glb_up": "y",
       "tags": [
         "sensor",
         "flame",
         "ir"
       ],
+      "attributes": {
+        "massG": 2.8,
+        "massProvenance": "assumed",
+        "massSource": "model volume times material density",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 1,
+        "mountingHoleDrillMm": 4.0
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "sound-sensor",
-      "name": "Sound / microphone sensor",
+      "name": "KY-037 type sensitive microphone sound module (electret + LM393, 4-pin AO/GND/+/DO) (36x15 mm board)",
       "family": "Sensor",
       "mpn": "KY-037",
-      "kcad_source": "scripts/parts/authored/sound-sensor.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/sound-sensor.step",
+      "sha256": "ebd363e40633456936a10acf6e8105bdb15576d9ca1d0d2111ac36664d54bac9",
+      "source_url": "https://protosupplies.com/product/sensitive-microphone-sound-detector-module/",
+      "glb_up": "y",
       "tags": [
         "sensor",
         "sound",
         "mic"
       ],
+      "attributes": {
+        "massG": 4.0,
+        "massProvenance": "assumed",
+        "massSource": "model volume times material density",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 1,
+        "mountingHoleDrillMm": 3.8
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "water-level",
-      "name": "Water level probe",
+      "name": "Water level / depth sensor module, red, 3 pin (S + -) (20x62 mm board)",
       "family": "Sensor",
       "mpn": "WATER-LVL",
-      "kcad_source": "scripts/parts/authored/water-level.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/water-level.step",
+      "sha256": "66949174119ab1f358ef166dbfb7f8c7d2f33d76391e925e885400c2976fc0b2",
+      "source_url": "https://www.wiltronics.com.au/wp-content/uploads/datasheets/ARD2-3025%20Data%20Sheet.pdf",
+      "glb_up": "y",
       "tags": [
         "sensor",
         "water",
         "level"
       ],
+      "attributes": {
+        "massG": 3.5,
+        "massProvenance": "listing_verified",
+        "massSource": "https://www.wiltronics.com.au/product/9028/water-level-sensor/",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 2,
+        "mountingHoleDrillMm": 3.7
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "rain-sensor",
-      "name": "Rain drop sensor board",
+      "name": "FC-37 / YL-83 rain sensor kit: LM393 control board (4 pin VCC GND DO AO, 2 pin to the rain plate) (32x14 mm board)",
       "family": "Sensor",
       "mpn": "RAIN",
-      "kcad_source": "scripts/parts/authored/rain-sensor.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/rain-sensor.step",
+      "sha256": "8b5a7cbf84ab4fd41656147744a7f15e334f74384dd01a70e86e02d9e922fbcb",
+      "source_url": "https://www.pixelelectric.com/sensors/temp-humidity-gas-environmental/environmental-sensors/rain-high-sensitive-module/",
+      "glb_up": "y",
       "tags": [
         "sensor",
         "rain"
       ],
+      "attributes": {
+        "massG": 2.2,
+        "massProvenance": "assumed",
+        "massSource": "model volume times material density",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 1,
+        "mountingHoleDrillMm": 3.2
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "rc522",
-      "name": "RC522 RFID reader",
+      "name": "RFID-RC522 module (generic blue MFRC522 13.56 MHz SPI reader, 8-pin) (39.2x59.4 mm board)",
       "family": "Wireless",
       "mpn": "MFRC522",
-      "kcad_source": "scripts/parts/authored/rc522.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/rc522.step",
+      "sha256": "4f4da4c63b8287e7f9595ee8a0dfec0017b3118edbb222fc637a6a13777ec88b",
+      "source_url": "https://commons.wikimedia.org/wiki/File:RFID-RC522.jpg",
+      "glb_up": "y",
       "tags": [
         "rfid",
         "rc522",
         "spi",
         "nfc"
       ],
+      "attributes": {
+        "massG": 8.7,
+        "massProvenance": "assumed",
+        "massSource": "model volume times material density",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 4,
+        "mountingHoleDrillMm": 3.8
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "sht30",
-      "name": "SHT30 temp/humidity",
+      "name": "GY-SHT30-D SHT30 module (purple, \"SHT3X\" silkscreen, Amazon B0HRZDJMYC) (12.7x10.4 mm board)",
       "family": "Sensor",
       "mpn": "SHT30",
-      "kcad_source": "scripts/parts/authored/sht30.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/sht30.step",
+      "sha256": "2c53a9db43f44750cb229b6540bc79b0cdad4c6d9a71583a57f3e2eb48bbc2ed",
+      "source_url": "https://www.amazon.com/dp/B0HRZDJMYC",
+      "glb_up": "y",
       "tags": [
         "sht30",
         "i2c",
         "sensor"
       ],
+      "attributes": {
+        "massG": 0.7,
+        "massProvenance": "assumed",
+        "massSource": "model volume times material density",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 1,
+        "mountingHoleDrillMm": 3.0
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "at24c256",
-      "name": "AT24C256 EEPROM",
+      "name": "LC Technology AT24C256 I2C EEPROM module, DIP-8 in socket, A0/A1/A2/WP jumpers, 36.5 x 12 mm",
       "family": "Storage",
       "mpn": "AT24C256",
-      "kcad_source": "scripts/parts/authored/at24c256.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/at24c256.step",
+      "sha256": "27ce954c559757740825c1aaed818c3d084396b3c43714ada6917b19e69b08e9",
+      "source_url": "https://manuals.plus/asin/B0B5D477MC",
+      "glb_up": "y",
       "tags": [
         "eeprom",
         "i2c"
       ],
+      "attributes": {
+        "massG": 3.5,
+        "massProvenance": "assumed",
+        "massSource": "model volume times material density",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 0
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "pn532",
-      "name": "PN532 NFC",
+      "name": "Elechouse PN532 NFC RFID Module V3 (red board) (40.4x42.7 mm board)",
       "family": "Wireless",
       "mpn": "PN532",
-      "kcad_source": "scripts/parts/authored/pn532.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/pn532.step",
+      "sha256": "61538625e0bf6548a2fcacb8fc8e7d8cd7ecd902d117dc3c442f82b95ddc19db",
+      "source_url": "https://www.elechouse.com/elechouse/images/product/PN532_module_V3/PN532_%20Manual_V3.pdf",
+      "glb_up": "y",
       "tags": [
         "nfc",
         "pn532"
       ],
+      "attributes": {
+        "massG": 6.4,
+        "massProvenance": "assumed",
+        "massSource": "model volume times material density",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 2,
+        "mountingHoleDrillMm": 3.2
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "lora-sx1278",
-      "name": "LoRa SX1278 RA-02",
+      "name": "SX1278 LoRa 433MHz v4.0 breakout (blue carrier with Ai-Thinker Ra-02, 2x4 header) (17.5x22.5 mm board)",
       "family": "Wireless",
       "mpn": "SX1278",
-      "kcad_source": "scripts/parts/authored/lora-sx1278.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/lora-sx1278.step",
+      "sha256": "baa1d99f78cf6a91228bb77bb71bfc20a92c27d8783a54740b922f4f0d6de446",
+      "source_url": "https://github.com/mithro/esp32-to-433mhz/blob/HEAD/hardware/parts/sx1278-ra02-breakout/README.md",
+      "glb_up": "y",
       "tags": [
         "lora",
         "sx1278",
         "ra-02"
       ],
+      "attributes": {
+        "massG": 3.5,
+        "massProvenance": "assumed",
+        "massSource": "model volume times material density",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 0
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "sim800l",
-      "name": "SIM800L GSM",
+      "name": "SIM800L GSM/GPRS core board, red PCB, micro SIM socket on the back (2 x 6 pin holes) (25x23 mm board)",
       "family": "Wireless",
       "mpn": "SIM800L",
-      "kcad_source": "scripts/parts/authored/sim800l.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/sim800l.step",
+      "sha256": "37d2303143801cccccb05d6e4d837a76c79cfc506f232b88b24e6010ef8208e3",
+      "source_url": "https://www.scribd.com/document/512589676/SIM800L-module",
+      "glb_up": "y",
       "tags": [
         "gsm",
         "sim800l"
       ],
+      "attributes": {
+        "massG": 4.1,
+        "massProvenance": "assumed",
+        "massSource": "model volume times material density",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 0
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "tmc2209",
@@ -1629,43 +2041,78 @@
     },
     {
       "id": "tb6612",
-      "name": "TB6612 dual motor driver",
+      "name": "Adafruit TB6612 1.2A DC/Stepper Motor Driver Breakout Board (product 2448) (19.05x26.67 mm board)",
       "family": "Motor driver",
       "mpn": "TB6612",
-      "kcad_source": "scripts/parts/authored/tb6612.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/tb6612.step",
+      "sha256": "8cd28cbda47eb0588f5dcc3c62ff9225a3216e8bd0cd1ddc066e8e0f537595f8",
+      "source_url": "https://github.com/adafruit/Adafruit-TB6612-Motor-Driver-Breakout-PCB/blob/master/Adafruit%20TB6612%20rev%20C.brd",
+      "glb_up": "y",
       "tags": [
         "motor",
         "tb6612"
       ],
+      "attributes": {
+        "massG": 1.8,
+        "massProvenance": "listing_verified",
+        "massSource": "https://www.adafruit.com/product/2448",
+        "bodyProvenance": "datasheet_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 2,
+        "mountingHoleDrillMm": 2.5
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "max98357",
-      "name": "MAX98357 I2S amp",
+      "name": "Adafruit I2S 3W Class D Amplifier Breakout - MAX98357A (product 3006) (19.05x17.78 mm board)",
       "family": "Audio",
       "mpn": "MAX98357",
-      "kcad_source": "scripts/parts/authored/max98357.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/max98357.step",
+      "sha256": "cffafcbd2a0c1a2b20c7bd20db577820d5818bb0891e0c187413a4dfe5e8361c",
+      "source_url": "https://github.com/adafruit/Adafruit-MAX98357-I2S-Amp-Breakout/blob/master/Adafruit%20MAX98357%20Breakout.brd",
+      "glb_up": "y",
       "tags": [
         "audio",
         "i2s"
       ],
+      "attributes": {
+        "massG": 1.2,
+        "massProvenance": "listing_verified",
+        "massSource": "https://www.adafruit.com/product/3006",
+        "bodyProvenance": "datasheet_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 2,
+        "mountingHoleDrillMm": 2.5
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "inmp441",
-      "name": "INMP441 I2S mic",
+      "name": "Generic round INMP441 I2S MEMS microphone module, 14 mm diameter, 2 x 3 pins",
       "family": "Audio",
       "mpn": "INMP441",
-      "kcad_source": "scripts/parts/authored/inmp441.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/inmp441.step",
+      "sha256": "07035a6cbe768ca71029d2a7ede2d3388d70605ff4956402af7243d56997d738",
+      "source_url": "https://manuals.plus/asin/B09BB1F4C8",
+      "glb_up": "y",
       "tags": [
         "audio",
         "mic",
         "i2s"
       ],
+      "attributes": {
+        "massG": 1.0,
+        "massProvenance": "listing_verified",
+        "massSource": "https://robiz.net/en-gb/inmp441",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 0
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "mp1584",
@@ -1695,54 +2142,102 @@
     },
     {
       "id": "ttp223",
-      "name": "TTP223 touch",
+      "name": "TTP223B capacitive touch sensor module v1.0, 24 x 24 mm, 3 pin",
       "family": "Input",
       "mpn": "TTP223",
-      "kcad_source": "scripts/parts/authored/ttp223.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/ttp223.step",
+      "sha256": "ae8dcf03c89218663d332c4e52b1516b45cc5fa318a395ecb2a7b688acf38ec4",
+      "source_url": "https://cdn.ozdisan.com/ETicaret_Dosya/536974_8892249.pdf",
+      "glb_up": "y",
       "tags": [
         "touch",
         "input"
       ],
+      "attributes": {
+        "massG": 2,
+        "massProvenance": "listing_verified",
+        "massSource": "https://cdn.ozdisan.com/ETicaret_Dosya/536974_8892249.pdf",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 4,
+        "mountingHoleDrillMm": 2.6
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "ir-obstacle",
-      "name": "IR obstacle FC-51",
+      "name": "FC-51 IR obstacle avoidance module (3-pin VCC/GND/OUT) (32x14 mm board)",
       "family": "Sensor",
       "mpn": "FC-51",
-      "kcad_source": "scripts/parts/authored/ir-obstacle.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/ir-obstacle.step",
+      "sha256": "a25927072d70af27f973896a349cf1df49c38f240b4da7207546b13a707879e9",
+      "source_url": "https://www.handsontec.com/dataspecs/sensor/IR%20Obstacle%20Detector.pdf",
+      "glb_up": "y",
       "tags": [
         "ir",
         "obstacle"
       ],
+      "attributes": {
+        "massG": 5,
+        "massProvenance": "listing_verified",
+        "massSource": "https://einstronic.com/product/infrared-obstacle-sensor-module/",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 1,
+        "mountingHoleDrillMm": 3.0
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "hall-sensor",
-      "name": "Hall sensor",
+      "name": "KY-024 linear magnetic Hall sensor module (49E + LM393, 4-pin AO/G/+/DO) (36x15 mm board)",
       "family": "Sensor",
       "mpn": "HALL",
-      "kcad_source": "scripts/parts/authored/hall-sensor.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/hall-sensor.step",
+      "sha256": "dcd03f6b6281c3c1e52b663f4f92d64795aca1ac134e188a5bdd9f8417c729ff",
+      "source_url": "https://protosupplies.com/product/linear-hall-effect-sensor-module/",
+      "glb_up": "y",
       "tags": [
         "hall",
         "sensor"
       ],
+      "attributes": {
+        "massG": 2.6,
+        "massProvenance": "assumed",
+        "massSource": "model volume times material density",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 1,
+        "mountingHoleDrillMm": 4.0
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "vibration-sensor",
-      "name": "Vibration SW-420",
+      "name": "SW-18010P normally-open vibration sensor module (LM393, 4-pin VCC/GND/DO/AO) (32x14 mm board)",
       "family": "Sensor",
       "mpn": "SW-420",
-      "kcad_source": "scripts/parts/authored/vibration-sensor.kcad.ts",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/vibration-sensor.step",
+      "sha256": "ec26b0adf2d7c109abb75c29988f58af4633939bd30196a7b26fcb36c56e3c9a",
+      "source_url": "https://qariya.net/en/product/normally-open-vibration-sensor-module-4-pin/",
+      "glb_up": "y",
       "tags": [
         "vibration"
       ],
+      "attributes": {
+        "massG": 2.8,
+        "massProvenance": "assumed",
+        "massSource": "model volume times material density",
+        "bodyProvenance": "listing_verified",
+        "bodySource": "scripts/parts/build123d/module_specs.json",
+        "mountingHoles": 1,
+        "mountingHoleDrillMm": 3.2
+      },
       "license": "MIT",
-      "attribution": "kernelCAD authored model (kernelCAD contributors)"
+      "attribution": "kernelCAD authored build123d model (kernelCAD contributors); source scripts/parts/build123d/module_board.py"
     },
     {
       "id": "stepper-28byj48",
@@ -1799,6 +2294,7 @@
       "family": "Sensor",
       "mpn": "Adafruit 5378",
       "url": "https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/main/5378%20VEML7700%20Lux%20Sensor/5378%20VEML7700%20Lux%20Sensor.step",
+      "pieces": 2,
       "tags": [
         "sensor",
         "light",
@@ -1817,6 +2313,7 @@
       "family": "Sensor",
       "mpn": "Adafruit 2857",
       "url": "https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/main/2857%20SHT31-D/2857%20SHT31-D.step",
+      "pieces": 2,
       "tags": [
         "sensor",
         "temperature",
@@ -1834,6 +2331,7 @@
       "family": "Sensor",
       "mpn": "Adafruit 5187",
       "url": "https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/main/5187%20SCD-40%20C02%20Sensor/5187%20SCD-40%20C02%20Sensor.step",
+      "pieces": 2,
       "tags": [
         "sensor",
         "co2",
@@ -1853,6 +2351,7 @@
       "family": "Sensor",
       "mpn": "Adafruit 4829",
       "url": "https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/main/4829%20SGP40%20Sensor/4829%20SGP40%20Sensor.step",
+      "pieces": 2,
       "tags": [
         "sensor",
         "voc",
@@ -1891,6 +2390,7 @@
       "family": "Display",
       "mpn": "Adafruit 2090",
       "url": "https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/main/2090%202.8in%20TFT%20Cap%20Touch/2090%202.8in%20TFT%20Cap%20Touch.step",
+      "pieces": 5,
       "tags": [
         "display",
         "tft",
@@ -1908,8 +2408,8 @@
       "name": "1-channel 5V relay module (ProtoSupplies RLY-1)",
       "family": "Actuator",
       "mpn": "RLY-1",
-      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v1/relay-1ch-module.step",
-      "sha256": "95ee0135e4f66d5076e2eba0b01b2b360e0274c5826120a6bc3705ab57a6abe7",
+      "url": "https://github.com/w1ne/kernelCAD-web/releases/download/parts-bodies-v2/relay-1ch-module.step",
+      "sha256": "33389655550b1c1b148fdf87da0e30a192365aa5554576cd25db801b4d21b424",
       "source_url": "https://protosupplies.com/product/relay-module-5v-x-1/",
       "tags": [
         "relay",

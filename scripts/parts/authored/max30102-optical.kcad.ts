@@ -50,8 +50,8 @@ const coverGlass = box(4.2, 2.5, GLASS_HEIGHT)
   .subtract(irLedWindow)
   .subtract(photodiodeWindow)
   .color(COVER_GLASS);
-const pinOneMarker = cylinder(0.05, 0.11, 16)
-  .translate(0.35, 0.35, PACKAGE_HEIGHT - 0.05)
+const pinOneMarker = cylinder(0.02, 0.11, 16)
+  .translate(0.35, 0.35, glassBaseZ) // printed on the case, beside the glass
   .color(MARKER_YELLOW);
 
 const asm = assembly('max30102-optical');

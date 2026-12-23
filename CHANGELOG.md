@@ -1,5 +1,11 @@
 # Unreleased
 
+- 42 breakout modules in the parts catalog are redrawn from real products, with their pin headers soldered through the board. Before, each header only touched the board edge along a line, so it was a loose piece that could fall off in the gravity check, and most boards had an invented outline. Sizes now come from the makers' board files, drawings and photographs; each entry names its source and marks what is assumed. No small MAX14827 breakout is sold, so that board stays a generic carrier and says so. The relay module, the 0.96 inch OLED, the 12 mm button, the MAX30102 and the two ball-grid chips also lost their loose pieces.
+
+- A parts catalog release now stops when a model we author falls into separate pieces. Vendor models with loose pieces are kept as published, and the manifest states how many pieces each one has.
+
+- The parts catalog no longer lists the BlackPill board: its model file was too large to host, so its download link returned 404.
+
 - The catalog's soil moisture sensor (`soil-moisture`) is now modelled on a real product, the DFRobot SEN0193: a 98 x 23 mm probe with its PH2.0 3-pin connector seated on the board. Before, it was an invented 60 x 23 mm two-prong board whose trimmer knob floated 0.2 mm above the trimmer and whose pin header touched the board along one edge only, so gravity checks reported loose pieces.
 
 - The parts catalog has a mountable body for the 1-channel 5 V relay module (`relay-1ch-module`, ProtoSupplies RLY-1): a 43 x 18 mm board with its SRD relay, KF301 screw terminal, header, LEDs and small parts. The real board has no mounting holes, so the model has none. Mass is 15 g from a shop listing of the same module; part positions were read from a product photo, so the body is verified against listings, not a datasheet. The Nucleo-H563ZI board STEP is served again. Its USB-C component STEP had overlapping solids that failed the watertight check on export; the solids are now fused, with the same volume. Catalog STEP exports also omit redundant 2D curves (`--options '{"surfaceCurves":false}'`, assemblies only), which keeps big boards under the served size limit.

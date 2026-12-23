@@ -1,0 +1,1634 @@
+[
+ {
+  "id": "acs712",
+  "product": "ACS712 current sensor module (blue, 2-pole screw terminal), 27.4 x 11.6 mm version",
+  "sources": {"https://www.berrybase.de/en/acs712-stromsensor-modul-5a": "outline", "https://github.com/gekko3622/Fiero-Drop-In-Headlight-Module/blob/HEAD/KiCad%20Project/Fiero.pretty/ACS712_A.kicad_mod": "outline header", "http://handsontec.com/dataspecs/ACS712-Current%20Sensor.pdf": "holes parts", "https://robocraftstore.com/product/acs712-current-sensor-module-30a/": "mass"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 11.6, "y": 27.4, "t": 1.6, "color": "#0b4f8a"},
+  "holes": [
+   {"x": -4.3, "y": 0.4, "d": 2.4},
+   {"x": 4.3, "y": 0.4, "d": 2.4}
+  ],
+  "headers": [
+   {"x": -2.54, "y": -12.2, "n": 3, "along": "x", "style": "straight_up"}
+  ],
+  "parts": [
+   {"kind": "screw_terminal", "name": "current terminal", "x": 0, "y": 9.9, "sx": 10.16, "sy": 7.6, "h": 10, "color": "#1f6fd0", "n": 2, "facing": "+Y"},
+   {"kind": "ic", "name": "ACS712 SOIC-8", "x": 0, "y": 0.5, "sx": 4.9, "sy": 3.9, "h": 1.6, "color": "#1a1a1e", "leads": [4, 4], "pitch": 1.27, "rows": "x", "span": 5.9},
+   {"kind": "chip", "name": "capacitor (GND side)", "x": -4.3, "y": -6.8, "sx": 1.6, "sy": 3.2, "h": 1, "color": "#b08d57"},
+   {"kind": "box", "name": "power LED", "x": -1.4, "y": -6.7, "sx": 1.6, "sy": 3.2, "h": 1, "color": "#f2f2ea"},
+   {"kind": "chip", "name": "1k resistor", "x": 1.4, "y": -6.7, "sx": 1.6, "sy": 3.2, "h": 0.6, "color": "#1a1a1e"},
+   {"kind": "chip", "name": "capacitor (VCC side)", "x": 4.2, "y": -6.7, "sx": 1.6, "sy": 3.2, "h": 1, "color": "#b08d57"}
+  ],
+  "mass_g": 2.72,
+  "mass_source": "https://robocraftstore.com/product/acs712-current-sensor-module-30a/",
+  "assumed": [
+   "Two sizes are sold: about 31 x 13 mm and 27.4 x 11.6 mm. The photo measures as the small one (SOIC and header pitch give about 27 x 11 mm), although its own caption says 30 x 13.",
+   "Mounting hole positions and diameter are read from the photo, +/-0.4 mm.",
+   "The mass listing does not say which board size it weighed.",
+   "Part heights and SMD body sizes are typical package values (listing gives 14 mm overall); PCB thickness 1.6."
+  ],
+  "frame": [15.5, 6.5, 0]
+ },
+ {
+  "id": "ads1115",
+  "product": "Adafruit ADS1115 16-Bit ADC - 4 Channel with Programmable Gain Amplifier, STEMMA QT (product 1085)",
+  "sources": {"https://github.com/adafruit/ADS1X15-Breakout-Board-PCBs/blob/master/Adafruit%20ADS1115%20ADC%20STEMMA%20QT.brd": "outline holes header parts", "https://cdn-shop.adafruit.com/970x728/1085-14.jpg": "parts", "https://www.adafruit.com/product/1085": "mass"},
+  "provenance": "datasheet_verified",
+  "pcb": {"x": 25.4, "y": 17.78, "t": 1.6, "corner_r": 2.54, "color": "#1a1a1c"},
+  "holes": [
+   {"x": -10.16, "y": -6.35, "d": 2.5},
+   {"x": -10.16, "y": 6.35, "d": 2.5},
+   {"x": 10.16, "y": -6.35, "d": 2.5},
+   {"x": 10.16, "y": 6.35, "d": 2.5}
+  ],
+  "headers": [
+   {"x": -6.35, "y": -6.35, "n": 6, "along": "x", "style": "straight_down"},
+   {"x": -6.35, "y": 6.35, "n": 6, "along": "x", "style": "straight_down"}
+  ],
+  "parts": [
+   {"kind": "jst_side", "name": "STEMMA QT left, JST SH 4-pin side entry", "x": -9.97, "y": -0.05, "sx": 4.25, "sy": 6.0, "h": 2.95, "color": "#e6dfcc", "n": 4, "facing": "-X"},
+   {"kind": "jst_side", "name": "STEMMA QT right, JST SH 4-pin side entry", "x": 9.97, "y": 0.05, "sx": 4.25, "sy": 6.0, "h": 2.95, "color": "#e6dfcc", "n": 4, "facing": "+X"},
+   {"kind": "ic", "name": "U1 ADS1115 MSOP-10 (gull leads on the -X and +X edges)", "x": 0.254, "y": 0.635, "sx": 3, "sy": 3, "h": 1.1, "color": "#1a1a1c", "leads": [5, 5], "pitch": 0.5, "rows": "y", "span": 4.6},
+   {"kind": "chip", "name": "C1 10uF 0805", "x": -4.572, "y": 3.048, "sx": 2.0, "sy": 1.25, "h": 0.9, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C3 10uF 0805", "x": -4.445, "y": -3.175, "sx": 2.0, "sy": 1.25, "h": 0.9, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C5 0.1uF 0603", "x": -4.572, "y": 1.143, "sx": 1.6, "sy": 0.8, "h": 0.8, "color": "#b08a5a"},
+   {"kind": "chip", "name": "FB3 ferrite 0603", "x": -4.699, "y": -0.445, "sx": 1.6, "sy": 0.8, "h": 0.8, "color": "#55575a"},
+   {"kind": "chip", "name": "FB4 ferrite 0603", "x": 4.89, "y": 0.635, "sx": 1.6, "sy": 0.8, "h": 0.8, "color": "#55575a"},
+   {"kind": "chip", "name": "R1 10K resistor array 4x0603", "x": 0, "y": -2.477, "sx": 3.2, "sy": 1.6, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "box", "name": "D1 power 0603", "x": -9.144, "y": 3.683, "sx": 1.6, "sy": 0.8, "h": 0.7, "color": "#e8e4d0"},
+   {"kind": "chip", "name": "R2 0603", "x": -7.112, "y": 3.429, "sx": 0.8, "sy": 1.6, "h": 0.5, "color": "#1c1c1e"}
+  ],
+  "mass_g": 1.8,
+  "mass_source": "https://www.adafruit.com/product/1085",
+  "assumed": [
+   "The header strip (split into two 6-pin rows) ships unsoldered: straight_down is assumed.",
+   "IC, chip, LED and JST SH heights are standard package values, not measured. PCB thickness 1.6 is not measured.",
+   "SMD positions come from the board file; body sizes are standard package sizes. The square-on product photo shows the same layout."
+  ],
+  "frame": [12.7, 8.9, 0]
+ },
+ {
+  "id": "aht20",
+  "product": "AHT20 Temperature and Humidity Sensor Module, generic 4-pin green board (easyelecmodule.com)",
+  "sources": {"https://easyelecmodule.com/product/aht20-temperature-and-humidity-sensor-module/": "outline", "https://iot-kmutnb.github.io/blogs/sensors/aht2x/aht20_modules-1.png": "holes header parts", "https://cdn.sparkfun.com/assets/d/2/b/e/d/AHT20.pdf": "parts"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 15.0, "y": 10.4, "t": 1.6, "color": "#257a4e"},
+  "holes": [
+   {"x": 3.03, "y": -2.9, "d": 3.4}
+  ],
+  "headers": [
+   {"x": -6.4, "y": -3.81, "n": 4, "along": "y", "style": "straight_down"}
+  ],
+  "parts": [
+   {"kind": "box", "name": "AHT20 sensor, DFN with metal lid (no gull leads)", "x": 3.25, "y": 1.93, "sx": 3.0, "sy": 3.0, "h": 1.0, "color": "#c9c4bc"},
+   {"kind": "chip", "name": "C (by SOT-363)", "x": -0.66, "y": 3.31, "sx": 0.8, "sy": 1.6, "h": 0.8, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C (centre)", "x": -0.66, "y": 0.25, "sx": 0.8, "sy": 1.6, "h": 0.8, "color": "#b08a5a"},
+   {"kind": "ic", "name": "662K 3.3 V regulator SOT-23 body (2 leads on +X, 1 on -X)", "x": -1.63, "y": -3.31, "sx": 1.3, "sy": 2.9, "h": 1.1, "color": "#1a1a1c", "leads": [2, 1], "pitch": 1.9, "rows": "y", "span": 3.3},
+   {"kind": "chip", "name": "C (by VIN)", "x": -4.49, "y": -3.24, "sx": 0.8, "sy": 1.6, "h": 0.8, "color": "#b08a5a"},
+   {"kind": "ic", "name": "RK level shifter SOT-363 body (leads on +X/-X sides)", "x": -3.16, "y": 2.68, "sx": 1.25, "sy": 2.0, "h": 0.95, "color": "#1a1a1c"},
+   {"kind": "chip", "name": "472 resistor array 4x0603", "x": -3.64, "y": -0.06, "sx": 3.2, "sy": 1.6, "h": 0.5, "color": "#1c1c1e"}
+  ],
+  "mass_g": null,
+  "mass_source": null,
+  "assumed": [
+   "Outline 15.0 x 10.4 mm is the seller figure. The square-on photo scaled by the 2.54 mm pitch gives 14.9 x 10.3 mm.",
+   "Orientation: the header is on -X, as in the current script. LabWired's part-models.ts uses the same board turned 90 degrees (10.4 mm along x, pin row along x).",
+   "Pin-row inset 1.1 mm, hole position, hole diameter (3.4 mm clear) and part positions are read from the photo, about +/-0.2 mm.",
+   "The header ships unsoldered in the listing photo: straight_down is assumed. Its 2.54 mm plastic can pass the -X edge by about 0.2 mm.",
+   "The sensor is 3.0 x 3.0 x 1.0 mm from the Aosong manual. The other bodies and heights are nominal package values.",
+   "PCB thickness 1.6 mm is not measured. No mass was found for this board."
+  ],
+  "frame": [7.5, 7.5, 0]
+ },
+ {
+  "id": "as5600",
+  "product": "Generic white AS5600 magnetic encoder module, 23 x 23 mm (VCC/OUT/GND + DIR/SCL/SDA/GPO)",
+  "sources": {"https://manuals.plus/asin/B0FH2G8PLS": "outline", "https://snapklik.com/en-ca/product/melife-6pcs-as5600-magnetic-encoder-magnetic-induction-angle-measurement-sensor-module-12bit-high-precision/0PHW4P97EEZ85": "holes", "https://m.media-amazon.com/images/I/61zcOH-vs5L.jpg": "header parts", "https://www.tinytronics.nl/en/sensors/magnetic-field/as5600-magnetic-angle-sensor-encoder-module": "holes mass"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 23.0, "y": 23.0, "t": 1.6, "corner_r": 2.5, "color": "#eceef0"},
+  "holes": [
+   {"x": -8.0, "y": -8.0, "d": 3.7},
+   {"x": -8.0, "y": 8.0, "d": 3.7},
+   {"x": 8.0, "y": -8.0, "d": 3.7},
+   {"x": 8.0, "y": 8.0, "d": 3.7}
+  ],
+  "headers": [
+   {"x": -3.12, "y": -6.67, "n": 4, "along": "x", "style": "straight_down"},
+   {"x": -2.45, "y": 6.56, "n": 3, "along": "x", "style": "straight_down"}
+  ],
+  "parts": [
+   {"kind": "ic", "name": "AS5600 SOIC-8 (leads on +Y/-Y sides)", "x": 0, "y": 0, "sx": 4.9, "sy": 3.9, "h": 1.75, "color": "#1a1a1c", "leads": [4, 4], "pitch": 1.27, "rows": "x", "span": 5.9},
+   {"kind": "chip", "name": "C1", "x": 5.76, "y": 3.03, "sx": 2.0, "sy": 1.25, "h": 0.9, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C2", "x": 5.76, "y": -0.33, "sx": 2.0, "sy": 1.25, "h": 0.9, "color": "#b08a5a"},
+   {"kind": "chip", "name": "R1", "x": 5.76, "y": -3.37, "sx": 2.0, "sy": 1.25, "h": 0.55, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R3", "x": -7.2, "y": 3.2, "sx": 2.0, "sy": 1.25, "h": 0.55, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R2", "x": -7.2, "y": -0.27, "sx": 2.0, "sy": 1.25, "h": 0.55, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R4", "x": -7.2, "y": -3.94, "sx": 2.0, "sy": 1.25, "h": 0.55, "color": "#1c1c1e"}
+  ],
+  "mass_g": 3,
+  "mass_source": "https://www.tinytronics.nl/en/sensors/magnetic-field/as5600-magnetic-angle-sensor-encoder-module",
+  "assumed": [
+   "Headers and the magnet ship loose/unsoldered: straight_down is assumed. The magnet is not part of the board and is left out.",
+   "Hole spacing 16.0 mm is measured on three product photos (15.8-16.2). One listing drawing (B0FH2G8PLS) prints 17 mm, which the photos contradict.",
+   "Outline 23 x 23 is the listing value; scaling one photo by pin pitch gives 22.95 x 22.45, another listing says 23.2 x 22.7.",
+   "corner_r 2.5 is read by eye from the photo.",
+   "IC height 1.75 and chip heights are standard package maximums, not measured; chips are taken as 0805 from their photo size.",
+   "Thickness 1.6 is from one listing (B0BGPF3WT3). Mass 3 g is the TinyTronics listing value, read from a search-engine copy because the page itself blocked access; unclear whether loose pins/magnet are included."
+  ],
+  "frame": [11.0, 9.0, 0]
+ },
+ {
+  "id": "at24c256",
+  "product": "LC Technology AT24C256 I2C EEPROM module, DIP-8 in socket, A0/A1/A2/WP jumpers, 36.5 x 12 mm",
+  "sources": {"https://manuals.plus/asin/B0B5D477MC": "outline", "https://www.faranux.com/product/at24c256-i2c-eeprom-storage-module-con36/": "header parts", "https://www.hobbyelectronica.nl/en/product/at24c256-memory-module-i2c-interface-eeprom/": "outline"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 36.5, "y": 12.0, "t": 1.6, "color": "#1b6a8c"},
+  "holes": [],
+  "headers": [
+   {"x": -16.74, "y": -3.81, "n": 4, "along": "y", "style": "straight_up"},
+   {"x": 14.57, "y": -3.81, "n": 4, "along": "y", "style": "straight_up"}
+  ],
+  "parts": [
+   {"kind": "ic", "name": "AT24C256 DIP-8 (body 6.35 x 9.3) in a 10.2 x 10.2 x 5 DIP socket; h = top of chip", "x": 2.31, "y": 0, "sx": 6.91, "sy": 10.2, "h": 8.3, "color": "#1a1a1c", "leads": [4, 4], "pitch": 2.54, "rows": "y", "span": 10.16},
+   {"kind": "box", "name": "4 black jumper caps on the two inner post columns (x=9.49 and 12.03)", "x": 10.76, "y": 0, "sx": 5.08, "sy": 10.2, "h": 8.8, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R3 10k", "x": -8.44, "y": 4.17, "sx": 2.0, "sy": 1.25, "h": 0.55, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R2 10k", "x": -8.44, "y": 1.18, "sx": 2.0, "sy": 1.25, "h": 0.55, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R1 1k", "x": -8.5, "y": -1.88, "sx": 2.0, "sy": 1.25, "h": 0.55, "color": "#1c1c1e"},
+   {"kind": "box", "name": "D1 power LED 0805", "x": -8.5, "y": -4.6, "sx": 2.0, "sy": 1.25, "h": 0.8, "color": "#f2f2ee"}
+  ],
+  "mass_g": null,
+  "mass_source": null,
+  "assumed": [
+   "Mass: no reliable figure; sellers list 4.6 g and 8 g but these look like packed weights.",
+   "Header and jumpers are soldered on as sold.",
+   "Heights (socket 5, chip top 8.3, jumper caps 8.8) are estimated from an angled photo using the header pin as scale, about +/-0.7 mm.",
+   "Pin positions come from a perspective fit to the 24 solder joints on the back photo (0.6 px rms); the same fit gives an outline of 36.7 x 11.5 against the listed 36.5 x 12.",
+   "Jumper block is really 3 x 4 posts: the inner 8 posts are under the caps part. PCB thickness 1.6 not measured. Some sellers' batches add one capacitor below D1, left out here."
+  ],
+  "frame": [9.0, 6.0, 0]
+ },
+ {
+  "id": "bh1750",
+  "product": "GY-302 BH1750FVI light sensor module (blue, 5-pin)",
+  "sources": {"https://www.handsontec.com/dataspecs/sensor/BH1750%20Light%20Sensor.pdf": "outline holes header parts", "https://www.bastelgarage.ch/bh1750-gy-302-digital-light-sensor-light-intensity-sensor-with-i2c": "outline holes mass"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 18.5, "y": 13.5, "t": 1.6, "color": "#044886"},
+  "holes": [
+   {"x": 6.8, "y": -4.57, "d": 3.0},
+   {"x": 6.8, "y": 4.57, "d": 3.0}
+  ],
+  "headers": [
+   {"x": -8.1, "y": -5.08, "n": 5, "along": "y", "style": "straight_down"}
+  ],
+  "parts": [
+   {"kind": "ic", "name": "BH1750FVI WSOF6I body (3 leads on +Y, 3 on -Y)", "x": 2.45, "y": -0.11, "sx": 1.6, "sy": 2.6, "h": 0.75, "color": "#1a1a1c"},
+   {"kind": "chip", "name": "R 201", "x": -3.89, "y": 5.66, "sx": 1.6, "sy": 0.8, "h": 0.45, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R 472 (1)", "x": -3.94, "y": 4.13, "sx": 1.6, "sy": 0.8, "h": 0.45, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R 472 (2)", "x": -3.94, "y": 2.62, "sx": 1.6, "sy": 0.8, "h": 0.45, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "C (1)", "x": -3.98, "y": 1.07, "sx": 1.6, "sy": 0.8, "h": 0.8, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C (2)", "x": -3.96, "y": -0.32, "sx": 1.6, "sy": 0.8, "h": 0.8, "color": "#b08a5a"},
+   {"kind": "ic", "name": "3.3 V regulator SOT-23 body (2 leads on +Y, 1 on -Y)", "x": -3.94, "y": -3.13, "sx": 2.9, "sy": 1.3, "h": 1.1, "color": "#1a1a1c", "leads": [2, 1], "pitch": 1.9, "rows": "x", "span": 3.3},
+   {"kind": "chip", "name": "C (3)", "x": -4.02, "y": -6.12, "sx": 1.6, "sy": 0.8, "h": 0.8, "color": "#b08a5a"},
+   {"kind": "chip", "name": "R 102", "x": 5.27, "y": 0.1, "sx": 0.8, "sy": 1.6, "h": 0.45, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "C (4)", "x": 6.73, "y": 0.16, "sx": 0.8, "sy": 1.6, "h": 0.8, "color": "#b08a5a"}
+  ],
+  "mass_g": 1.5,
+  "mass_source": "https://www.bastelgarage.ch/bh1750-gy-302-digital-light-sensor-light-intensity-sensor-with-i2c",
+  "assumed": [
+   "Outline 18.5 x 13.5 mm is printed on the Handsontec drawing and listed by two shops. The same PDF also states 13.9 mm. The drawing photo scaled by the 2.54 mm pitch gives about 18.0 x 12.9 mm.",
+   "Positions are scaled from the photo to the 18.5 x 13.5 mm outline, about +/-0.3 mm; the header uses the true 2.54 mm pitch.",
+   "Hole diameter 3.0 mm is a shop figure and agrees with the photo; BerryBase lists 2.8 mm.",
+   "The board has two mounting holes, not the current script's four.",
+   "The module has 5 pins; LabWired's catalog names 4 (VCC, GND, SCL, SDA). ADDR is the fifth.",
+   "The header ships unsoldered: straight_down is assumed. Its 2.54 mm plastic can pass the -X edge by about 0.1 mm.",
+   "Mass 1.5 g is a shop figure; other shops list 1 to 10 g. It is not stated if the loose header is included.",
+   "Package bodies and heights are nominal values; PCB thickness 1.6 mm is not measured."
+  ],
+  "frame": [9.0, 7.0, 0]
+ },
+ {
+  "id": "bno055",
+  "product": "Adafruit 9-DOF Absolute Orientation IMU Fusion Breakout - BNO055 (product 2472)",
+  "sources": {"https://github.com/adafruit/Adafruit-BNO055-Breakout-PCB/blob/master/Adafruit%20BNO055.brd": "outline holes header parts", "https://cdn-shop.adafruit.com/970x728/2472-12.jpg": "parts", "https://www.adafruit.com/product/2472": "mass"},
+  "provenance": "datasheet_verified",
+  "pcb": {"x": 26.67, "y": 20.32, "t": 1.6, "corner_r": 2.54, "color": "#1f5a9e"},
+  "holes": [
+   {"x": -10.795, "y": -7.62, "d": 2.5},
+   {"x": -10.795, "y": 7.62, "d": 2.5},
+   {"x": 10.795, "y": -7.62, "d": 2.5},
+   {"x": 10.795, "y": 7.62, "d": 2.5}
+  ],
+  "headers": [
+   {"x": -6.35, "y": -8.89, "n": 6, "along": "x", "style": "straight_down"},
+   {"x": -3.81, "y": 8.89, "n": 4, "along": "x", "style": "straight_down"}
+  ],
+  "parts": [
+   {"kind": "ic", "name": "BNO055 LGA-28 (no gull leads)", "x": 0, "y": 0, "sx": 3.8, "sy": 5.2, "h": 1.13, "color": "#1a1a1c"},
+   {"kind": "crystal", "name": "Y1 32.768 kHz 3.2 x 1.5 SMD", "x": -4.92, "y": 1.76, "sx": 1.5, "sy": 3.2, "h": 0.8, "color": "#c9b98a"},
+   {"kind": "ic", "name": "U1 3.3 V regulator SOT23-5 (leads on the -X and +X edges)", "x": -5.842, "y": -4.826, "sx": 1.6, "sy": 2.9, "h": 1.1, "color": "#1a1a1c", "leads": [3, 2], "pitch": 0.95, "rows": "y", "span": 3.2},
+   {"kind": "ic", "name": "Q1 BSS138 SOT23 (leads on the -Y and +Y edges)", "x": 7.62, "y": 3.556, "sx": 2.9, "sy": 1.3, "h": 1.0, "color": "#1a1a1c", "leads": [2, 1], "pitch": 1.9, "rows": "x", "span": 3.3},
+   {"kind": "ic", "name": "Q2 BSS138 SOT23 (leads on the -Y and +Y edges)", "x": 7.366, "y": -4.953, "sx": 2.9, "sy": 1.3, "h": 1.0, "color": "#1a1a1c", "leads": [2, 1], "pitch": 1.9, "rows": "x", "span": 3.3},
+   {"kind": "chip", "name": "D1 1N4148 SOD-323", "x": 4.318, "y": 0.635, "sx": 1.7, "sy": 1.25, "h": 0.95, "color": "#1a1a1c"},
+   {"kind": "chip", "name": "R3 0805", "x": -1.905, "y": 5.207, "sx": 1.25, "sy": 2.0, "h": 0.55, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R4 0805", "x": 0.0, "y": 5.08, "sx": 1.25, "sy": 2.0, "h": 0.55, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R5 0805", "x": 3.937, "y": 5.715, "sx": 2.0, "sy": 1.25, "h": 0.55, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R6 0805", "x": 8.128, "y": 0.762, "sx": 2.0, "sy": 1.25, "h": 0.55, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R7 0805", "x": 7.874, "y": -2.286, "sx": 2.0, "sy": 1.25, "h": 0.55, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R8 0805", "x": 1.27, "y": -4.826, "sx": 1.25, "sy": 2.0, "h": 0.55, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R9 0805", "x": 4.572, "y": -4.826, "sx": 1.25, "sy": 2.0, "h": 0.55, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R10 0805", "x": 4.064, "y": 3.048, "sx": 2.0, "sy": 1.25, "h": 0.55, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "C1 22pF 0805", "x": -5.715, "y": -2.032, "sx": 2.0, "sy": 1.25, "h": 0.9, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C2 22pF 0805", "x": -6.223, "y": 5.461, "sx": 2.0, "sy": 1.25, "h": 0.9, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C3 0.1uF 0805", "x": 4.191, "y": -1.397, "sx": 2.0, "sy": 1.25, "h": 0.9, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C4 0.1uF 0805", "x": -0.889, "y": -4.953, "sx": 1.25, "sy": 2.0, "h": 0.9, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C5 10uF 0805", "x": -9.017, "y": -3.048, "sx": 1.25, "sy": 2.0, "h": 0.9, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C6 10uF 0805", "x": -2.794, "y": -4.826, "sx": 1.25, "sy": 2.0, "h": 0.9, "color": "#b08a5a"}
+  ],
+  "mass_g": 3.0,
+  "mass_source": "https://www.adafruit.com/product/2472",
+  "assumed": [
+   "The header strip (split into 6-pin and 4-pin rows) ships unsoldered: straight_down is assumed.",
+   "IC, chip, LED and JST SH heights are standard package values, not measured. PCB thickness 1.6 is not measured.",
+   "SMD positions come from the board file; body sizes are standard package sizes. The square-on product photo shows the same layout.",
+   "The board file has an 8 x 3.8 mm crystal. The current product photo shows a small 3.2 x 1.5 mm crystal on two of its four pads; its position is measured from photo 2472-12 (+/-0.2 mm)."
+  ],
+  "frame": [10.15, 13.5, 0]
+ },
+ {
+  "id": "ds18b20",
+  "product": "KY-001 DS18B20 temperature sensor module (Keyes/generic, 3 pin)",
+  "sources": {"https://arduinomodules.info/ky-001-temperature-sensor-module/": "outline", "https://arduinomodules.info/wp-content/uploads/KY-001_Fritzing_custom_part_image.png": "holes header", "https://sensorkit.joy-it.net/files/files/sensors/KY-001/KY-001.png": "parts", "https://protosupplies.com/wp-content/uploads/2018/01/DS18B20-Digital-Temp-Sensor-Module-1.jpg": "parts"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 18.5, "y": 15, "t": 1.6, "color": "#151515"},
+  "holes": [
+   {"x": 6.8, "y": 4.84, "d": 2.6},
+   {"x": 6.8, "y": -5.0, "d": 2.6}
+  ],
+  "headers": [
+   {"x": -6.95, "y": -2.54, "n": 3, "along": "y", "style": "right_angle", "facing": "-X", "reach": 8.5}
+  ],
+  "parts": [
+   {"kind": "to92", "name": "DS18B20 TO-92, standing on its leads", "x": 4.75, "y": 0, "sx": 3.8, "sy": 4.8, "h": 9, "color": "#1a1a1a"},
+   {"kind": "box", "name": "LED L 0805", "x": 2.6, "y": 5.6, "sx": 2.0, "sy": 1.25, "h": 0.8, "color": "#e8e4d0"},
+   {"kind": "chip", "name": "R1 4.7k 0805 (472)", "x": -2.25, "y": 5.6, "sx": 2.0, "sy": 1.25, "h": 0.5, "color": "#1b1b1b"}
+  ],
+  "mass_g": null,
+  "mass_source": null,
+  "assumed": [
+   "Outline 18.5 x 15 mm is the listing value; the square-on Fritzing part image scaled by its 2.54 mm pin pitch gives 18.7 x 15.2",
+   "Hole, header, LED, R1 and TO-92 positions are scaled from that Fritzing part drawing (about +/-0.3 mm), not from a dimensioned drawing; part order was checked against two product photos",
+   "Hole diameter 2.6 is scaled from the drawing",
+   "TO-92 top height 9 mm above the board is estimated from photos: leads are left long and the angle varies per unit",
+   "PCB thickness 1.6, LED and resistor heights are typical values; mass not found"
+  ],
+  "frame": [7.5, 7.5, 0]
+ },
+ {
+  "id": "ds3231",
+  "product": "ZS-042 DS3231 RTC module with AT24C32 EEPROM and CR2032 holder (6-pin right-angle header)",
+  "sources": {"https://protosupplies.com/product/ds3231-rtc-with-eeprom-module/": "outline", "https://protosupplies.com/wp-content/uploads/2018/10/DS3231-with-EEPROM-Module-Connections-1.jpg": "holes header parts", "https://protosupplies.com/wp-content/uploads/2018/10/DS3231-with-EEPROM-Module-Back-with-Battery-1.jpg": "holes header parts", "https://github.com/jonsag/myCAD/blob/HEAD/KiCadLibraries/Footprints/MyFootprints.pretty/ZS-042_RTC_Module.kicad_mod": "header", "https://github.com/Kimu1109/pico-os/blob/HEAD/hardware/carrier/lib/pico-os-carrier.pretty/DS3231_ZS042_Module.kicad_mod": "outline", "https://www.moduledrive.com/product/ds3231-rtc-clock-module": "parts", "https://www.zagroselec.ir/STFiles/GetAppDocument/1/True/4027b12d-1a4d-4fe7-b68a-adcaa5390d4b.pdf": "mass"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 38.2, "y": 21.6, "t": 1.6, "corner_r": 1.0, "color": "#1572b0"},
+  "holes": [
+   {"x": -10.55, "y": -9.0, "d": 2.5},
+   {"x": -10.55, "y": 9.0, "d": 2.5},
+   {"x": 14.9, "y": 9.05, "d": 2.5}
+  ],
+  "headers": [
+   {"x": -17.5, "y": -6.85, "n": 6, "along": "y", "style": "right_angle", "facing": "-X", "reach": 8.5}
+  ],
+  "parts": [
+   {"kind": "ic", "name": "DS3231SN SOIC-16W (leads on +Y/-Y)", "x": 2.7, "y": 4.25, "sx": 10.3, "sy": 7.5, "h": 2.65, "color": "#1a1a1c", "leads": [8, 8], "pitch": 1.27, "rows": "x", "span": 10.3},
+   {"kind": "ic", "name": "AT24C32 SOIC-8 (leads on +Y/-Y)", "x": 0.42, "y": -6.6, "sx": 4.9, "sy": 3.9, "h": 1.75, "color": "#1a1a1c", "leads": [4, 4], "pitch": 1.27, "rows": "x", "span": 5.9},
+   {"kind": "box", "name": "D1 glass diode, lying along y", "x": 9.36, "y": 5.1, "sx": 1.4, "sy": 3.5, "h": 1.4, "color": "#a8432f"},
+   {"kind": "box", "name": "POWER LED", "x": -6.26, "y": 7.55, "sx": 2, "sy": 1.25, "h": 0.8, "color": "#f2eed8"},
+   {"kind": "chip", "name": "R 102", "x": -6, "y": 5.2, "sx": 2, "sy": 1.25, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "C1", "x": -5.9, "y": 2.64, "sx": 2, "sy": 1.25, "h": 0.9, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C2", "x": -6, "y": 0.1, "sx": 2, "sy": 1.25, "h": 0.9, "color": "#b08a5a"},
+   {"kind": "chip", "name": "RN1 472 resistor array", "x": -6.2, "y": -3.35, "sx": 1.6, "sy": 3.2, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "RN2 472 resistor array", "x": -6.2, "y": -7.45, "sx": 1.6, "sy": 3.2, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R charge resistor (200 ohm)", "x": 13.2, "y": 6.4, "sx": 2, "sy": 1.25, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "coin_cell", "name": "CR2032 holder, black plastic ring, 20 x 3.2 cell sits inside", "x": 2.68, "y": -0.05, "sx": 21.5, "sy": 21.5, "h": 8.7, "side": "bottom", "color": "#1b1b1d"},
+   {"kind": "box", "name": "Holder contact block", "x": -9.9, "y": -0.35, "sx": 3.4, "sy": 7.6, "h": 9.5, "side": "bottom", "color": "#1b1b1d"}
+  ],
+  "mass_g": 8,
+  "mass_source": "https://www.zagroselec.ir/STFiles/GetAppDocument/1/True/4027b12d-1a4d-4fe7-b68a-adcaa5390d4b.pdf",
+  "assumed": [
+   "Outline 38.2 x 21.6 is from the KiCad footprint and agrees with the SOIC-16 lead pitch and the pass-through hole pitch in the photo; listings print 38 x 22",
+   "Corners are 45 degree chamfers of about 1.1 mm; corner_r 1.0 approximates them",
+   "Header row centre is 0.5 mm below the board centre line (back photo and jonsag footprint agree), +/-0.2 mm",
+   "Holder heights 8.7 (ring) and 9.5 (contact block) are computed from the perspective photo, +/-1.5 mm. They agree with the listed total height of 14 mm. The ring wall is stepped and lower (about 6 mm) on part of its edge; the model uses one height",
+   "Hole diameter 2.5 is read from the photos (2.4 to 2.6)",
+   "The 4 pass-through holes SCL,SDA,VCC,GND at x=17.4, y=3.85 to -3.8 are shipped without pins and are not listed as a header",
+   "The charge resistor is removed in the measured photo; its position is from the empty pads and other listing photos show it fitted",
+   "Mass 8 g is a listing value; the listing does not say if it includes the cell",
+   "PCB thickness 1.6 and the heights of standard packages are nominal, not measured"
+  ],
+  "frame": [19.0, 11.0, 0]
+ },
+ {
+  "id": "flame-sensor",
+  "product": "KY-026 IR flame sensor module (5 mm IR receiver + LM393, 4-pin AO/G/+/DO), as sold by ProtoSupplies",
+  "sources": {"https://protosupplies.com/product/flame-sensor-module/": "outline", "https://protosupplies.com/wp-content/uploads/2018/01/Linear-Hall-Effect-Sensor-Module-Back.jpg": "holes", "https://protosupplies.com/wp-content/uploads/2018/01/Flame-Detection-Module-Back.jpg": "header", "https://protosupplies.com/wp-content/uploads/2018/01/Flame-Detection-Module-Connections-1.jpg": "parts"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 36, "y": 15, "t": 1.6, "color": "#e54431", "cuts": [[12.95, -4.4, 18.1, 4.5]]},
+  "holes": [
+   {"x": -8.93, "y": 0.0, "d": 4.0}
+  ],
+  "headers": [
+   {"x": -15.16, "y": -3.91, "n": 4, "along": "y", "style": "right_angle", "facing": "-X", "reach": 8.84}
+  ],
+  "parts": [
+   {"kind": "trimpot", "name": "3296W multi-turn trimmer 104 (upright)", "x": 0.31, "y": 4.5, "sx": 9.5, "sy": 4.8, "h": 10.0, "color": "#1f6fc0"},
+   {"kind": "ic", "name": "LM393 comparator SOIC-8", "x": 0.22, "y": -3.9, "sx": 3.9, "sy": 4.9, "h": 1.75, "color": "#1a1a1a", "leads": [4, 4], "pitch": 1.27, "rows": "y", "span": 5.9},
+   {"kind": "chip", "name": "R6 104", "x": -11.56, "y": 6.05, "sx": 2.0, "sy": 1.25, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "box", "name": "LED2", "x": -6.77, "y": 6.05, "sx": 2.0, "sy": 1.25, "h": 0.8, "color": "#e8e4d0"},
+   {"kind": "chip", "name": "R4 102", "x": 7.9, "y": 6.15, "sx": 2.0, "sy": 1.25, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R3 251", "x": 7.96, "y": 4.06, "sx": 2.0, "sy": 1.25, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R2 104", "x": 8.23, "y": -3.48, "sx": 2.0, "sy": 1.25, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R1 103", "x": 8.28, "y": -5.68, "sx": 2.0, "sy": 1.25, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R5 102", "x": -11.67, "y": -5.79, "sx": 2.0, "sy": 1.25, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "box", "name": "LED1", "x": -6.61, "y": -5.84, "sx": 2.0, "sy": 1.25, "h": 0.8, "color": "#e8e4d0"},
+   {"kind": "led_x", "name": "5 mm black IR receiver, lying along X in the notch, dome to +X", "x": 18.7, "y": 0.0, "sx": 8.6, "sy": 5.0, "h": 5.0, "color": "#0c0c10", "root": 11.8}
+  ],
+  "mass_g": null,
+  "mass_source": null,
+  "assumed": [
+   "Outline is the listed 36 x 15 mm; pin pitch in the square-on back photo gives about 35.3 x 14.7 mm, so scale is uncertain by about 2%",
+   "Same bare PCB as KY-024; hole, header and trimmer coordinates were taken from the cleaner KY-024 back photo and checked against the KY-026 one",
+   "Schema has no field for it: the +X edge has a rectangular notch, x from +12.95 to +18.0, y from -4.4 to +4.5 (measured), leaving two prongs",
+   "Two small plated holes (about 1 mm) at (15.2, +/-6.15) are omitted: not screw holes",
+   "Header plastic sits over the solder holes on the component side and the pins bend 90 deg above it, then run out past the -X edge (not a flat-lying right-angle body)",
+   "IR receiver is on bendable leads: y and z are nominal",
+   "Mass not found",
+   "PCB thickness 1.6 mm (not stated)",
+   "Heights and body sizes of standard packages (SOIC-8, 0805, trimpot) are nominal package values; only their positions were measured"
+  ],
+  "frame": [16.0, 7.0, 0]
+ },
+ {
+  "id": "hall-sensor",
+  "product": "KY-024 linear magnetic Hall sensor module (49E + LM393, 4-pin AO/G/+/DO), as sold by ProtoSupplies",
+  "sources": {"https://protosupplies.com/product/linear-hall-effect-sensor-module/": "outline", "https://protosupplies.com/wp-content/uploads/2018/01/Linear-Hall-Effect-Sensor-Module-Back.jpg": "holes header", "https://protosupplies.com/wp-content/uploads/2018/01/Linear-Hall-Effect-Sensor-Module-Connections-1.jpg": "parts"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 36, "y": 15, "t": 1.6, "color": "#e4432c", "cuts": [[12.95, -4.4, 18.1, 4.5]]},
+  "holes": [
+   {"x": -8.93, "y": 0.0, "d": 4.0}
+  ],
+  "headers": [
+   {"x": -15.16, "y": -3.91, "n": 4, "along": "y", "style": "right_angle", "facing": "-X", "reach": 8.84}
+  ],
+  "parts": [
+   {"kind": "trimpot", "name": "3296W multi-turn trimmer 104 (upright)", "x": 0.31, "y": 4.5, "sx": 9.5, "sy": 4.8, "h": 10.0, "color": "#1f6fc0"},
+   {"kind": "ic", "name": "LM393 comparator SOIC-8", "x": 0.12, "y": -3.91, "sx": 3.9, "sy": 4.9, "h": 1.75, "color": "#1a1a1a", "leads": [4, 4], "pitch": 1.27, "rows": "y", "span": 5.9},
+   {"kind": "chip", "name": "R6 104", "x": -11.68, "y": 6.4, "sx": 2.0, "sy": 1.25, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "box", "name": "LED2", "x": -7.05, "y": 6.16, "sx": 2.0, "sy": 1.25, "h": 0.8, "color": "#e8e4d0"},
+   {"kind": "chip", "name": "R4 201", "x": 8.08, "y": 6.16, "sx": 2.0, "sy": 1.25, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R3 152", "x": 8.08, "y": 3.93, "sx": 2.0, "sy": 1.25, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R2 104", "x": 7.98, "y": -3.56, "sx": 2.0, "sy": 1.25, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R1 103", "x": 7.98, "y": -5.93, "sx": 2.0, "sy": 1.25, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R5 102", "x": -11.73, "y": -5.84, "sx": 2.0, "sy": 1.25, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "box", "name": "LED1", "x": -6.95, "y": -5.88, "sx": 2.0, "sy": 1.25, "h": 0.8, "color": "#e8e4d0"},
+   {"kind": "flat_x", "name": "49E Hall sensor, lying flat beyond the +X edge on 3 bare leads", "x": 22.35, "y": -1.74, "sx": 3.0, "sy": 3.5, "h": 1.6, "color": "#26282c", "n": 3, "gap": 1.27, "root": 11.6}
+  ],
+  "mass_g": null,
+  "mass_source": null,
+  "assumed": [
+   "Outline is the listed 36 x 15 mm; pin pitch in the square-on back photo gives about 35.3 x 14.7 mm, so scale is uncertain by about 2%",
+   "Schema has no field for it: the +X edge has a rectangular notch, x from +12.95 to +18.0, y from -4.4 to +4.5 (measured), leaving two prongs",
+   "Two small plated holes (about 1 mm) at (15.2, +/-6.15) are omitted: not screw holes",
+   "Header plastic sits over the solder holes on the component side and the pins bend 90 deg above it, then run out past the -X edge (not a flat-lying right-angle body)",
+   "Hall sensor is on bendable leads; x/y is as photographed (about 3 mm past the board), its z height was not measured",
+   "Leads run from pads at (10.8,-1.3), (10.8,1.3) and near (11.3,-6)",
+   "Mass not found",
+   "PCB thickness 1.6 mm (not stated)",
+   "Heights and body sizes of standard packages (SOIC-8, 0805, trimpot) are nominal package values; only their positions were measured"
+  ],
+  "frame": [16.0, 7.0, 0]
+ },
+ {
+  "id": "hc-05",
+  "product": "HC-05 Bluetooth module on ZS-040 carrier (6-pin right-angle header, KEY button)",
+  "sources": {"https://www.oomipood.ee/en/product/oky3371_2_bluetooth_moodul_hc_05": "outline mass", "https://www.moduledrive.com/product/hc-05-bluetooth-uart-module-zs-040-breakout": "header parts", "https://www.martyncurrey.com/bluetooth-modules/": "header", "https://components101.com/wireless/hc-05-bluetooth-module": "outline"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 37.3, "y": 15.5, "t": 1.6, "color": "#0f5c9c"},
+  "holes": [],
+  "headers": [
+   {"x": -17.4, "y": -6.35, "n": 6, "along": "y", "style": "right_angle", "facing": "-X", "reach": 8.5}
+  ],
+  "parts": [
+   {"kind": "board", "name": "HC-05 radio board, green PCB, castellated, copper meander antenna at the +X end (x 12.4 to 18.2)", "x": 5.05, "y": 0, "sx": 27, "sy": 13, "h": 1.0, "color": "#0f7a45"},
+   {"kind": "ic", "name": "CSR BC417 BGA (no leads), on the radio board", "x": 4.73, "y": -1.46, "sx": 8, "sy": 8, "h": 2.2, "color": "#3a3a3e", "on": 1.0},
+   {"kind": "ic", "name": "Flash memory BGA (no leads), on the radio board", "x": -3.65, "y": -1.46, "sx": 6, "sy": 8, "h": 2.2, "color": "#3a3a3e", "on": 1.0},
+   {"kind": "crystal", "name": "26 MHz crystal, on the radio board", "x": 7.1, "y": 4.04, "sx": 3.2, "sy": 2.5, "h": 1.8, "color": "#b8bcc4", "on": 1.0},
+   {"kind": "chip", "name": "Radio capacitor, on the radio board", "x": 1.44, "y": 4.25, "sx": 2, "sy": 1.25, "h": 1.9, "color": "#b08a5a", "on": 1.0},
+   {"kind": "button", "name": "KEY button (solder tabs reach 5.2 mm along x)", "x": -11.35, "y": -6.3, "sx": 2.9, "sy": 2.6, "h": 2.0, "color": "#b8bcc4"},
+   {"kind": "box", "name": "Diode, SOD-123 body", "x": -9.8, "y": -1.62, "sx": 1.2, "sy": 2.7, "h": 1.1, "color": "#1a1a1c"},
+   {"kind": "ic", "name": "3.3 V regulator SOT-23", "x": -10.78, "y": 2.8, "sx": 1.3, "sy": 2.9, "h": 1.1, "color": "#1a1a1c", "leads": [2, 1], "pitch": 1.9, "rows": "y", "span": 3.3},
+   {"kind": "chip", "name": "R 102", "x": -11.8, "y": -3.3, "sx": 0.8, "sy": 1.6, "h": 0.5, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R 202", "x": -13.35, "y": -3.25, "sx": 0.8, "sy": 1.6, "h": 0.5, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "C (upper pair, 1)", "x": -11.77, "y": -0.2, "sx": 0.8, "sy": 1.6, "h": 0.8, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C (upper pair, 2)", "x": -13.3, "y": -0.2, "sx": 0.8, "sy": 1.6, "h": 0.8, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C by regulator", "x": -13.35, "y": 2.96, "sx": 0.8, "sy": 1.6, "h": 0.8, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C bottom row", "x": -10.4, "y": 5.87, "sx": 0.8, "sy": 1.6, "h": 0.8, "color": "#b08a5a"},
+   {"kind": "box", "name": "Status LED", "x": -11.8, "y": 5.87, "sx": 0.8, "sy": 1.6, "h": 0.6, "color": "#f2eed8"},
+   {"kind": "chip", "name": "R 103", "x": -13.35, "y": 5.87, "sx": 0.8, "sy": 1.6, "h": 0.5, "color": "#1c1c1e"}
+  ],
+  "mass_g": 3.5,
+  "mass_source": "https://www.oomipood.ee/en/product/oky3371_2_bluetooth_moodul_hc_05",
+  "assumed": [
+   "The BC417, flash, crystal and capacitor sit ON the radio board and overlap it in plan on purpose; their h is the top height above the carrier, not their thickness",
+   "Outline 37.3 x 15.5 is a listing value. Other sources give 37 x 16 (Proto Supplies) and 37.5 x 16.1 (Components101 drawing), so clones differ by up to 0.6 mm",
+   "Radio board 27 x 13 is the listed approximate size; the photo scales to 25.8 x 12.5. Its position is read from the photo with the antenna end flush to the carrier edge",
+   "Part positions are scaled from one square-on photo, +/-0.3 mm; that photo shows the pin pitch 2.4 percent small",
+   "Radio board thickness 1.0, button height 2.0 and all package heights are nominal, not measured",
+   "The header plastic stands on the carrier over the solder holes; the pins bend 90 degrees and leave past the -X edge",
+   "Some sellers ship the module in clear shrink sleeve; the sleeve is not modelled",
+   "PCB thickness 1.6 not measured"
+  ],
+  "frame": [18.5, 7.75, 0]
+ },
+ {
+  "id": "hx711",
+  "product": "Generic green HX711 load cell amplifier module, 34 x 21 mm (Electrokit 41016232)",
+  "sources": {"https://www.electrokit.com/en/hx711-lastcellsforstarkare-monterad-pa-kort": "outline holes header parts", "https://store.nerokas.co.ke/SKU-2082": "mass"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 34.0, "y": 21.0, "t": 1.6, "color": "#1f9a55"},
+  "holes": [
+   {"x": -12.4, "y": -7.64, "d": 2.8},
+   {"x": -12.4, "y": 7.53, "d": 2.8}
+  ],
+  "headers": [
+   {"x": -12.49, "y": -3.81, "n": 4, "along": "y", "style": "straight_down"},
+   {"x": 13.13, "y": -6.43, "n": 6, "along": "y", "style": "straight_down"}
+  ],
+  "parts": [
+   {"kind": "ic", "name": "HX711 SOP-16 (leads on +X/-X sides)", "x": 0.52, "y": -2.0, "sx": 3.9, "sy": 9.9, "h": 1.75, "color": "#2a2a2c", "leads": [8, 8], "pitch": 1.27, "rows": "y", "span": 5.9},
+   {"kind": "box", "name": "Q2 SOT-23 transistor", "x": 7.78, "y": -8.64, "sx": 1.3, "sy": 2.9, "h": 1.1, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "C6", "x": -7.64, "y": -6.58, "sx": 2.0, "sy": 1.25, "h": 0.9, "color": "#b08a5a"},
+   {"kind": "chip", "name": "R12", "x": 8.67, "y": -4.21, "sx": 2.0, "sy": 1.25, "h": 0.55, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R13", "x": 8.67, "y": -1.5, "sx": 2.0, "sy": 1.25, "h": 0.55, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R8", "x": 9.75, "y": 3.57, "sx": 1.25, "sy": 2.0, "h": 0.55, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "C4", "x": 7.39, "y": 3.57, "sx": 1.25, "sy": 2.0, "h": 0.9, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C8", "x": 2.96, "y": 5.99, "sx": 2.0, "sy": 1.25, "h": 0.9, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C7", "x": -2.27, "y": 5.99, "sx": 2.0, "sy": 1.25, "h": 0.9, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C5", "x": -6.35, "y": 3.62, "sx": 1.25, "sy": 2.0, "h": 0.9, "color": "#b08a5a"},
+   {"kind": "chip", "name": "R9", "x": -9.36, "y": 3.62, "sx": 1.25, "sy": 2.0, "h": 0.55, "color": "#1c1c1e"}
+  ],
+  "mass_g": 2.8,
+  "mass_source": "https://store.nerokas.co.ke/SKU-2082",
+  "assumed": [
+   "Header pins ship loose/unsoldered: straight_down is assumed.",
+   "PCB thickness 1.6 not measured.",
+   "Only two mounting holes exist, both at the MCU-header end. Hole diameter 2.8 is the listing value; the photo gives 2.9.",
+   "IC, SOT-23 and chip heights are standard package maximums, not measured; chips are taken as 0805 from their photo size.",
+   "Mass 2.8 g is from a different seller of the same board (34.2 x 20.5 mm); unclear whether loose pins are included.",
+   "Board is rotated 180 deg from the usual product photo so the MCU header is at -X."
+  ],
+  "frame": [16.5, 10.0, 0]
+ },
+ {
+  "id": "ina219",
+  "product": "Adafruit INA219 High Side DC Current Sensor Breakout - 26V ±3.2A Max, STEMMA QT (product 904)",
+  "sources": {"https://github.com/adafruit/Adafruit-INA219-Current-Sensor-PCB/blob/master/Adafruit%20INA219%20STEMMA%20QT.brd": "outline holes header parts", "https://cdn-shop.adafruit.com/970x728/904-13.jpg": "parts"},
+  "provenance": "datasheet_verified",
+  "pcb": {"x": 20.32, "y": 25.4, "t": 1.6, "corner_r": 2.54, "color": "#1a1a1c"},
+  "holes": [
+   {"x": -7.62, "y": 10.16, "d": 2.5},
+   {"x": 7.62, "y": 10.16, "d": 2.5},
+   {"x": -7.62, "y": -10.16, "d": 2.5},
+   {"x": 7.62, "y": -10.16, "d": 2.5}
+  ],
+  "headers": [
+   {"x": -7.62, "y": -6.35, "n": 6, "along": "y", "style": "straight_down"}
+  ],
+  "parts": [
+   {"kind": "jst_side", "name": "STEMMA QT left, JST SH 4-pin side entry", "x": -0.05, "y": 10.1, "sx": 6.0, "sy": 4.25, "h": 2.95, "color": "#e6dfcc", "n": 4, "facing": "+Y"},
+   {"kind": "jst_side", "name": "STEMMA QT right, JST SH 4-pin side entry", "x": 0.05, "y": -10.1, "sx": 6.0, "sy": 4.25, "h": 2.95, "color": "#e6dfcc", "n": 4, "facing": "-Y"},
+   {"kind": "ic", "name": "U1 INA219A SOIC-8 (gull leads on the two long edges)", "x": -3.0, "y": 0.35, "sx": 4.9, "sy": 3.9, "h": 1.75, "color": "#1a1a1c", "leads": [4, 4], "pitch": 1.27, "rows": "x", "span": 5.9},
+   {"kind": "chip", "name": "R5 0.1 ohm shunt 2512 (marked R100)", "x": 1.13, "y": 0.0, "sx": 3.2, "sy": 6.35, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "screw_terminal", "name": "J1 VIN-/VIN+ terminal 3.5 mm", "x": 6.45, "y": 0.1, "sx": 7, "sy": 7, "h": 8.5, "color": "#3fa866", "n": 2, "facing": "+X"},
+   {"kind": "chip", "name": "C1 0.1uF 0603", "x": -1.39, "y": 5.03, "sx": 1.6, "sy": 0.8, "h": 0.8, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C2 10uF 0805", "x": -4.39, "y": 7.0, "sx": 1.25, "sy": 2.0, "h": 0.9, "color": "#b08a5a"},
+   {"kind": "chip", "name": "R6 10K resistor array 4x0603", "x": -3.04, "y": -5.03, "sx": 3.2, "sy": 1.6, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "box", "name": "D1 power 0603", "x": 4.191, "y": 9.144, "sx": 0.8, "sy": 1.6, "h": 0.7, "color": "#e8e4d0"},
+   {"kind": "chip", "name": "R7 0603", "x": 3.556, "y": 7.112, "sx": 1.6, "sy": 0.8, "h": 0.5, "color": "#1c1c1e"}
+  ],
+  "mass_g": null,
+  "mass_source": null,
+  "assumed": [
+   "The header strip ships unsoldered: straight_down is assumed.",
+   "IC, chip, LED and JST SH heights are standard package values, not measured. PCB thickness 1.6 is not measured.",
+   "The published board file has U1 as SOT23-8. The current product photo shows SOIC-8 with C1, C2 and R6 moved, so U1, C1, C2, R6 and the shunt offset are measured from photo 904-13 (+/-0.2 mm). Adafruit states that either package can ship.",
+   "The terminal block ships pre-soldered (Adafruit page, since 2024-05-31). Its height 8.5 is estimated from photo 904-12 (+/-0.5 mm); its 7 x 7 footprint is from the board file.",
+   "Mass is unknown: the product page gives no weight.",
+   "Terminal colour can be green, blue or black; JST colour can be off-white or black."
+  ],
+  "frame": [12.7, 10.15, 0]
+ },
+ {
+  "id": "inmp441",
+  "product": "Generic round INMP441 I2S MEMS microphone module, 14 mm diameter, 2 x 3 pins",
+  "sources": {"https://manuals.plus/asin/B09BB1F4C8": "outline", "https://m.media-amazon.com/images/I/61uXJAXoOvL._AC_SL1500_.jpg": "header parts", "https://product.tdk.com/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/inmp441.pdf": "parts", "https://robiz.net/en-gb/inmp441": "mass"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 14.0, "y": 14.0, "t": 1.6, "corner_r": 7.0, "color": "#1c1d21"},
+  "holes": [],
+  "headers": [
+   {"x": -3.81, "y": -2.54, "n": 3, "along": "y", "style": "straight_down"},
+   {"x": 3.81, "y": -2.54, "n": 3, "along": "y", "style": "straight_down"}
+  ],
+  "parts": [
+   {"kind": "metal", "name": "INMP441 MEMS mic: RECTANGULAR metal-lid package, not round", "x": -0.18, "y": -1.27, "sx": 3.76, "sy": 4.72, "h": 1.0, "color": "#cac1bc"},
+   {"kind": "chip", "name": "C 0603", "x": 0.13, "y": 4.53, "sx": 1.6, "sy": 0.8, "h": 0.8, "color": "#b08a5a"},
+   {"kind": "chip", "name": "R 100k 0603", "x": 0.07, "y": 2.77, "sx": 1.6, "sy": 0.8, "h": 0.5, "color": "#1c1c1e"}
+  ],
+  "mass_g": 1.0,
+  "mass_source": "https://robiz.net/en-gb/inmp441",
+  "assumed": [
+   "Board is a full circle: corner_r 7 = radius. Two half-round edge notches, radius about 1.15 mm at (-7,0) and (+7,0), do not fit the schema; they are not mounting holes. The sound port is on the bottom.",
+   "Pins ship loose/unsoldered: straight_down is assumed (one listing photo shows them soldered that way).",
+   "PCB thickness 1.6 and passive heights not measured; passives taken as 0603 from photo size.",
+   "Row spacing measured 7.67 mm on the photo, taken as 7.62.",
+   "Mass is \"approx. 1 g\" from one listing; another says 0.7-1.0 g."
+  ],
+  "frame": [7.0, 6.0, 0]
+ },
+ {
+  "id": "ir-obstacle",
+  "product": "FC-51 IR obstacle avoidance module (3-pin VCC/GND/OUT)",
+  "sources": {"https://www.handsontec.com/dataspecs/sensor/IR%20Obstacle%20Detector.pdf": "outline", "https://einstronic.com/product/infrared-obstacle-sensor-module/": "outline mass", "https://artofcircuits.com/wp-content/uploads/2015/12/FC-51-IR-obstacle-sensor-module.jpg": "holes header parts"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 32, "y": 14, "t": 1.6, "color": "#3e639b"},
+  "holes": [
+   {"x": -7.44, "y": -0.4, "d": 3.0}
+  ],
+  "headers": [
+   {"x": -13.6, "y": -3.04, "n": 3, "along": "y", "style": "right_angle", "facing": "-X", "reach": 8.5}
+  ],
+  "parts": [
+   {"kind": "trimpot", "name": "3362P trimmer", "x": 1.95, "y": -3.06, "sx": 7.0, "sy": 6.6, "h": 4.9, "color": "#1f6fd0"},
+   {"kind": "ic", "name": "LM393 comparator SOIC-8", "x": 1.9, "y": 3.5, "sx": 3.9, "sy": 4.9, "h": 1.75, "color": "#1a1a1a", "leads": [4, 4], "pitch": 1.27, "rows": "y", "span": 5.9},
+   {"kind": "chip", "name": "C1", "x": 8.46, "y": -5.7, "sx": 2.0, "sy": 1.25, "h": 0.8, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C2", "x": 8.72, "y": -3.24, "sx": 2.0, "sy": 1.25, "h": 0.8, "color": "#b08a5a"},
+   {"kind": "chip", "name": "R 100", "x": 8.72, "y": -0.4, "sx": 2.0, "sy": 1.25, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R 103", "x": 8.72, "y": 2.49, "sx": 2.0, "sy": 1.25, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R 101", "x": 8.82, "y": 5.11, "sx": 2.0, "sy": 1.25, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R 102 (power)", "x": -3.33, "y": -4.73, "sx": 1.25, "sy": 2.0, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R 102 (out)", "x": -3.44, "y": 3.66, "sx": 1.25, "sy": 2.0, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "box", "name": "Power LED", "x": -7.95, "y": -5.32, "sx": 2.0, "sy": 1.25, "h": 0.8, "color": "#e8e4d0"},
+   {"kind": "box", "name": "Output LED", "x": -7.95, "y": 4.84, "sx": 2.0, "sy": 1.25, "h": 0.8, "color": "#e8e4d0"},
+   {"kind": "led_x", "name": "Black 5 mm IR receiver, lying along X, dome to +X", "x": 21.2, "y": -4.2, "sx": 8.6, "sy": 5.0, "h": 5.0, "color": "#101014", "root": 14.2},
+   {"kind": "led_x", "name": "Clear 5 mm IR emitter, lying along X, dome to +X", "x": 21.2, "y": 3.2, "sx": 8.6, "sy": 5.0, "h": 5.0, "color": "#dfe6ea", "root": 14.2}
+  ],
+  "mass_g": 5,
+  "mass_source": "https://einstronic.com/product/infrared-obstacle-sensor-module/",
+  "assumed": [
+   "Listings disagree on length: 32 x 14 (Handson, Einstronic) vs 31 x 14 (Art of Circuits); pin pitch in the photo suggests up to 33 mm. 32 x 14 used",
+   "Hole diameter 3.0 mm is the listed value; the photo reads about 3.4 mm",
+   "Header solder holes are hidden under the plastic: position +/-0.5 mm",
+   "Both LEDs are on bendable leads, start about 1 mm past the +X edge; their z is not measured",
+   "Mass 5 g is the shop figure, possibly rounded",
+   "Header plastic sits over the solder holes on the component side and the pins bend 90 deg above it, then run out past the -X edge (not a flat-lying right-angle body)",
+   "PCB thickness 1.6 mm (not stated)",
+   "Heights and body sizes of standard packages (SOIC-8, 0805, trimpot) are nominal package values; only their positions were measured"
+  ],
+  "frame": [16.0, 7.0, 0]
+ },
+ {
+  "id": "irf520",
+  "product": "Keyes IRF520 MOSFET driver module (orange), 33.5 x 25.5 mm",
+  "sources": {"https://manuals.plus/shillehtek/irf520-mosfet-driver-module-manual": "outline", "https://github.com/jonsag/myCAD/blob/HEAD/KiCadLibraries/Footprints/MyFootprints.pretty/HCMODU0083_IRF520_MOSFET_module.kicad_mod": "outline holes", "https://protosupplies.com/product/irf520-n-ch-mosfet-module/": "header parts", "https://envistiamall.com/blogs/learn/irf520-24v-mosfet-driver-module-user-guide": "mass"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 33.5, "y": 25.5, "t": 1.6, "corner_r": 2, "color": "#e8501a"},
+  "holes": [
+   {"x": -14.55, "y": 0, "d": 3.2},
+   {"x": 14.55, "y": 0, "d": 3.2}
+  ],
+  "headers": [
+   {"x": 3.95, "y": -10.6, "n": 3, "along": "x", "style": "right_angle", "facing": "-Y", "reach": 8.5}
+  ],
+  "parts": [
+   {"kind": "screw_terminal", "name": "V+/V- load terminal", "x": -7.1, "y": 5.0, "sx": 10.16, "sy": 7.6, "h": 10.5, "color": "#1f6fd0", "n": 2, "facing": "+Y"},
+   {"kind": "screw_terminal", "name": "VIN/GND terminal", "x": 6.2, "y": 5.0, "sx": 10.16, "sy": 7.6, "h": 10.5, "color": "#1f6fd0", "n": 2, "facing": "+Y"},
+   {"kind": "standing", "name": "IRF520N (standing)", "x": -6.6, "y": -1.2, "sx": 10, "sy": 4.5, "h": 19, "color": "#1a1a1e", "n": 3, "tab": "+Y", "pitch": 2.54, "body_h": 8.8},
+   {"kind": "chip", "name": "1k resistor (left)", "x": 3.2, "y": -2.4, "sx": 1.6, "sy": 3.2, "h": 0.6, "color": "#1a1a1e"},
+   {"kind": "box", "name": "LED", "x": 6.5, "y": -2.4, "sx": 1.6, "sy": 3.2, "h": 1, "color": "#f2f2ea"},
+   {"kind": "chip", "name": "1k resistor (right)", "x": 9.8, "y": -2.4, "sx": 1.6, "sy": 3.2, "h": 0.6, "color": "#1a1a1e"}
+  ],
+  "mass_g": 10,
+  "mass_source": "https://envistiamall.com/blogs/learn/irf520-24v-mosfet-driver-module-user-guide",
+  "assumed": [
+   "Sellers give 33 x 24 to 33.5 x 25.5 mm; 33.5 x 25.5 matches the photo aspect ratio and the KiCad footprint.",
+   "Terminal and TO-220 y positions are corrected by eye for camera tilt, about +/-1 mm.",
+   "Header row y is -10.6 from the photo; the KiCad footprint gives -11.05.",
+   "Pins leave the top of the header body and bend outward over the -Y edge.",
+   "Part heights are typical package values; corner radius read from the photo; PCB thickness 1.6."
+  ],
+  "frame": [16.5, 12.0, 0]
+ },
+ {
+  "id": "joystick",
+  "product": "KY-023 dual-axis joystick module (Keyes / HW-504, 5 pin)",
+  "sources": {"https://raw.githubusercontent.com/ibitlab/pub-3d-print-pulnuk-openscad/main/ky023_boot.scad": "outline", "https://fluxworkshop.com/products/biaa100065-dual-axis-joystick-keyes-black": "holes", "https://arduinomodules.info/wp-content/uploads/ky-023_fritzing_custom_part_image.png": "header", "https://raw.githubusercontent.com/pcbcupid/pcbcupid-hardware-libraries/main/ky-023-joystick-module-for-arduino-1.snapshot.8.wrl": "parts", "https://manuals.plus/asin/B0DH2G1PVP": "mass"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 26, "y": 34, "t": 1.6, "color": "#1c1c1c"},
+  "holes": [
+   {"x": -10, "y": 14.0, "d": 3.5},
+   {"x": 10, "y": 14.0, "d": 3.5},
+   {"x": -10, "y": -12.8, "d": 3.5},
+   {"x": 10, "y": -12.8, "d": 3.5}
+  ],
+  "headers": [
+   {"x": -5.08, "y": -15.3, "n": 5, "along": "x", "style": "right_angle", "facing": "-Y", "reach": 8.5}
+  ],
+  "parts": [
+   {"kind": "metal", "name": "gimbal frame, steel", "x": -1.02, "y": 0.5, "sx": 16, "sy": 16, "h": 12.2, "color": "#b9bcc0"},
+   {"kind": "box", "name": "potentiometer X side", "x": -10.93, "y": 1, "sx": 3.7, "sy": 10, "h": 11.2, "color": "#4a7a4a"},
+   {"kind": "box", "name": "potentiometer Y side", "x": -1.02, "y": 10.6, "sx": 10, "sy": 4.1, "h": 11.2, "color": "#4a7a4a"},
+   {"kind": "button", "name": "tact switch under stick lever", "x": 10.1, "y": 0, "sx": 6, "sy": 6, "h": 5.6, "color": "#222222"},
+   {"kind": "cap_stem", "name": "thumb cap; occupies z 10.2 to 28.1 above the PCB top, over the gimbal", "x": -1.02, "y": 1, "sx": 26, "sy": 26, "h": 28.1, "color": "#262626", "z0": 15.2, "stem_from": 12.2}
+  ],
+  "mass_g": 11.0,
+  "mass_source": "https://manuals.plus/asin/B0DH2G1PVP",
+  "assumed": [
+   "Outline 34 x 26 is the listing value; a caliper-measured unit in the OpenSCAD source is 34.4 x 26.07",
+   "Hole pitch 20 x 26.8: listing says 27/20, the Fritzing part drawing scales to 19.9 x 26.8; hole diameter 3.5 is the listing's M3.5",
+   "Hole offset from the board centre, header row position and tact switch position are scaled from the Fritzing drawing and the 3D model, about +/-0.4 mm",
+   "Gimbal frame 16 mm square, 12.2 mm high and stick axis offset come from the caliper values; potentiometer body widths (10 mm) are estimated",
+   "Thumb cap diameter 26 and top height come from the community 3D model; the caliper source says the stock cap is 26.8 mm",
+   "The cap overlaps the gimbal, potentiometers and switch in plan because it sits above them; its h is the top height, not its thickness",
+   "The cap overhangs the -X board edge by about 1 mm because the stick is measured 1 mm off centre",
+   "PCB thickness 1.6 is typical"
+  ],
+  "frame": [17.0, 13.0, 0]
+ },
+ {
+  "id": "l298n",
+  "product": "L298N dual H-bridge motor driver module, red 43 x 43 mm (HW-095 type)",
+  "sources": {"https://www.handsontec.com/dataspecs/module/L298N%20Motor%20Driver.pdf": "outline header parts", "https://github.com/stanleyseow/SVTmaker.pretty/blob/HEAD/L298N-module-43x43mm.kicad_mod": "holes", "https://envistiamall.com/blogs/learn/l298n-dual-h-bridge-dc-stepper-motor-driver-module-user-guide": "mass"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 43, "y": 43, "t": 1.6, "color": "#b3201c"},
+  "holes": [
+   {"x": -18.5, "y": -18.4, "d": 3.0},
+   {"x": -18.5, "y": 18.4, "d": 3.0},
+   {"x": 18.5, "y": -18.4, "d": 3.0},
+   {"x": 18.5, "y": 18.4, "d": 3.0}
+  ],
+  "headers": [
+   {"x": -19.4, "y": -14.0, "n": 6, "along": "y", "style": "straight_up"}
+  ],
+  "parts": [
+   {"kind": "screw_terminal", "name": "+12V/GND/+5V terminal", "x": -17.5, "y": 8.1, "sx": 7.6, "sy": 15.24, "h": 10.5, "color": "#1f6fd0", "n": 3, "facing": "-X"},
+   {"kind": "screw_terminal", "name": "OUT1/OUT2 terminal", "x": -8.4, "y": 17.3, "sx": 10.16, "sy": 7.6, "h": 10.5, "color": "#1f6fd0", "n": 2, "facing": "+Y"},
+   {"kind": "screw_terminal", "name": "OUT3/OUT4 terminal", "x": -8.4, "y": -17.3, "sx": 10.16, "sy": 7.6, "h": 10.5, "color": "#1f6fd0", "n": 2, "facing": "-Y"},
+   {"kind": "electrolytic", "name": "220uF 35V (upper)", "x": -3.6, "y": 6.9, "sx": 8, "sy": 8, "h": 10, "color": "#c8c8cc"},
+   {"kind": "electrolytic", "name": "220uF 35V (lower)", "x": -12.1, "y": -6.4, "sx": 8, "sy": 8, "h": 10, "color": "#c8c8cc"},
+   {"kind": "ic", "name": "78M05 DPAK", "x": -3.8, "y": -6.2, "sx": 6.6, "sy": 6.1, "h": 2.3, "color": "#1a1a1e"},
+   {"kind": "standing", "name": "L298N Multiwatt15 (standing)", "x": 10.3, "y": 0, "sx": 5, "sy": 20, "h": 20, "color": "#1a1a1e", "n": 15, "tab": "+X", "pitch": 1.27},
+   {"kind": "heatsink", "name": "black finned heatsink", "x": 17.3, "y": 0.3, "sx": 8.4, "sy": 23.5, "h": 25.4, "color": "#202024"},
+   {"kind": "box", "name": "5V-EN jumper cap", "x": -10.6, "y": 9.2, "sx": 2.5, "sy": 5, "h": 8.5, "color": "#1a1a1e"},
+   {"kind": "box", "name": "ENA jumper cap", "x": -18.13, "y": -1.3, "sx": 5, "sy": 2.5, "h": 8.5, "color": "#1a1a1e"},
+   {"kind": "box", "name": "ENB jumper cap", "x": -18.13, "y": -14.0, "sx": 5, "sy": 2.5, "h": 8.5, "color": "#1a1a1e"},
+   {"kind": "box", "name": "power LED", "x": -11.3, "y": -0.1, "sx": 2, "sy": 1.25, "h": 0.8, "color": "#f2f2ea"},
+   {"kind": "chip", "name": "LED resistor", "x": -10, "y": 4, "sx": 1.6, "sy": 3.2, "h": 0.6, "color": "#1a1a1e"},
+   {"kind": "chip", "name": "M7 diode SMA", "x": 0.3, "y": 17, "sx": 2.6, "sy": 4.4, "h": 2.3, "color": "#1a1a1e"},
+   {"kind": "chip", "name": "M7 diode SMA", "x": 4.6, "y": 17, "sx": 2.6, "sy": 4.4, "h": 2.3, "color": "#1a1a1e"},
+   {"kind": "chip", "name": "M7 diode SMA", "x": 8.9, "y": 17, "sx": 2.6, "sy": 4.4, "h": 2.3, "color": "#1a1a1e"},
+   {"kind": "chip", "name": "M7 diode SMA", "x": 12.9, "y": 17, "sx": 2.6, "sy": 4.4, "h": 2.3, "color": "#1a1a1e"},
+   {"kind": "chip", "name": "M7 diode SMA", "x": 0.3, "y": -16.9, "sx": 2.6, "sy": 4.4, "h": 2.3, "color": "#1a1a1e"},
+   {"kind": "chip", "name": "M7 diode SMA", "x": 4.6, "y": -16.9, "sx": 2.6, "sy": 4.4, "h": 2.3, "color": "#1a1a1e"},
+   {"kind": "chip", "name": "M7 diode SMA", "x": 8.9, "y": -16.9, "sx": 2.6, "sy": 4.4, "h": 2.3, "color": "#1a1a1e"},
+   {"kind": "chip", "name": "M7 diode SMA", "x": 12.9, "y": -16.9, "sx": 2.6, "sy": 4.4, "h": 2.3, "color": "#1a1a1e"}
+  ],
+  "mass_g": 26,
+  "mass_source": "https://envistiamall.com/blogs/learn/l298n-dual-h-bridge-dc-stepper-motor-driver-module-user-guide",
+  "assumed": [
+   "Header is on -X as the brief's allowed edges require; the current script has it on +X. Rotate 180 deg to keep the script's edge.",
+   "ENA/ENB jumper caps sit on the end pins of the logic header and on one extra 5V pin each at x=-16.86, so they overlap the header on purpose.",
+   "Hole diameter 3.0 read from the photo; KiCad footprints drill 3.3 to 3.5.",
+   "Logic header x=-19.4 is between the photo (-19.1) and a KiCad footprint (-19.7).",
+   "Part positions read from the dimensioned photo, about +/-0.5 mm, worse for the tall heatsink and L298N (parallax).",
+   "Part heights are typical package values; heatsink height is the listed 27 mm overall minus the PCB.",
+   "The two outer heatsink fins also reach inward to about x=5.8 at y=+12.4 and y=-11.5; the box omits that.",
+   "PCB thickness 1.6; corners are slightly chamfered in the photo, drawn square.",
+   "LabWired's buyUrl points to a different board (ProtoSupplies, blue, 54 x 44 mm)."
+  ],
+  "frame": [21.5, 21.5, 180]
+ },
+ {
+  "id": "lora-sx1278",
+  "product": "SX1278 LoRa 433MHz v4.0 breakout (blue carrier with Ai-Thinker Ra-02, 2x4 header)",
+  "sources": {"https://github.com/mithro/esp32-to-433mhz/blob/HEAD/hardware/parts/sx1278-ra02-breakout/README.md": "outline", "https://github.com/mithro/esp32-to-433mhz/blob/HEAD/hardware/parts/sx1278-ra02-breakout/photos/ra02-front.jpg": "parts", "https://github.com/mithro/esp32-to-433mhz/blob/HEAD/hardware/parts/sx1278-ra02-breakout/photos/ra02-header.jpg": "header", "https://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/Public%20Document%20Center/LoRa/lora/Specification/Ra-02_V1.1%20Specification-20171219.pdf": "parts"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 17.5, "y": 22.5, "t": 1.6, "color": "#0a6c96"},
+  "holes": [],
+  "headers": [
+   {"x": -3.96, "y": -10.15, "n": 4, "rows": 2, "along": "x", "style": "straight_down"}
+  ],
+  "parts": [
+   {"kind": "chip", "name": "C1 0805", "x": -7.95, "y": -8.34, "sx": 1.25, "sy": 2.0, "h": 0.9, "color": "#8a5a44"},
+   {"kind": "chip", "name": "C2 0603", "x": -6.14, "y": -8.01, "sx": 0.8, "sy": 1.6, "h": 0.8, "color": "#b08a5a"},
+   {"kind": "board", "name": "Ai-Thinker Ra-02 module PCB", "x": 0, "y": 2.55, "sx": 16.0, "sy": 17.0, "h": 0.8, "color": "#1b3a6b"},
+   {"kind": "shield", "name": "Ra-02 metal shield, long part", "x": 1.9, "y": 2.25, "sx": 9.4, "sy": 16.3, "h": 3.2, "on": 0.8, "color": "#c4c6c8"},
+   {"kind": "shield", "name": "Ra-02 metal shield, beside the antenna socket", "x": -5.15, "y": 0.3, "sx": 4.7, "sy": 12.4, "h": 3.2, "on": 0.8, "color": "#c4c6c8"},
+   {"kind": "metal", "name": "U.FL antenna socket", "x": -5.8, "y": 9.25, "sx": 2.6, "sy": 2.6, "h": 2.05, "on": 0.8, "color": "#c8a040"}
+  ],
+  "mass_g": null,
+  "mass_source": null,
+  "assumed": [
+   "Outline 17.5 x 22.5 mm comes from photos scaled by the header pitch (+/-0.3 mm). The GitHub author and this measurement agree. No maker drawing was found.",
+   "Header is 2x4, soldered, with plastic and pins on the BOTTOM (photo). rows=2: the second row is at y=-7.61. LabWired draws 1x8, but its 8 signals match this board.",
+   "Outer row is 1.1 mm from the board edge in this measurement; the GitHub author gives 1.3 mm. The header plastic therefore overhangs the -Y edge by about 0.2 mm. The row centre is 0.15 mm left of the board centre.",
+   "The shield is cut away in the top-left corner (x below -2.8, y above 6.5). A U.FL/IPEX socket sits there, centre about x=-5.8, y=9.25, lower than the shield.",
+   "No antenna is on the board; it needs an external U.FL antenna.",
+   "PCB thickness 1.6 and capacitor heights are nominal values.",
+   "Mass is unknown: Elecrow lists 15 g for another Ra-02 board, not this one.",
+   "Ra-02 PCB 0.8 mm thick; shield edges read from the photo."
+  ],
+  "frame": [12.5, 17.5, 0]
+ },
+ {
+  "id": "max14827",
+  "product": "Generic 12 x 10 mm carrier for the MAX14827 IO-Link transceiver",
+  "pcb": {"x": 12.0, "y": 10.0, "t": 1.6, "color": "#1a3020"},
+  "holes": [],
+  "headers": [
+   {"x": -3.81, "y": -3.6, "n": 4, "along": "x", "style": "right_angle", "facing": "-Y", "reach": 8.5}
+  ],
+  "parts": [
+   {"kind": "ic", "name": "MAX14827A TQFN-24", "x": 0, "y": 0, "sx": 4, "sy": 4, "h": 0.75, "color": "#1e1e26"},
+   {"kind": "screw_terminal", "name": "C/Q and L- terminal", "x": 0, "y": 4.2, "sx": 5, "sy": 4, "h": 4.5, "n": 2, "facing": "+Y", "color": "#2a2a36"},
+   {"kind": "chip", "name": "bypass capacitor", "x": -4.4, "y": 0.6, "sx": 1, "sy": 0.5, "h": 0.5, "color": "#a58a68"},
+   {"kind": "chip", "name": "bypass capacitor", "x": 4.4, "y": 0.6, "sx": 1, "sy": 0.5, "h": 0.5, "color": "#a58a68"}
+  ],
+  "mass_g": null,
+  "provenance": "assumed",
+  "sources": {"https://www.analog.com/en/products/max14827a.html": "the transceiver IC"},
+  "assumed": [
+   "No small MAX14827 breakout is sold. Only the maker's much larger evaluation kit exists, so board outline, terminal, header and part positions are invented; the outline is the one this catalog id already had."
+  ],
+  "frame": [6.0, 5.0, 0]
+ },
+ {
+  "id": "max485",
+  "product": "MAX485 TTL to RS-485 module C25B, 44 x 14 mm",
+  "sources": {"https://www.otronic.nl/en/max485-ttl-to-rs485-converter-module": "outline", "https://protosupplies.com/product/max485-ttl-to-rs-485-interface-module/": "header parts", "https://www.bastelgarage.ch/rs485-module-max485-ttl-5v": "mass"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 44, "y": 14, "t": 1.6, "color": "#0b5fa5"},
+  "holes": [],
+  "headers": [
+   {"x": -20.3, "y": -3.81, "n": 4, "along": "y", "style": "straight_down"},
+   {"x": 20.3, "y": -3.81, "n": 4, "along": "y", "style": "straight_down"}
+  ],
+  "parts": [
+   {"kind": "ic", "name": "MAX485 SOIC-8", "x": -5.8, "y": 2.1, "sx": 3.9, "sy": 4.9, "h": 1.6, "color": "#1a1a1e", "leads": [4, 4], "pitch": 1.27, "rows": "y", "span": 5.9},
+   {"kind": "screw_terminal", "name": "A/B terminal", "x": 12.3, "y": 0.2, "sx": 7.6, "sy": 10.16, "h": 10, "color": "#6cc04a", "n": 2, "facing": "+X"},
+   {"kind": "chip", "name": "C1", "x": -5.9, "y": -4.9, "sx": 3.2, "sy": 1.6, "h": 1.2, "color": "#b08d57"},
+   {"kind": "chip", "name": "C2", "x": 2, "y": 5, "sx": 2, "sy": 1.25, "h": 0.8, "color": "#b08d57"},
+   {"kind": "chip", "name": "R8", "x": 6.4, "y": 2.9, "sx": 1.25, "sy": 2, "h": 0.5, "color": "#1a1a1e"},
+   {"kind": "box", "name": "D1 power LED", "x": 6.4, "y": -3.3, "sx": 1.25, "sy": 2, "h": 0.8, "color": "#f2f2ea"},
+   {"kind": "chip", "name": "R1", "x": -13.2, "y": 4.1, "sx": 2, "sy": 1.25, "h": 0.5, "color": "#1a1a1e"},
+   {"kind": "chip", "name": "R2", "x": -13.2, "y": 1.35, "sx": 2, "sy": 1.25, "h": 0.5, "color": "#1a1a1e"},
+   {"kind": "chip", "name": "R3", "x": -13.2, "y": -1.1, "sx": 2, "sy": 1.25, "h": 0.5, "color": "#1a1a1e"},
+   {"kind": "chip", "name": "R4", "x": -13.2, "y": -3.8, "sx": 2, "sy": 1.25, "h": 0.5, "color": "#1a1a1e"},
+   {"kind": "chip", "name": "R5", "x": 2, "y": 2.1, "sx": 2, "sy": 1.25, "h": 0.5, "color": "#1a1a1e"},
+   {"kind": "chip", "name": "R6", "x": 2, "y": -0.8, "sx": 2, "sy": 1.25, "h": 0.5, "color": "#1a1a1e"},
+   {"kind": "chip", "name": "R7", "x": 2, "y": -3.3, "sx": 2, "sy": 1.25, "h": 0.5, "color": "#1a1a1e"}
+  ],
+  "mass_g": 4,
+  "mass_source": "https://www.bastelgarage.ch/rs485-module-max485-ttl-5v",
+  "assumed": [
+   "The board has no mounting holes; the current script's four are wrong.",
+   "Both headers are shown pre-soldered pointing down in the ProtoSupplies photos.",
+   "Positions read from the photo scaled to 44 x 14 mm, about +/-0.4 mm.",
+   "Wire entry side of the terminal (+X) was not visible.",
+   "Part heights and SMD body sizes are typical package values; PCB thickness 1.6."
+  ],
+  "frame": [22.0, 7.0, 0]
+ },
+ {
+  "id": "max98357",
+  "product": "Adafruit I2S 3W Class D Amplifier Breakout - MAX98357A (product 3006)",
+  "sources": {"https://github.com/adafruit/Adafruit-MAX98357-I2S-Amp-Breakout/blob/master/Adafruit%20MAX98357%20Breakout.brd": "outline holes header parts", "https://www.adafruit.com/product/3006": "mass"},
+  "provenance": "datasheet_verified",
+  "pcb": {"x": 19.05, "y": 17.78, "t": 1.6, "corner_r": 2.54, "color": "#1f5a9e"},
+  "holes": [
+   {"x": 6.985, "y": -6.35, "d": 2.5},
+   {"x": 6.985, "y": 6.35, "d": 2.5}
+  ],
+  "headers": [
+   {"x": -6.985, "y": -7.62, "n": 7, "along": "y", "style": "straight_down"}
+  ],
+  "parts": [
+   {"kind": "ic", "name": "U1 MAX98357A TQFN-16 (no gull leads)", "x": -1.905, "y": 0, "sx": 3.0, "sy": 3.0, "h": 0.8, "color": "#1a1a1c"},
+   {"kind": "screw_terminal", "name": "X1 speaker terminal 3.5 mm", "x": 6.07, "y": 0.1, "sx": 7.0, "sy": 7.0, "h": 8.5, "n": 2, "facing": "+X", "color": "#3d9ae2"},
+   {"kind": "chip", "name": "R1 1M", "x": -4.191, "y": -4.826, "sx": 1.25, "sy": 2.0, "h": 0.55, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "C1 0.1uF", "x": -1.397, "y": -3.81, "sx": 2.0, "sy": 1.25, "h": 0.9, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C2 10uF", "x": -1.397, "y": -5.842, "sx": 2.0, "sy": 1.25, "h": 0.9, "color": "#b08a5a"},
+   {"kind": "chip", "name": "FB1 ferrite", "x": 1.397, "y": -2.54, "sx": 1.25, "sy": 2.0, "h": 0.9, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "FB2 ferrite", "x": 1.397, "y": 2.54, "sx": 1.25, "sy": 2.0, "h": 0.9, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "C4 220pF", "x": 1.397, "y": 6.35, "sx": 1.25, "sy": 2.0, "h": 0.9, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C5 220pF", "x": 1.397, "y": -6.223, "sx": 1.25, "sy": 2.0, "h": 0.9, "color": "#b08a5a"}
+  ],
+  "mass_g": 1.2,
+  "mass_source": "https://www.adafruit.com/product/3006",
+  "assumed": [
+   "The 7-pin header ships unsoldered (Adafruit page): straight_down is assumed.",
+   "The page says the terminal block has been pre-soldered since June 2024, so it is included. Its height 8.5 is estimated from the product photo (+/-1 mm); footprint 7 x 7 is from the board file.",
+   "IC and chip heights are standard package values; PCB thickness 1.6 not measured.",
+   "Mass 1.2 g is the Adafruit page value; its 3.0 mm listed height suggests it was weighed without the terminal block."
+  ],
+  "frame": [9.0, 9.0, 0]
+ },
+ {
+  "id": "mcp2515",
+  "product": "MCP2515 + TJA1050 CAN module HW-184, 40 x 28 mm",
+  "sources": {"https://5.imimg.com/data5/SELLER/Doc/2025/5/508783637/OC/US/GX/1833510/mcp2515-can-bus-module.pdf": "outline", "https://protosupplies.com/product/mcp2515-can-bus-interface-module/": "holes header parts", "https://store.siqma.com/mcp2515-can-bus.html": "mass"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 28, "y": 40, "t": 1.6, "color": "#0b55b0"},
+  "holes": [
+   {"x": -11.5, "y": -17.75, "d": 3.0},
+   {"x": -11.5, "y": 17.75, "d": 3.0},
+   {"x": 11.5, "y": -17.75, "d": 3.0},
+   {"x": 11.5, "y": 17.75, "d": 3.0}
+  ],
+  "headers": [
+   {"x": -7.62, "y": -18.6, "n": 7, "along": "x", "style": "straight_up"},
+   {"x": -1.27, "y": 9.6, "n": 2, "along": "x", "style": "straight_up"},
+   {"x": 11.5, "y": 8.9, "n": 2, "along": "y", "style": "straight_up"}
+  ],
+  "parts": [
+   {"kind": "ic", "name": "MCP2515 SOIC-18W", "x": -2.6, "y": -7.7, "sx": 11.55, "sy": 7.5, "h": 2.35, "color": "#1a1a1e", "leads": [9, 9], "pitch": 1.27, "rows": "x", "span": 10.3},
+   {"kind": "ic", "name": "TJA1050 SOIC-8", "x": 5.3, "y": 3.6, "sx": 4.9, "sy": 3.9, "h": 1.6, "color": "#1a1a1e", "leads": [4, 4], "pitch": 1.27, "rows": "x", "span": 5.9},
+   {"kind": "crystal", "name": "8 MHz HC-49S", "x": -6, "y": 2.6, "sx": 11, "sy": 4.7, "h": 3.6, "color": "#b8b8b0"},
+   {"kind": "screw_terminal", "name": "CANH/CANL terminal", "x": -0.6, "y": 16.1, "sx": 10.16, "sy": 7.6, "h": 10, "color": "#1f6fd0", "n": 2, "facing": "+Y"},
+   {"kind": "box", "name": "J1 jumper cap", "x": 11.5, "y": 10.17, "sx": 2.5, "sy": 5, "h": 8.5, "color": "#1a1a1e"},
+   {"kind": "box", "name": "power LED", "x": 11.7, "y": -6, "sx": 1.6, "sy": 3.2, "h": 1, "color": "#f2f2ea"},
+   {"kind": "chip", "name": "C1 tantalum", "x": 9.1, "y": -11, "sx": 1.8, "sy": 3.4, "h": 1.8, "color": "#c89040"},
+   {"kind": "chip", "name": "C2", "x": 7, "y": -11.7, "sx": 1.25, "sy": 2, "h": 0.8, "color": "#b08d57"},
+   {"kind": "chip", "name": "C3", "x": -3.9, "y": 6.6, "sx": 2, "sy": 1.25, "h": 0.8, "color": "#b08d57"},
+   {"kind": "chip", "name": "C4", "x": -7.4, "y": 6.6, "sx": 2, "sy": 1.25, "h": 0.8, "color": "#b08d57"},
+   {"kind": "chip", "name": "C5", "x": 5.5, "y": -1.6, "sx": 2, "sy": 1.25, "h": 0.8, "color": "#b08d57"},
+   {"kind": "chip", "name": "R1", "x": 11.7, "y": -11.7, "sx": 1.25, "sy": 2, "h": 0.5, "color": "#1a1a1e"},
+   {"kind": "chip", "name": "R2", "x": 11.5, "y": 4.6, "sx": 1.25, "sy": 2, "h": 0.5, "color": "#1a1a1e"},
+   {"kind": "chip", "name": "R3", "x": 5.1, "y": -11.7, "sx": 1.25, "sy": 2, "h": 0.5, "color": "#1a1a1e"}
+  ],
+  "mass_g": 7,
+  "mass_source": "https://store.siqma.com/mcp2515-can-bus.html",
+  "assumed": [
+   "Hole spacing 23 mm is both listed and measured; the listed 38 mm along the board does not fit the photo, which measures 35.5 mm. 35.5 is used.",
+   "Hole diameter read from the photo.",
+   "The header has 7 pins, not the current script's 8.",
+   "The J1 jumper cap sits on its 2-pin header on purpose.",
+   "Positions read from the photo scaled to 40 x 28 mm, about +/-0.4 mm.",
+   "Part heights and SMD body sizes are typical package values; PCB thickness 1.6.",
+   "ProtoSupplies' text lists 41 x 39 mm, which contradicts its own photo."
+  ],
+  "frame": [20.0, 14.0, 0]
+ },
+ {
+  "id": "microsd-spi",
+  "product": "Micro SD (TF) card adapter module, Catalex type, 6 pin SPI",
+  "sources": {"https://raw.githubusercontent.com/maltsevda/TZXDuino_HFHW/HEAD/TZXDuino.pretty/Catalex_Micro_SD.kicad_mod": "outline holes header", "https://envistiamall.com/cdn/shop/articles/micro-sd-memory-card-storage-board-module-with-spi-interface-user-guide-3503778.jpg": "parts", "https://electropeak.com/micro-sd-tf-card-adapter-module": "mass"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 24, "y": 42, "t": 1.6, "color": "#1d4f8c", "cuts": [[-2.7, 20.1, 4.9, 21.1]]},
+  "holes": [
+   {"x": -10, "y": -19, "d": 2.0},
+   {"x": -10, "y": 19, "d": 2.0},
+   {"x": 10, "y": -19, "d": 2.0},
+   {"x": 10, "y": 19, "d": 2.0}
+  ],
+  "headers": [
+   {"x": -6.3, "y": -17.48, "n": 6, "along": "x", "style": "right_angle", "facing": "-Y", "reach": 9.52}
+  ],
+  "parts": [
+   {"kind": "sd_slot", "name": "microSD push-push socket", "x": 0.1, "y": 12.5, "sx": 14.9, "sy": 13.7, "h": 1.9, "color": "#c3c8cd"},
+   {"kind": "ic", "name": "AMS1117-3.3 SOT-223 body", "x": -5.0, "y": -7.3, "sx": 3.5, "sy": 6.5, "h": 1.6, "color": "#1c1c1c", "leads": [3, 1], "pitch": 2.3, "rows": "y", "span": 5.5},
+   {"kind": "ic", "name": "74LVC125A TSSOP-14, leads included", "x": 7.96, "y": -6.6, "sx": 3.5, "sy": 6.4, "h": 1.1, "color": "#1c1c1c", "leads": [7, 7], "pitch": 0.65, "rows": "y", "span": 5.0},
+   {"kind": "chip", "name": "C2 0805", "x": -10.1, "y": -13.0, "sx": 1.25, "sy": 2.0, "h": 0.9, "color": "#8a6a4a"},
+   {"kind": "chip", "name": "C3 0805", "x": -7.6, "y": -0.4, "sx": 1.25, "sy": 2.0, "h": 0.9, "color": "#8a6a4a"},
+   {"kind": "chip", "name": "C4 0603", "x": -5.0, "y": -0.8, "sx": 0.8, "sy": 1.6, "h": 0.8, "color": "#8a6a4a"},
+   {"kind": "chip", "name": "R1 0603", "x": 6.4, "y": -13.1, "sx": 0.8, "sy": 1.6, "h": 0.45, "color": "#1b1b1b"},
+   {"kind": "chip", "name": "R4 0603", "x": 8.05, "y": -13.1, "sx": 0.8, "sy": 1.6, "h": 0.45, "color": "#1b1b1b"},
+   {"kind": "chip", "name": "C1 0805", "x": 10.0, "y": -13.0, "sx": 1.25, "sy": 2.0, "h": 0.9, "color": "#8a6a4a"},
+   {"kind": "chip", "name": "R3 0603", "x": 7.4, "y": -1.5, "sx": 0.8, "sy": 1.6, "h": 0.45, "color": "#1b1b1b"},
+   {"kind": "chip", "name": "R2 0603", "x": 9.1, "y": -1.3, "sx": 0.8, "sy": 1.6, "h": 0.45, "color": "#1b1b1b"}
+  ],
+  "mass_g": 5,
+  "mass_source": "https://electropeak.com/micro-sd-tf-card-adapter-module",
+  "assumed": [
+   "Outline 42 x 24, header position and the two holes at the socket end come from an open KiCad footprint made by a third party, not the module maker; sellers list the same 42 x 24",
+   "The two holes at the header end are mirrored from the socket end; the photo agrees within 0.4 mm",
+   "Part positions were measured on one angled product photo with a 4-corner perspective fit, about +/-0.5 mm; part heights and package sizes are standard values",
+   "The socket edge of the board has a shallow notch between the holes (0.9 mm deep, x from about -2.7 to 4.9 in the footprint) that this schema cannot hold",
+   "PCB thickness 1.6 is typical"
+  ],
+  "frame": [12.0, 15.0, 0]
+ },
+ {
+  "id": "mq-2",
+  "product": "MQ-2 gas sensor module FC-22 (4-pin VCC/GND/DO/AO)",
+  "sources": {"https://www.handsontec.com/dataspecs/sensor/MQ2-Gas%20Sensor.pdf": "outline holes header parts", "https://files.rct.ru/pdf/sensor/mq-2.pdf": "parts", "https://handsontec.com/index.php/product/mq-2-gas-sensor-module/": "mass"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 32, "y": 20, "t": 1.6, "color": "#12497c"},
+  "holes": [
+   {"x": -13.5, "y": -7.5, "d": 3.2},
+   {"x": -13.5, "y": 7.5, "d": 3.2},
+   {"x": 13.5, "y": -7.5, "d": 3.2},
+   {"x": 13.5, "y": 7.5, "d": 3.2}
+  ],
+  "headers": [
+   {"x": -12.5, "y": -3.67, "n": 4, "along": "y", "style": "right_angle", "facing": "-X", "reach": 9.5, "side": "bottom"}
+  ],
+  "parts": [
+   {"kind": "mq", "name": "MQ-2 gas sensor (nickel ring + steel mesh dome)", "x": 3.96, "y": 0.0, "sx": 19.0, "sy": 19.0, "h": 15.8, "color": "#b4b2a8"},
+   {"kind": "trimpot", "name": "3362P trimmer", "x": -6.95, "y": 6.5, "sx": 7.0, "sy": 6.6, "h": 4.9, "side": "bottom", "color": "#1f6fd0"},
+   {"kind": "ic", "name": "LM393 comparator SOIC-8", "x": -6.45, "y": -3.8, "sx": 3.9, "sy": 4.9, "h": 1.75, "side": "bottom", "color": "#1a1a1a", "leads": [4, 4], "pitch": 1.27, "rows": "y", "span": 5.9},
+   {"kind": "chip", "name": "C (by LM393)", "x": -6.4, "y": 0.65, "sx": 2.0, "sy": 1.25, "h": 0.8, "side": "bottom", "color": "#b08a5a"},
+   {"kind": "chip", "name": "R 102 (PWR)", "x": 6.06, "y": 8.25, "sx": 2.0, "sy": 1.25, "h": 0.6, "side": "bottom", "color": "#1c1c1e"},
+   {"kind": "box", "name": "PWR-LED", "x": 0.2, "y": 8.31, "sx": 2.0, "sy": 1.25, "h": 0.8, "side": "bottom", "color": "#e8e4d0"},
+   {"kind": "chip", "name": "C", "x": 13.38, "y": 2.68, "sx": 2.0, "sy": 1.25, "h": 0.8, "side": "bottom", "color": "#b08a5a"},
+   {"kind": "chip", "name": "R 102", "x": 13.32, "y": -0.2, "sx": 2.0, "sy": 1.25, "h": 0.6, "side": "bottom", "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R 5R1", "x": 13.32, "y": -3.24, "sx": 2.0, "sy": 1.25, "h": 0.6, "side": "bottom", "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R 102 (DO)", "x": 6.06, "y": -8.37, "sx": 2.0, "sy": 1.25, "h": 0.6, "side": "bottom", "color": "#1c1c1e"},
+   {"kind": "box", "name": "DO-LED", "x": -0.08, "y": -8.25, "sx": 2.0, "sy": 1.25, "h": 0.8, "side": "bottom", "color": "#e8e4d0"},
+   {"kind": "chip", "name": "R 103", "x": -6.73, "y": -8.25, "sx": 2.0, "sy": 1.25, "h": 0.6, "side": "bottom", "color": "#1c1c1e"}
+  ],
+  "mass_g": 8.5,
+  "mass_source": "https://handsontec.com/index.php/product/mq-2-gas-sensor-module/",
+  "assumed": [
+   "Top (+Z) is the gas-sensor side. The LM393, trimmer, chips AND the pin header plastic are all on the BOTTOM; the header schema has no side field, so model the header under the board",
+   "Gas sensor profile (Winsen drawing): 19 mm base ring to about 5.3 mm high, shoulder about 16 mm dia to 7.4 mm, then tapering steel mesh dome to about 15.8 mm; heights scaled from the drawing (only 19.0 dia and 24.2 overall with pins are dimensioned)",
+   "Outline 32 x 20 and hole spacing 27 x 15 are printed on the drawing; hole diameter 3.2 is measured from it",
+   "Header solder-hole x is read from the plastic body, +/-0.4 mm",
+   "Header plastic sits over the solder holes on the component side and the pins bend 90 deg above it, then run out past the -X edge (not a flat-lying right-angle body)",
+   "PCB thickness 1.6 mm (not stated)",
+   "Heights and body sizes of standard packages (SOIC-8, 0805, trimpot) are nominal package values; only their positions were measured"
+  ],
+  "frame": [16.0, 10.0, 0]
+ },
+ {
+  "id": "mq-6",
+  "product": "MQ-6 LPG gas sensor module, Flying-Fish / MH MQ Sensor board (4-pin AO/DO/GND/VCC), as sold by Open Impulse",
+  "sources": {"https://www.openimpulse.com/blog/products-page/product-category/mq-6-gas-sensor-module/": "outline", "https://joy-it.net/files/files/Produkte/SEN-MQ6/SEN-MQ6_Datasheet_2023-09-26.pdf": "outline", "https://www.openimpulse.com/blog/wp-content/uploads/2017/02/MQ-6-Gas-Sensor-Module-5.jpg": "holes header parts", "https://files.rct.ru/pdf/sensor/mq-6.pdf": "parts"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 32, "y": 20, "t": 1.6, "color": "#1e456f"},
+  "holes": [
+   {"x": -13.5, "y": -7.5, "d": 3.2},
+   {"x": -13.5, "y": 7.5, "d": 3.2},
+   {"x": 13.5, "y": -7.5, "d": 3.2},
+   {"x": 13.5, "y": 7.5, "d": 3.2}
+  ],
+  "headers": [
+   {"x": -14.0, "y": -4.0, "n": 4, "along": "y", "style": "right_angle", "facing": "-X", "reach": 8.5, "side": "bottom"}
+  ],
+  "parts": [
+   {"kind": "mq", "name": "MQ-6 gas sensor (nickel ring + steel mesh dome)", "x": 3.7, "y": 0.0, "sx": 19.0, "sy": 19.0, "h": 15.8, "color": "#b4b2a8"},
+   {"kind": "trimpot", "name": "3362P trimmer", "x": -8.2, "y": 5.45, "sx": 7.0, "sy": 6.6, "h": 4.9, "side": "bottom", "color": "#1f6fd0"},
+   {"kind": "ic", "name": "LM393 comparator SOIC-8", "x": -7.12, "y": -3.32, "sx": 3.9, "sy": 4.9, "h": 1.75, "side": "bottom", "color": "#1a1a1a", "leads": [4, 4], "pitch": 1.27, "rows": "y", "span": 5.9},
+   {"kind": "chip", "name": "R 5R1", "x": 12.55, "y": -3.17, "sx": 2.0, "sy": 1.25, "h": 0.6, "side": "bottom", "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R 102", "x": 12.57, "y": -0.03, "sx": 2.0, "sy": 1.25, "h": 0.6, "side": "bottom", "color": "#1c1c1e"},
+   {"kind": "chip", "name": "C", "x": 12.55, "y": 3.22, "sx": 2.0, "sy": 1.25, "h": 0.8, "side": "bottom", "color": "#b08a5a"},
+   {"kind": "chip", "name": "R 102 (DOUT)", "x": 5.5, "y": -8.26, "sx": 2.0, "sy": 1.25, "h": 0.6, "side": "bottom", "color": "#1c1c1e"},
+   {"kind": "box", "name": "DOUT_LED", "x": 0.49, "y": -8.19, "sx": 2.0, "sy": 1.25, "h": 0.8, "side": "bottom", "color": "#e8e4d0"},
+   {"kind": "chip", "name": "R 103", "x": -5.29, "y": -8.28, "sx": 2.0, "sy": 1.25, "h": 0.6, "side": "bottom", "color": "#1c1c1e"},
+   {"kind": "chip", "name": "C (by LM393)", "x": -10.01, "y": 0.64, "sx": 2.0, "sy": 1.25, "h": 0.8, "side": "bottom", "color": "#b08a5a"},
+   {"kind": "chip", "name": "R 102 (POWER)", "x": 5.6, "y": 8.18, "sx": 2.0, "sy": 1.25, "h": 0.6, "side": "bottom", "color": "#1c1c1e"},
+   {"kind": "box", "name": "POWER_LED", "x": 0.43, "y": 8.41, "sx": 2.0, "sy": 1.25, "h": 0.8, "side": "bottom", "color": "#e8e4d0"}
+  ],
+  "mass_g": null,
+  "mass_source": null,
+  "assumed": [
+   "Top (+Z) is the gas-sensor side. The LM393, trimmer, chips AND the pin header plastic are all on the BOTTOM; the header schema has no side field, so model the header under the board",
+   "Gas sensor profile (Winsen drawing): 19 mm base ring to about 5.3 mm high, shoulder about 16 mm dia to 7.4 mm, then tapering steel mesh dome to about 15.8 mm; heights scaled from the drawing (only 19.0 dia and 24.2 overall with pins are dimensioned)",
+   "Positions come from a perspective-corrected underside photo (four board corners mapped to the listed 32 x 20 mm): +/-0.5 mm",
+   "Hole grid set to 27 x 15 mm as on the FC-22 drawing; the corrected photo independently gives 27.2 x 15.2 mm for the three visible holes. One hole is partly covered by the trimmer, which is on the other side",
+   "Mass not found for this board (the near-identical MQ-2 FC-22 is listed at 8.5 g)",
+   "Header plastic sits over the solder holes on the component side and the pins bend 90 deg above it, then run out past the -X edge (not a flat-lying right-angle body)",
+   "PCB thickness 1.6 mm (not stated)",
+   "Heights and body sizes of standard packages (SOIC-8, 0805, trimpot) are nominal package values; only their positions were measured"
+  ],
+  "frame": [16.0, 11.0, 0]
+ },
+ {
+  "id": "nrf24l01",
+  "product": "nRF24L01+ 2.4 GHz module, black PCB, PCB antenna, 2x4 pin header",
+  "sources": {"https://protosupplies.com/product/nrf24l01-2-4ghz-rf-wireless-module/": "outline", "https://components101.com/sites/default/files/components/nRF24L01-Module.jpg": "header parts", "https://components101.com/sites/default/files/inline-images/nRF24L01-Dimensions.png": "outline", "https://www.addicore.com/products/nrf24l01-2-4ghz-wireless-transceiver": "outline"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 15, "y": 29, "t": 1.0, "color": "#141416"},
+  "holes": [],
+  "headers": [
+   {"x": -5.95, "y": -12.9, "n": 4, "rows": 2, "along": "x", "style": "straight_down"}
+  ],
+  "parts": [
+   {"kind": "ic", "name": "nRF24L01+ QFN-20 (no gull leads)", "x": -1.77, "y": -2.9, "sx": 4, "sy": 4, "h": 0.85, "color": "#1a1a1c"},
+   {"kind": "crystal", "name": "16 MHz HC-49S crystal, long axis along y", "x": 5, "y": -3.03, "sx": 4.5, "sy": 11.2, "h": 3.5, "color": "#b9aea4"},
+   {"kind": "chip", "name": "C1", "x": -5.83, "y": -7.67, "sx": 1.6, "sy": 0.8, "h": 0.8, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C2", "x": -5.83, "y": -6.1, "sx": 1.6, "sy": 0.8, "h": 0.8, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C3", "x": -5.83, "y": -3.87, "sx": 1.6, "sy": 0.8, "h": 0.8, "color": "#b08a5a"},
+   {"kind": "chip", "name": "R1", "x": -5.77, "y": -1.53, "sx": 1.6, "sy": 0.8, "h": 0.5, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "C crystal side", "x": 4.73, "y": -10.8, "sx": 0.8, "sy": 1.6, "h": 0.8, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C antenna side", "x": 5, "y": 4.43, "sx": 0.8, "sy": 1.6, "h": 0.8, "color": "#b08a5a"},
+   {"kind": "chip", "name": "R by the IC", "x": 1.67, "y": -2, "sx": 0.8, "sy": 1.6, "h": 0.5, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "L1", "x": -1.57, "y": 0.6, "sx": 1.6, "sy": 0.8, "h": 0.8, "color": "#e4e2dc"},
+   {"kind": "chip", "name": "L2", "x": -3, "y": 2.23, "sx": 1.6, "sy": 0.8, "h": 0.8, "color": "#e4e2dc"},
+   {"kind": "chip", "name": "L3", "x": -0.17, "y": 2.23, "sx": 1.6, "sy": 0.8, "h": 0.8, "color": "#e4e2dc"},
+   {"kind": "chip", "name": "C match 1", "x": -3.77, "y": 4.5, "sx": 0.8, "sy": 1.6, "h": 0.8, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C match 2", "x": -0.63, "y": 4.5, "sx": 0.8, "sy": 1.6, "h": 0.8, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C match 3", "x": 0.93, "y": 4.5, "sx": 0.8, "sy": 1.6, "h": 0.8, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C match 4", "x": 2.47, "y": 4.5, "sx": 0.8, "sy": 1.6, "h": 0.8, "color": "#b08a5a"}
+  ],
+  "mass_g": null,
+  "mass_source": null,
+  "assumed": [
+   "n is the pin count per row: rows=2, n=4, 8 pins in total. The second row is at +2.54 in y",
+   "The header is soldered. Its plastic is on the bottom and the pins point down",
+   "PCB thickness 1.0: Addicore lists 4.6 mm total height without pins; minus a nominal 3.5 mm crystal can this leaves about 1.1 mm. Not measured",
+   "Positions are scaled from one square-on photo to the 29 x 15 outline, +/-0.2 mm. Chip size 0603 is read from the photo",
+   "The copper antenna at the +Y end (y 5.7 to 14.1) is a trace with no height and is not in parts",
+   "Mass: no listing page with a mass for this board was confirmed (search results show 1 g to 2.2 g), so it is null",
+   "QFN, crystal and chip heights are nominal package values"
+  ],
+  "frame": [7.5, 14.5, 0]
+ },
+ {
+  "id": "pcf8574",
+  "product": "Waveshare PCF8574 IO Expansion Board (also sold as the HW-171 clone)",
+  "sources": {"https://www.waveshare.com/img/devkit/accBoard/PCF8574-IO-Expansion-Board/PCF8574-IO-Expansion-Board-size.jpg": "outline header parts", "https://www.pcboard.ca/pcf8574-io-expander": "parts", "https://protosupplies.com/product/pcf8574-i2c-i-o-expansion-module/": "header", "https://www.waveshare.com/pcf8574-io-expansion-board.htm": "mass"},
+  "provenance": "datasheet_verified",
+  "pcb": {"x": 47.63, "y": 15.24, "t": 1.6, "color": "#1a55a5"},
+  "holes": [],
+  "headers": [
+   {"x": -20.765, "y": -3.56, "n": 4, "along": "y", "style": "right_angle", "facing": "-X", "reach": 9.05},
+   {"x": -15.055, "y": 6.1, "n": 9, "along": "x", "style": "straight_up"},
+   {"x": 2.725, "y": -5.24, "n": 3, "along": "y", "style": "straight_up"}
+  ],
+  "parts": [
+   {"kind": "ic", "name": "PCF8574 SOIC-16W (leads on +X/-X sides)", "x": -6.53, "y": -1.67, "sx": 7.5, "sy": 10.3, "h": 2.65, "color": "#2a2a2c", "leads": [8, 8], "pitch": 1.27, "rows": "y", "span": 10.3},
+   {"kind": "box", "name": "I2C out: 4-way right-angle FEMALE socket, solder holes at x=13.655, y=-3.56..4.06", "x": 19.72, "y": 0.25, "sx": 8.5, "sy": 10.3, "h": 2.5, "color": "#1a1a1c"},
+   {"kind": "box", "name": "3 jumper caps on address posts (columns x=5.265 and 7.805)", "x": 6.535, "y": -2.7, "sx": 5.08, "sy": 7.62, "h": 8.8, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R1 pull-up", "x": -15.0, "y": 2.08, "sx": 1.25, "sy": 2.0, "h": 0.55, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R2 pull-up", "x": -15.0, "y": -2.68, "sx": 1.25, "sy": 2.0, "h": 0.55, "color": "#1c1c1e"}
+  ],
+  "mass_g": 5,
+  "mass_source": "https://www.waveshare.com/pcf8574-io-expansion-board.htm",
+  "assumed": [
+   "Outline, the 3 connector groups and jumper columns are the maker's printed dimensions; P-row y, jumper rows, IC and resistor centres are scaled off the same drawing (about +/-0.1 mm).",
+   "Female socket body 8.5 x 10.3 is scaled from the clone's photo; its height 2.5 and the jumper-cap height 8.8 are estimates. It is in parts because the header schema has no female style.",
+   "Corners are small chamfers (about 0.7 mm), shown as square. PCB thickness 1.6 and package heights are standard values.",
+   "Colours follow the Waveshare board (blue, black jumpers; the P-row plastic is yellow). HW-171 has yellow jumpers.",
+   "Mass 5 g is Waveshare's listed weight, rounded to 0.005 kg."
+  ],
+  "frame": [10.5, 8.0, 0]
+ },
+ {
+  "id": "pn532",
+  "product": "Elechouse PN532 NFC RFID Module V3 (red board, also cloned widely)",
+  "sources": {"https://www.elechouse.com/elechouse/images/product/PN532_module_V3/PN532_%20Manual_V3.pdf": "outline holes header parts"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 40.4, "y": 42.7, "t": 1.6, "corner_r": 3.0, "color": "#d8432b"},
+  "holes": [
+   {"x": -12.5, "y": -14.11, "d": 3.2},
+   {"x": 12.74, "y": 13.9, "d": 3.2}
+  ],
+  "headers": [
+   {"x": -3.57, "y": -15.07, "n": 4, "along": "x", "style": "right_angle", "facing": "-Y", "reach": 12.28},
+   {"x": -13.65, "y": -6.19, "n": 8, "along": "y", "style": "right_angle", "facing": "-X", "reach": 12.55}
+  ],
+  "parts": [
+   {"kind": "ic", "name": "U1 PN532 HVQFN-40 (no gull leads)", "x": 0.09, "y": 4.92, "sx": 6.0, "sy": 6.0, "h": 0.85, "color": "#3a4246"},
+   {"kind": "crystal", "name": "27.12 MHz SMD crystal 3225", "x": -6.25, "y": 5.03, "sx": 2.5, "sy": 3.2, "h": 0.7, "color": "#c9c3ac"},
+   {"kind": "box", "name": "2-way mode DIP switch (HSU/I2C/SPI)", "x": 9.42, "y": -10.25, "sx": 4.1, "sy": 5.5, "h": 2.4, "color": "#34332c"},
+   {"kind": "ic", "name": "U2 6-lead SOT-363 (dual MOSFET, by the I2C pull-ups)", "x": 0.06, "y": -7.03, "sx": 1.25, "sy": 2.0, "h": 0.95, "color": "#2a2e30"},
+   {"kind": "box", "name": "PWR LED 0603", "x": 2.57, "y": -4.14, "sx": 0.8, "sy": 1.6, "h": 0.6, "color": "#e8dcc0"},
+   {"kind": "chip", "name": "R 472 0603", "x": -2.1, "y": -7.09, "sx": 0.8, "sy": 1.6, "h": 0.45, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R 472 0603", "x": 2.61, "y": -7.05, "sx": 0.8, "sy": 1.6, "h": 0.45, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R 018 0603", "x": 1.15, "y": -4.18, "sx": 0.8, "sy": 1.6, "h": 0.45, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "C 0603", "x": -0.63, "y": 13.35, "sx": 0.8, "sy": 1.6, "h": 0.8, "color": "#b8b4aa"},
+   {"kind": "chip", "name": "C 0603", "x": 0.83, "y": 13.28, "sx": 0.8, "sy": 1.6, "h": 0.8, "color": "#b8b4aa"},
+   {"kind": "chip", "name": "antenna filter L 0805", "x": -2.17, "y": 13.3, "sx": 1.25, "sy": 2.0, "h": 1.0, "color": "#565a5a"},
+   {"kind": "chip", "name": "antenna filter L 0805", "x": 2.38, "y": 13.3, "sx": 1.25, "sy": 2.0, "h": 1.0, "color": "#565a5a"},
+   {"kind": "chip", "name": "C xtal 0603", "x": -6.18, "y": 2.42, "sx": 1.6, "sy": 0.8, "h": 0.8, "color": "#a39a88"},
+   {"kind": "chip", "name": "C xtal 0603", "x": -6.25, "y": 7.67, "sx": 1.6, "sy": 0.8, "h": 0.8, "color": "#a39a88"},
+   {"kind": "chip", "name": "R 018 0603", "x": -4.69, "y": 9.32, "sx": 1.6, "sy": 0.8, "h": 0.45, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "C 0603", "x": -4.76, "y": 10.62, "sx": 1.6, "sy": 0.8, "h": 0.8, "color": "#a39a88"},
+   {"kind": "chip", "name": "C 0603", "x": -4.83, "y": 11.86, "sx": 1.6, "sy": 0.8, "h": 0.8, "color": "#a39a88"},
+   {"kind": "chip", "name": "C 0603", "x": -4.8, "y": 13.21, "sx": 1.6, "sy": 0.8, "h": 0.8, "color": "#a39a88"},
+   {"kind": "chip", "name": "R 152 0603", "x": -4.69, "y": 14.54, "sx": 1.6, "sy": 0.8, "h": 0.45, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "C 0603", "x": -1.98, "y": 15.89, "sx": 1.6, "sy": 0.8, "h": 0.8, "color": "#a39a88"},
+   {"kind": "chip", "name": "C 0603", "x": 2.06, "y": 15.89, "sx": 1.6, "sy": 0.8, "h": 0.8, "color": "#a39a88"},
+   {"kind": "chip", "name": "C 0603", "x": -1.25, "y": 17.47, "sx": 1.6, "sy": 0.8, "h": 0.8, "color": "#a39a88"},
+   {"kind": "chip", "name": "C 0603", "x": 1.49, "y": 17.41, "sx": 1.6, "sy": 0.8, "h": 0.8, "color": "#a39a88"},
+   {"kind": "chip", "name": "C 0603", "x": 0.06, "y": 10.08, "sx": 1.6, "sy": 0.8, "h": 0.8, "color": "#a39a88"},
+   {"kind": "chip", "name": "C 0603", "x": 0.06, "y": 11.28, "sx": 1.6, "sy": 0.8, "h": 0.8, "color": "#a39a88"},
+   {"kind": "chip", "name": "C 0603", "x": -2.4, "y": 0.17, "sx": 1.6, "sy": 0.8, "h": 0.8, "color": "#a39a88"},
+   {"kind": "chip", "name": "R 01C 0603", "x": 6.0, "y": 1.89, "sx": 1.6, "sy": 0.8, "h": 0.45, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R 30C 0603", "x": 6.0, "y": 5.6, "sx": 1.6, "sy": 0.8, "h": 0.45, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "C 0603", "x": 5.96, "y": 6.89, "sx": 1.6, "sy": 0.8, "h": 0.8, "color": "#a39a88"},
+   {"kind": "chip", "name": "C 0603", "x": 5.96, "y": 10.28, "sx": 1.6, "sy": 0.8, "h": 0.8, "color": "#a39a88"},
+   {"kind": "chip", "name": "C 0805", "x": 6.14, "y": 8.61, "sx": 2.0, "sy": 1.25, "h": 1.0, "color": "#b08a5a"},
+   {"kind": "chip", "name": "SPI series R 0402", "x": -6.47, "y": -6.02, "sx": 1.0, "sy": 0.5, "h": 0.35, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "SPI series R 0402", "x": -6.47, "y": -4.69, "sx": 1.0, "sy": 0.5, "h": 0.35, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "SPI series R 0402", "x": -6.47, "y": -3.38, "sx": 1.0, "sy": 0.5, "h": 0.35, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "SPI series R 0402", "x": -6.47, "y": -2.08, "sx": 1.0, "sy": 0.5, "h": 0.35, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "SPI series R 0402", "x": -6.47, "y": -0.75, "sx": 1.0, "sy": 0.5, "h": 0.35, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R 0402 (mode switch)", "x": 6.55, "y": -11.61, "sx": 0.5, "sy": 1.0, "h": 0.35, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R 0402 (mode switch)", "x": 6.55, "y": -8.58, "sx": 0.5, "sy": 1.0, "h": 0.35, "color": "#1c1c1e"}
+  ],
+  "mass_g": null,
+  "mass_source": null,
+  "assumed": [
+   "The I2C header is put on -Y because it is the one the manual wires up (page 4). The board is therefore the manual photo turned 90 degrees anticlockwise, and the outline is 40.4 (x) by 42.7 (y).",
+   "LabWired lists 6 pins (VCC, GND, SDA, SCL, IRQ, RST). No single header on this board has all 6: SDA and SCL are on the 4-pin header, IRQ and RSTO are on the 8-pin header.",
+   "Headers ship loose. The manual says \"The bended male pins come with the NFC board\" and draws pins only on the I2C header. right_angle on both headers, with plastic on top, is assumed. Every manual photo shows the 8-pin row empty.",
+   "Outline 42.7 x 40.4 is printed in the manual, which also says 43 x 41. Scaled to that outline, the photo reads the pin rows 1 percent long, so positions are +/-0.2 mm. Row centres are measured and pitch is set to exactly 2.54.",
+   "Corner radius 3.0 is read from the photo (+/-0.5 mm).",
+   "DIP switch height 2.4 is derived from the 4 mm total thickness in the manual minus an assumed 1.6 mm PCB; it was not measured.",
+   "Package sizes and heights (QFN, 3225 crystal, SOT-363, 0402, 0603, 0805) are nominal values; positions are measured. U2 function and L/C part types are inferred from position and colour.",
+   "Not modelled as parts: a row of 10 empty 1.27 mm-pitch holes at x=10.6, and the wide white silkscreen band over the antenna.",
+   "Mass of V3 is unknown. The Elechouse V4 page lists 15 g, but that is another version and may be a shipping weight."
+  ],
+  "frame": [21.5, 20.0, 0]
+ },
+ {
+  "id": "rain-sensor",
+  "product": "FC-37 / YL-83 rain sensor kit: LM393 control board (4 pin VCC GND DO AO, 2 pin to the rain plate)",
+  "sources": {"https://www.pixelelectric.com/sensors/temp-humidity-gas-environmental/environmental-sensors/rain-high-sensitive-module/": "outline", "https://lastminuteengineers.com/wp-content/uploads/arduino/Rain-Sensor-Sensitivity-Adjustment.jpg": "holes header parts"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 32, "y": 14, "t": 1.6, "color": "#1f5fa0"},
+  "holes": [
+   {"x": -9.0, "y": 0, "d": 3.2}
+  ],
+  "headers": [
+   {"x": -14.6, "y": -3.6, "n": 4, "along": "y", "style": "right_angle", "facing": "-X", "reach": 8.5},
+   {"x": 13.4, "y": -1.62, "n": 2, "along": "y", "style": "right_angle", "facing": "+X", "reach": 8.6}
+  ],
+  "parts": [
+   {"kind": "trimpot", "name": "blue sensitivity trimmer", "x": 0.3, "y": -3.3, "sx": 7.0, "sy": 7.0, "h": 5, "color": "#1f6fe0"},
+   {"kind": "ic", "name": "LM393 SOIC-8, leads included", "x": 0.2, "y": 3.7, "sx": 6.0, "sy": 3.43, "h": 1.6, "color": "#1c1c1c", "leads": [4, 4], "pitch": 1.27, "rows": "x", "span": 4.9},
+   {"kind": "box", "name": "PWR-LED 1206", "x": -9.0, "y": -4.0, "sx": 3.2, "sy": 1.6, "h": 1.0, "color": "#e8f0e0"},
+   {"kind": "box", "name": "DO-LED 1206", "x": -9.0, "y": 3.85, "sx": 3.2, "sy": 1.6, "h": 1.0, "color": "#e8f0e0"},
+   {"kind": "chip", "name": "resistor 0603", "x": -5.0, "y": -3.2, "sx": 0.8, "sy": 1.6, "h": 0.45, "color": "#1b1b1b"},
+   {"kind": "chip", "name": "resistor 0603", "x": -5.0, "y": 3.0, "sx": 0.8, "sy": 1.6, "h": 0.45, "color": "#1b1b1b"},
+   {"kind": "chip", "name": "capacitor 0603", "x": 7.7, "y": -4.3, "sx": 1.6, "sy": 0.8, "h": 0.8, "color": "#b09a7a"},
+   {"kind": "chip", "name": "capacitor 0603", "x": 7.7, "y": -1.3, "sx": 1.6, "sy": 0.8, "h": 0.8, "color": "#b09a7a"},
+   {"kind": "chip", "name": "resistor 0603", "x": 7.7, "y": 1.66, "sx": 1.6, "sy": 0.8, "h": 0.45, "color": "#1b1b1b"},
+   {"kind": "chip", "name": "resistor 0603", "x": 7.7, "y": 4.5, "sx": 1.6, "sy": 0.8, "h": 0.45, "color": "#1b1b1b"}
+  ],
+  "mass_g": null,
+  "mass_source": null,
+  "assumed": [
+   "The kit is two boards; this file describes the control board because it carries the 4-pin header. The rain plate is a separate bare board, listed as 54 x 40 mm (some sellers say 50 x 40), 4 corner holes and a 2-pin header on one short edge, joined by two wires",
+   "Outline 32 x 14 is the listing value; one small square-on photo (309 px wide) scaled by it gives the other positions, about +/-0.4 mm",
+   "Trimmer height 5 mm, chip heights, package sizes and PCB thickness 1.6 are typical values, not measured",
+   "Mass of the control board alone was not found; one seller lists 7 g without saying which boards"
+  ],
+  "frame": [20.0, 14.0, 0]
+ },
+ {
+  "id": "rc522",
+  "product": "RFID-RC522 module (generic blue MFRC522 13.56 MHz SPI reader, 8-pin)",
+  "sources": {"https://commons.wikimedia.org/wiki/File:RFID-RC522.jpg": "outline holes header parts", "https://components101.com/sites/default/files/inline-images/RC522-RFID-Module-2D-model.png": "outline", "https://protosupplies.com/product/mfrc522-rfid-reader-key-card-and-key-ring/": "header"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 39.2, "y": 59.4, "t": 1.6, "color": "#24598c"},
+  "holes": [
+   {"x": -17.38, "y": -14.3, "d": 3.8},
+   {"x": 17.19, "y": -14.3, "d": 3.8},
+   {"x": -12.55, "y": 23.17, "d": 3.8},
+   {"x": 12.58, "y": 23.17, "d": 3.8}
+  ],
+  "headers": [
+   {"x": -9.48, "y": -28.2, "n": 8, "along": "x", "style": "straight_down"}
+  ],
+  "parts": [
+   {"kind": "ic", "name": "U1 MFRC522 HVQFN-32 (no gull leads)", "x": -0.36, "y": -19.75, "sx": 5.0, "sy": 5.0, "h": 0.85, "color": "#2a2a2e"},
+   {"kind": "crystal", "name": "27.12 MHz crystal HC-49S, standing", "x": -17.33, "y": -22.7, "sx": 4.5, "sy": 11.2, "h": 3.5, "color": "#b9b5ab"},
+   {"kind": "chip", "name": "C3 0805", "x": -8.05, "y": -14.9, "sx": 2.0, "sy": 1.25, "h": 0.9, "color": "#b08a5a"},
+   {"kind": "chip", "name": "R4 512 0805", "x": -8.1, "y": -17.75, "sx": 2.0, "sy": 1.25, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R3 821 0805", "x": -8.1, "y": -20.6, "sx": 2.0, "sy": 1.25, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "C2 0805", "x": -8.05, "y": -23.68, "sx": 2.0, "sy": 1.25, "h": 0.9, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C5 0805", "x": 7.4, "y": -14.8, "sx": 2.0, "sy": 1.25, "h": 0.9, "color": "#b5ad9f"},
+   {"kind": "chip", "name": "C4 0805", "x": 7.4, "y": -17.7, "sx": 2.0, "sy": 1.25, "h": 0.9, "color": "#b5ad9f"},
+   {"kind": "chip", "name": "R7 103 0805", "x": 7.4, "y": -20.57, "sx": 2.0, "sy": 1.25, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "C1 0805", "x": 7.4, "y": -23.73, "sx": 2.0, "sy": 1.25, "h": 0.9, "color": "#b08a5a"},
+   {"kind": "chip", "name": "L2 0805", "x": 14.6, "y": -17.98, "sx": 2.0, "sy": 1.25, "h": 0.9, "color": "#5d5650"},
+   {"kind": "chip", "name": "L1 0805", "x": 14.6, "y": -20.88, "sx": 2.0, "sy": 1.25, "h": 0.9, "color": "#5d5650"},
+   {"kind": "chip", "name": "R1 102 0805", "x": 14.6, "y": -23.67, "sx": 2.0, "sy": 1.25, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "box", "name": "D1 power LED 0805", "x": 14.6, "y": -26.72, "sx": 2.0, "sy": 1.25, "h": 0.8, "color": "#e8e4d0"},
+   {"kind": "chip", "name": "C12 0805", "x": -13.6, "y": -19.9, "sx": 1.25, "sy": 2.0, "h": 0.9, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C13 0805", "x": -13.6, "y": -25.5, "sx": 1.25, "sy": 2.0, "h": 0.9, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C11 0805", "x": -7.45, "y": -4.85, "sx": 1.25, "sy": 2.0, "h": 0.9, "color": "#c0bbb0"},
+   {"kind": "chip", "name": "C9 0805", "x": -4.45, "y": -4.85, "sx": 1.25, "sy": 2.0, "h": 0.9, "color": "#c08a45"},
+   {"kind": "chip", "name": "C7 0805", "x": -1.55, "y": -4.85, "sx": 1.25, "sy": 2.0, "h": 0.9, "color": "#c4b59c"},
+   {"kind": "chip", "name": "C6 0805", "x": 1.4, "y": -4.85, "sx": 1.25, "sy": 2.0, "h": 0.9, "color": "#c4b59c"},
+   {"kind": "chip", "name": "C8 0805", "x": 4.1, "y": -4.85, "sx": 1.25, "sy": 2.0, "h": 0.9, "color": "#c08a45"},
+   {"kind": "chip", "name": "C10 0805", "x": 7.1, "y": -4.85, "sx": 1.25, "sy": 2.0, "h": 0.9, "color": "#c0bbb0"}
+  ],
+  "mass_g": null,
+  "mass_source": null,
+  "assumed": [
+   "Header ships unsoldered: the Proto Supplies kit has one straight and one right-angle 1x8 header, and either board side can be used. straight_down is assumed.",
+   "Photo scale comes from the 2.54 mm pin pitch: 39.2 x 59.4 mm. The Components101 drawing gives 39.89 x 59.44 mm and shops list 40 x 60 mm, so width is uncertain by about 0.7 mm.",
+   "Hole diameter 3.8 is read from a plated hole in the photo (+/-0.2). One hobby KiCad footprint uses 3.2 for screw clearance.",
+   "The crystal top leans outward in the photo from parallax. Its base centre is inferred (+/-0.3 mm); its height 3.5 is the nominal HC-49S value.",
+   "PCB thickness and IC and 0805 body sizes and heights are nominal package values. Only part positions were measured.",
+   "The antenna is copper tracks under solder mask near the board edge; the white arcs and RFID-RC522 text are silkscreen. Neither has height.",
+   "Mass is unknown: shop weights (21 g, 24 g) include the card or fob."
+  ],
+  "frame": [20.0, 30.0, 0]
+ },
+ {
+  "id": "relay-4ch",
+  "product": "4-channel 5V relay module with optocouplers, 76 x 56 mm (blue)",
+  "sources": {"https://www.handsontec.com/dataspecs/module/4Ch-relay.pdf": "outline holes header parts", "https://protosupplies.com/product/relay-module-5v-x-4-relay-w-opto-isolation/": "outline", "https://kamami.pl/en/modules-with-power-outputs/1200540-relay-module-4-channels-with-optoisolation-10-a-250-v-ac-5-v-coil-5902186331518.html": "mass"},
+  "provenance": "datasheet_verified",
+  "pcb": {"x": 76, "y": 56, "t": 1.6, "corner_r": 3.3, "color": "#0c4a6e"},
+  "holes": [
+   {"x": -34.8, "y": -24.7, "d": 3.0},
+   {"x": -34.8, "y": 24.7, "d": 3.0},
+   {"x": 34.8, "y": -24.7, "d": 3.0},
+   {"x": 34.8, "y": 24.7, "d": 3.0}
+  ],
+  "headers": [
+   {"x": 15.28, "y": -23.2, "n": 6, "along": "x", "style": "straight_up"},
+   {"x": 35.2, "y": -15.1, "n": 2, "along": "y", "style": "straight_up"}
+  ],
+  "parts": [
+   {"kind": "relay", "name": "K4 5V relay", "x": 24.9, "y": 5.5, "sx": 15.2, "sy": 19.1, "h": 15.5, "color": "#1f6fd0"},
+   {"kind": "screw_terminal", "name": "K4 terminal", "x": 23.7, "y": 20.3, "sx": 15, "sy": 8.2, "h": 10.5, "color": "#1f6fd0", "n": 3, "facing": "+Y"},
+   {"kind": "ic", "name": "K4 817 optocoupler", "x": 29.1, "y": -15.5, "sx": 4.6, "sy": 6.5, "h": 3.5, "color": "#1a1a1e", "leads": [2, 2], "pitch": 2.54, "rows": "x", "span": 9.3},
+   {"kind": "chip", "name": "K4 flyback diode", "x": 24.7, "y": -7.8, "sx": 3.5, "sy": 1.6, "h": 1.5, "color": "#8a2a20"},
+   {"kind": "ic", "name": "K4 transistor SOT-23", "x": 18.4, "y": -9.7, "sx": 2.9, "sy": 1.3, "h": 1.1, "color": "#1a1a1e", "leads": [2, 1], "pitch": 1.9, "rows": "x", "span": 3.3},
+   {"kind": "box", "name": "IN4 LED", "x": 3.3, "y": -23.9, "sx": 3.2, "sy": 1.6, "h": 1, "color": "#f2f2ea"},
+   {"kind": "chip", "name": "K4 resistor A", "x": 21.6, "y": -14.4, "sx": 3.2, "sy": 1.6, "h": 0.6, "color": "#1a1a1e"},
+   {"kind": "chip", "name": "K4 resistor B", "x": 21.6, "y": -17.3, "sx": 3.2, "sy": 1.6, "h": 0.6, "color": "#1a1a1e"},
+   {"kind": "relay", "name": "K3 5V relay", "x": 8.3, "y": 5.5, "sx": 15.2, "sy": 19.1, "h": 15.5, "color": "#1f6fd0"},
+   {"kind": "screw_terminal", "name": "K3 terminal", "x": 8.3, "y": 20.3, "sx": 15, "sy": 8.2, "h": 10.5, "color": "#1f6fd0", "n": 3, "facing": "+Y"},
+   {"kind": "ic", "name": "K3 817 optocoupler", "x": 12.9, "y": -15.5, "sx": 4.6, "sy": 6.5, "h": 3.5, "color": "#1a1a1e", "leads": [2, 2], "pitch": 2.54, "rows": "x", "span": 9.3},
+   {"kind": "chip", "name": "K3 flyback diode", "x": 8.2, "y": -7.8, "sx": 3.5, "sy": 1.6, "h": 1.5, "color": "#8a2a20"},
+   {"kind": "ic", "name": "K3 transistor SOT-23", "x": 1.7, "y": -9.7, "sx": 2.9, "sy": 1.3, "h": 1.1, "color": "#1a1a1e", "leads": [2, 1], "pitch": 1.9, "rows": "x", "span": 3.3},
+   {"kind": "box", "name": "IN3 LED", "x": -4.3, "y": -23.9, "sx": 3.2, "sy": 1.6, "h": 1, "color": "#f2f2ea"},
+   {"kind": "chip", "name": "K3 resistor A", "x": 5.4, "y": -14.4, "sx": 3.2, "sy": 1.6, "h": 0.6, "color": "#1a1a1e"},
+   {"kind": "chip", "name": "K3 resistor B", "x": 5.4, "y": -17.3, "sx": 3.2, "sy": 1.6, "h": 0.6, "color": "#1a1a1e"},
+   {"kind": "relay", "name": "K2 5V relay", "x": -8.4, "y": 5.5, "sx": 15.2, "sy": 19.1, "h": 15.5, "color": "#1f6fd0"},
+   {"kind": "screw_terminal", "name": "K2 terminal", "x": -8.6, "y": 20.3, "sx": 15, "sy": 8.2, "h": 10.5, "color": "#1f6fd0", "n": 3, "facing": "+Y"},
+   {"kind": "ic", "name": "K2 817 optocoupler", "x": -4.0, "y": -15.5, "sx": 4.6, "sy": 6.5, "h": 3.5, "color": "#1a1a1e", "leads": [2, 2], "pitch": 2.54, "rows": "x", "span": 9.3},
+   {"kind": "chip", "name": "K2 flyback diode", "x": -8.5, "y": -7.8, "sx": 3.5, "sy": 1.6, "h": 1.5, "color": "#8a2a20"},
+   {"kind": "ic", "name": "K2 transistor SOT-23", "x": -14.8, "y": -9.7, "sx": 2.9, "sy": 1.3, "h": 1.1, "color": "#1a1a1e", "leads": [2, 1], "pitch": 1.9, "rows": "x", "span": 3.3},
+   {"kind": "box", "name": "IN2 LED", "x": -12, "y": -23.9, "sx": 3.2, "sy": 1.6, "h": 1, "color": "#f2f2ea"},
+   {"kind": "chip", "name": "K2 resistor A", "x": -11.9, "y": -14.4, "sx": 3.2, "sy": 1.6, "h": 0.6, "color": "#1a1a1e"},
+   {"kind": "chip", "name": "K2 resistor B", "x": -11.9, "y": -17.3, "sx": 3.2, "sy": 1.6, "h": 0.6, "color": "#1a1a1e"},
+   {"kind": "relay", "name": "K1 5V relay", "x": -25.3, "y": 5.5, "sx": 15.2, "sy": 19.1, "h": 15.5, "color": "#1f6fd0"},
+   {"kind": "screw_terminal", "name": "K1 terminal", "x": -24.0, "y": 20.3, "sx": 15, "sy": 8.2, "h": 10.5, "color": "#1f6fd0", "n": 3, "facing": "+Y"},
+   {"kind": "ic", "name": "K1 817 optocoupler", "x": -20.2, "y": -15.5, "sx": 4.6, "sy": 6.5, "h": 3.5, "color": "#1a1a1e", "leads": [2, 2], "pitch": 2.54, "rows": "x", "span": 9.3},
+   {"kind": "chip", "name": "K1 flyback diode", "x": -25, "y": -7.8, "sx": 3.5, "sy": 1.6, "h": 1.5, "color": "#8a2a20"},
+   {"kind": "ic", "name": "K1 transistor SOT-23", "x": -31.2, "y": -9.7, "sx": 2.9, "sy": 1.3, "h": 1.1, "color": "#1a1a1e", "leads": [2, 1], "pitch": 1.9, "rows": "x", "span": 3.3},
+   {"kind": "box", "name": "IN1 LED", "x": -18.9, "y": -23.9, "sx": 3.2, "sy": 1.6, "h": 1, "color": "#f2f2ea"},
+   {"kind": "chip", "name": "K1 resistor A", "x": -28.1, "y": -14.4, "sx": 3.2, "sy": 1.6, "h": 0.6, "color": "#1a1a1e"},
+   {"kind": "chip", "name": "K1 resistor B", "x": -28.1, "y": -17.3, "sx": 3.2, "sy": 1.6, "h": 0.6, "color": "#1a1a1e"},
+   {"kind": "box", "name": "JD-VCC jumper cap", "x": 35.2, "y": -13.8, "sx": 2.5, "sy": 5, "h": 8.5, "color": "#e8c860"}
+  ],
+  "mass_g": 58,
+  "mass_source": "https://kamami.pl/en/modules-with-power-outputs/1200540-relay-module-4-channels-with-optoisolation-10-a-250-v-ac-5-v-coil-5902186331518.html",
+  "assumed": [
+   "Outline, holes and hole diameter are dimensioned in the drawing; every other position is scaled from the same drawing (6.18 px/mm).",
+   "Part heights are typical package values (listing gives 20 mm overall).",
+   "Optocoupler, SOT-23, LED and resistor body sizes are standard package sizes.",
+   "PCB thickness 1.6.",
+   "The JD-VCC jumper cap sits on its 2-pin header on purpose.",
+   "Mass is from another seller of the same board type."
+  ],
+  "frame": [37.5, 27.5, 0]
+ },
+ {
+  "id": "sht30",
+  "product": "GY-SHT30-D SHT30 module (purple, \"SHT3X\" silkscreen, Amazon B0HRZDJMYC, HiLetgo and others)",
+  "sources": {"https://www.amazon.com/dp/B0HRZDJMYC": "outline holes header parts"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 12.7, "y": 10.4, "t": 1.6, "color": "#44234f"},
+  "holes": [
+   {"x": 3.67, "y": 2.48, "d": 3.0}
+  ],
+  "headers": [
+   {"x": -5.08, "y": -3.81, "n": 4, "along": "y", "style": "straight_down"},
+   {"x": 5.08, "y": -3.81, "n": 2, "along": "y", "style": "straight_down"}
+  ],
+  "parts": [
+   {"kind": "box", "name": "SHT30-DIS sensor DFN-8 (no gull leads)", "x": 2.09, "y": -2.38, "sx": 2.5, "sy": 2.5, "h": 0.9, "color": "#1a1a1c"},
+   {"kind": "chip", "name": "C (by VIN)", "x": -2.03, "y": 3.49, "sx": 1.6, "sy": 0.8, "h": 0.8, "side": "bottom", "color": "#b08a5a"},
+   {"kind": "chip", "name": "R 01C (10k) SCL/SDA pull-up 1", "x": -2.03, "y": -0.24, "sx": 1.6, "sy": 0.8, "h": 0.45, "side": "bottom", "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R 01C (10k) SCL/SDA pull-up 2", "x": -2.03, "y": -2.06, "sx": 1.6, "sy": 0.8, "h": 0.45, "side": "bottom", "color": "#1c1c1e"},
+   {"kind": "chip", "name": "C (by AL)", "x": 2.17, "y": -1.36, "sx": 1.6, "sy": 0.8, "h": 0.8, "side": "bottom", "color": "#b08a5a"},
+   {"kind": "chip", "name": "R 01C (10k) by AD", "x": 2.23, "y": -3.81, "sx": 1.6, "sy": 0.8, "h": 0.45, "side": "bottom", "color": "#1c1c1e"}
+  ],
+  "mass_g": null,
+  "mass_source": null,
+  "assumed": [
+   "Width 10.4 mm is the listing figure and agrees with the photos. The listing image states 13.2 mm for the length and the HiLetgo image 13.1 mm; other shops state 12 x 10 mm. Four square-on views scaled by the 2.54 mm pitch give 12.45 to 12.8 mm; 12.7 is used, about +/-0.2 mm.",
+   "The part positions come from a higher-resolution photo of the same board whose URL was not recorded (ref/sht30/amz5.jpg). The outline, holes and pin rows were checked on the listing photos.",
+   "The two pin rows measure 10.16 mm apart. Hole and part positions are read from the photo, about +/-0.2 mm.",
+   "The board has one mounting hole, not the current script's four. Its corners have small chamfers of about 0.3 mm, drawn square.",
+   "The listing supplies one loose 6-pin strip. One photo shows it soldered as 4 + 2 pins with the plastic on the chip side and the sensor facing up: straight_down.",
+   "LabWired's catalog names 4 pins only (VCC, GND, SCL, SDA). The AD-AL row is a real second header; omit it if the carrier has no holes for it.",
+   "The passives are on the bottom, on the same side as the header plastic.",
+   "Package bodies and heights are nominal values; PCB thickness 1.6 mm is not measured.",
+   "Mass is null: two shops list 5 g, but it is assumed to be a shipping figure for so small a board."
+  ],
+  "frame": [8.0, 8.0, 0]
+ },
+ {
+  "id": "sim800l",
+  "product": "SIM800L GSM/GPRS core board, red PCB, micro SIM socket on the back (2 x 6 pin holes)",
+  "sources": {"https://www.scribd.com/document/512589676/SIM800L-module": "outline", "https://components101.com/sites/default/files/components/SIM800L-GSM-Module.jpg": "header parts", "https://components101.com/sites/default/files/inline-images/SIM800L-Dimensions.jpg": "parts", "https://lastminuteengineers.com/wp-content/uploads/arduino/SIM800L-Module-Hardware-Overview-Micro-SIM-Socket-Direction-to-Insert-SIM.jpg": "parts", "https://github.com/mirra-org/mirra/blob/HEAD/pcb_boards/gems_footprints.pretty/SIM800L_MODULE.kicad_mod": "outline", "https://makerselectronics.com/?p=5391": "header"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 25, "y": 23, "t": 1.6, "color": "#c8161d"},
+  "holes": [],
+  "headers": [
+   {"x": -10.6, "y": -6.35, "n": 6, "along": "y", "style": "straight_down"},
+   {"x": 10.95, "y": -8.87, "n": 6, "along": "y", "style": "straight_down"}
+  ],
+  "parts": [
+   {"kind": "box", "name": "SIMCom SIM800L module, metal shield with white label", "x": 0.42, "y": -2.61, "sx": 17.8, "sy": 15.8, "h": 2.4, "color": "#c9ccd6"},
+   {"kind": "box", "name": "Tantalum capacitor 1000 uF, 7361 case", "x": -2.86, "y": 8.4, "sx": 7.3, "sy": 6, "h": 3.45, "color": "#d9a13b"},
+   {"kind": "box", "name": "u.FL antenna connector", "x": -10.53, "y": 9.58, "sx": 2.6, "sy": 2.6, "h": 1.25, "color": "#e6e2d6"},
+   {"kind": "chip", "name": "C1", "x": 3.64, "y": 8.33, "sx": 1.25, "sy": 2, "h": 0.9, "color": "#8c8078"},
+   {"kind": "chip", "name": "C2", "x": 5.8, "y": 8.33, "sx": 1.25, "sy": 2, "h": 0.9, "color": "#8c8078"},
+   {"kind": "chip", "name": "R1", "x": 8.36, "y": 8.25, "sx": 1.25, "sy": 2, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "box", "name": "NET status LED", "x": 10.94, "y": 8.25, "sx": 1.25, "sy": 2, "h": 0.8, "color": "#f2eed8"},
+   {"kind": "sd_slot", "name": "Micro SIM socket, card enters from +Y", "x": 0.19, "y": 3.13, "sx": 15.9, "sy": 15.6, "h": 1.4, "side": "bottom", "color": "#a9a7a4"}
+  ],
+  "mass_g": null,
+  "mass_source": null,
+  "assumed": [
+   "Both 6-pin headers ship loose (Makers Electronics lists 2 x 6-pin male headers); straight_down is assumed",
+   "LabWired uses 5 pins (VCC,GND,TX,RX,RST); all are on the -X row. The real row has 6 pins with NET at the top",
+   "The helical antenna ships loose and is not modelled. It solders to NET",
+   "The round plated pad near x=-10.5, y=-9.6 is an antenna solder point, not a mounting hole; it is visible only in the front photo",
+   "In the photo the tantalum body reaches about 0.3 mm past the +Y edge; it is placed 0.4 mm lower to stay inside. Case height 3.45 is the nominal maximum for this case",
+   "SIM socket footprint is measured from the back photo, +/-0.4 mm; it also has a 4.8 mm wide step to y=-6.4 at the +X side and contact tails to y=-6.9. Height 1.4 is nominal",
+   "SIM800L module 17.8 x 15.8 x 2.4 is from the SIMCom drawing; its position is from the photo",
+   "Mass is null: search results show 7 g for a 25 x 23 x 5 mm board with antenna (uelectronics.com), but the page returned HTTP 403 and was not confirmed",
+   "PCB thickness 1.6 not measured"
+  ],
+  "frame": [12.5, 11.5, 0]
+ },
+ {
+  "id": "sound-sensor",
+  "product": "KY-037 type sensitive microphone sound module (electret + LM393, 4-pin AO/GND/+/DO), as sold by ProtoSupplies",
+  "sources": {"https://protosupplies.com/product/sensitive-microphone-sound-detector-module/": "outline", "https://protosupplies.com/wp-content/uploads/2018/01/Sensitive-Microphone-Sound-Module-Connections.jpg": "holes header parts"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 36, "y": 15, "t": 1.6, "color": "#cb2c1a"},
+  "holes": [
+   {"x": -9.95, "y": 0.1, "d": 3.8}
+  ],
+  "headers": [
+   {"x": -16.4, "y": -3.71, "n": 4, "along": "y", "style": "right_angle", "facing": "-X", "reach": 8.5}
+  ],
+  "parts": [
+   {"kind": "trimpot", "name": "3296W multi-turn trimmer 104 (upright)", "x": -1.7, "y": 5.0, "sx": 9.5, "sy": 4.8, "h": 10.0, "color": "#1f6fc0"},
+   {"kind": "ic", "name": "LM393 comparator SOIC-8", "x": -1.56, "y": -3.34, "sx": 3.9, "sy": 4.9, "h": 1.75, "color": "#1a1a1a", "leads": [4, 4], "pitch": 1.27, "rows": "y", "span": 5.9},
+   {"kind": "chip", "name": "R5 104", "x": -12.11, "y": 6.26, "sx": 2.0, "sy": 1.25, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "box", "name": "LED2", "x": -7.83, "y": 6.26, "sx": 2.0, "sy": 1.25, "h": 0.8, "color": "#e8e4d0"},
+   {"kind": "chip", "name": "R6 102", "x": 6.56, "y": 5.48, "sx": 2.0, "sy": 1.25, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R4 151", "x": 5.72, "y": 2.95, "sx": 2.0, "sy": 1.25, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R3 104", "x": 5.72, "y": -3.17, "sx": 2.0, "sy": 1.25, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R2 103", "x": 5.83, "y": -5.2, "sx": 2.0, "sy": 1.25, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R1 102", "x": -12.17, "y": -5.98, "sx": 2.0, "sy": 1.25, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "box", "name": "LED1", "x": -8.22, "y": -6.04, "sx": 2.0, "sy": 1.25, "h": 0.8, "color": "#e8e4d0"},
+   {"kind": "mic_x", "name": "Electret microphone capsule, axis along X, face to +X", "x": 16.94, "y": 0.48, "sx": 6.7, "sy": 9.7, "h": 9.7, "color": "#b9bcc0", "root": 12.0}
+  ],
+  "mass_g": null,
+  "mass_source": null,
+  "assumed": [
+   "Outline is the listed 36 x 15 mm; not independently confirmed to better than about 2%",
+   "No back photo: header solder-hole x and trimmer position are read from the raised bodies, about +/-0.5 mm",
+   "Microphone is a horizontal cylinder (diameter 9.7, length 6.7 nominal; photo reads 9.4 x 6.9)",
+   "Corners are slightly chamfered/rounded, radius not measured",
+   "Header plastic sits over the solder holes on the component side and the pins bend 90 deg above it, then run out past the -X edge (not a flat-lying right-angle body)",
+   "Mass not found",
+   "PCB thickness 1.6 mm (not stated)",
+   "Heights and body sizes of standard packages (SOIC-8, 0805, trimpot) are nominal package values; only their positions were measured"
+  ],
+  "frame": [16.0, 8.5, 0]
+ },
+ {
+  "id": "tb6612",
+  "product": "Adafruit TB6612 1.2A DC/Stepper Motor Driver Breakout Board (product 2448)",
+  "sources": {"https://github.com/adafruit/Adafruit-TB6612-Motor-Driver-Breakout-PCB/blob/master/Adafruit%20TB6612%20rev%20C.brd": "outline holes header parts", "https://www.adafruit.com/product/2448": "mass"},
+  "provenance": "datasheet_verified",
+  "pcb": {"x": 19.05, "y": 26.67, "t": 1.6, "corner_r": 2.54, "color": "#1f5a9e"},
+  "holes": [
+   {"x": 6.985, "y": -10.795, "d": 2.5},
+   {"x": 6.985, "y": 10.795, "d": 2.5}
+  ],
+  "headers": [
+   {"x": -6.985, "y": -11.43, "n": 10, "along": "y", "style": "straight_down"},
+   {"x": 8.255, "y": -6.35, "n": 6, "along": "y", "style": "straight_down"}
+  ],
+  "parts": [
+   {"kind": "ic", "name": "U1 TB6612FNG SSOP-24 (leads on +X/-X sides)", "x": 0.381, "y": 1.651, "sx": 5.6, "sy": 7.8, "h": 1.6, "color": "#2a2a2c", "leads": [12, 12], "pitch": 0.65, "rows": "y", "span": 7.6},
+   {"kind": "box", "name": "Q1 SOT-23 polarity-protection FET", "x": -0.278, "y": -4.699, "sx": 2.9, "sy": 1.3, "h": 1.1, "color": "#1a1a1c"},
+   {"kind": "chip", "name": "C2 10uF", "x": 2.54, "y": -4.723, "sx": 1.25, "sy": 2.0, "h": 1.25, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C3 10uF", "x": -3.175, "y": -4.826, "sx": 1.25, "sy": 2.0, "h": 1.25, "color": "#b08a5a"},
+   {"kind": "chip", "name": "R1 10K", "x": 3.175, "y": -9.144, "sx": 2.0, "sy": 1.25, "h": 0.55, "color": "#1c1c1e"}
+  ],
+  "mass_g": 1.8,
+  "mass_source": "https://www.adafruit.com/product/2448",
+  "assumed": [
+   "Headers ship as a loose strip (Adafruit page): straight_down is assumed.",
+   "The board has holes for a 2-way 3.5 mm motor-power terminal (centre x=0, y=9.5) but it is not supplied or fitted, so it is left out.",
+   "IC body 5.6 x 7.8 x 1.6 and chip heights are standard package values, not measured; positions are from the board file. PCB thickness 1.6 not measured."
+  ],
+  "frame": [12.5, 10.0, 0]
+ },
+ {
+  "id": "ttp223",
+  "product": "TTP223B capacitive touch sensor module v1.0, 24 x 24 mm, 3 pin",
+  "sources": {"https://cdn.ozdisan.com/ETicaret_Dosya/536974_8892249.pdf": "outline mass", "https://www.makestore.in/wp-content/uploads/2021/04/capacitive-touch-sensor-ttp223b-pinout.png": "holes header parts"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 24, "y": 24, "t": 1.6, "color": "#1a4fa8"},
+  "holes": [
+   {"x": 10.15, "y": 10.05, "d": 2.6},
+   {"x": -10.1, "y": 10.05, "d": 2.6},
+   {"x": 10.15, "y": -10.0, "d": 2.6},
+   {"x": -10.1, "y": -10.0, "d": 2.6}
+  ],
+  "headers": [
+   {"x": -9.07, "y": -2.8, "n": 3, "along": "y", "style": "right_angle", "facing": "-X", "reach": 8.93}
+  ],
+  "parts": [
+   {"kind": "ic", "name": "TTP223 SOT-23-6, leads included", "x": -6.5, "y": 7.8, "sx": 1.74, "sy": 2.9, "h": 1.1, "color": "#1c1c1c", "leads": [3, 3], "pitch": 0.95, "rows": "y", "span": 2.8},
+   {"kind": "chip", "name": "C1 0603", "x": -3.0, "y": 7.9, "sx": 0.8, "sy": 1.6, "h": 0.8, "color": "#b09a7a"},
+   {"kind": "chip", "name": "R2 0603", "x": -4.7, "y": -6.5, "sx": 1.6, "sy": 0.8, "h": 0.45, "color": "#1b1b1b"},
+   {"kind": "box", "name": "LED D 0603", "x": -4.7, "y": -9.0, "sx": 1.6, "sy": 0.8, "h": 0.6, "color": "#f0f0e8"},
+   {"kind": "chip", "name": "R1 0603", "x": -8.0, "y": -6.6, "sx": 0.8, "sy": 1.6, "h": 0.45, "color": "#1b1b1b"}
+  ],
+  "mass_g": 2,
+  "mass_source": "https://cdn.ozdisan.com/ETicaret_Dosya/536974_8892249.pdf",
+  "assumed": [
+   "The current script is a 15 x 11 mm board; this spec picks the 24 x 24 mm v1.0 board, also widely sold, because it has a listed size and a square-on photo",
+   "Outline 24 x 24 is the listing value (photo aspect agrees within 1.5 percent); holes, header and parts are scaled from that photo, about +/-0.3 mm",
+   "Hole diameter 2.6 is measured on the photo; one seller lists 2.2",
+   "The round touch pad is printed/copper only, no height: centre about (5.0, 0), diameter 12.5",
+   "Mass 2 g is the common listing value; two sellers list 0.6 g",
+   "Part heights, package sizes and PCB thickness 1.6 are typical values"
+  ],
+  "frame": [7.5, 5.5, 0]
+ },
+ {
+  "id": "uln2003",
+  "product": "ULN2003 stepper driver board ZC-A0591 (green, DIP-16, for 28BYJ-48), 35 x 32 mm",
+  "sources": {"https://github.com/nophead/NopSCADlib/blob/master/vitamins/pcbs.scad": "outline header parts", "https://cdn-reichelt.de/documents/datenblatt/A300/ME016.pdf": "holes parts", "https://www.amazon.com/ULN2003-Stepper-Module-4-Phase-28BYJ-48/dp/B0CZNGF43R": "mass"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 35, "y": 32, "t": 1.6, "color": "#1f8a5b"},
+  "holes": [
+   {"x": -14.9, "y": -13.5, "d": 3.0},
+   {"x": -14.9, "y": 13.5, "d": 3.0},
+   {"x": 14.9, "y": -13.5, "d": 3.0},
+   {"x": 14.9, "y": 13.5, "d": 3.0}
+  ],
+  "headers": [
+   {"x": -10.2, "y": 2.19, "n": 4, "along": "y", "style": "straight_up"},
+   {"x": -6.7, "y": -11.6, "n": 4, "along": "x", "style": "straight_up"}
+  ],
+  "parts": [
+   {"kind": "ic", "name": "ULN2003AN DIP-16 in socket", "x": -2.9, "y": 5, "sx": 6.91, "sy": 20.3, "h": 8, "color": "#1a1a1e", "leads": [8, 8], "pitch": 2.54, "rows": "y", "span": 10.16},
+   {"kind": "jst", "name": "JST-XH 5-pin motor socket (vertical entry)", "x": 5.8, "y": 7.7, "sx": 5.75, "sy": 12.4, "h": 7, "color": "#f0efe8", "n": 5},
+   {"kind": "box", "name": "power jumper cap", "x": -0.35, "y": -11.6, "sx": 5, "sy": 2.5, "h": 8.5, "color": "#1a1a1e"},
+   {"kind": "box", "name": "yellow capacitor", "x": -4.1, "y": -7.1, "sx": 6.5, "sy": 2.6, "h": 6, "color": "#c8761a"},
+   {"kind": "box", "name": "A LED 3 mm", "x": 12, "y": 10, "sx": 3, "sy": 3, "h": 5.3, "color": "#e8e8e8"},
+   {"kind": "box", "name": "B LED 3 mm", "x": 12, "y": 5.5, "sx": 3, "sy": 3, "h": 5.3, "color": "#e8e8e8"},
+   {"kind": "box", "name": "C LED 3 mm", "x": 12, "y": 1, "sx": 3, "sy": 3, "h": 5.3, "color": "#e8e8e8"},
+   {"kind": "box", "name": "D LED 3 mm", "x": 12, "y": -3.5, "sx": 3, "sy": 3, "h": 5.3, "color": "#e8e8e8"},
+   {"kind": "box", "name": "axial resistor", "x": 4.38, "y": -10.2, "sx": 1.8, "sy": 5.4, "h": 2.2, "color": "#c8a878"},
+   {"kind": "box", "name": "axial resistor", "x": 6.92, "y": -10.2, "sx": 1.8, "sy": 5.4, "h": 2.2, "color": "#c8a878"},
+   {"kind": "box", "name": "axial resistor", "x": 9.46, "y": -10.2, "sx": 1.8, "sy": 5.4, "h": 2.2, "color": "#c8a878"},
+   {"kind": "box", "name": "axial resistor", "x": 12, "y": -10.2, "sx": 1.8, "sy": 5.4, "h": 2.2, "color": "#c8a878"}
+  ],
+  "mass_g": 7,
+  "mass_source": "https://www.amazon.com/ULN2003-Stepper-Module-4-Phase-28BYJ-48/dp/B0CZNGF43R",
+  "assumed": [
+   "Hole positions and diameter come from a rectified oblique photo, +/-0.5 mm; NopSCADlib gives insets of 2.25 / 3.25 mm and 2.5 mm diameter instead.",
+   "IN header x is -10.2 from the photo; NopSCADlib gives -11.0.",
+   "The yellow capacitor is placed from the oblique photo; its height is estimated.",
+   "IC with socket, JST and LED heights are typical values; PCB thickness 1.6.",
+   "The jumper cap sits on two pins of the power header on purpose.",
+   "IN5-IN7 are bare holes at x=-10.2, y=-0.35, -2.89, -5.43.",
+   "Listings vary: 35 x 32, 34 x 32, 31 x 35 mm.",
+   "LabWired's buyUrl points to a different board (ProtoSupplies mini, blue, 25 x 18 mm, one 6-pin right-angle header)."
+  ],
+  "frame": [16.0, 11.0, 0]
+ },
+ {
+  "id": "vibration-sensor",
+  "product": "SW-18010P normally-open vibration sensor module (LM393, 4-pin VCC/GND/DO/AO)",
+  "sources": {"https://qariya.net/en/product/normally-open-vibration-sensor-module-4-pin/": "outline", "https://qariya.net/wp-content/uploads/2020/08/vibration.jpg": "holes header parts", "https://www.tinytronics.nl/product_files/000752_18010p.pdf": "parts"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 32, "y": 14, "t": 1.6, "color": "#145f9b"},
+  "holes": [
+   {"x": -7.6, "y": -0.2, "d": 3.2}
+  ],
+  "headers": [
+   {"x": -13.7, "y": -3.96, "n": 4, "along": "y", "style": "right_angle", "facing": "-X", "reach": 8.5}
+  ],
+  "parts": [
+   {"kind": "trimpot", "name": "3362P trimmer", "x": 1.99, "y": -3.26, "sx": 7.0, "sy": 6.6, "h": 4.9, "color": "#1f6fd0"},
+   {"kind": "ic", "name": "LM393 comparator SOIC-8", "x": 2.33, "y": 3.67, "sx": 3.9, "sy": 4.9, "h": 1.75, "color": "#1a1a1a", "leads": [4, 4], "pitch": 1.27, "rows": "y", "span": 5.9},
+   {"kind": "chip", "name": "C1", "x": 9.33, "y": -4.3, "sx": 2.0, "sy": 1.25, "h": 0.8, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C2", "x": 9.33, "y": -1.63, "sx": 2.0, "sy": 1.25, "h": 0.8, "color": "#b08a5a"},
+   {"kind": "chip", "name": "R 513", "x": 9.28, "y": 1.26, "sx": 2.0, "sy": 1.25, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R 103", "x": 9.16, "y": 4.28, "sx": 2.0, "sy": 1.25, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R 102 (power)", "x": -3.22, "y": -3.89, "sx": 1.25, "sy": 2.0, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R 102 (DO)", "x": -3.22, "y": 3.84, "sx": 1.25, "sy": 2.0, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "box", "name": "PWR-LED", "x": -7.48, "y": -5.15, "sx": 2.0, "sy": 1.25, "h": 0.8, "color": "#e8e4d0"},
+   {"kind": "box", "name": "DO-LED", "x": -7.48, "y": 5.02, "sx": 2.0, "sy": 1.25, "h": 0.8, "color": "#e8e4d0"},
+   {"kind": "cyl_x", "name": "SW-18010P spring vibration switch, horizontal, axis along X", "x": 23.85, "y": 1.05, "sx": 15.5, "sy": 4.8, "h": 4.8, "color": "#17171a", "root": 14.2, "zc": 2.6}
+  ],
+  "mass_g": null,
+  "mass_source": null,
+  "assumed": [
+   "The common blue-box SW-420 module has only 3 pins (VCC/GND/DO); this 4-pin SW-18010P board was chosen to match the LabWired 4-pin part",
+   "Switch is a horizontal cylinder: sx = length 15.5, sy = h = diameter 4.8 (datasheet); it hangs entirely past the +X edge on bendable leads, z not measured",
+   "Header solder holes hidden under the plastic: +/-0.4 mm",
+   "Two small plated holes near (14.3, +/-5.6) omitted: not screw holes",
+   "Mass not found",
+   "Header plastic sits over the solder holes on the component side and the pins bend 90 deg above it, then run out past the -X edge (not a flat-lying right-angle body)",
+   "PCB thickness 1.6 mm (not stated)",
+   "Heights and body sizes of standard packages (SOIC-8, 0805, trimpot) are nominal package values; only their positions were measured"
+  ],
+  "frame": [16.0, 7.0, 0]
+ },
+ {
+  "id": "vl53l0x",
+  "product": "Adafruit VL53L0X Time of Flight Distance Sensor - ~30 to 1000mm, STEMMA QT (product 3317)",
+  "sources": {"https://github.com/adafruit/Adafruit-VL53L0X-ToF-Distance-Sensor-PCB/blob/master/Adafruit%20VL530X%20STEMMA%20QT.brd": "outline holes header parts", "https://cdn-shop.adafruit.com/970x728/3317-15.jpg": "parts"},
+  "provenance": "datasheet_verified",
+  "pcb": {"x": 25.4, "y": 17.78, "t": 1.6, "corner_r": 2.54, "color": "#1a1a1c"},
+  "holes": [
+   {"x": -10.16, "y": -6.35, "d": 2.5},
+   {"x": -10.16, "y": 6.35, "d": 2.5},
+   {"x": 10.16, "y": -6.35, "d": 2.5},
+   {"x": 10.16, "y": 6.35, "d": 2.5}
+  ],
+  "headers": [
+   {"x": -6.35, "y": -6.35, "n": 6, "along": "x", "style": "straight_down"}
+  ],
+  "parts": [
+   {"kind": "jst_side", "name": "STEMMA QT left, JST SH 4-pin side entry", "x": -9.97, "y": -0.05, "sx": 4.25, "sy": 6.0, "h": 2.95, "color": "#e6dfcc", "n": 4, "facing": "-X"},
+   {"kind": "jst_side", "name": "STEMMA QT right, JST SH 4-pin side entry", "x": 9.97, "y": 0.05, "sx": 4.25, "sy": 6.0, "h": 2.95, "color": "#e6dfcc", "n": 4, "facing": "+X"},
+   {"kind": "ic", "name": "U1 VL53L0X ToF module LGA-12 (no gull leads, two apertures on the long axis)", "x": 0, "y": 0, "sx": 2.4, "sy": 4.4, "h": 1.0, "color": "#1a1a1c"},
+   {"kind": "ic", "name": "U3 2.8 V regulator SOT23-5 (leads on the -Y and +Y edges)", "x": -4.572, "y": -0.127, "sx": 2.9, "sy": 1.6, "h": 1.1, "color": "#1a1a1c", "leads": [3, 2], "pitch": 0.95, "rows": "x", "span": 3.2},
+   {"kind": "ic", "name": "Q3 BSS138 dual SOT363 (leads on the -X and +X edges)", "x": 4.826, "y": -0.254, "sx": 1.25, "sy": 2.0, "h": 0.95, "color": "#1a1a1c"},
+   {"kind": "chip", "name": "D1 1N4148 SOD-323", "x": 5.461, "y": -3.048, "sx": 1.7, "sy": 1.25, "h": 0.95, "color": "#1a1a1c"},
+   {"kind": "chip", "name": "C4 10uF 0805", "x": -4.699, "y": -3.175, "sx": 2.0, "sy": 1.25, "h": 0.9, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C5 10uF 0805", "x": -4.064, "y": 3.048, "sx": 2.0, "sy": 1.25, "h": 0.9, "color": "#b08a5a"},
+   {"kind": "chip", "name": "C6 0.1uF 0603", "x": -2.286, "y": -2.413, "sx": 0.8, "sy": 1.6, "h": 0.8, "color": "#b08a5a"},
+   {"kind": "chip", "name": "R7 10K resistor array 4x0603", "x": 4.445, "y": 3.556, "sx": 3.2, "sy": 1.6, "h": 0.6, "color": "#1c1c1e"},
+   {"kind": "box", "name": "D2 power 0603", "x": -9.017, "y": 3.683, "sx": 1.6, "sy": 0.8, "h": 0.7, "color": "#e8e4d0"},
+   {"kind": "chip", "name": "R1 0603", "x": 0, "y": 3.429, "sx": 1.6, "sy": 0.8, "h": 0.5, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R2 0603", "x": 2.54, "y": -2.54, "sx": 0.8, "sy": 1.6, "h": 0.5, "color": "#1c1c1e"},
+   {"kind": "chip", "name": "R3 0603", "x": -6.985, "y": 3.556, "sx": 0.8, "sy": 1.6, "h": 0.5, "color": "#1c1c1e"}
+  ],
+  "mass_g": null,
+  "mass_source": null,
+  "assumed": [
+   "The header strip ships unsoldered: straight_down is assumed.",
+   "IC, chip, LED and JST SH heights are standard package values, not measured. PCB thickness 1.6 is not measured.",
+   "SMD positions come from the board file; body sizes are standard package sizes. The square-on product photo shows the same layout.",
+   "Mass is unknown. The product page gives 1.3 g next to 21 x 18 x 2.8 mm, which are the dimensions of the board before the 2020-07-21 STEMMA QT revision.",
+   "JST colour can be tan or black."
+  ],
+  "frame": [6.25, 8.9, 0]
+ },
+ {
+  "id": "water-level",
+  "product": "Water level / depth sensor module, red, 3 pin (S + -)",
+  "sources": {"https://www.wiltronics.com.au/wp-content/uploads/datasheets/ARD2-3025%20Data%20Sheet.pdf": "outline", "https://shillehtek.com/cdn/shop/articles/rain-water-level-sensor-module-top-01.jpg": "holes header parts", "https://www.wiltronics.com.au/product/9028/water-level-sensor/": "mass"},
+  "provenance": "listing_verified",
+  "pcb": {"x": 20, "y": 62, "t": 1.6, "color": "#d3200f", "cuts": [[-10.1, -23, -7.3, -15], [7.3, -23, 10.1, -15]]},
+  "holes": [
+   {"x": -7.2, "y": -28.0, "d": 3.7},
+   {"x": 7.2, "y": -28.0, "d": 3.7}
+  ],
+  "headers": [
+   {"x": -2.54, "y": -29.6, "n": 3, "along": "x", "style": "right_angle", "facing": "-Y", "reach": 8.5}
+  ],
+  "parts": [
+   {"kind": "ic", "name": "SOT-23 transistor J3Y, leads included", "x": 2.04, "y": -18.3, "sx": 2.9, "sy": 1.49, "h": 1.1, "color": "#1c1c1c", "leads": [2, 1], "pitch": 1.9, "rows": "x", "span": 2.4},
+   {"kind": "chip", "name": "resistor 0603 left", "x": 5.6, "y": -18.5, "sx": 0.8, "sy": 1.6, "h": 0.45, "color": "#1b1b1b"},
+   {"kind": "chip", "name": "resistor 0603", "x": -2.0, "y": -18.5, "sx": 0.8, "sy": 1.6, "h": 0.45, "color": "#1b1b1b"},
+   {"kind": "chip", "name": "resistor 0603 (LED)", "x": -4.8, "y": -18.5, "sx": 0.8, "sy": 1.6, "h": 0.45, "color": "#1b1b1b"},
+   {"kind": "box", "name": "Power LED 0603", "x": -4.7, "y": -22.8, "sx": 0.8, "sy": 1.6, "h": 0.6, "color": "#f0f0e8"}
+  ],
+  "mass_g": 3.5,
+  "mass_source": "https://www.wiltronics.com.au/product/9028/water-level-sensor/",
+  "assumed": [
+   "Outline 62 x 20 is the datasheet value; hole, header and part positions are scaled from a square-on product photo using that outline, about +/-0.3 mm",
+   "The board has a waist: both long edges are cut in by about 2.7 mm from roughly y=-24 to y=-14, with sloped ends; the schema cannot hold it",
+   "Ten bare tinned sensing traces run from about y=-12 to y=+31 on the top face (copper only, no height)",
+   "Part heights, package sizes and PCB thickness 1.6 are typical values, not measured"
+  ],
+  "frame": [10.0, 30.0, 0]
+ }
+]

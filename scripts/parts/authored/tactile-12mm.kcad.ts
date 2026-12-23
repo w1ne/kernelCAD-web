@@ -92,7 +92,7 @@ const plunger = box(PLUNGER, PLUNGER, PLUNGER_TOP - BODY_TOP)
 // --- B32-16x0 round key top: 9.5 dia, 7.0 tall, sits at 4.5 -> 11.5 --------
 // The square socket is cut out so the cap SEATS on the plunger rather than
 // interpenetrating it — the socket is the real mating interface.
-const socketDepth = 3.0; // 4.5 -> 7.5, clearing the 7.3 plunger top
+const socketDepth = PLUNGER_TOP - CAP_BOTTOM; // the cap is pressed down onto the plunger top
 const capSocket = box(CAP_SOCKET, CAP_SOCKET, socketDepth).translate(
   -CAP_SOCKET / 2,
   -CAP_SOCKET / 2,
