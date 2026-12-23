@@ -20,13 +20,10 @@
 // ONE RULE FOR EVERY BOARD, enforced by assertBoardConsistency():
 //   - always serves `glbUrl`
 //   - also serves `stepUrl`, unless its STEP exceeded MAX_SERVED_STEP_BYTES
-// Provenance (authored `kcad_source` vs url-sourced) changes only HOW the GLB is
-// produced, never what a consumer gets. Previously it silently changed both.
 //
 // Pipeline, per `-board` entry:
-//   1. Produce a full-resolution GLB. Authored boards compile their `.kcad.ts`
-//      via the bundled kernelCAD CLI; url-sourced boards convert the STEP the
-//      ingest already downloaded with the colour-preserving OCCT converter.
+//   1. Convert the ingested STEP to a full-resolution GLB with the colour-preserving
+//      OCCT converter, whatever the part's provenance.
 //   2. Optimize via scripts/lib/optimizeGlb.ts (shared with the marketing gallery
 //      build). NOTE: the simplify pass is a measured no-op on OCCT per-face
 //      meshes — see that file before trying to tune it.
@@ -117,8 +114,7 @@ function isBoard(p: ManifestPart): boolean {
   return p.id.endsWith('-board');
 }
 
-/** Authored boards compile from a `.kcad.ts`; url-sourced boards convert the
- *  STEP the ingest already downloaded. */
+/** Boards whose STEP is exported from a `.kcad.ts`. */
 function isAuthoredBoard(p: ManifestPart): boolean {
   return typeof p.kcad_source === 'string' && p.id.endsWith('-board');
 }
@@ -182,10 +178,6 @@ export async function buildBoardGlbs(
 ): Promise<BoardGlbResult[]> {
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as Manifest;
   const repoRoot = resolve(dirname(manifestPath), '..');
-  const cliPath = join(repoRoot, 'dist', 'cli', 'index.js');
-  if (!existsSync(cliPath)) {
-    throw new Error(`kernelCAD CLI not built at ${cliPath}. Run: npm run build:cli`);
-  }
   // The color-preserving STEP→GLB converter, run per-part in a fresh subprocess
   // (see the loop) so occt-import-js's wasm heap can't accumulate across parts.
   const converterScript = resolve(repoRoot, 'scripts', 'stepToColoredGlb.ts');
@@ -233,33 +225,24 @@ export async function buildBoardGlbs(
     // one board that can't produce a GLB is a logged gap, not a build-stopping bug.
     try {
       // 1. Produce a full-resolution GLB.
-      // - Authored parts compile their `.kcad.ts` (colors come from `.color()`).
-      // - Every url-sourced part, boards included, goes through the
-      //   color-preserving OCCT converter, because the kernel's `fromSTEP` drops
-      //   AP214 face colors — a board must keep its real finishes, not go grey.
-      //   Boards get the served board frame (named node, Y-up, millimetres).
-      if (authored) {
-        execFileSync(process.execPath, [cliPath, 'export', 'glb', resolve(repoRoot, part.kcad_source!), '-o', rawGlb], {
-          stdio: ['ignore', 'pipe', 'pipe'],
-          timeout: 600_000,
-        });
-      } else {
-        const stepPath = join(outDir, 'step', `${part.id}.step`);
-        if (!existsSync(stepPath)) {
-          skipped.push({ id: part.id, reason: 'no ingested STEP to convert' });
-          continue;
-        }
-        // Run the OCCT color converter in a FRESH subprocess per part. In-process,
-        // occt-import-js's wasm heap accumulates across every conversion and never
-        // frees — after a dozen parts the process is memory-starved and the heavy
-        // board CLI exports that follow time out. A subprocess releases the heap on
-        // exit, keeping each conversion independent.
-        execFileSync(process.execPath, ['--import', 'tsx', converterScript, stepPath, rawGlb, ...(board || part.glb_up === 'y' ? ['--board', part.id] : [])], {
-          stdio: ['ignore', 'pipe', 'pipe'],
-          timeout: 600_000,
-          cwd: repoRoot,
-        });
+      // Every part goes through the color-preserving OCCT converter, from the STEP the
+      // ingest just wrote. Boards, authored parts and `glb_up: 'y'` parts get the served
+      // board frame (named node, Y-up, millimetres). The CLI's own GLB export is in
+      // metres, which would shrink an authored part 1000x against the rest of the catalog.
+      if (!existsSync(stepPath)) {
+        skipped.push({ id: part.id, reason: 'no ingested STEP to convert' });
+        continue;
       }
+      // Run the OCCT color converter in a FRESH subprocess per part. In-process,
+      // occt-import-js's wasm heap accumulates across every conversion and never
+      // frees — after a dozen parts the process is memory-starved and the heavy
+      // board CLI exports that follow time out. A subprocess releases the heap on
+      // exit, keeping each conversion independent.
+      execFileSync(process.execPath, ['--import', 'tsx', converterScript, stepPath, rawGlb, ...(board || authored || part.glb_up === 'y' ? ['--board', part.id] : [])], {
+        stdio: ['ignore', 'pipe', 'pipe'],
+        timeout: 600_000,
+        cwd: repoRoot,
+      });
 
       // 2-3. Optimize (uncompressed, per-component materials preserved), then
       // verify size + materials. Authored boards are known multi-component, so a

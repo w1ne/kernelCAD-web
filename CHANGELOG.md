@@ -4,6 +4,8 @@
 
 - A parts catalog release now stops when a model we author falls into separate pieces. Vendor models with loose pieces are kept as published, and the manifest states how many pieces each one has.
 
+- A parts catalog rebuild keeps web models of authored parts in millimetres. Before, it would have published them in metres, 1000 times smaller than the rest of the catalog.
+
 - The parts catalog no longer lists the BlackPill board: its model file was too large to host, so its download link returned 404.
 
 - The catalog's soil moisture sensor (`soil-moisture`) is now modelled on a real product, the DFRobot SEN0193: a 98 x 23 mm probe with its PH2.0 3-pin connector seated on the board. Before, it was an invented 60 x 23 mm two-prong board whose trimmer knob floated 0.2 mm above the trimmer and whose pin header touched the board along one edge only, so gravity checks reported loose pieces.
