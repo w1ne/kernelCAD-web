@@ -19,7 +19,6 @@ describe('ChatGPT plugin submission ZIP', () => {
     expect(names).toContain('assets/logo.svg');
     expect(names).toEqual(
       expect.arrayContaining([
-        'skills/kernelcad-cookbooks/SKILL.md',
         'skills/kernelcad-design-loop/SKILL.md',
         'skills/kernelcad-export/SKILL.md',
         'skills/kernelcad-studio-paint/SKILL.md',

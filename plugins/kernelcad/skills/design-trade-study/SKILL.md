@@ -16,22 +16,22 @@ Read `references/evidence-contract.md` and
 ## Workflow
 
 1. **Freeze the baseline.** Fetch the exact saved revision with
-   `get_project_revision`, or hash the exact inline source. Preserve the
+   `get_project`, or hash the exact inline source. Preserve the
    baseline unchanged.
 2. **Define the decision.** Record the hard constraints, metrics, direction of
    preference, units, weights, process/material assumptions, and the maximum
    number of variants. Use 3–8 variants unless the user supplied another
    bounded set.
-3. **Confirm real parameters.** Use `set_param`, `evaluate_script`, and
-   `diff_scripts` or `diff_geometry` to prove that each proposed parameter
+3. **Confirm real parameters.** Use `evaluate_script` and `inspect`
+   to prove that each proposed parameter
    changes the intended geometry. A parameter that does not affect the model is
    not a design variable.
 4. **Generate comparable candidates.** Change only declared variables. Keep
    interfaces, units, material basis, load cases, DFM process, and acceptance
    requirements constant. Give every candidate an ID and exact source digest.
 5. **Evaluate every candidate.** Run full `evaluate_script`; inspect the same
-   metrics for all candidates; run the same `dfm_review`; and, where the inputs
-   are complete, the same `sweep_tolerance` and `run_fea` studies.
+   metrics for all candidates; run the same `verify` check `dfm`; and, where the inputs
+   are complete, the same `clearance-range` and `load-capacity` checks.
 6. **Reject ineligible candidates first.** A hard-constraint failure, missing
    mandatory metric, `NOT_RUN` mandatory check, or `UNSUPPORTED` mandatory check
    makes a candidate ineligible. Do not rescue it with a high weighted score.

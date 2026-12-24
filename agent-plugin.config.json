@@ -179,7 +179,6 @@
   "pluginDir": "plugins/kernelcad",
   "skills": [
     "kernelcad-design-loop",
-    "kernelcad-cookbooks",
     "kernelcad-studio-paint",
     "kernelcad-export",
     "manufacturing-readiness",

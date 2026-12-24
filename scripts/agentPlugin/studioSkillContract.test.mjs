@@ -12,11 +12,11 @@ test('requires explicit code and does not equate evaluation with a saved project
   assert.match(text, /Evaluation alone does not confirm that a project was saved/);
 });
 
-test('rejoins an unfinished save with identical arguments', () => {
+test('waits for an unfinished save through get_job', () => {
   assert.match(text, /status: "running"/);
   assert.match(text, /tool\.still-running/);
-  assert.match(text, /Call `open_in_studio` again with the same arguments to join the running save/);
-  assert.match(text, /Do not set `new_project: true`, alter the source, or claim a saved revision/);
+  assert.match(text, /Call `get_job` with the returned `job_id` until it returns the saved result/);
+  assert.match(text, /Do not call `open_in_studio` again, set `new_project: true`, alter the source, or claim a saved revision/);
   assert.doesNotMatch(text, /do not call it again in the same response/);
 });
 
@@ -35,8 +35,7 @@ test('requires evidence before claiming a viewer was rendered', () => {
 
 test('scopes revisions and painted feedback to the existing project', () => {
   assert.match(text, /open_in_studio\(\{ project: slug, code \}\)/);
-  assert.match(text, /review_paint_peek_latest\(\{ slug \}\)/);
-  assert.match(text, /Do not fetch unscoped latest feedback when the target project is known/);
+  assert.match(text, /Read the source with `get_project\(\{ slug \}\)`/);
   assert.doesNotMatch(text, /review_paint_peek_latest\(\{\}\)/);
 });
 
