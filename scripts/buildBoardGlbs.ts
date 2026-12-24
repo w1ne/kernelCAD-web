@@ -91,6 +91,8 @@ interface ManifestPart {
   kcad_source?: string;
   /** Serve this url-sourced part's GLB Y-up, like the authored GLBs, instead of in the STEP's Z-up frame. */
   glb_up?: 'y';
+  /** Colour in the STEP (sRGB hex) -> finish of the real part, for vendor CAD that is not drawn in its real colours. */
+  recolor?: Record<string, string>;
   tags?: string[];
   license?: string;
   attribution?: string;
@@ -238,7 +240,7 @@ export async function buildBoardGlbs(
       // frees — after a dozen parts the process is memory-starved and the heavy
       // board CLI exports that follow time out. A subprocess releases the heap on
       // exit, keeping each conversion independent.
-      execFileSync(process.execPath, ['--import', 'tsx', converterScript, stepPath, rawGlb, ...(board || authored || part.glb_up === 'y' ? ['--board', part.id] : [])], {
+      execFileSync(process.execPath, ['--import', 'tsx', converterScript, stepPath, rawGlb, ...(board || authored || part.glb_up === 'y' ? ['--board', part.id] : []), ...(part.recolor ? ['--recolor', JSON.stringify(part.recolor)] : [])], {
         stdio: ['ignore', 'pipe', 'pipe'],
         timeout: 600_000,
         cwd: repoRoot,

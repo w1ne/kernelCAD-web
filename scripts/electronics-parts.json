@@ -498,7 +498,13 @@
       "license": "MIT",
       "attribution": "Adafruit_CAD_Parts (github.com/adafruit/Adafruit_CAD_Parts), MIT",
       "url": "https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/main/2652%20Adafruit%20BME280/Adafruit%20BME280.step",
-      "pieces": 3
+      "pieces": 3,
+      "recolor": {
+        "#786e46": "#1b1b1b",
+        "#a0a0a0": "#282828",
+        "#bfbfbf": "#ccccc8",
+        "#adadb3": "#c4c4c6"
+      }
     },
     {
       "id": "mq-6",
@@ -976,7 +982,13 @@
         "i2c"
       ],
       "license": "MIT",
-      "attribution": "Adafruit_CAD_Parts #4097 (MIT)"
+      "attribution": "Adafruit_CAD_Parts #4097 (MIT)",
+      "recolor": {
+        "#786e46": "#ab1c13",
+        "#a0a0a0": "#282828",
+        "#bfbfbf": "#ccccc8",
+        "#adadb3": "#282828"
+      }
     },
     {
       "id": "vl53l4cd",
@@ -992,7 +1004,13 @@
         "i2c"
       ],
       "license": "MIT",
-      "attribution": "Adafruit_CAD_Parts #5396 (MIT)"
+      "attribution": "Adafruit_CAD_Parts #5396 (MIT)",
+      "recolor": {
+        "#786e46": "#1b1b1b",
+        "#a0a0a0": "#282828",
+        "#bfbfbf": "#ccccc8",
+        "#adadb3": "#282828"
+      }
     },
     {
       "id": "veml7700",
@@ -1008,7 +1026,13 @@
         "i2c"
       ],
       "license": "MIT",
-      "attribution": "Adafruit_CAD_Parts #5378 (MIT)"
+      "attribution": "Adafruit_CAD_Parts #5378 (MIT)",
+      "recolor": {
+        "#786e46": "#1b1b1b",
+        "#a0a0a0": "#282828",
+        "#bfbfbf": "#ccccc8",
+        "#adadb3": "#282828"
+      }
     },
     {
       "id": "scd40",
@@ -1025,7 +1049,13 @@
         "i2c"
       ],
       "license": "MIT",
-      "attribution": "Adafruit_CAD_Parts #5187 (MIT)"
+      "attribution": "Adafruit_CAD_Parts #5187 (MIT)",
+      "recolor": {
+        "#786e46": "#1b1b1b",
+        "#a0a0a0": "#282828",
+        "#bfbfbf": "#ccccc8",
+        "#adadb3": "#c4c4c6"
+      }
     },
     {
       "id": "sgp40",
@@ -1042,7 +1072,13 @@
         "i2c"
       ],
       "license": "MIT",
-      "attribution": "Adafruit_CAD_Parts #4829 (MIT)"
+      "attribution": "Adafruit_CAD_Parts #4829 (MIT)",
+      "recolor": {
+        "#786e46": "#1b1b1b",
+        "#a0a0a0": "#282828",
+        "#bfbfbf": "#ccccc8",
+        "#adadb3": "#282828"
+      }
     },
     {
       "id": "servo-micro-mg",
@@ -1071,7 +1107,13 @@
         "input"
       ],
       "license": "MIT",
-      "attribution": "Adafruit_CAD_Parts #4991 (MIT)"
+      "attribution": "Adafruit_CAD_Parts #4991 (MIT)",
+      "recolor": {
+        "#786e46": "#1b1b1b",
+        "#a0a0a0": "#282828",
+        "#bfbfbf": "#ccccc8",
+        "#adadb3": "#c4c4c6"
+      }
     },
     {
       "id": "gps-pa1010d",
@@ -1086,7 +1128,13 @@
         "uart"
       ],
       "license": "MIT",
-      "attribution": "Adafruit_CAD_Parts #4415 (MIT)"
+      "attribution": "Adafruit_CAD_Parts #4415 (MIT)",
+      "recolor": {
+        "#786e46": "#1b1b1b",
+        "#a0a0a0": "#282828",
+        "#bfbfbf": "#ccccc8",
+        "#adadb3": "#c4c4c6"
+      }
     },
     {
       "id": "oled-091-i2c",
@@ -2286,7 +2334,13 @@
         "stemma"
       ],
       "license": "MIT",
-      "attribution": "Adafruit_CAD_Parts (github.com/adafruit/Adafruit_CAD_Parts), MIT"
+      "attribution": "Adafruit_CAD_Parts (github.com/adafruit/Adafruit_CAD_Parts), MIT",
+      "recolor": {
+        "#786e46": "#1b1b1b",
+        "#a0a0a0": "#282828",
+        "#bfbfbf": "#ccccc8",
+        "#adadb3": "#282828"
+      }
     },
     {
       "id": "veml7700-lux",
@@ -2305,7 +2359,13 @@
         "stemma"
       ],
       "license": "MIT",
-      "attribution": "Adafruit_CAD_Parts (github.com/adafruit/Adafruit_CAD_Parts), MIT"
+      "attribution": "Adafruit_CAD_Parts (github.com/adafruit/Adafruit_CAD_Parts), MIT",
+      "recolor": {
+        "#786e46": "#1b1b1b",
+        "#a0a0a0": "#282828",
+        "#bfbfbf": "#ccccc8",
+        "#adadb3": "#282828"
+      }
     },
     {
       "id": "sht31-humidity",
@@ -2323,7 +2383,13 @@
         "stemma"
       ],
       "license": "MIT",
-      "attribution": "Adafruit_CAD_Parts (github.com/adafruit/Adafruit_CAD_Parts), MIT"
+      "attribution": "Adafruit_CAD_Parts (github.com/adafruit/Adafruit_CAD_Parts), MIT",
+      "recolor": {
+        "#786e46": "#1b1b1b",
+        "#a0a0a0": "#282828",
+        "#bfbfbf": "#ccccc8",
+        "#adadb3": "#282828"
+      }
     },
     {
       "id": "scd40-co2",
@@ -2343,7 +2409,13 @@
         "stemma"
       ],
       "license": "MIT",
-      "attribution": "Adafruit_CAD_Parts (github.com/adafruit/Adafruit_CAD_Parts), MIT — SCD-40 board (same breakout as SCD41)"
+      "attribution": "Adafruit_CAD_Parts (github.com/adafruit/Adafruit_CAD_Parts), MIT — SCD-40 board (same breakout as SCD41)",
+      "recolor": {
+        "#786e46": "#1b1b1b",
+        "#a0a0a0": "#282828",
+        "#bfbfbf": "#ccccc8",
+        "#adadb3": "#c4c4c6"
+      }
     },
     {
       "id": "sgp40-voc",
@@ -2363,7 +2435,13 @@
         "stemma"
       ],
       "license": "MIT",
-      "attribution": "Adafruit_CAD_Parts (github.com/adafruit/Adafruit_CAD_Parts), MIT — SGP40 board (same breakout as SGP41)"
+      "attribution": "Adafruit_CAD_Parts (github.com/adafruit/Adafruit_CAD_Parts), MIT — SGP40 board (same breakout as SGP41)",
+      "recolor": {
+        "#786e46": "#1b1b1b",
+        "#a0a0a0": "#282828",
+        "#bfbfbf": "#ccccc8",
+        "#adadb3": "#282828"
+      }
     },
     {
       "id": "adxl343-accel",
@@ -2382,7 +2460,13 @@
         "stemma"
       ],
       "license": "MIT",
-      "attribution": "Adafruit_CAD_Parts (github.com/adafruit/Adafruit_CAD_Parts), MIT — ADXL343 board (pin-compatible ADXL345 successor)"
+      "attribution": "Adafruit_CAD_Parts (github.com/adafruit/Adafruit_CAD_Parts), MIT — ADXL343 board (pin-compatible ADXL345 successor)",
+      "recolor": {
+        "#786e46": "#ab1c13",
+        "#a0a0a0": "#282828",
+        "#bfbfbf": "#ccccc8",
+        "#adadb3": "#282828"
+      }
     },
     {
       "id": "ili9341-tft-28",
