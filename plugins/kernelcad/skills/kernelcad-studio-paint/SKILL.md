@@ -1,9 +1,9 @@
 ---
 name: kernelcad-studio-paint
-description: Show a kernelCAD model in Studio and act on the user's painted review marks. Use when the user wants to see the model, or says they marked/painted/circled something in Studio.
+description: Show a kernelCAD model in Studio and act on the marks a user places in the viewer. Use when the user wants to see, save or revise a model.
 ---
 
-# Studio viewer and paint review
+# Studio viewer
 
 ## Save and show the model
 
@@ -15,9 +15,9 @@ do not create a replacement project for a revision.
 Handle the returned state before claiming completion:
 
 - `status: "running"` or code `tool.still-running`: the save has not completed.
-  Call `open_in_studio` again with the same arguments to join the running save.
-  Do not set `new_project: true`, alter the source, or claim a saved revision
-  while joining it. If it remains pending within the available execution
+  Call `get_job` with the returned `job_id` until it returns the saved result.
+  Do not call `open_in_studio` again, set `new_project: true`, alter the source, or claim a saved revision
+  while waiting for it. If it remains pending within the available execution
   budget, report that state rather than inventing a result.
 - A completed save with `meshStatus: "building"`: reuse its returned slug,
   revision and URL, and poll `get_project({ slug })` for mesh readiness.
@@ -39,14 +39,9 @@ For a later revision, retrieve the existing source with `get_project({ slug })`,
 evaluate the changes, then call `open_in_studio({ project: slug, code })`.
 Keep the exact project identity and return the new revision when it is saved.
 
-## Paint review
+## Marks from the viewer
 
-In Studio the user can paint over the model to mark what to change. Fetch the
-newest marks for that model with `review_paint_peek_latest({ slug })` using its
-exact project slug (pass `paths_only: true` to skip inline PNGs). Do not fetch
-unscoped latest feedback when the target project is known. The packet holds a
-screenshot, a red mask and the list of parts the paint hit. Edit only those
-parts, re-evaluate, and save the revision to the same project.
-If the tool returns `empty`, ask the user to paint and submit again. This tool
-is only available when the server can access the relevant feedback; if absent,
-ask the user to describe the change in words.
+A message such as `Edit kernelCAD project <slug> (revision N): ... Targets: ...`
+comes from marks the user placed in the viewer. Read the source with
+`get_project({ slug })`, change only the named features, evaluate, and save the
+revision to the same project.

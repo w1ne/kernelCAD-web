@@ -19,7 +19,7 @@ and also offers OAuth (dynamic client registration at
 own sign-in prompt when a tool needs it. No local OpenCASCADE, Node or Python
 install is needed.
 
-The plugin bundles six skills: `kernelcad-design-loop`, `kernelcad-cookbooks`,
+The plugin bundles five skills: `kernelcad-design-loop`,
 `kernelcad-studio-paint`, `kernelcad-export`, `manufacturing-readiness` and
 `design-trade-study`.
 
