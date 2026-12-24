@@ -1,5 +1,7 @@
 # Unreleased
 
+- Fourteen Adafruit sensor boards in the parts catalog (BME280, SHT31, SCD40, VL53L1X and others) now show their real finish: black or red solder mask, black chips and metal shields. Before, the web models showed the colours of the maker's CAD file, a bare olive board with grey blocks. A manifest entry can now map a CAD colour to the real finish; the STEP files and all geometry are unchanged.
+
 - 42 breakout modules in the parts catalog are redrawn from real products, with their pin headers soldered through the board. Before, each header only touched the board edge along a line, so it was a loose piece that could fall off in the gravity check, and most boards had an invented outline. Sizes now come from the makers' board files, drawings and photographs; each entry names its source and marks what is assumed. No small MAX14827 breakout is sold, so that board stays a generic carrier and says so. The relay module, the 0.96 inch OLED, the 12 mm button, the MAX30102 and the two ball-grid chips also lost their loose pieces.
 
 - A parts catalog release now stops when a model we author falls into separate pieces. Vendor models with loose pieces are kept as published, and the manifest states how many pieces each one has.

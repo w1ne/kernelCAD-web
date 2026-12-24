@@ -17,6 +17,7 @@
 // ONCE here instead of on every page load.
 
 import { readFileSync } from 'node:fs';
+import { parseArgs } from 'node:util';
 import { Document, NodeIO } from '@gltf-transform/core';
 import occtimportjs from 'occt-import-js';
 
@@ -38,6 +39,18 @@ function normColor(c: number[] | undefined): [number, number, number] | null {
   if (![r, g, b].every(Number.isFinite)) return null;
   const clamp = (v: number) => Math.min(1, Math.max(0, v));
   return [clamp(r), clamp(g), clamp(b)];
+}
+
+/** sRGB hex of a linear colour, as the `recolor` maps in the parts manifest write it. */
+function srgbHex(c: [number, number, number]): string {
+  return '#' + c.map((v) => Math.round((v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055) * 255)
+    .toString(16).padStart(2, '0')).join('');
+}
+
+function linear(hex: string): [number, number, number] {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return [r, g, b];
 }
 
 function colorKey(c: [number, number, number]): string {
@@ -72,8 +85,11 @@ const Z_UP_TO_Y_UP: [number, number, number, number] = [-Math.SQRT1_2, 0, 0, Mat
  * `boardId` puts the mesh under one node named after the board and rotated Z-up
  * to Y-up, in millimetres — the frame every served board GLB uses. Without it
  * the node keeps the raw STEP frame, as non-board parts always have.
+ * `recolor` maps a colour of the STEP (sRGB hex) to the finish of the real part.
  */
-export async function stepToColoredGlb(stepPath: string, outPath: string, boardId?: string): Promise<number> {
+export async function stepToColoredGlb(
+  stepPath: string, outPath: string, boardId?: string, recolor: Record<string, string> = {},
+): Promise<number> {
   const occt = await loadOcct();
   const bytes = new Uint8Array(readFileSync(stepPath));
   const result = occt.ReadStepFile(bytes, null);
@@ -92,7 +108,9 @@ export async function stepToColoredGlb(stepPath: string, outPath: string, boardI
   node.setMesh(glMesh);
 
   const materials = new Map<string, ReturnType<Document['createMaterial']>>();
-  const materialFor = (c: [number, number, number]) => {
+  const materialFor = (source: [number, number, number]) => {
+    const finish = recolor[srgbHex(source)];
+    const c = finish ? linear(finish) : source;
     const key = colorKey(c);
     let m = materials.get(key);
     if (!m) {
@@ -195,12 +213,14 @@ export async function stepToColoredGlb(stepPath: string, outPath: string, boardI
 
 const invokedDirectly = process.argv[1] !== undefined && /stepToColoredGlb\.(ts|js)$/.test(process.argv[1]);
 if (invokedDirectly) {
-  const [stepPath, outPath, flag, boardId] = process.argv.slice(2);
-  if (!stepPath || !outPath || (flag !== undefined && (flag !== '--board' || !boardId))) {
-    console.error('usage: stepToColoredGlb <in.step> <out.glb> [--board <id>]');
+  const { positionals: [stepPath, outPath], values } = parseArgs({
+    allowPositionals: true, options: { board: { type: 'string' }, recolor: { type: 'string' } },
+  });
+  if (!stepPath || !outPath) {
+    console.error('usage: stepToColoredGlb <in.step> <out.glb> [--board <id>] [--recolor <json>]');
     process.exit(1);
   }
-  stepToColoredGlb(stepPath, outPath, boardId)
+  stepToColoredGlb(stepPath, outPath, values.board, JSON.parse(values.recolor ?? '{}') as Record<string, string>)
     .then((n) => console.log(`wrote ${outPath} with ${n} material(s)`))
     .catch((e) => { console.error(e instanceof Error ? e.message : e); process.exit(1); });
 }

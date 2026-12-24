@@ -31,8 +31,9 @@ describe('stepToColoredGlb', () => {
     expect(root.getAsset().extras).toEqual({ kernelcad: { axisConvention: 'y-up' } });
 
     const part = join(dir, 'part.glb');
-    await stepToColoredGlb(pcbStep, part);
+    await stepToColoredGlb(pcbStep, part, undefined, { '#027f3c': '#1b1b1b', '#ffffff': '#ff0000' });
     const partRoot = (await new NodeIO().read(part)).getRoot();
+    expect(partRoot.listMaterials().map((m) => sRgbHex(m.getBaseColorFactor())).sort()).toEqual(['#1b1b1b', '#b49e01']);
     expect(partRoot.listNodes()[0].getRotation()).toEqual([0, 0, 0, 1]);
     expect(partRoot.getAsset().extras).toBeUndefined();
   }, 60_000);
