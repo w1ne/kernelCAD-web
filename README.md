@@ -157,6 +157,10 @@ Some checks go past the picture:
 - **Mechanisms that are checked, not just drawn.** The planetary stage and the bevel drive are assemblies with revolute mates, gear ratios coupled from the tooth counts, and declared gear-pair transmissions. kernelCAD's mechanism-truth check (`evaluate_script` → `mechanism: "real"`) turns each mechanism through its limits with the couplings applied and looks for overlapping teeth. `kernelcad validate --include-interference` reports both assemblies clean.
 - **Manufacturing evidence.** The honeycomb bracket declares an FDM print gate. `kernelcad dfm` passes it (thinnest wall 2.0 mm, no unsupported overhang), and `kernelcad export step` writes a B-rep whose holes read back with `kernelcad inspect step`.
 
+## Electronics, PCB and firmware: LabWired
+
+kernelCAD designs the mechanical side. For the electronics inside the enclosure, [LabWired](https://labwired.com/) simulates the board and firmware. Pick parts from its [3,000+ real parts library](https://labwired.com/parts/) (pinouts, ratings, alternates), try the [online circuit simulator](https://labwired.com/circuit-simulator/), open a finished project from the [project library](https://app.labwired.com/library), or connect an agent through the [LabWired MCP page](https://labwired.com/mcp). Example: an [ESP32 board with an INA219 current sensor and a routed two-layer PCB](https://app.labwired.com/p/andrii/3d869e6e9d5bd06e031f9c8699b9e742/edit?run=1).
+
 ## Philosophy
 
 1.  **Agent-First**: The primary interface is `.kcad.ts`, CLI, and MCP. The UI reviews and steers generated designs.
