@@ -11,7 +11,7 @@ meta(
     category="attachment",
     origin="base",
     compat=["robotics", "workshop", "3d-printing"],
-    triangle_budget=250,
+    triangle_budget=1900,
 )
 
 L = param("L", 12, label="Collar length", min=8, max=30, unit="mm")

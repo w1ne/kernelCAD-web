@@ -11,7 +11,7 @@ meta(
     category="attachment",
     origin="base",
     compat=["camera", "display", "mount", "3d-print"],
-    triangle_budget=500,
+    triangle_budget=3500,
 )
 
 post = param("post", 15, label="Post height", unit="mm", min=10, max=40, step=1)

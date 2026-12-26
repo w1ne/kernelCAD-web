@@ -11,7 +11,7 @@ meta(
     category="attachment",
     origin="base",
     compat=["robotics", "workshop", "3d-printing"],
-    triangle_budget=700,
+    triangle_budget=5200,
 )
 
 t = param("t", 3.5, label="Arm thickness", min=2.4, max=6, unit="mm")

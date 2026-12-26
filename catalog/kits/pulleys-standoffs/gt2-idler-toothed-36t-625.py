@@ -12,7 +12,7 @@ meta(
     category="item",
     origin="base",
     compat=["mechanical", "3d-printer", "workshop"],
-    triangle_budget=1000,
+    triangle_budget=2700,
 )
 
 BRG_OD, BRG_W, BORE = 16, 5, 5
