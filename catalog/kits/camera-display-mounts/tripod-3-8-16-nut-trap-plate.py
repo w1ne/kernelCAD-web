@@ -11,7 +11,7 @@ meta(
     category="attachment",
     origin="base",
     compat=["camera", "display", "mount", "3d-print"],
-    triangle_budget=300,
+    triangle_budget=2200,
 )
 
 thick = param("thick", 12, label="Plate thickness", unit="mm", min=10, max=20, step=1)

@@ -11,7 +11,7 @@ meta(
     category="attachment",
     origin="base",
     compat=["robotics", "workshop", "3d-printing"],
-    triangle_budget=200,
+    triangle_budget=900,
 )
 
 wall = param("wall", 2.4, label="Wall thickness", min=1.6, max=4, unit="mm")

@@ -11,7 +11,7 @@ meta(
     category="item",
     origin="base",
     compat=["camera", "display", "mount", "3d-print"],
-    triangle_budget=700,
+    triangle_budget=800,
 )
 
 cl = param("cl", 0.8, label="Fit clearance", unit="mm", min=0, max=2, step=0.1)

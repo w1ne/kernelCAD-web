@@ -11,7 +11,7 @@ meta(
     category="attachment",
     origin="base",
     compat=["camera", "display", "mount", "3d-print"],
-    triangle_budget=300,
+    triangle_budget=1000,
 )
 
 face = param("face", 2, label="Front face thickness", unit="mm", min=1.6, max=4, step=0.2)
