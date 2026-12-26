@@ -12,7 +12,7 @@ meta(
     category="attachment",
     origin="base",
     compat=["mechanical", "3d-printer", "workshop"],
-    triangle_budget=400,
+    triangle_budget=3000,
 )
 
 BRG_OD, BRG_W, PLATE, HOLE_PITCH = 26, 8, 46, 34

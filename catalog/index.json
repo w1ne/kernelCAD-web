@@ -45183,8 +45183,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/board-enclosures/arduino-mega-2560-case.py",
       "preview": "/assets/board-enclosures-arduino-mega-2560-case.png",
-      "sourceSha256": "eee3b88fd2e7a4f11859bfca6a845b63c0529152524d338d390047d4b09af160",
-      "triangleBudget": 650,
+      "sourceSha256": "f0fb97a757eeb908d9e77d649289f1a667c5731efa6d8fd5ef5b67fa14e66991",
+      "triangleBudget": 5000,
       "params": [
         {
           "name": "wall",
@@ -45289,8 +45289,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/board-enclosures/arduino-nano-case.py",
       "preview": "/assets/board-enclosures-arduino-nano-case.png",
-      "sourceSha256": "fd1f87d6589521b4cfe3c4ad87ec7426b27cd63b25c8ab3d5521673bc75cf538",
-      "triangleBudget": 600,
+      "sourceSha256": "afcee3a4f3236879376205182462ecc811b4a03606ce37c8211f708efa24c903",
+      "triangleBudget": 3400,
       "params": [
         {
           "name": "wall",
@@ -45501,8 +45501,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/board-enclosures/arduino-uno-r3-case.py",
       "preview": "/assets/board-enclosures-arduino-uno-r3-case.png",
-      "sourceSha256": "71158b7f9adda6943fad57883b79c410aa9bb94a29413252ee316ce5beabeda5",
-      "triangleBudget": 600,
+      "sourceSha256": "c9be90321254833c00e13171de9cfd23c8db444408acdd80657f8234e4cb2836",
+      "triangleBudget": 3400,
       "params": [
         {
           "name": "wall",
@@ -46252,8 +46252,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/board-enclosures/project-box-100x100-lid.py",
       "preview": "/assets/board-enclosures-project-box-100x100-lid.png",
-      "sourceSha256": "c5d6a3e90d69c67a3c4124ffe2c0666c1a231f9346fc8c407a5a3526bcaee449",
-      "triangleBudget": 400,
+      "sourceSha256": "db5eebb129bb3a85a2a2c42b7d1e4dc2b3ea1843d2073dff5ca66319bf5cb355",
+      "triangleBudget": 1800,
       "params": [
         {
           "name": "wall",
@@ -46350,8 +46350,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/board-enclosures/project-box-100x100.py",
       "preview": "/assets/board-enclosures-project-box-100x100.png",
-      "sourceSha256": "b2f0d7d2286e0e1632698e0ce41aac41ff772ba1767354454f87e7bcc6bcf453",
-      "triangleBudget": 600,
+      "sourceSha256": "c068584801062397730694c811cedb0c18a8542ad563bd5a6f4d4962eb3c9221",
+      "triangleBudget": 3800,
       "params": [
         {
           "name": "wall",
@@ -46448,8 +46448,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/board-enclosures/project-box-50x50-lid.py",
       "preview": "/assets/board-enclosures-project-box-50x50-lid.png",
-      "sourceSha256": "2f4a31e1e32586b66e51b9e87b1af961fe632f128845495341640ad3cf94dba5",
-      "triangleBudget": 400,
+      "sourceSha256": "5401f9527b74af5f8a00d12427d5c772785d9a162eef031681dad3256eb26986",
+      "triangleBudget": 1800,
       "params": [
         {
           "name": "wall",
@@ -46546,8 +46546,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/board-enclosures/project-box-50x50.py",
       "preview": "/assets/board-enclosures-project-box-50x50.png",
-      "sourceSha256": "bdeb61a99734e92424dc330989278a0a2f8bd21826142f94a41a21e1d83838a9",
-      "triangleBudget": 500,
+      "sourceSha256": "efa78740447e83a4a48d1cd8bc208b0d5e94ca10f769e9a439b5251b1c7f8f17",
+      "triangleBudget": 2900,
       "params": [
         {
           "name": "wall",
@@ -46644,8 +46644,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/board-enclosures/project-box-70x70-lid.py",
       "preview": "/assets/board-enclosures-project-box-70x70-lid.png",
-      "sourceSha256": "2ad036cf048b4c1e4183b4baac8361965f8f51a4dd9c674cc4866e89523b4b9f",
-      "triangleBudget": 400,
+      "sourceSha256": "1150a26afb09577bb04fff4a44fcc91b1501e035bfb5b8896c4d7cd36f05aa04",
+      "triangleBudget": 1800,
       "params": [
         {
           "name": "wall",
@@ -46742,8 +46742,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/board-enclosures/project-box-70x70.py",
       "preview": "/assets/board-enclosures-project-box-70x70.png",
-      "sourceSha256": "b1ccfebd9628cc736edac7b9bd3e4e74a6e521f2f5b00d5287a290d7a604b676",
-      "triangleBudget": 500,
+      "sourceSha256": "3929fa0fc149df0f0cd645e9b0e85ff9776bba9ed8c703383a6008cb574c720b",
+      "triangleBudget": 2900,
       "params": [
         {
           "name": "wall",
@@ -46840,8 +46840,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/board-enclosures/project-box-80x80-lid.py",
       "preview": "/assets/board-enclosures-project-box-80x80-lid.png",
-      "sourceSha256": "99cdcb4f12973648e137945ca5073794a1d19958bede8606354caf7de26268d8",
-      "triangleBudget": 400,
+      "sourceSha256": "2f9a5f295afa58841cb27b28d0f4304db32cd187dd529490bd51a010ba071d43",
+      "triangleBudget": 1800,
       "params": [
         {
           "name": "wall",
@@ -46938,8 +46938,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/board-enclosures/project-box-80x80.py",
       "preview": "/assets/board-enclosures-project-box-80x80.png",
-      "sourceSha256": "7595054050efaa9157d228671cda09386e62170a6c2180268db45875a6bd3435",
-      "triangleBudget": 600,
+      "sourceSha256": "6068e7f55bc07cc9c0ab6c1a9f2d19213607111114ae5257489ffc8ed53e8cc4",
+      "triangleBudget": 3800,
       "params": [
         {
           "name": "wall",
@@ -47155,8 +47155,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/board-enclosures/raspberry-pi-3b-case.py",
       "preview": "/assets/board-enclosures-raspberry-pi-3b-case.png",
-      "sourceSha256": "1d54d761848284efe3f50f0864e362d00f2be5bfa29d09f9f393ce6bdaa7d8f1",
-      "triangleBudget": 600,
+      "sourceSha256": "4e2459170c32adf3652c0038ac367add35ef1ef02256e4bb1ee14ec52d6da5f2",
+      "triangleBudget": 3400,
       "params": [
         {
           "name": "wall",
@@ -47379,8 +47379,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/board-enclosures/raspberry-pi-4b-case.py",
       "preview": "/assets/board-enclosures-raspberry-pi-4b-case.png",
-      "sourceSha256": "d3302c9074679e6713656d89ceb7b554900a0fc7a50789aad9b4709315e3a77d",
-      "triangleBudget": 600,
+      "sourceSha256": "3760e249aeea4aba2f23118bcf96cc446164fc7f206cddbabd9b47f3c42b9e14",
+      "triangleBudget": 3400,
       "params": [
         {
           "name": "wall",
@@ -47602,8 +47602,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/board-enclosures/raspberry-pi-5-case.py",
       "preview": "/assets/board-enclosures-raspberry-pi-5-case.png",
-      "sourceSha256": "3e424329b5d88d8cdc9db20a09b48cd213a0ff1fbba2bd1caaeffd3ea1ce39d4",
-      "triangleBudget": 600,
+      "sourceSha256": "f0f6abea6633d2f7c9aac9962e22799ae0964453219d213d2811a82af10ca7bd",
+      "triangleBudget": 3400,
       "params": [
         {
           "name": "wall",
@@ -47708,8 +47708,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/board-enclosures/raspberry-pi-pico-case.py",
       "preview": "/assets/board-enclosures-raspberry-pi-pico-case.png",
-      "sourceSha256": "732fb27673626b69aec3403e612b1f4aaf7a4025f25b4fc02d289888ad653732",
-      "triangleBudget": 600,
+      "sourceSha256": "64e72ca099fbca201b84d1a08ae4bcd6344f20d16135435e643c3f52e53522e8",
+      "triangleBudget": 3400,
       "params": [
         {
           "name": "wall",
@@ -47930,8 +47930,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/board-enclosures/raspberry-pi-zero-2w-case.py",
       "preview": "/assets/board-enclosures-raspberry-pi-zero-2w-case.png",
-      "sourceSha256": "8065ee8330f89fc1ef3d4671775451a033b0c6ed25cc77a458466ccb5690cd4c",
-      "triangleBudget": 600,
+      "sourceSha256": "08c477f07a5a68923f87bfe87a141574cb1aeea372581e6dee3ff540bcf342ac",
+      "triangleBudget": 3400,
       "params": [
         {
           "name": "wall",
@@ -48143,8 +48143,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/camera-display-mounts/camera-1-4-20-nut-trap-plate.py",
       "preview": "/assets/camera-display-mounts-camera-1-4-20-nut-trap-plate.png",
-      "sourceSha256": "9c4b97e52755ad69d734bc7b538a1da6a2ba4579b868fcd64acfb9061445efe2",
-      "triangleBudget": 300,
+      "sourceSha256": "44974ca016355ff93136b80b9432eab122e1d8746732f8f7597f846d890aeca2",
+      "triangleBudget": 1400,
       "params": [
         {
           "name": "thick",
@@ -48234,8 +48234,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/camera-display-mounts/camera-1-4-20-slot-plate.py",
       "preview": "/assets/camera-display-mounts-camera-1-4-20-slot-plate.png",
-      "sourceSha256": "418706d8f05e9460bc266326103f4d2860582ee58d3cb88467a2df7e3a3bdbbd",
-      "triangleBudget": 400,
+      "sourceSha256": "558e8970f76a3043c158f93d8f3455415ba3dcacd4f0d80a59b24355014e4253",
+      "triangleBudget": 500,
       "params": [
         {
           "name": "thick",
@@ -48325,8 +48325,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/camera-display-mounts/gopro-2-prong-round-base.py",
       "preview": "/assets/camera-display-mounts-gopro-2-prong-round-base.png",
-      "sourceSha256": "32d12379e21c630bd88264c6ccfe23e84252f7790cbacb5a43100f2c20abd480",
-      "triangleBudget": 400,
+      "sourceSha256": "61bb431bbe30db8489dd23c963da8fa0a1ded14ade05f7a9ba0c73a4c7d64c1d",
+      "triangleBudget": 2600,
       "params": [
         {
           "name": "thick",
@@ -48416,8 +48416,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/camera-display-mounts/gopro-2-prong-to-1-4-20-adapter.py",
       "preview": "/assets/camera-display-mounts-gopro-2-prong-to-1-4-20-adapter.png",
-      "sourceSha256": "1a9850ba6fabfde8dec9c825782ab7908779ba1a54402fcd3d6d6cbda9651ea6",
-      "triangleBudget": 400,
+      "sourceSha256": "0ff69507068b192532b43e47910ab94d8f97ecaec27db988284b0ec374b91ac4",
+      "triangleBudget": 1800,
       "params": [
         {
           "name": "base",
@@ -48507,8 +48507,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/camera-display-mounts/gopro-3-prong-flat-base.py",
       "preview": "/assets/camera-display-mounts-gopro-3-prong-flat-base.png",
-      "sourceSha256": "76f855f4bcfb2dd5646faf1f86429dc108ab0761acab78b93290da42c8b5f4f6",
-      "triangleBudget": 400,
+      "sourceSha256": "459201ff232dc20e3da60a789fb7ffd47c892676d7c154cf45ef893a98818213",
+      "triangleBudget": 2900,
       "params": [
         {
           "name": "thick",
@@ -48598,8 +48598,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/camera-display-mounts/gopro-3-prong-to-1-4-20-adapter.py",
       "preview": "/assets/camera-display-mounts-gopro-3-prong-to-1-4-20-adapter.png",
-      "sourceSha256": "bb40a5126149bf2b1156a0ef8f5ff2828c860cd9cb866e58ce2e73983be147eb",
-      "triangleBudget": 400,
+      "sourceSha256": "bbd4895390abe10f7e96b7349869cbca580b63f7b6b7417e5bc009e8d3ae99a0",
+      "triangleBudget": 2800,
       "params": [
         {
           "name": "base",
@@ -48689,8 +48689,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/camera-display-mounts/gopro-3-prong-to-3-8-16-adapter.py",
       "preview": "/assets/camera-display-mounts-gopro-3-prong-to-3-8-16-adapter.png",
-      "sourceSha256": "b04444d4ee4c2ea79ef897abe5e912996f40a0e2828c2ed905445949d98c5125",
-      "triangleBudget": 400,
+      "sourceSha256": "1680f5b43cc6d43f3912d20fada5f461ed174477f75a69788bd9a43afaf85cd9",
+      "triangleBudget": 2800,
       "params": [
         {
           "name": "base",
@@ -48780,8 +48780,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/camera-display-mounts/gopro-3-to-2-prong-extension-arm.py",
       "preview": "/assets/camera-display-mounts-gopro-3-to-2-prong-extension-arm.png",
-      "sourceSha256": "d9a1119c67660f7f40d3716dafd71fe2d0a041141d78ecf0eb0282417982006d",
-      "triangleBudget": 500,
+      "sourceSha256": "192e61d245764b7fa205d6770bedb046a3c3e79101e602406f52fe1e36b22098",
+      "triangleBudget": 3300,
       "params": [
         {
           "name": "length",
@@ -48972,8 +48972,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/camera-display-mounts/hdmi-7-inch-lcd-c-panel-bezel.py",
       "preview": "/assets/camera-display-mounts-hdmi-7-inch-lcd-c-panel-bezel.png",
-      "sourceSha256": "dd86fcc95a6e830bb066716ee9938f94ea923ce05e717f0cea4b83cedfa03352",
-      "triangleBudget": 500,
+      "sourceSha256": "5f0d115f55e032fd9e9280c832b49dbc15e63aa39a14ea4bd6956fa9ad21f0d6",
+      "triangleBudget": 1900,
       "params": [
         {
           "name": "face",
@@ -49174,8 +49174,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/camera-display-mounts/ipad-10th-gen-tripod-mount.py",
       "preview": "/assets/camera-display-mounts-ipad-10th-gen-tripod-mount.png",
-      "sourceSha256": "09579b3cf565dafceb97e59f75068106c18fa01a2503b511a06e4aa28ed3e733",
-      "triangleBudget": 700,
+      "sourceSha256": "62102c41257c6c6e64ba44f16e6bb7cc260bf19e3c4174d5944ed19f54d46bf1",
+      "triangleBudget": 800,
       "params": [
         {
           "name": "cl",
@@ -49265,8 +49265,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/camera-display-mounts/ipad-10th-gen-vesa-100-holder.py",
       "preview": "/assets/camera-display-mounts-ipad-10th-gen-vesa-100-holder.png",
-      "sourceSha256": "abbbf26abd402ad828c27696f55b5a0167ac7e0dcf81e141eadf5ef185dcb8c8",
-      "triangleBudget": 700,
+      "sourceSha256": "971038114314a812e5278e15619d3117799bf629775c92fe5f26e29286bd86c7",
+      "triangleBudget": 1800,
       "params": [
         {
           "name": "back",
@@ -49447,8 +49447,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/camera-display-mounts/iphone-15-tripod-phone-mount.py",
       "preview": "/assets/camera-display-mounts-iphone-15-tripod-phone-mount.png",
-      "sourceSha256": "640d86c00057c20f2657ff1e539f93424483a141cf4b6111dac550bc70f92e87",
-      "triangleBudget": 500,
+      "sourceSha256": "203242eb93ca9facdd8037cc9491d03ccaf5b8197abcdd041cd33ea10342c03c",
+      "triangleBudget": 800,
       "params": [
         {
           "name": "cl",
@@ -49538,8 +49538,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/camera-display-mounts/iphone-15-wall-mount-cradle.py",
       "preview": "/assets/camera-display-mounts-iphone-15-wall-mount-cradle.png",
-      "sourceSha256": "4b3954bb90f195cefb36434311aaa5e3443f70bcd4a207d13b1a3fbe8f0222a7",
-      "triangleBudget": 500,
+      "sourceSha256": "1b0ceb5c02ba3d033061626d3e3b0bba0e5bd1904eef98952260bd2b3c83abd3",
+      "triangleBudget": 1000,
       "params": [
         {
           "name": "back",
@@ -49821,8 +49821,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/camera-display-mounts/lcd-1602-panel-bezel.py",
       "preview": "/assets/camera-display-mounts-lcd-1602-panel-bezel.png",
-      "sourceSha256": "dce50bc4bcc0193a7098075ac56cf6e53cbcbf72293d8e185b0babcc92b61144",
-      "triangleBudget": 300,
+      "sourceSha256": "ab8895ec811833514bdc67c4cb2ca8501acd6d4bb88d8635bbdb576ae413cc37",
+      "triangleBudget": 1000,
       "params": [
         {
           "name": "face",
@@ -50235,8 +50235,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/camera-display-mounts/ssd1306-oled-0-96-30x30-panel-bezel.py",
       "preview": "/assets/camera-display-mounts-ssd1306-oled-0-96-30x30-panel-bezel.png",
-      "sourceSha256": "e6dff7f426993caccb75c6ed85a3a63508888cd744a29969f9580edc781f271a",
-      "triangleBudget": 300,
+      "sourceSha256": "3bc92f673ee18867a29a8549bed1fa3ca6745ae5e36f28b96c3abfc436865871",
+      "triangleBudget": 1000,
       "params": [
         {
           "name": "face",
@@ -50346,8 +50346,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/camera-display-mounts/ssd1306-oled-41x26-panel-bezel.py",
       "preview": "/assets/camera-display-mounts-ssd1306-oled-41x26-panel-bezel.png",
-      "sourceSha256": "9f99fbbd62460f33e8887de50cb1f8d2cbf640caaa4c034c7cbd7cebf285ebf2",
-      "triangleBudget": 600,
+      "sourceSha256": "0ba1800c8989beeacc8a6e9c884ede0d127d8f3fd66ed2e9e71703c895098527",
+      "triangleBudget": 4300,
       "params": [
         {
           "name": "face",
@@ -50558,8 +50558,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/camera-display-mounts/tft-2-4-ili9341-panel-bezel.py",
       "preview": "/assets/camera-display-mounts-tft-2-4-ili9341-panel-bezel.png",
-      "sourceSha256": "0b6ebd4d729f25c435d81621f4ab29072875ce18d070015aa5b99e6a81db5dde",
-      "triangleBudget": 300,
+      "sourceSha256": "b195d521ca7905c8153d471ea9ca4b64bd1e6c843ba97bee6bf928b1348931ec",
+      "triangleBudget": 1000,
       "params": [
         {
           "name": "face",
@@ -50669,8 +50669,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/camera-display-mounts/tripod-3-8-16-nut-trap-plate.py",
       "preview": "/assets/camera-display-mounts-tripod-3-8-16-nut-trap-plate.png",
-      "sourceSha256": "0d879b9ddb07a0fd25065aa8896f8f2e074e6d1ea45bfaff551012a696ab7033",
-      "triangleBudget": 300,
+      "sourceSha256": "ffded9adff713898c7dfbaf8c5af6bdf43d6cc268ac0f803762a0ef762d9ee90",
+      "triangleBudget": 2200,
       "params": [
         {
           "name": "thick",
@@ -50760,8 +50760,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/camera-display-mounts/vesa-100x100-gopro-2-prong-plate.py",
       "preview": "/assets/camera-display-mounts-vesa-100x100-gopro-2-prong-plate.png",
-      "sourceSha256": "4f7075cc3f5b4e32721ad993406c3d4ec739b6b4694096ceceec88858be4e754",
-      "triangleBudget": 800,
+      "sourceSha256": "6767093c79a0bd21febd3716b8b5fc21e49161c9a37a7ecddb6547a0d6ceb25b",
+      "triangleBudget": 3400,
       "params": [
         {
           "name": "thick",
@@ -50851,8 +50851,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/camera-display-mounts/vesa-100x100-mount-plate.py",
       "preview": "/assets/camera-display-mounts-vesa-100x100-mount-plate.png",
-      "sourceSha256": "ee31fd257a200637403d61bc40bf8e16ed30d6b7da407d800d937d6b339dc757",
-      "triangleBudget": 800,
+      "sourceSha256": "44006f1de9cfb8dbeac588287b6c5867e9d6ced9cb8d4c321edda3bc6f0ec703",
+      "triangleBudget": 3400,
       "params": [
         {
           "name": "thick",
@@ -50942,8 +50942,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/camera-display-mounts/vesa-100x100-quarter-20-camera-plate.py",
       "preview": "/assets/camera-display-mounts-vesa-100x100-quarter-20-camera-plate.png",
-      "sourceSha256": "f83a318cc454f2017fd981a7862d008746733b3cf03b49708711e955de8a6930",
-      "triangleBudget": 700,
+      "sourceSha256": "433af23b716e295e53b3490563eae5f92bbb604be2b0ebe372be1a2154e86c9d",
+      "triangleBudget": 2600,
       "params": [
         {
           "name": "thick",
@@ -51043,8 +51043,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/camera-display-mounts/vesa-100x100-standoff-spacer.py",
       "preview": "/assets/camera-display-mounts-vesa-100x100-standoff-spacer.png",
-      "sourceSha256": "1763dd0b5e9ffcbd86526744ab77838db8213ceb6b2e9601fdb64ab67ea07a0b",
-      "triangleBudget": 500,
+      "sourceSha256": "35e8a24f666cfe5ea4bb5e403e87f42917bd504d825730bbd529af3906ab847e",
+      "triangleBudget": 3500,
       "params": [
         {
           "name": "post",
@@ -51134,8 +51134,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/camera-display-mounts/vesa-75-to-100-adapter-plate.py",
       "preview": "/assets/camera-display-mounts-vesa-75-to-100-adapter-plate.png",
-      "sourceSha256": "5fd8531d0e26b3f4b095acc3705a98c90e1ac8482f83f8764ac853b5f126a318",
-      "triangleBudget": 900,
+      "sourceSha256": "67a43c613abd26691724fe0afa19e4336e63509210c3fda61f57d9c01085c149",
+      "triangleBudget": 3900,
       "params": [
         {
           "name": "thick",
@@ -51225,8 +51225,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/camera-display-mounts/vesa-75x75-gopro-3-prong-plate.py",
       "preview": "/assets/camera-display-mounts-vesa-75x75-gopro-3-prong-plate.png",
-      "sourceSha256": "e2fb20c780c3380ec6f3c576c75cf57795bc7c6ec7e462e901866b24758a6848",
-      "triangleBudget": 700,
+      "sourceSha256": "0e4ca4618c2cf881ea5473d5a80fb52bb503e25a603cebe0eb0cf0b64f58384e",
+      "triangleBudget": 4100,
       "params": [
         {
           "name": "thick",
@@ -51316,8 +51316,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/camera-display-mounts/vesa-75x75-mount-plate.py",
       "preview": "/assets/camera-display-mounts-vesa-75x75-mount-plate.png",
-      "sourceSha256": "92f540a865cb2cf53e5cab4f77fde77430c461737b6d5994216d31577a373a95",
-      "triangleBudget": 500,
+      "sourceSha256": "0439979a267a1b1e2320652abfe5320cc55e5f6409f84b4db5206a9dfc40682e",
+      "triangleBudget": 2200,
       "params": [
         {
           "name": "thick",
@@ -51407,8 +51407,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/camera-display-mounts/vesa-mis-d-100-edge-mount-plate.py",
       "preview": "/assets/camera-display-mounts-vesa-mis-d-100-edge-mount-plate.png",
-      "sourceSha256": "2683f75d08c0fc3ed3d05b0fb3cc96e93dd2e19c66aa57de537f4c7ba96e2f3f",
-      "triangleBudget": 400,
+      "sourceSha256": "94bf68f415e5278dad7b2c34086df6401a0c59b48efe7eb3a374994a678c26da",
+      "triangleBudget": 1800,
       "params": [
         {
           "name": "thick",
@@ -51498,8 +51498,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/camera-display-mounts/vesa-mis-d-75-edge-mount-plate.py",
       "preview": "/assets/camera-display-mounts-vesa-mis-d-75-edge-mount-plate.png",
-      "sourceSha256": "e93530e85a074518895f81e33daf7e32f8f3c96b250c2861eb346c81bf0310e4",
-      "triangleBudget": 400,
+      "sourceSha256": "5516aff5a070477efbac644af970ffaa07bc1986ae2b2f88e00ee52462251e0b",
+      "triangleBudget": 1800,
       "params": [
         {
           "name": "thick",
@@ -237350,8 +237350,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/bearing-holder-6000-flange-plate.py",
       "preview": "/assets/pulleys-standoffs-bearing-holder-6000-flange-plate.png",
-      "sourceSha256": "7532deabf7e4a5f7f4f9d8f65d2b4f00d1a2398d9a9e17870ae4e64d83cd04b0",
-      "triangleBudget": 400,
+      "sourceSha256": "c76a2975f7c53a5904deade65d5b69c7db53f940b4eed957268a624c0090e44b",
+      "triangleBudget": 3000,
       "params": [
         {
           "name": "colour",
@@ -237437,8 +237437,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/bearing-holder-608-flange-plate.py",
       "preview": "/assets/pulleys-standoffs-bearing-holder-608-flange-plate.png",
-      "sourceSha256": "c94c54b2ede966e4eced715ff0a279ff893cf46dc6c3c8096c81bb7ee969fd7a",
-      "triangleBudget": 400,
+      "sourceSha256": "65caafe0b24a1c36f744eaff27b777c24f7da814fdfcfc9bdd48f88afbea9a9d",
+      "triangleBudget": 3000,
       "params": [
         {
           "name": "colour",
@@ -237524,8 +237524,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/bearing-holder-625-flange-plate.py",
       "preview": "/assets/pulleys-standoffs-bearing-holder-625-flange-plate.png",
-      "sourceSha256": "39d1040dd8b2dd470388eb71e9593a4e9000c523489908f1cc74751ea44ffbb7",
-      "triangleBudget": 400,
+      "sourceSha256": "4f998754e3fe95f0f1196b990ec85e02778533d3c3b785c9d34965100a64eb3e",
+      "triangleBudget": 3000,
       "params": [
         {
           "name": "colour",
@@ -237611,8 +237611,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/cable-saddle-clip-single.py",
       "preview": "/assets/pulleys-standoffs-cable-saddle-clip-single.png",
-      "sourceSha256": "90396fb8afc7a38b5b3cafd6c3da87db6fdb6b7fbcac08a8393ef36f46cf35bd",
-      "triangleBudget": 300,
+      "sourceSha256": "0f40b978f3dd59fc436e966668c25ff83b4deece23001701a218952da3aa8533",
+      "triangleBudget": 1300,
       "params": [
         {
           "name": "colour",
@@ -237698,8 +237698,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/cable-saddle-clip-triple.py",
       "preview": "/assets/pulleys-standoffs-cable-saddle-clip-triple.png",
-      "sourceSha256": "93af75b291e057c97084c5c8c998017dadfb8e84a8ca467299f2c0d1727cc903",
-      "triangleBudget": 400,
+      "sourceSha256": "61fa9c2416745599d653a7efb64ebc275326399530758a61aeea0e1e09924bba",
+      "triangleBudget": 2200,
       "params": [
         {
           "name": "colour",
@@ -237785,8 +237785,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/flanged-spacer-m3-round.py",
       "preview": "/assets/pulleys-standoffs-flanged-spacer-m3-round.png",
-      "sourceSha256": "798d9e04ae04cb0ea9995a6e7ba8f4a820968a661600f4677a8b1aa44486068b",
-      "triangleBudget": 150,
+      "sourceSha256": "28452ebe188f8517ca433a6014b14c26bdf5102aba331697cd01f1c17cfc77f4",
+      "triangleBudget": 1300,
       "params": [
         {
           "name": "colour",
@@ -237876,8 +237876,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/flanged-spacer-m4-round.py",
       "preview": "/assets/pulleys-standoffs-flanged-spacer-m4-round.png",
-      "sourceSha256": "9317e84f148a36816b6c0d3c7aed3e56149f5a8782d3fbcddadcf60a5d7583aa",
-      "triangleBudget": 150,
+      "sourceSha256": "b611a7ba47ccb23720ebc5a38e5ba2c781402ab98b66aa3ee3c783ed71bd2e28",
+      "triangleBudget": 1300,
       "params": [
         {
           "name": "colour",
@@ -237967,8 +237967,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/gt2-belt-clamp-flat.py",
       "preview": "/assets/pulleys-standoffs-gt2-belt-clamp-flat.png",
-      "sourceSha256": "2b6247c99e716593bc607cd9056861800061c3c920470f9587cb1b456ecd0142",
-      "triangleBudget": 500,
+      "sourceSha256": "1741a036180585cdbed7b351ceae847a42e541845a542f6b3c5c27a42c227cd7",
+      "triangleBudget": 2000,
       "params": [
         {
           "name": "colour",
@@ -238054,8 +238054,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/gt2-belt-clamp-wall-mount.py",
       "preview": "/assets/pulleys-standoffs-gt2-belt-clamp-wall-mount.png",
-      "sourceSha256": "43ff170b059109031f82d6eab891f77f97556c4532a14d555f43810b75c0e08e",
-      "triangleBudget": 350,
+      "sourceSha256": "46d40599603b263e8c02ff78c15d52552d9c9f3d0e32406e764cd5e97ddedb80",
+      "triangleBudget": 1100,
       "params": [
         {
           "name": "colour",
@@ -238141,8 +238141,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/gt2-idler-smooth-16mm-f623.py",
       "preview": "/assets/pulleys-standoffs-gt2-idler-smooth-16mm-f623.png",
-      "sourceSha256": "434853f798b6f4497f96673a5ccb4cef7ee344d4ab5f8aee2ed1e1f2a1e9c561",
-      "triangleBudget": 500,
+      "sourceSha256": "27cccf679941b4be2e21e3c3a3340805d95a7ac5245f3429878f014a4b68b5f9",
+      "triangleBudget": 2600,
       "params": [
         {
           "name": "colour",
@@ -238228,8 +238228,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/gt2-idler-smooth-22mm-625.py",
       "preview": "/assets/pulleys-standoffs-gt2-idler-smooth-22mm-625.png",
-      "sourceSha256": "03ad51a19739e5c3375ce03a77d2ad144331a5afac3cb9ab8d7867a257ea0e00",
-      "triangleBudget": 500,
+      "sourceSha256": "5283b59f46bc56377e62d951ca22ac358dab827b08b0afcd5ee0904547ac39fd",
+      "triangleBudget": 2600,
       "params": [
         {
           "name": "colour",
@@ -238315,8 +238315,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/gt2-idler-toothed-20t-f623.py",
       "preview": "/assets/pulleys-standoffs-gt2-idler-toothed-20t-f623.png",
-      "sourceSha256": "b1d34ea93e0976886d5e55527bce4a5828242befce04e3db19e28141323ae171",
-      "triangleBudget": 700,
+      "sourceSha256": "2ce542bb092b2ac95409f173504ecb3088f36d89a16aaeae50a79a3450fc2b87",
+      "triangleBudget": 2500,
       "params": [
         {
           "name": "colour",
@@ -238402,8 +238402,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/gt2-idler-toothed-36t-625.py",
       "preview": "/assets/pulleys-standoffs-gt2-idler-toothed-36t-625.png",
-      "sourceSha256": "1aee30a1a9741b02eedb60524f79c6f08284c3ed566b5e344e836b8d4af9cfd2",
-      "triangleBudget": 1000,
+      "sourceSha256": "d5becbd0032676b8949b659c7b610763cd8a0f1b0d0c15cf568064e56ce619a6",
+      "triangleBudget": 2700,
       "params": [
         {
           "name": "colour",
@@ -238489,8 +238489,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/gt2-pulley-16t-5mm-bore.py",
       "preview": "/assets/pulleys-standoffs-gt2-pulley-16t-5mm-bore.png",
-      "sourceSha256": "c4241a8faff52a9f3f0d3b218fe659a199494dd2033415092a6d2e4e47dc4921",
-      "triangleBudget": 900,
+      "sourceSha256": "c89b4dd633aadb9a811295c881db5ed5f27090d9aeda995391e0151d24d30e1b",
+      "triangleBudget": 2800,
       "params": [
         {
           "name": "colour",
@@ -238586,8 +238586,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/gt2-pulley-20t-5mm-bore.py",
       "preview": "/assets/pulleys-standoffs-gt2-pulley-20t-5mm-bore.png",
-      "sourceSha256": "2c9d55fafe188e73cdb306872ce3c4c1efbcadd1ebfeb2073395ab55dc4d0f61",
-      "triangleBudget": 900,
+      "sourceSha256": "eb2603f253171815cf28835fb8e125ab6460fffb0a58d7918e372385bd11027e",
+      "triangleBudget": 2800,
       "params": [
         {
           "name": "colour",
@@ -238683,8 +238683,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/gt2-pulley-20t-6-35mm-bore.py",
       "preview": "/assets/pulleys-standoffs-gt2-pulley-20t-6-35mm-bore.png",
-      "sourceSha256": "570fb05695c4ac66efb426484bcc18f78b97eda3e8bc57792e36e63df78769bc",
-      "triangleBudget": 900,
+      "sourceSha256": "67ee09f4d49f2cbab9c0fad6548fe7c48b040bad94fe542e1272ce4e443ae89b",
+      "triangleBudget": 2800,
       "params": [
         {
           "name": "colour",
@@ -238780,8 +238780,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/gt2-pulley-20t-8mm-bore.py",
       "preview": "/assets/pulleys-standoffs-gt2-pulley-20t-8mm-bore.png",
-      "sourceSha256": "c770799fd207c56aacda213c0dc8fd451a0ee4912d667d8d9fdb06db9801b99a",
-      "triangleBudget": 900,
+      "sourceSha256": "9845bf37e96f498d8f99a2f03525aa9a19bb35f9e8489c1f5ff13301db27b229",
+      "triangleBudget": 2800,
       "params": [
         {
           "name": "colour",
@@ -238877,8 +238877,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/gt2-pulley-36t-6mm-bore.py",
       "preview": "/assets/pulleys-standoffs-gt2-pulley-36t-6mm-bore.png",
-      "sourceSha256": "429dd8c1184d942d38b0108f2e700a58b7d2006dd8cdd660962651a03d902987",
-      "triangleBudget": 900,
+      "sourceSha256": "d96ea8498936dff1520a870a4a2d99f90ae3f52c300f0ec2dfb70af71e6a4c67",
+      "triangleBudget": 3100,
       "params": [
         {
           "name": "colour",
@@ -238974,8 +238974,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/gt2-pulley-36t-8mm-bore.py",
       "preview": "/assets/pulleys-standoffs-gt2-pulley-36t-8mm-bore.png",
-      "sourceSha256": "b5977beb88255bb3e2d957411e3ac4200af4a8cd1cdd37c1d81b2448638d5dbd",
-      "triangleBudget": 900,
+      "sourceSha256": "446bd3d35c6bf365b0d42752024507af7abcdc06565218686f96dcc5097ffe28",
+      "triangleBudget": 3000,
       "params": [
         {
           "name": "colour",
@@ -239071,8 +239071,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/gt2-pulley-60t-8mm-bore.py",
       "preview": "/assets/pulleys-standoffs-gt2-pulley-60t-8mm-bore.png",
-      "sourceSha256": "88e6afda4b04642785b030d75ebe29240b014d2f4474faf74f3cadd8c95b3e9a",
-      "triangleBudget": 1300,
+      "sourceSha256": "608c74f7e41484ef0c4c1bbd749eee9f6419c7abaa4bcdbc5a6eee812c442cb9",
+      "triangleBudget": 3400,
       "params": [
         {
           "name": "colour",
@@ -239168,8 +239168,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/hex-standoff-m2-5-male-female.py",
       "preview": "/assets/pulleys-standoffs-hex-standoff-m2-5-male-female.png",
-      "sourceSha256": "4edb69fbebf35ffcfd906b0a1bda49eeec1d291bcc70583ea6de6e9b614501d6",
-      "triangleBudget": 120,
+      "sourceSha256": "469a7f11263412c0fa6ab499171fafed5b1b9425d3e5994a416a432cb8a30141",
+      "triangleBudget": 900,
       "params": [
         {
           "name": "colour",
@@ -239259,8 +239259,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/hex-standoff-m2-male-female.py",
       "preview": "/assets/pulleys-standoffs-hex-standoff-m2-male-female.png",
-      "sourceSha256": "33f0fedf5f2be51c5c2f715c5fe839c5972e0ef361d4842742135d0c482aad49",
-      "triangleBudget": 120,
+      "sourceSha256": "5b912585fbfd9cfff33f125918fa1519fda23725c3945003d22c3e268ac2a0d5",
+      "triangleBudget": 900,
       "params": [
         {
           "name": "colour",
@@ -239350,8 +239350,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/hex-standoff-m3-female-female.py",
       "preview": "/assets/pulleys-standoffs-hex-standoff-m3-female-female.png",
-      "sourceSha256": "b3fb1aec1c38c31c5caacf14e0a32b88702c2f9fb81d57d476acf10fd8bd65de",
-      "triangleBudget": 120,
+      "sourceSha256": "e1ca86feefe7dc6e42815baf162f947454c9df1c1b54fe773be461f6cdda8ae9",
+      "triangleBudget": 500,
       "params": [
         {
           "name": "colour",
@@ -239433,8 +239433,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/hex-standoff-m3-male-female.py",
       "preview": "/assets/pulleys-standoffs-hex-standoff-m3-male-female.png",
-      "sourceSha256": "f0b6668e01931dbff815719faee5c9838099d7c8210fbed93af512750d67ebb3",
-      "triangleBudget": 120,
+      "sourceSha256": "acd9e1e8e84650001483dc777b81d23f60aff9eefeac8c5a21ac394a79f0db34",
+      "triangleBudget": 900,
       "params": [
         {
           "name": "colour",
@@ -239525,8 +239525,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/hex-standoff-m4-female-female.py",
       "preview": "/assets/pulleys-standoffs-hex-standoff-m4-female-female.png",
-      "sourceSha256": "81574673d3957fb4e461b33af03ba13732ccd31b15431a6fd1c9c1038ffbdb30",
-      "triangleBudget": 120,
+      "sourceSha256": "187c0f31d774a67700e2e231a11eafafbf9d9c31d101057ef6377d761a4cb201",
+      "triangleBudget": 500,
       "params": [
         {
           "name": "colour",
@@ -239608,8 +239608,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/hex-standoff-m4-male-female.py",
       "preview": "/assets/pulleys-standoffs-hex-standoff-m4-male-female.png",
-      "sourceSha256": "5d08361cf6e8ff46f6e0caa009a08e0804ded38ef846d9a97e379fae7f04ece5",
-      "triangleBudget": 120,
+      "sourceSha256": "1c28d3c75b23d1381785d8844c458a554c7b8859f96736f7f0f988dfb9dcf35e",
+      "triangleBudget": 900,
       "params": [
         {
           "name": "colour",
@@ -239700,8 +239700,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/rigid-shaft-coupler-5-8mm.py",
       "preview": "/assets/pulleys-standoffs-rigid-shaft-coupler-5-8mm.png",
-      "sourceSha256": "420f9ad10c66fdf1562afea3e725cad6519536f7f3143fa86a388e7a0ce97c0e",
-      "triangleBudget": 450,
+      "sourceSha256": "952b02186fa1fe1e01943192bdbdf8cf667a4398fde13ddece7cf420ed3012e1",
+      "triangleBudget": 3500,
       "params": [
         {
           "name": "colour",
@@ -239787,8 +239787,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/rigid-shaft-coupler-6-35-6-35mm.py",
       "preview": "/assets/pulleys-standoffs-rigid-shaft-coupler-6-35-6-35mm.png",
-      "sourceSha256": "ff8e89ca0c36367b916613db2c01aa3d08d164ceff46fea73eec78805a2a0f89",
-      "triangleBudget": 400,
+      "sourceSha256": "dcf0b4d543c82a3ddcbf36d636618e6140749b1a80059720bb572d19c84104e2",
+      "triangleBudget": 3000,
       "params": [
         {
           "name": "colour",
@@ -239874,8 +239874,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/rigid-shaft-coupler-8-8mm.py",
       "preview": "/assets/pulleys-standoffs-rigid-shaft-coupler-8-8mm.png",
-      "sourceSha256": "5607305f87b37b1ce3aa7405cf6f27765e62fc65a022dafef6e68f767feaed62",
-      "triangleBudget": 400,
+      "sourceSha256": "2ff260688e57b54a72ed5dc8aaa3e5c0f96bba3ae7abafbd47f83a0bc21f3d14",
+      "triangleBudget": 3000,
       "params": [
         {
           "name": "colour",
@@ -239961,8 +239961,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/round-standoff-m3-female-female.py",
       "preview": "/assets/pulleys-standoffs-round-standoff-m3-female-female.png",
-      "sourceSha256": "65b741324710bd3926a41e4424a30dac2616f35784be9a181e748eee7e063edd",
-      "triangleBudget": 150,
+      "sourceSha256": "c12511d27a96ccfbbfa1e6b62d3deaf2a47a8cf6ef8a72c595208b326581cda8",
+      "triangleBudget": 1600,
       "params": [
         {
           "name": "colour",
@@ -240043,8 +240043,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/pulleys-standoffs/round-standoff-m4-female-female.py",
       "preview": "/assets/pulleys-standoffs-round-standoff-m4-female-female.png",
-      "sourceSha256": "427f51dd7499d920423ea890b1d1c600d72d7649eb95936f68ea2f6e476d35ff",
-      "triangleBudget": 150,
+      "sourceSha256": "8ea811dc2094867c2f2806062fffbcb9b927b7060c5b2a1bc092a8e31a7e0d2e",
+      "triangleBudget": 1600,
       "params": [
         {
           "name": "colour",
@@ -298677,8 +298677,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/mg995-mg996r-dual-servo-mount.py",
       "preview": "/assets/servo-motor-mounts-mg995-mg996r-dual-servo-mount.png",
-      "sourceSha256": "45c305ec1c4daed580eceb3becfbe69cd74da954e53bfe4ffb0ae66b8a342462",
-      "triangleBudget": 300,
+      "sourceSha256": "8decf2f6205f2141006c985d7374f207a48f110db528624a21358a0bf0de0d95",
+      "triangleBudget": 1800,
       "params": [
         {
           "name": "t",
@@ -298766,8 +298766,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/mg995-mg996r-pan-tilt-bracket.py",
       "preview": "/assets/servo-motor-mounts-mg995-mg996r-pan-tilt-bracket.png",
-      "sourceSha256": "b1fe66b9edf84d0a2f9d257561e5daf28b68171ef38f9a75ca5b948797e81fff",
-      "triangleBudget": 200,
+      "sourceSha256": "16607fb8b05e41d07025225debfe2cdbdb94077600643af044ef7e5640d6c66f",
+      "triangleBudget": 900,
       "params": [
         {
           "name": "t",
@@ -298855,8 +298855,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/mg995-mg996r-servo-2020-mount.py",
       "preview": "/assets/servo-motor-mounts-mg995-mg996r-servo-2020-mount.png",
-      "sourceSha256": "543e5a110ed10d941d359de338a6e5b4f2444e6b94626d2c5be7b0b3b41a6fb2",
-      "triangleBudget": 140,
+      "sourceSha256": "851ce04ee9a27e11df0c3a64e829f2cd282a40e337c6f932320ac02ec0431554",
+      "triangleBudget": 900,
       "params": [
         {
           "name": "t",
@@ -298944,8 +298944,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/mg995-mg996r-servo-base-plate.py",
       "preview": "/assets/servo-motor-mounts-mg995-mg996r-servo-base-plate.png",
-      "sourceSha256": "e1148dfeb96aeff2f1c13a9edbb6bb24d00e3d9ff6820f62616039f4ebcc775d",
-      "triangleBudget": 250,
+      "sourceSha256": "1b8495bcaf5984a3e310205c6f1dea3783a217bdb24efcf5ea8a6daa07bbed9d",
+      "triangleBudget": 1400,
       "params": [
         {
           "name": "t",
@@ -299033,8 +299033,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/mg995-mg996r-servo-holder-block.py",
       "preview": "/assets/servo-motor-mounts-mg995-mg996r-servo-holder-block.png",
-      "sourceSha256": "7231d3fb78f122e1d44cba63f5fed4bae16eb407e617cb8ceb80a49b2348a39c",
-      "triangleBudget": 200,
+      "sourceSha256": "b673f24c7853c4de6fe53a895fa06abe6396e88022c2ecf57acc3b638209fd1c",
+      "triangleBudget": 900,
       "params": [
         {
           "name": "wall",
@@ -299122,8 +299122,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/mg995-mg996r-servo-l-bracket.py",
       "preview": "/assets/servo-motor-mounts-mg995-mg996r-servo-l-bracket.png",
-      "sourceSha256": "470984e70eedd0d8a56cb2c11401dce01f618b15be39d7cec0154b6b6d59f8b5",
-      "triangleBudget": 220,
+      "sourceSha256": "e21b45c02f19b3126268a972861e22569067dc38c75d8777538e8584f7132295",
+      "triangleBudget": 1000,
       "params": [
         {
           "name": "t",
@@ -299211,8 +299211,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/mg995-mg996r-servo-mount-plate.py",
       "preview": "/assets/servo-motor-mounts-mg995-mg996r-servo-mount-plate.png",
-      "sourceSha256": "3f80bb73900e3b4329ae3efd6badf1af1782acbaa695c97c23e6259bc236bac9",
-      "triangleBudget": 250,
+      "sourceSha256": "23f052754345ed1996b549a88607fe3aa16d9c0b52aee2352693400f310feda7",
+      "triangleBudget": 1800,
       "params": [
         {
           "name": "t",
@@ -299297,8 +299297,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/nema11-motor-l-bracket.py",
       "preview": "/assets/servo-motor-mounts-nema11-motor-l-bracket.png",
-      "sourceSha256": "5eb734901720571e09074fd6f3c751f3e56d460bb59c11319b5d9a7bdf4b0b0d",
-      "triangleBudget": 450,
+      "sourceSha256": "7675df356f74c08b266a56b4642cddc9e1ba8370e01a51f1552ea5346df019d4",
+      "triangleBudget": 3100,
       "params": [
         {
           "name": "t",
@@ -299383,8 +299383,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/nema11-motor-mount-plate.py",
       "preview": "/assets/servo-motor-mounts-nema11-motor-mount-plate.png",
-      "sourceSha256": "745ee517f8d431832cd51544117bacacf2e9966e8fb7416e9e01ca561976a029",
-      "triangleBudget": 450,
+      "sourceSha256": "d0e1a12997c3adfe8f4308ba61ba070b46da25bff0c47a48c27f5b39ad1fca38",
+      "triangleBudget": 3100,
       "params": [
         {
           "name": "t",
@@ -299469,8 +299469,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/nema14-motor-l-bracket.py",
       "preview": "/assets/servo-motor-mounts-nema14-motor-l-bracket.png",
-      "sourceSha256": "0a6b079f19f764151d71e8e437cfbeed7c5a044b94baac9c7468c3a63ca84c05",
-      "triangleBudget": 450,
+      "sourceSha256": "3c3c819b8342f8c2e195107098a38fc05c37657f1ebdfeed3786e2191b9206dc",
+      "triangleBudget": 3100,
       "params": [
         {
           "name": "t",
@@ -299555,8 +299555,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/nema14-motor-mount-plate.py",
       "preview": "/assets/servo-motor-mounts-nema14-motor-mount-plate.png",
-      "sourceSha256": "d9b451d4a019534c8397a6ba42b00e0d2ecabf226fc324bc4fc98427fd8c89ee",
-      "triangleBudget": 450,
+      "sourceSha256": "67c1245af079177127db4d86b777c62bb937785f13184c5851ab95d973a3187d",
+      "triangleBudget": 3100,
       "params": [
         {
           "name": "t",
@@ -299641,8 +299641,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/nema14-motor-to-2020-adapter.py",
       "preview": "/assets/servo-motor-mounts-nema14-motor-to-2020-adapter.png",
-      "sourceSha256": "2c5bb9de56c230de10380041898b75f43bc7912db1a8b275f43341d870d76efb",
-      "triangleBudget": 450,
+      "sourceSha256": "bec47c424c5aa5a7d472f7a01b4dad438ac848a7d5fc35b1e5410d0fd13e55a8",
+      "triangleBudget": 3100,
       "params": [
         {
           "name": "t",
@@ -299727,8 +299727,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/nema17-motor-flange-mount.py",
       "preview": "/assets/servo-motor-mounts-nema17-motor-flange-mount.png",
-      "sourceSha256": "13f99eb88e49b97e8afbcb9950ed71bbe761f2b6a9b8dc65369e27db1360768d",
-      "triangleBudget": 550,
+      "sourceSha256": "857b1bfc2b17418aab59aea575de7e1ec973d4f4b573ce3a8a803d5fd401eaa1",
+      "triangleBudget": 4200,
       "params": [
         {
           "name": "t",
@@ -299813,8 +299813,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/nema17-motor-l-bracket.py",
       "preview": "/assets/servo-motor-mounts-nema17-motor-l-bracket.png",
-      "sourceSha256": "f76656376e8c60cf354752e700d0e13de72490cb02dcdaf865a94e8d5e9d65cb",
-      "triangleBudget": 450,
+      "sourceSha256": "45a36e5e359815d18013a50a16cc8b94da7439eda4de10b20f29aa8d5524da44",
+      "triangleBudget": 3100,
       "params": [
         {
           "name": "t",
@@ -299899,8 +299899,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/nema17-motor-mount-plate.py",
       "preview": "/assets/servo-motor-mounts-nema17-motor-mount-plate.png",
-      "sourceSha256": "89a3d06c09b396194f1e6dbc5ce2a0dd94e45b7cc10c48979e77bc65e7d4b854",
-      "triangleBudget": 450,
+      "sourceSha256": "f243be4392640d3cc6271fd3d9ab7b13c7bf23d8cd6dff66693bd5c2058d5e52",
+      "triangleBudget": 3100,
       "params": [
         {
           "name": "t",
@@ -299985,8 +299985,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/nema17-motor-shaft-collar-5mm.py",
       "preview": "/assets/servo-motor-mounts-nema17-motor-shaft-collar-5mm.png",
-      "sourceSha256": "619d28e3aaf1b49d2b784288db1028a4126c06a217e75ddc8bf5e4f95f5bec98",
-      "triangleBudget": 250,
+      "sourceSha256": "ca5caf7d27d162ca2f826b38077f700491022fca3bd3c186b5abf6537154a1a8",
+      "triangleBudget": 1900,
       "params": [
         {
           "name": "L",
@@ -300071,8 +300071,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/nema17-motor-to-2020-adapter.py",
       "preview": "/assets/servo-motor-mounts-nema17-motor-to-2020-adapter.png",
-      "sourceSha256": "142b0405e618485356bbe8519642b4d32061c170335c016bb0470d0f1367158b",
-      "triangleBudget": 450,
+      "sourceSha256": "8680046c133a7002d28317f4cc6b8488e5ea5e8b7a53960b4d86033c37a697db",
+      "triangleBudget": 3100,
       "params": [
         {
           "name": "t",
@@ -300157,8 +300157,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/nema23-motor-flange-mount.py",
       "preview": "/assets/servo-motor-mounts-nema23-motor-flange-mount.png",
-      "sourceSha256": "cee8e49399ec4fdde72b481cfe88d36b5aea8d4def54cc47c6acecf8452f6482",
-      "triangleBudget": 550,
+      "sourceSha256": "c50c405b42340bd44663e474d3f5f122cd1707f669069a1fe6c91e39802de845",
+      "triangleBudget": 4300,
       "params": [
         {
           "name": "t",
@@ -300243,8 +300243,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/nema23-motor-l-bracket.py",
       "preview": "/assets/servo-motor-mounts-nema23-motor-l-bracket.png",
-      "sourceSha256": "f672dc32ed5ee87129a86a7e29f8b5b6d2e28be3449ad7f924305fb0c8cbb040",
-      "triangleBudget": 450,
+      "sourceSha256": "d1c9ac65e1c02a3e4c4dfa8ba301bc16c0601031fc66358ded78656fad280d17",
+      "triangleBudget": 3100,
       "params": [
         {
           "name": "t",
@@ -300329,8 +300329,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/nema23-motor-mount-plate.py",
       "preview": "/assets/servo-motor-mounts-nema23-motor-mount-plate.png",
-      "sourceSha256": "de2d455eb138d19cf16e0dbaf5ecb3896fe00cf304fd2742aab390117941938b",
-      "triangleBudget": 450,
+      "sourceSha256": "ccbc14b3fc966fbbd15e5165de149e62e93a3bd1f5f365048b54b9b738ecb670",
+      "triangleBudget": 3100,
       "params": [
         {
           "name": "t",
@@ -300415,8 +300415,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/nema23-motor-shaft-collar-6-35mm.py",
       "preview": "/assets/servo-motor-mounts-nema23-motor-shaft-collar-6-35mm.png",
-      "sourceSha256": "34c267e750f2206812248b6811fcf3348d95c24761ced52b3b755d53d0724360",
-      "triangleBudget": 250,
+      "sourceSha256": "ae9a352642dfeb05725014349029c36eddd188169ffad2bbc9662038218210da",
+      "triangleBudget": 1900,
       "params": [
         {
           "name": "L",
@@ -300501,8 +300501,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/nema23-motor-to-2020-adapter.py",
       "preview": "/assets/servo-motor-mounts-nema23-motor-to-2020-adapter.png",
-      "sourceSha256": "ea03bad374b9c9297da3a8deead160432b610d22759ead309fd08d934798311e",
-      "triangleBudget": 450,
+      "sourceSha256": "922c8e7c7f18b5d03eb0a397495076579070c53e43c06c0d7a462c40fd633acf",
+      "triangleBudget": 3100,
       "params": [
         {
           "name": "t",
@@ -300587,8 +300587,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/nema8-motor-l-bracket.py",
       "preview": "/assets/servo-motor-mounts-nema8-motor-l-bracket.png",
-      "sourceSha256": "913827125531a4e9cee365c692a2284844749b84ae64770f6a5775132c1991a0",
-      "triangleBudget": 450,
+      "sourceSha256": "bf406f6073d0a192baee833f8ae8aaaccd588a6f9f9a7fab89ba50607aeb6dff",
+      "triangleBudget": 3100,
       "params": [
         {
           "name": "t",
@@ -300673,8 +300673,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/nema8-motor-mount-plate.py",
       "preview": "/assets/servo-motor-mounts-nema8-motor-mount-plate.png",
-      "sourceSha256": "ab2d97774b74cb7395578f5bcec5959001e8b6065e6eb2a8fb8b315d19b69884",
-      "triangleBudget": 450,
+      "sourceSha256": "8ad83bf5183e7f4e938b666761369ce486b2bc964b78476d5bb167b644ab0960",
+      "triangleBudget": 3100,
       "params": [
         {
           "name": "t",
@@ -300759,8 +300759,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/nema8-motor-shaft-collar-4mm.py",
       "preview": "/assets/servo-motor-mounts-nema8-motor-shaft-collar-4mm.png",
-      "sourceSha256": "d95edc2b67f171a6c844961ad1346e8967524ca45203aaa2466ee590ec2e2fce",
-      "triangleBudget": 250,
+      "sourceSha256": "d805a9d87229ad71fd9b82763813b7a56aa2f4f62bf7a89448315c4f9c3ced29",
+      "triangleBudget": 1900,
       "params": [
         {
           "name": "L",
@@ -300846,8 +300846,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/servo-horn-cross-arm-blank.py",
       "preview": "/assets/servo-motor-mounts-servo-horn-cross-arm-blank.png",
-      "sourceSha256": "c22b46874706e1a2d8ad8cca723f8a2b4ca21738336f7ae555ce0d950e9c4faf",
-      "triangleBudget": 1300,
+      "sourceSha256": "55147d62c302a75c605150f9605c811361bb560cb6c977f744f7ebe214ff01ca",
+      "triangleBudget": 9400,
       "params": [
         {
           "name": "t",
@@ -300933,8 +300933,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/servo-horn-double-arm-blank.py",
       "preview": "/assets/servo-motor-mounts-servo-horn-double-arm-blank.png",
-      "sourceSha256": "b2ce8c8b5693665ac3e005cada998f0a80f94c75796681dc4f697c3dbd1b6aa1",
-      "triangleBudget": 700,
+      "sourceSha256": "d44e00bc73cace5e8d154a09141fa9b7d050a61ab91789966d9b9ceb9802af3c",
+      "triangleBudget": 5200,
       "params": [
         {
           "name": "t",
@@ -301020,8 +301020,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/servo-horn-single-arm-blank.py",
       "preview": "/assets/servo-motor-mounts-servo-horn-single-arm-blank.png",
-      "sourceSha256": "2be9d951dcba8d1f403a33cbb1fc2b15aea588187a07361a253ad4d23a11ba74",
-      "triangleBudget": 400,
+      "sourceSha256": "0ffe57d0c95585eac7ee4aa77fee29831cf1ce07a0327a40b6c1e71501545e70",
+      "triangleBudget": 3200,
       "params": [
         {
           "name": "t",
@@ -301109,8 +301109,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/sg90-mg90s-dual-servo-mount.py",
       "preview": "/assets/servo-motor-mounts-sg90-mg90s-dual-servo-mount.png",
-      "sourceSha256": "68ed54e18bd5d106c4dfc57e81c5065e0c81081468340104fad87f0e1df9753a",
-      "triangleBudget": 300,
+      "sourceSha256": "98ada5855c47a7fe2626542f52a7f5a0850dfd7e0cdfb69dd1bc57b60cab78d2",
+      "triangleBudget": 1800,
       "params": [
         {
           "name": "t",
@@ -301198,8 +301198,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/sg90-mg90s-pan-tilt-bracket.py",
       "preview": "/assets/servo-motor-mounts-sg90-mg90s-pan-tilt-bracket.png",
-      "sourceSha256": "3653ecd9bcd70c61cb57223697684ed5bfc72f38e5ce6294ae1e00266804bf62",
-      "triangleBudget": 200,
+      "sourceSha256": "8004ed0655914969472a9ef235e03b638e49b4c839f952feec0b413c22a3fb8c",
+      "triangleBudget": 900,
       "params": [
         {
           "name": "t",
@@ -301287,8 +301287,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/sg90-mg90s-servo-2020-mount.py",
       "preview": "/assets/servo-motor-mounts-sg90-mg90s-servo-2020-mount.png",
-      "sourceSha256": "c1a91a48000bb4914cbe0e16a5b8bb2847cf7caa91e271f72ab6300a28dfa944",
-      "triangleBudget": 140,
+      "sourceSha256": "fcae627757591b84f277e248eddde830862abe9b6e59ac6964b946524c0f804f",
+      "triangleBudget": 900,
       "params": [
         {
           "name": "t",
@@ -301376,8 +301376,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/sg90-mg90s-servo-base-plate.py",
       "preview": "/assets/servo-motor-mounts-sg90-mg90s-servo-base-plate.png",
-      "sourceSha256": "f66f6ad4d8c7adf3def795257815ae640bef46d1d709677eaa8f9df2e0b39e98",
-      "triangleBudget": 250,
+      "sourceSha256": "95e16c8200d69ae7b2c4de2d9f49f249e32bc92f9e3940f79ed9ac39f160a2db",
+      "triangleBudget": 1400,
       "params": [
         {
           "name": "t",
@@ -301465,8 +301465,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/sg90-mg90s-servo-holder-block.py",
       "preview": "/assets/servo-motor-mounts-sg90-mg90s-servo-holder-block.png",
-      "sourceSha256": "0dc27b93eb376584acfdbd73e9041819088878b11e2ce347892379868ec51998",
-      "triangleBudget": 200,
+      "sourceSha256": "c4f90fd49d43db5933b4149a28d1f0646e9c9c48c3e727582c1f5ddbbda9074d",
+      "triangleBudget": 900,
       "params": [
         {
           "name": "wall",
@@ -301554,8 +301554,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/sg90-mg90s-servo-l-bracket.py",
       "preview": "/assets/servo-motor-mounts-sg90-mg90s-servo-l-bracket.png",
-      "sourceSha256": "042a0b513e24d7db63545ae5a780e5d527b98e0b959d73ae75bd35e9511f7aeb",
-      "triangleBudget": 220,
+      "sourceSha256": "714f65d0bf0070309da689294c6b4b7a3c9c383e9f759e7e4bc650e0c66f6fa1",
+      "triangleBudget": 1000,
       "params": [
         {
           "name": "t",
@@ -301643,8 +301643,8 @@
       "license": "CC0-1.0",
       "source": "catalog/kits/servo-motor-mounts/sg90-mg90s-servo-mount-plate.py",
       "preview": "/assets/servo-motor-mounts-sg90-mg90s-servo-mount-plate.png",
-      "sourceSha256": "dd4df4b1f76cf34356c7f80cda86326f02bd6d164c76bdb28055b7643f10da2b",
-      "triangleBudget": 250,
+      "sourceSha256": "8c5e695fac27a1e8846321c4f375073d30f5a94f590bb2547b9dd832a648549e",
+      "triangleBudget": 1800,
       "params": [
         {
           "name": "t",

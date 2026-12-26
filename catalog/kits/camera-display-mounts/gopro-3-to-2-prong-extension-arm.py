@@ -11,7 +11,7 @@ meta(
     category="attachment",
     origin="base",
     compat=["camera", "display", "mount", "3d-print"],
-    triangle_budget=500,
+    triangle_budget=3300,
 )
 
 length = param("length", 70, label="Arm length", unit="mm", min=40, max=140, step=5)

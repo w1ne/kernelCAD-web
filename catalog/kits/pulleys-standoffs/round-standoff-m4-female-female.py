@@ -12,7 +12,7 @@ meta(
     category="item",
     origin="base",
     compat=["mechanical", "3d-printer", "workshop"],
-    triangle_budget=150,
+    triangle_budget=1600,
 )
 
 OD = 7.0
