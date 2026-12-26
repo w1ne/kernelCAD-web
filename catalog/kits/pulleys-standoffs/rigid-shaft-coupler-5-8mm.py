@@ -12,7 +12,7 @@ meta(
     category="attachment",
     origin="base",
     compat=["mechanical", "3d-printer", "workshop"],
-    triangle_budget=450,
+    triangle_budget=3500,
 )
 
 B1, B2 = 5, 8

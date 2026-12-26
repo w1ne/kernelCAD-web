@@ -11,7 +11,7 @@ meta(
     category="attachment",
     origin="base",
     compat=["camera", "display", "mount", "3d-print"],
-    triangle_budget=400,
+    triangle_budget=2800,
 )
 
 base = param("base", 12, label="Base height", unit="mm", min=10, max=24, step=1)

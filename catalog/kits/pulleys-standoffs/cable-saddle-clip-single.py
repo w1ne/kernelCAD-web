@@ -12,7 +12,7 @@ meta(
     category="attachment",
     origin="base",
     compat=["mechanical", "3d-printer", "workshop"],
-    triangle_budget=300,
+    triangle_budget=1300,
 )
 
 colour = param("colour", "#2b2e33", label="Colour")

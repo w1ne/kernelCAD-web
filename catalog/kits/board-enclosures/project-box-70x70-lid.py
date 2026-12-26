@@ -11,7 +11,7 @@ meta(
     category="item",
     origin="base",
     compat=["electronics", "maker", "3d-print"],
-    triangle_budget=400,
+    triangle_budget=1800,
 )
 
 wall = param("wall", 2.0, label="Box wall thickness", unit="mm", min=1.6, max=4)

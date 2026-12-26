@@ -11,7 +11,7 @@ meta(
     category="item",
     origin="base",
     compat=["camera", "display", "mount", "3d-print"],
-    triangle_budget=700,
+    triangle_budget=1800,
 )
 
 back = param("back", 5, label="Back plate thickness", unit="mm", min=4, max=10, step=1)

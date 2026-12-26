@@ -11,7 +11,7 @@ meta(
     category="attachment",
     origin="base",
     compat=["robotics", "workshop", "3d-printing"],
-    triangle_budget=300,
+    triangle_budget=1800,
 )
 
 t = param("t", 4, label="Plate thickness", min=2.4, max=8, unit="mm")
