@@ -46,6 +46,13 @@ describe('loadSnippets', () => {
     expect(s.body).not.toContain('```');
   });
 
+  it('returns Python source without markdown for build123d recipes', () => {
+    const code = 'from build123d import Box\npart = Box(5, 6, 7)';
+    const recipe = goodSnippet.replace(/```typescript[\s\S]*```/, '```python\n' + code + '\n```');
+    const { rootDir, tagsPath } = makeFixture({ 'fillet-face-after-subtract.md': recipe });
+    expect(loadSnippets(rootDir, tagsPath)[0].body).toBe(code);
+  });
+
   it('rejects snippets whose filename does not match the id', () => {
     const { rootDir, tagsPath } = makeFixture({ 'wrong-name.md': goodSnippet });
     expect(() => loadSnippets(rootDir, tagsPath)).toThrow(/filename.*id/i);
