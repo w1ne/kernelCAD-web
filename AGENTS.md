@@ -1,34 +1,26 @@
-# Agent instructions
+# kernelCAD-web · develop
 
-Read [CLAUDE.md](CLAUDE.md) for repository conventions and [docs/DEPLOY.md](docs/DEPLOY.md)
-before deployment.
+This tree ships reusable geometry, tools and the generic renderer. Keep hosted UI,
+billing, entitlements, supplier integrations, commissions and manufacturing policy
+private, including fixtures, tests, strategy and competitor comparisons. Check npm
+contents as well as source. Keep mixed modules private until separated and reviewed.
+Do not add product exports or hosted deployment workflows here.
 
-For every new or materially changed feature/tool:
+## Working in this tree
 
-- Check current official websites, documentation and demonstrations of comparable
-  workflows before design or implementation. Record dated comparisons privately in
-  kernelCAD-private; keep public artifacts framed as native kernelCAD behavior.
-- Check the current kernelCAD website and existing source to avoid duplicate features.
-  Update the relevant documentation/example and verify its public page after deployment.
-- Create a small, readable MP4 demo of the actual feature workflow and result. Retain
-  source, invocation/settings and verification evidence, inspect the video, and link
-  the bundle from the feature's handoff. This applies to individual features/tools,
-  including minor changes, analysis and distribution work.
-- Keep replay, simulation, local validation, deployed behavior and hardware acceptance
-  distinct in demo captions and completion claims.
+- Sign commits with `git commit -s`. After a stacked branch lands, retarget its
+  child to `develop`. An add/add conflict says nothing about which copy is newer.
+- Import lower layers only: shared → kernel → modeling → kinematic → agent → studio
+  (lowest first). After reducing cycles or findings, run
+  `npx tsx scripts/qualityBaselineRegen.ts` without raising either baseline.
+- For legacy `.kcad.ts` edits see `kernelcad-authoring`. Use `lib.fromSTEP(...)`
+  for vendor geometry. Regenerate named outputs from source rather than editing exports.
+  `kernelcad render inspect <file> <outDir>` accepts `--focus <names>`, `--hide <names>`
+  and `--channels rgb,mask,depth,normals`.
+- Reuse the existing browser profile via CDP. Give helpers an idle timeout and
+  a fixed lifetime; stop only helpers you started, never the user's browser.
 
-Before browser work inspect and reuse an already-running Chrome/Chromium or CDP
-session and its login/profile. A missing automation connection does not justify a
-duplicate browser. Give attachment helpers a fixed lifetime and idle timeout; stop
-only their owned processes after each check and keep the user's browser running.
+## Publishing
 
-## Commercial source boundary
-
-This repository owns reusable CAD/kernel/tooling and the generic renderer. Hosted product UI, billing/checkout/entitlements, supplier quotes/routing/integrations, commissions, commercial orchestration and proprietary manufacturing policy belong in private repositories, including their tests, fixtures and strategy. Mixed modules stay private until reusable geometry is separated. Audit both source and built npm artifacts; do not restore product deployment workflows or package exports here.
-
-## Implementation documentation policy
-
-Do not create Markdown implementation plans, design specs, or archived plan copies.
-Track unfinished implementation and acceptance criteria in GitHub issues.
-Track decisions and proof of implementation in PRs, code, and executable tests.
-Keep only current API/user guides, operational runbooks, and measured evidence.
+A `v*` tag is a full package release, not a site deploy. Hosted releases run
+privately. Blog drafts need editorial approval before publication.
