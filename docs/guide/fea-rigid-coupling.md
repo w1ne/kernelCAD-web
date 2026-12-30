@@ -8,8 +8,6 @@ model: examples/fea/rigid-load-fixture.kcad.ts
 video: docs/demos/fea-rigid-coupling/demo.mp4
 ---
 
-# Rigid remote-load coupling
-
 Set `coupling: 'rigid'` on a remote load when the selected faces should move as one ideal rigid body. The native CalculiX solver applies the total force at `pointMm` and the moment about that point. This adds a kinematic constraint to the selected faces.
 
 ```typescript

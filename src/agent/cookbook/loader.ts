@@ -10,7 +10,7 @@ export interface Snippet {
   tags: string[];
   keywords: string[];
   when_to_use: string;
-  body: string;       // raw TS code, fences stripped
+  body: string;       // TypeScript or Python source, fences stripped
   filepath: string;   // for traceability
   /**
    * Repo-relative `.kcad.ts` to evaluate instead of `body`. Used when the
@@ -21,7 +21,7 @@ export interface Snippet {
 }
 
 const FRONTMATTER_RE = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/;
-const FENCE_RE = /```typescript\n([\s\S]*?)\n```/g;
+const FENCE_RE = /```(?:typescript|python)\n([\s\S]*?)\n```/g;
 
 export function loadSnippets(rootDir = 'cookbook/snippets', tagsPath = 'cookbook/tags.json'): Snippet[] {
   if (!existsSync(rootDir)) {
@@ -80,11 +80,11 @@ function validateFrontmatter(fm: Partial<Snippet>, filepath: string, allowedTags
   }
 }
 
-// Body validation — exactly one fenced typescript block in the post-frontmatter text.
+// Body validation — exactly one runnable block in the post-frontmatter text.
 function extractCodeFence(body: string, filepath: string): string {
   const matches = [...body.matchAll(FENCE_RE)];
   if (matches.length === 0) {
-    throw new Error(`${filepath}: body has no \`\`\`typescript code fence`);
+    throw new Error(`${filepath}: body has no TypeScript or Python code fence`);
   }
   if (matches.length > 1) {
     throw new Error(`${filepath}: exactly one code fence required, found ${matches.length}`);
