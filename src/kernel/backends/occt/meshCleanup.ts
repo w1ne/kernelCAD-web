@@ -393,8 +393,7 @@ class CleanupState {
     // hard dimensional interfaces even when all adjacent faces are planar.
     if (!this.preservesEnvelope(v, u)) return false;
     // Most vertices sit on curved surface: reject those before the link search.
-    // Triangles holding u vanish in the collapse; a sliver's normal is noise.
-    for (const t of star) if (!this.hasVertex(t, u) && this.clearlyOffPlane(u, t, planeTolerance)) return false;
+    if (this.clearlyLeavesPlane(u, star, planeTolerance)) return false;
     if (!this.linkConditionHolds(u, ringCount)) return false;
     let removed = 0;
     for (const t of star) {
@@ -409,6 +408,13 @@ class CleanupState {
       if (!this.movedTriangleStays(v, u, a, b, c, planeTolerance, nOld, nNew)) return false;
     }
     return removed === 2;
+  }
+
+  /** Cheap proof that u is off the plane of a triangle that survives the collapse.
+   *  Triangles holding u vanish in the collapse; a sliver's normal is noise. */
+  clearlyLeavesPlane(u: number, star: Star, planeTolerance: number): boolean {
+    for (const t of star) if (!this.hasVertex(t, u) && this.clearlyOffPlane(u, t, planeTolerance)) return true;
+    return false;
   }
 
   preservesEnvelope(v: number, u: number): boolean {
