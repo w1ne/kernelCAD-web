@@ -265,6 +265,28 @@ class CleanupState {
     return Math.abs(n[0] * (V[3 * p] - V[3 * a]) + n[1] * (V[3 * p + 1] - V[3 * a + 1]) + n[2] * (V[3 * p + 2] - V[3 * a + 2])) / len;
   }
 
+  /** Cheap proof that p is farther than `tolerance` from the plane of triangle t.
+   *  Squared form of {@link planeDistance} with a margin far above its rounding
+   *  error, so a borderline case returns false and gets the exact test. */
+  clearlyOffPlane(p: number, t: number, tolerance: number): boolean {
+    const V = this.V, a = 3 * this.T[3 * t];
+    const n = this.normal(this.T[3 * t], this.T[3 * t + 1], this.T[3 * t + 2], SCRATCH_N);
+    const d = n[0] * (V[3 * p] - V[a]) + n[1] * (V[3 * p + 1] - V[a + 1]) + n[2] * (V[3 * p + 2] - V[a + 2]);
+    return d * d > tolerance * tolerance * (n[0] * n[0] + n[1] * n[1] + n[2] * n[2]) * REJECT_MARGIN;
+  }
+
+  /** Cheap proof that {@link flipPlane} returns null: the triangles are visibly
+   *  not coplanar, and neither is a cap. Same margin rule as above. */
+  clearlyNotFlippable(a: number, b: number, c: number, q: number, tolerance: number): boolean {
+    const m = this.normal(a, b, c, SCRATCH_A), n = this.normal(b, a, q, SCRATCH_B);
+    const mm = m[0] * m[0] + m[1] * m[1] + m[2] * m[2], nn = n[0] * n[0] + n[1] * n[1] + n[2] * n[2];
+    const L2 = this.dist2(a, b);
+    // Cap height = |normal| / |ab|, for the flatter of the two triangles.
+    if (!(Math.min(mm, nn) > tolerance * tolerance * L2 * REJECT_MARGIN)) return false;
+    const mn = dot3(m, n);
+    return mn < 0 || mn * mn * REJECT_MARGIN < FLAT_COS * FLAT_COS * mm * nn;
+  }
+
   /** Triangle quality in [0, 1]: 4·sqrt(3)·area / sum of squared edge lengths. */
   quality(a: number, b: number, c: number): number {
     const n = this.normal(a, b, c, SCRATCH_N);
@@ -368,6 +390,8 @@ class CleanupState {
     // part's envelope. This protects grounded CAD assets (boat-fender) and
     // hard dimensional interfaces even when all adjacent faces are planar.
     if (!this.preservesEnvelope(v, u)) return false;
+    // Most vertices sit on curved surface: reject those before the link search.
+    for (const t of star) if (this.clearlyOffPlane(u, t, planeTolerance)) return false;
     if (!this.linkConditionHolds(u, ringCount)) return false;
     let removed = 0;
     for (const t of star) {
@@ -443,8 +467,10 @@ class CleanupState {
 
   /** The live triangle holding the directed edge a→b, or -1 (at most one when manifold). */
   triangleWithEdge(a: number, b: number): number {
-    const list = this.rawStar(a);
-    for (let n = 0; n < list.length; n++) {
+    const overflow = this.starLen[a] < 0 ? this.starOverflow.get(a)! : undefined;
+    const start = overflow ? 0 : this.starStart[a], end = overflow ? overflow.length : start + this.starLen[a];
+    const list = overflow ?? this.starData;
+    for (let n = start; n < end; n++) {
       const t = list[n];
       if (!this.alive[t]) continue;
       const i = 3 * t;
@@ -502,6 +528,7 @@ class CleanupState {
     const j = 3 * s;
     const q = this.oppositeVertex(s, a, b);
     if (q === c) return null;
+    if (this.clearlyNotFlippable(a, b, c, q, tolerance)) return null;
     const plane = this.flipPlane(a, b, c, q, tolerance, flatTolerance);
     if (plane === null || !this.flipImproves(a, b, c, q, plane)) return null;
     const oldT = [this.T[i], this.T[i + 1], this.T[i + 2]];
@@ -662,6 +689,9 @@ class CleanupState {
 
 /** A vertex's incident triangles: a view into the CSR buffer, or an overflow list. */
 type Star = Int32Array | number[];
+
+/** Relative slack of the squared early-outs; double rounding is about 1e-15. */
+const REJECT_MARGIN = 1 + 1e-9;
 
 const SCRATCH_N = new Float64Array(3);
 const SCRATCH_A = new Float64Array(3);
