@@ -75,6 +75,23 @@ describe('cleanupExportMesh', () => {
     expect(mesh.triangles).toEqual(originalTriangles);
   });
 
+  it('removes a point on the face diagonal of tilted boxes, where its sliver has a noise normal', () => {
+    let collapsed = 0;
+    for (let k = 1; k <= 40; k++) {
+      const [ca, sa, cb, sb] = [Math.cos(k), Math.sin(k), Math.cos(2 * k), Math.sin(2 * k)];
+      const corners = Array.from({ length: 8 }, (_, i) => [(9 + ca) * (i & 1), (7 + sb) * (i >> 1 & 1), (5 + cb) * (i >> 2)])
+        .map(([x, y, z]) => [x * ca - y * sa, (x * sa + y * ca) * cb - z * sb, (x * sa + y * ca) * sb + z * cb]);
+      // Vertex 8 lies on diagonal 1-2 of the bottom face: (1, 2, 8) is the sliver.
+      corners.push(corners[1].map((x, i) => x + (corners[2][i] - x) * (0.5 + 0.3 * sa)));
+      const mesh = { vertices: corners.flat(), triangles: [0, 2, 8, 0, 8, 1, ...[[1, 8, 2], [8, 2, 1], [2, 1, 8]][k % 3], 1, 2, 3, 4, 5, 6, 5, 7, 6,
+        0, 1, 4, 1, 5, 4, 2, 6, 3, 3, 6, 7, 0, 4, 2, 2, 4, 6, 1, 3, 5, 3, 7, 5] };
+      const stats = cleanupExportMesh(mesh);
+      expect(stats.applied).toBe(true);
+      collapsed += stats.collapsed;
+    }
+    expect(collapsed).toBe(40);
+  });
+
   it('leaves an open mesh untouched', () => {
     const mesh = splitWallBox(3);
     mesh.triangles.splice(0, 3);
