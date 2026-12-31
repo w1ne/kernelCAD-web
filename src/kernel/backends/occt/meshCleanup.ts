@@ -266,8 +266,8 @@ class CleanupState {
   }
 
   /** Cheap proof that p is farther than `tolerance` from the plane of triangle t.
-   *  Squared form of {@link planeDistance} with a margin far above its rounding
-   *  error, so a borderline case returns false and gets the exact test. */
+   *  Squared form of {@link planeDistance} on the same vectors, so REJECT_MARGIN
+   *  covers its rounding; a borderline case returns false and gets the exact test. */
   clearlyOffPlane(p: number, t: number, tolerance: number): boolean {
     const V = this.V, a = 3 * this.T[3 * t];
     const n = this.normal(this.T[3 * t], this.T[3 * t + 1], this.T[3 * t + 2], SCRATCH_N);
@@ -276,13 +276,15 @@ class CleanupState {
   }
 
   /** Cheap proof that {@link flipPlane} returns null: the triangles are visibly
-   *  not coplanar, and neither is a cap. Same margin rule as above. */
+   *  not coplanar, and neither is a cap. Borderline cases get the exact test. */
   clearlyNotFlippable(a: number, b: number, c: number, q: number, tolerance: number): boolean {
     const m = this.normal(a, b, c, SCRATCH_A), n = this.normal(b, a, q, SCRATCH_B);
     const mm = m[0] * m[0] + m[1] * m[1] + m[2] * m[2], nn = n[0] * n[0] + n[1] * n[1] + n[2] * n[2];
     const L2 = this.dist2(a, b);
-    // Cap height = |normal| / |ab|, for the flatter of the two triangles.
-    if (!(Math.min(mm, nn) > tolerance * tolerance * L2 * REJECT_MARGIN)) return false;
+    // Cap height = |normal| / |ab|, for the flatter of the two triangles. The exact
+    // test measures it from another corner, which rounds differently on long
+    // edges, so only a cap twice the tolerance high is rejected here.
+    if (!(Math.min(mm, nn) > 4 * tolerance * tolerance * L2)) return false;
     const mn = dot3(m, n);
     return mn < 0 || mn * mn * REJECT_MARGIN < FLAT_COS * FLAT_COS * mm * nn;
   }
@@ -691,7 +693,7 @@ class CleanupState {
 /** A vertex's incident triangles: a view into the CSR buffer, or an overflow list. */
 type Star = Int32Array | number[];
 
-/** Relative slack of the squared early-outs; double rounding is about 1e-15. */
+/** Relative slack of early-outs that use the same vectors as the exact test. */
 const REJECT_MARGIN = 1 + 1e-9;
 
 const SCRATCH_N = new Float64Array(3);
