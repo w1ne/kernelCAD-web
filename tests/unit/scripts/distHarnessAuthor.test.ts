@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { authorHarnessAgentsMd } from '../../../scripts/lib/distHarnessAuthor';
 
-const FIXTURE = `# Repo conventions for Claude Code agents working in kernelCAD-web
+const FIXTURE = `# Agent instructions for kernelCAD-web
 
 ## CAD authoring discipline
 
@@ -20,6 +20,10 @@ When reviewing a PR that ships a v0.X.0 tag (cuts a per-module release):
 `;
 
 describe('authorHarnessAgentsMd', () => {
+  it('fails closed when the canonical section is missing', () => {
+    expect(() => authorHarnessAgentsMd('# Agent rules\n')).toThrow('source AGENTS.md missing');
+  });
+
   it('includes the CAD authoring discipline section', () => {
     const out = authorHarnessAgentsMd(FIXTURE);
     expect(out).toMatch(/CAD authoring discipline/);

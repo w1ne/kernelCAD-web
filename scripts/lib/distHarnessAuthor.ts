@@ -2,12 +2,11 @@
 // Copyright (c) 2026 Andrii Shylenko and kernelCAD contributors
 // scripts/lib/distHarnessAuthor.ts
 //
-// Distills the dist-repo harness/AGENTS.md from the upstream CLAUDE.md.
+// Distills the dist-repo harness/AGENTS.md from the upstream AGENTS.md.
 // Per spec §6 Task 2:
 //   INCLUDED: "CAD authoring discipline" (everything from the heading
 //     down to the next ## heading).
-//   EXCLUDED: "Demo discipline (v0.X.0-tag PR review rule)" — repo-
-//     internal, ships only to upstream contributors.
+//   EXCLUDED: all other repository-only instructions.
 //   APPENDED: a natively-authored "Multi-agent parallelization" section
 //     spelling out the three buckets that must serialize when multiple
 //     agents work on the same .kcad.ts source.
@@ -36,11 +35,11 @@ Derived artifacts (STEP, STL, DXF, 3MF, GLB, URDF, SRDF, SDF, PNG,
 MP4) are outputs, not source. Do not hand-edit them.
 `;
 
-export function authorHarnessAgentsMd(claudeMd: string): string {
-  const cadDiscipline = extractSection(claudeMd, 'CAD authoring discipline');
+export function authorHarnessAgentsMd(agentsMd: string): string {
+  const cadDiscipline = extractSection(agentsMd, 'CAD authoring discipline');
   if (!cadDiscipline) {
     throw new Error(
-      'distHarnessAuthor: source CLAUDE.md missing "CAD authoring discipline" section.',
+      'distHarnessAuthor: source AGENTS.md missing "CAD authoring discipline" section.',
     );
   }
   const head =

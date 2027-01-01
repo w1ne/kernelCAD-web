@@ -21,6 +21,38 @@ Do not add product exports or hosted deployment workflows here.
 - Keep PASS, FAIL, WARN, NOT_RUN, UNSUPPORTED and ASSUMPTION distinct; missing
   evidence is not a pass.
 
+## CAD authoring discipline
+
+For any task that creates or modifies CAD output, use the bundled
+`kernelcad` skill first and load `kernelcad-authoring` before editing a
+`.kcad.ts` model. The source file is the design source of truth; generated
+PNG/MP4/STEP/STL/score artifacts are evidence or deliverables, not files to
+hand-edit.
+
+Adopt this loop:
+
+1. Classify the job and write down the engineering intent before coding.
+2. Plan the `.kcad.ts` source, parameters, imports, explicit output artifacts,
+   and verification commands.
+3. Edit source and provenance only.
+4. Generate named targets only; do not refresh whole artifact directories unless
+   the task is explicitly a release/demo rebuild.
+5. Validate with deterministic commands before relying on screenshots.
+6. If a rendered artifact is produced, inspect it visually and report concrete
+   visible evidence. Do not mark visually broken CAD done because tests passed.
+7. When visual evidence matters, run `kernelcad render inspect <file> <outDir>`
+   to produce a deterministic inspection bundle with a manifest and canonical
+   RGB views. Add `--channels rgb,mask,depth,normals` when machine-readable
+   object masks, depth, or view-space normals are needed. Use `--focus <names>`
+   or `--hide <names>` to isolate feature ids or assembly part names when
+   clutter would obscure the check. Keep richer channels in the same manifest
+   packet; do not replace the canonical RGB views.
+
+Prefer `lib.fromSTEP(...)` for real purchased components such as servos,
+bearings, motors, fasteners, sensors, PCBs, and connectors. Hand-modeled
+placeholder boxes/cylinders are acceptable for blockouts, but final review must
+either replace them with vendor/catalog geometry or label the limitation.
+
 ## Working in this tree
 
 - Sign commits with `git commit -s`. After a stacked branch lands, retarget its
@@ -28,10 +60,6 @@ Do not add product exports or hosted deployment workflows here.
 - Import lower layers only: shared → kernel → modeling → kinematic → agent → studio
   (lowest first). After reducing cycles or findings, run
   `npx tsx scripts/qualityBaselineRegen.ts` without raising either baseline.
-- For legacy `.kcad.ts` edits see `kernelcad-authoring`. Use `lib.fromSTEP(...)`
-  for vendor geometry. Regenerate named outputs from source rather than editing exports.
-  `kernelcad render inspect <file> <outDir>` accepts `--focus <names>`, `--hide <names>`
-  and `--channels rgb,mask,depth,normals`.
 - Reuse the existing browser profile via CDP. Give helpers an idle timeout and
   a fixed lifetime; stop only helpers you started, never the user's browser.
 
