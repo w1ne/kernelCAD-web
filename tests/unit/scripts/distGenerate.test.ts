@@ -31,6 +31,12 @@ describe('distGenerate', () => {
       // Harness.
       expect(existsSync(join(out, 'harness/AGENTS.md'))).toBe(true);
       expect(existsSync(join(out, 'harness/CLAUDE.md'))).toBe(true);
+      const source = readFileSync(join(repoRoot, 'AGENTS.md'), 'utf8');
+      const discipline = source.split('## CAD authoring discipline')[1].split('\n## ')[0].trim();
+      const harness = readFileSync(join(out, 'harness/AGENTS.md'), 'utf8');
+      expect(harness).toContain(discipline);
+      expect(harness).not.toContain('## Working in this tree');
+      expect(harness).not.toContain('## Publishing');
       // Postinstall.
       expect(existsSync(join(out, 'scripts/postinstall.mjs'))).toBe(true);
     } finally {

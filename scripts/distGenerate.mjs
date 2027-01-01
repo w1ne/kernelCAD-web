@@ -55,8 +55,8 @@ export async function runDistGenerate({ repoRoot, outDir }) {
 
   // 5. harness/AGENTS.md + CLAUDE.md (re-export).
   mkdirSync(join(outDir, 'harness'), { recursive: true });
-  const claudeMd = readFileSync(join(repoRoot, 'CLAUDE.md'), 'utf8');
-  writeFileSync(join(outDir, 'harness/AGENTS.md'), authorHarnessAgentsMd(claudeMd));
+  const agentsMd = readFileSync(join(repoRoot, 'AGENTS.md'), 'utf8');
+  writeFileSync(join(outDir, 'harness/AGENTS.md'), authorHarnessAgentsMd(agentsMd));
   writeFileSync(
     join(outDir, 'harness/CLAUDE.md'),
     '# CLAUDE.md\n\nSee [AGENTS.md](./AGENTS.md) — the same agent rules apply.\n',
